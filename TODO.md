@@ -2,8 +2,8 @@
 
 ## PHASE 12 (DATABRICKS) — OPENED 2026-12-07 (planning chat)
 
-- [ ] **Run the check on the Databricks copy of the five tables** — *Scott; trigger: before pasting `prompts/008`.* Databricks SQL editor: paste `databricks/verify-baseline-copy.sql`, Run. One grid, eight rows, every row PASS. A FAIL row's detail says what is off. The script was run on a local Spark engine against stand-in tables (8 PASS on matching data, 4 FAIL on data broken on purpose); it has not been run on the Databricks workspace.
-- [ ] **The connection from Appian to Databricks** — *Scott; trigger: before pasting `prompts/008`.* The service account needs USE CATALOG on `capital_markets` (the catalog owner's grant) and "Can use" on the SQL warehouse. The connected system `SO Databricks Data Source` is created in Designer in the Settlement Operations application. Neither is confirmed to the planning chat.
+- ✅ 2026-12-07 (Scott: "1 passed all checks") — **The check on the Databricks copy of the five tables** — `databricks/verify-baseline-copy.sql`, run by Scott in the Databricks SQL editor: one grid, eight rows, every row PASS. Reported by Scott; the planning chat did not see the grid.
+- [ ] **The connection from Appian to Databricks** — *Scott; trigger: before pasting `prompts/008`.* The service account needs USE CATALOG on `capital_markets` (the catalog owner's grant) and "Can use" on the SQL warehouse. The connected system `SO Databricks Data Source` is created in Designer in the Settlement Operations application. Neither is confirmed to the planning chat. Click-by-click steps were given to Scott in chat on 2026-12-07. Values the Appian form is expected to need beyond the hostname and HTTP path, read from Databricks' and Appian's documentation and not seen on the NY form: Token Request Endpoint `https://<server hostname>/oidc/v1/token`, Scope `all-apis`.
 - [ ] **Run `prompts/008`** — *Scott, in a build session; trigger: the two items above are done.* Phase 12 session 1: the first Databricks record type, one new relationship on `SO Settlement Case`, and the three gates.
 
 ## PHASE 6.5 SESSION 3 — FOUND 2026-12-07 (`prompts/007`, build session in Claude Code)

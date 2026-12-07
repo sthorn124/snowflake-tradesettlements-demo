@@ -324,7 +324,7 @@ Gates, all open. Prompted on 2026-12-07 as `prompts/008-phase12-databricks-first
 - [ ] One timed read across Snowflake and Databricks at 50,000 rows.
 
 Steps, not started
-- [ ] Copy the five tables into `capital_markets.trade_settlement`, verified by one PASS/FAIL grid. **Reported done by Scott 2026-12-07** ("ok all data recreated in databricks for those 5 tables"); not read by a session. The grid is `databricks/verify-baseline-copy.sql`: one statement, eight checks. Scott has not run it yet, so this stays open. `TOP_RISK_FACTORS` did not survive a plain CSV export (multi-line JSON); the planning chat gave Scott a query that exports it as one line of text, and how the column was finally loaded is not confirmed.
+- ✅ 2026-12-07: Copy the five tables into `capital_markets.trade_settlement`, verified by one PASS/FAIL grid. Reported by Scott ("ok all data recreated in databricks for those 5 tables", then "1 passed all checks"); not read by a session. The grid is `databricks/verify-baseline-copy.sql`: one statement, eight checks (row counts, ids, no demo trades, fail rate, risk tiers, links between tables, column types, risk factors filled in). `TOP_RISK_FACTORS` did not survive a plain CSV export (multi-line JSON); the planning chat gave Scott a query that exports it as one line of text, and how the column was finally loaded is not confirmed.
 - [ ] Five Databricks record types with their relationships and desk security.
 - [ ] The platform setting, platform-aware reads, and the provenance mark and header badge by platform.
 - [ ] "Both" mode.
