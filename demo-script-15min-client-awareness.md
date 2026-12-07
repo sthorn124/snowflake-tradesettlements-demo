@@ -101,7 +101,7 @@ Scroll down the page, pointing at each section:
 
 - **Trade & counterparty** and the **Counterparty** card with **Recent settlement fails** (the line says *Live from Snowflake*).
 - **Timing** with the time remaining to cutoff.
-- **Agent assessment**: the agent's reasoning and the line **"auto-release score NN, releases at 80."** The score varies run to run, in the sixties.
+- **Agent assessment**: the agent's reasoning and the line **"auto-release score NN, releases at 80."** The score varies run to run. It has landed between 60 and 72.
 
 > "Look at what's on this one page. The trade and the prediction, from Snowflake. The counterparty's recent fails, from Snowflake's settlement history. The time left to the cutoff. And the agent's assessment: it worked out a fix, but its score is around 60 and the rule is it only acts on its own above 80. So it held the case for a human and laid out its reasoning. That gate is set by the firm, not by the AI."
 
@@ -164,7 +164,7 @@ Point at the sequence of entries rather than reading them all out.
 
 - **An Ask shows an amber error.** Click the question once more. If it fails twice, move on; nothing later depends on it.
 - **An Ask takes longer than 30 seconds.** Longest observed is about 36 seconds.
-- **The agent's score on the hero differs from the rehearsal.** Live agent; it lands in the sixties and stays below 80.
+- **The agent's score on the hero differs from the rehearsal.** Live agent; it has landed between 60 and 72 and has stayed below 80.
 - **The hero case isn't in Needs your action.** It was resolved, probably in a rehearsal. Demo Admin: press Prepare the demo, wait about two minutes, refresh, confirm "Ready to present", re-open the three tabs. About 3 minutes end to end.
 - **Record Disposition isn't in the case header.** The case is already resolved. Same fix as above, or skip the click and go to the Activity panel.
 - **A screen is empty or shows zeros.** Reload once. If it stays empty, move to the next beat.

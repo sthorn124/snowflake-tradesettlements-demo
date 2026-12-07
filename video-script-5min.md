@@ -84,4 +84,4 @@
 
 - Trim the two Ask waits to about three seconds each. Leave everything else.
 - Demo Admin: press **Prepare the demo** again, so the hero is back in Awaiting review for the next presenter.
-- If the agent's score read something other than "around 60," say what was on screen; it varies in the sixties and is always below 80.
+- If the agent's score read something other than "around 60," say what was on screen; it has landed between 60 and 72 and has stayed below 80.
