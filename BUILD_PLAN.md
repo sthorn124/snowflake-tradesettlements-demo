@@ -306,7 +306,7 @@ The status-line copy above is the contract for the build prompt.
 
 ### Phase 12 — Databricks (scoped 2026-11-11; approach proposed, not ruled)
 
-**Next build, ruled by Scott 2026-12-07:** "databricks is wanted by the appian CTO". It starts with the three open gates below, in one short session. Before that session Scott loads one small table into `capital_markets.trade_settlement` and creates the Databricks connected system in Appian Designer himself, because it needs the service principal's OAuth secret, which stays out of chat and the repo. The approach below is still proposed, not ruled; the gates decide it.
+**Next build, ruled by Scott 2026-12-07:** "databricks is wanted by the appian CTO". It starts with the three open gates below, in one short session. Before that session Scott copies all five baseline tables into `capital_markets.trade_settlement` (his call, 2026-12-07: every mode needs them, so they go in at the start; exported from Snowsight as CSV and uploaded in the Databricks UI, without the 15 demo trades, whose ids start `TRD9` and which Prepare re-creates on every run) and creates the Databricks connected system in Appian Designer himself, because it needs the service principal's OAuth secret, which stays out of chat and the repo. The approach below is still proposed, not ruled; the gates decide it.
 
 Environment, as reported by Scott on 2026-11-11 and not yet verified from NY
 - A Databricks workspace on AWS. Catalog `capital_markets`, schema `trade_settlement`. Scott owns the schema. The workspace admin owns the catalog.
