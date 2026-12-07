@@ -5121,3 +5121,91 @@ Two ruled, none promoted into the skill, two unchanged.
 **The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-07 — Phase 6.5 session 3: the resolved case on the case screen, and four small fixes (`SO_caseDetail` 15, `SO_assignCase` 14.0, comment 49; `prompts/007`, Claude Code)
+
+**Scope.** `prompts/007-phase65-resolved-case.md`, one session in Claude Code. Every Appian call went through the Dev MCP (plugin 26.9.20, bundle build `20261116-162817`) as `scott.thorn@appian.com`, a direct member of `SO Supervisors`, so every read is full scope. Groups read back: `SO Users` holds `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Analysts` has one member, `alex.analyst`; `SO Demo Admins` (10 users) is outside the tree. No sail: the persona sessions are expired and nothing was read as a persona. The runtime server's tools were never loaded. One helper agent made one read-only render of the Demo Admin console under the same account. No mockup, by Scott's ruling of 2026-12-07. The session pressed Prepare twice (19:06:26 and 19:15:06 UTC); each ran the re-date, so the per-session ritual is met.
+
+**Preflight flags.** The Dev MCP bundle differs from the `reference/toolchain.md` §1 pin (`20260930-110421`), and the App Market has 26.9.30. sail differs from its pin and was not used. The `appian-supplemental` copy under `~/.kiro` (2026-11-20.2) is newer than the repo and Claude Code copies (2026-11-10.4); nothing was overwritten. Appian's skill was read from `~/.kiro/skills/appian`, whose manifest matches the running bundle.
+
+### What changed on NY, by object (versions from readback)
+
+- **`SO_caseDetail`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564319`) 14 → 15, saved 19:04:18 UTC. Nine edits to the version 14 source, each asserted to match once:
+  1. The case query also reads `resolvedOn`.
+  2. Activity is built from the events without those named "Comment Added".
+  3. New locals: whether the case is resolved and how, the resolution timing from `resolvedOn` and `cutoffTs`, the person and time on the newest Disposition Recorded entry, the disposition note, the verdict, and `SO_failSide` for the penalty line.
+  4. The header's bar takes the status colour on a resolved case.
+  5. The priority chip has `showWhen: not(resolved)`.
+  6. The Cutoff cell reads "Resolved" in the status colour over "cutoff <d mmm hh:mm>" on a resolved case.
+  7. The RESOLUTION card, before the two-column zone, `showWhen` resolved.
+  8. The penalty line: figure in the warning colour only when the fail is ours, and a sub-line "Paid by us" or "Paid by the counterparty".
+  9. The Timing card has `showWhen: not(resolved)`.
+  Read back byte-identical to the file sent (md5 `90fb600815c73f1aa417262ca0aec103`); `.work/SO_caseDetail.sail` is that file.
+- **`SO_assignCase`** (`0000f04e-7ef7-8000-2336-7f0000014e7a`) 13.0 → 14.0, saved 19:04:19 UTC. Node 3's second output was `=left("Assigned to " & pv!assignee, 4000)`. It now builds the assignee's first and last name with `user()` and falls back to the username when the name is empty. The first output and the connections were sent back unchanged; the node read back as sent.
+- **`SO Case Comment` row 49** (standing case SO-45): `commentText` only, one `updateRecordData` by id. The second sentence ended "so a treasury chase has time to complete even inside this short window." and now ends "so chasing the counterparty for funding has time to complete even inside this short window."
+- **`SO_recordDispositionCase` was read and not changed.** It already writes `resolvedOn: now()`.
+
+### How the disposition note is told from an added comment
+
+`SO Case Comment` has no field for the kind of note. `SO_recordDispositionCase` node 5 writes the note (`author: pp!initiator`, `createdOn: now()`), and node 4 writes the Disposition Recorded event (`user: pp!initiator`, `timestamp: now()`) in the same run. The card takes the newest comment whose author is the person on that event and whose `createdOn` is from 0 to 10 seconds before the event's time. Measured on four runs (cases 191, 192, 194, 195): the note and the event carried the same second. On case 191 an Add Comment note written 17 seconds before the disposition was not taken. Limit: an Add Comment followed within 10 seconds by a Record Disposition with no note, by the same person, would show as the note.
+
+### Decisions
+
+- **"cutoff <time>" carries its date.** `SO_cutoffDisplay`'s own time text marks the next day as "+1", relative to today, and a resolved case must not read the clock.
+- **The header's bar takes the status colour on a resolved case**, since the cutoff band's colour moves with the clock.
+- **The straight-through verdict is read from the stored status and needs only a score.** The "no code" and "text differs" conditions apply to cases a person resolved. A reading of the prompt.
+- **The penalty line is built on the screen** as the Ops contact line is, not through `SO_railFact`'s inline sub-text, because the prompt asks for a sub-line. "Paid by the counterparty" is `#454F5C`.
+- **The verdict is bold ink with no colour.** Only "Against cutoff" carries a semantic colour on the card.
+- **Lines with nothing to show are left out** through `showWhen` on their columns, so the others close up.
+- **The Assign text falls back to the username** when the directory holds no name.
+- **"Different outcome chosen." was shown on the same run's escalation story** (case 192, "Failed - Penalty Accrued" against the rule's "Settled - Funding Received").
+- **Two `ZZ-P007` cases were created** through `SO_createTriageCase` on standing trades TRD030639 and TRD026551 with a cutoff of 12:00 UTC, to reach a resolution after the cutoff and a reason with no straight-through code. `SO_createTriageCase` writes a New case and does not start triage, so case 195 was triaged through `testProcessModel` on `SO_triageCase` and case 194 was dispositioned untriaged.
+- **The `SO_riskTierDisplay` swap on the case screen was not taken.** Not in the prompt; the TODO item stays.
+
+### Verified (as `scott.thorn@appian.com`, full scope; every render `diagnostics.error: null`; screen times are UTC−5)
+
+- **On a throwaway copy with the same source, before the live update:** case 36 on live version 14 and on the copy at the same moment, compared leaf by leaf with `.work/gen/render_leafdiff.py`: 3,810 leaves against 3,818, 0 changed, 0 removed, 8 added, all eight one item, "Paid by us" in `#96590A`. Cases 188, 190, 41, 42 and 50 rendered on the copy.
+- **Live version 15, hero resolved by a person (case 191)** after `SO_recordDispositionCase` with Settled - Partial Release and a note: chips "Resolved · analyst" only; Cutoff cell "Resolved" `#17715B` over "cutoff 7 Dec 17:12"; card: "Settled - Partial Release", "Scott Thorn", "7 Dec 14:10", "Resolved 3h 01m before cutoff" `#17715B`, "Agent proposed Accept partial delivery / chase counterparty at auto-release score 72, releases at 80." " Accepted as proposed.", Note under "Scott Thorn"; no Timing card; the note also in Activity. Rows: Resolved - Analyst, `resolvedOn` 19:10:48, cutoff 22:12:02, comment 207 and event 552 at 19:10:48.
+- **Case 192:** "Failed - Penalty Accrued"; "Agent proposed Treasury funding chase at auto-release score 42, releases at 80." " Different outcome chosen."; "Resolved 2h 25m before cutoff"; penalty "~2.0K GBP / day" `#96590A`, "Paid by us".
+- **Straight-through, case 198 of the final run:** "Resolved · straight through"; the AI chip and "SO Triage Agent"; "7 Dec 14:16"; "Resolved 8h 59m before cutoff"; "Agent proposed Correct & resubmit at auto-release score 88, releases at 80." " Released by the agent without analyst review."; no Note; no Timing card; penalty "~63.48 EUR / day" `#96590A`, "Paid by us" `#96590A`.
+- **Hero, open (cases 191 and 196):** penalty "~1.9K EUR / day" `#1B2330`, "Paid by the counterparty" `#454F5C`; the Timing card, the countdown and the "Urgent" chip present; no RESOLUTION card.
+- **Standing resolved cases:** 41 (Settled - Corrected; Alex Analyst; "Resolved 14h 45m before cutoff"; score 62; "Accepted as proposed."), 42 (Settled - Borrow Executed; Alex Analyst; "Resolved 16h 45m before cutoff"; score 58; "Accepted as proposed."), 50 (Settled - Borrow Executed; the AI chip and "SO Triage Agent"; "Resolved 13h 15m before cutoff"; score 86; "Released by the agent without analyst review."). All three: resolved "7 Dec 13:45", no note, "Paid by us".
+- **Case 194 (`ZZ-P007`, never triaged):** "Resolved 7h 12m after cutoff" `#B3261E`; no proposal line; the note shows; Auto-release "Not yet scored".
+- **Case 195 (`ZZ-P007`, `counterparty_default`, score 0.92, Escalated, then dispositioned Escalated - Credit Risk):** "Agent proposed Credit-risk escalation at auto-release score 92, releases at 80." with no verdict; "Resolved 7h 14m after cutoff" `#B3261E`; penalty in `#1B2330`, "Paid by the counterparty".
+- **Activity:** after `SO_addCommentCase` on 191, a "Note" under Scott Thorn and no Comment Added entry, while event 550 "Comment added" is in the table; after `SO_assignCase` on 191, "Assigned to Alex Analyst" (process variable and screen); after `SO_escalateCase` on 193, "Escalated: <reason>" and a "Note" with the reason.
+- **No case id:** the not-available card, error null.
+- **Comment 49:** before, 504 characters, equal to the transcription, old sentence once; after, 524 characters, equal to the old text with only the sentence ending swapped, old ending 0 times, new ending once, author still empty, `createdOn` unchanged. Compared on the server with `exact()` and `substitute()` through a throwaway rule.
+- **Standing events that still show a username:** one, event 113 on case 36, "Assigned to alex.analyst from the EQ_FLOW watchlist." Left.
+- **Cleanup.** `ZZ-P007`: events 555 to 560 and comments 210 to 212 deleted by id and read absent while cases 194 and 195 existed; then the two cases, NOT FOUND. Throwaway objects `zz_SO_caseDetail_007` (`…_636622`), `zz_SO_p007_rows` (`…_636616`) and `zz_SO_p007_cmp` (`…_636642`): each returns HTTP 404. Deleted on Scott's yes in the prompt.
+- **The final Prepare,** 19:15:06 UTC, run record 17, loaded 19:15:34: cases 196 (hero, Pending Analyst, 0.60, "Accept partial delivery / chase counterparty"), 197 (Escalated, 0.38), 198 (Resolved - Straight Through, 0.88, Settled - Corrected). `SO_demoRunState`: READY, "Ready to present. Loaded today at 2:15 PM by Scott Thorn." The console render (helper agent, error null): "Environment OK · data 50,000/50,000 · 9/9 connections", the status line in `#17715B`, the button enabled, "Loaded now: 15 demo trades · 3 cases", nothing in red. The hero's cutoff is 22:20:40 UTC, so Ready ends at 20:20:40 UTC.
+
+### Not verified
+
+- **What `alex.analyst` and `sam.supervisor` see.** No sail.
+- **Geometry** of the new card, and the forms. The actions were started through `testProcessModel`, not from the record header; that the card appears without a refresh after the submit is Scott's step 5.
+- **An open case whose fail is the counterparty's, leaf by leaf against version 14.** The comparison was on an "ours" case.
+- **Three branches of the card:** a person-resolved case with no Disposition Recorded entry naming a person; a stored remediation that differs from the rule's text; a scored case with no stored remediation. No row is in those states.
+- **The username fallback in `SO_assignCase`.**
+
+Browser checklist: the nine steps in `prompts/007`, copied into `TODO.md` and `Closeout.md`.
+
+### Findings
+
+- **The first Prepare's straight-through story was held.** Case 193: score 0, an assessment with no text (comment 205), entry "Held for analyst review: auto-release score 0, releases at 80 — proposed Correct & resubmit." The console read "Not ready. The straight-through case is Awaiting review, not Resolved · straight through. Prepare the demo again." The second Prepare scored the story 0.88. One draw; the process instance was not read; nothing changed this session is on the triage path. In `TODO.md` with its trigger.
+- **The header's Auto-release cell still reads "Held for review" in amber on a case a person resolved.** Put to Scott.
+- **"Against cutoff" is green for any resolution before the cutoff**, including "Failed - Penalty Accrued" on case 192. As specified.
+- **`testProcessModel` took "2026-12-07 12:00:00" for a Date and Time parameter and stored 12:00 UTC.** The note of an earlier session that `cutoffTs` cannot be passed this way no longer holds on plugin 26.9.20.
+- **`testProcessModel` on `SO_triageCase` returned a transport `ReadTimeout` and the run completed** (case 195). Not re-run; the rows were read. Already in the supplemental.
+- **The Prepare left the earlier runs' comments hidden in the table**, as before.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 found; none promoted; 1 listed.
+
+- **NEW, STAGED (gate 1, one observation): `testProcessModel` accepts a Date and Time process parameter as "yyyy-MM-dd HH:mm:ss", and the value is taken as UTC.** Seen on two starts of one model in one session, which is one observation. *Trigger: the next process started through `testProcessModel` with a date-and-time parameter, on any build.*
+- **Unchanged, staged:** `testRule` honours `maxResponseSizeBytes`; a node input expression is stored with or without a leading "=".
+- **Unchanged, ruled and waiting for the template repo:** the two candidates of 2026-11-13.
+
+**The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
+
+**Promotion checkpoint: current through this entry.**

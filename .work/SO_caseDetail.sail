@@ -50,7 +50,7 @@ a!localVariables(
     fields: {
       'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
       'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{c01cfb58-c4ed-4c25-82b2-d819b8bc8952}disposition',
-      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{9b25abd4-5dde-4c5b-805d-b9968401cf9c}assignee', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{0653bdd6-0407-4cb1-a790-737cd07bef85}desk', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{8fad5b1f-c63c-44e6-a4de-5b87bf59f0ad}cutoffTs',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{9b25abd4-5dde-4c5b-805d-b9968401cf9c}assignee', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{0653bdd6-0407-4cb1-a790-737cd07bef85}desk', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{8fad5b1f-c63c-44e6-a4de-5b87bf59f0ad}cutoffTs', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{a0a31026-e28d-4526-9c51-19b314a2fb33}resolvedOn',
       'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{4713f39a-5236-4b71-b895-1a703bb581f2}tradeDate', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{5ba48c43-245c-40d7-8cfb-62f44526cb09}expectedSettlementDate', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{ab1d7c5c-9805-4a90-ac41-ddaefa115c18}instrumentId',
       'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{bfa7d560-8c0e-49a4-8750-f72d72b461fa}direction', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{80c0a476-8c55-482c-b799-e6fbec4124ab}notional', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{c5b04fca-3b01-4e51-8e23-5b1ddff6376e}currency',
       'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{1fc597a6-609f-4609-b2a8-7bdcfe018122}brokerConfirmationLagHrs', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{343aa2d4-b980-4120-80d2-7222e8d2a0cd}desk', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{d1e9cae3-2e6d-4f5d-a74a-e1a09bf924c2}quantity',
@@ -210,6 +210,23 @@ a!localVariables(
     pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 25, sort: a!sortInfo(field: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', ascending: false))
   ).data),
 
+  /* ---- activity: the Comment Added entry is not shown (ruled 2026-11-13) ----
+     Add Comment writes a note and an event. The note is the entry; the event
+     beside it says only that a comment was added. The event is still written
+     and still stored: this is a choice of what the panel lists. */
+  local!shownEvents: if(
+    a!isNullOrEmpty(local!events),
+    {},
+    index(
+      local!events,
+      where(a!forEach(
+        items: local!events,
+        expression: tostring(index(fv!item, 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.relationships.{b87d38c6-5839-454c-aafa-32fb0b88c887}eventType.fields.{fd5aa5de-b897-46db-97ba-1cb2e37370a3}eventName', "")) <> "Comment Added"
+      )),
+      {}
+    )
+  ),
+
   /* ---- activity: ONE LIST, events and notes together, newest first ----
      Every entry is a map with the same five keys, so the panel renders one
      loop and a note is built exactly the way an event is. `tie` settles two
@@ -217,7 +234,7 @@ a!localVariables(
      was written with. */
   local!activity: todatasubset(
     a!flatten({
-      a!forEach(items: local!events, expression: a!map(
+      a!forEach(items: local!shownEvents, expression: a!map(
         title: index(fv!item, 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.relationships.{b87d38c6-5839-454c-aafa-32fb0b88c887}eventType.fields.{fd5aa5de-b897-46db-97ba-1cb2e37370a3}eventName', "Event"),
         at: index(fv!item, 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp', null),
         user: index(fv!item, 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{c4acbfe1-23ab-4f68-9874-464b794d360b}user', null),
@@ -234,6 +251,129 @@ a!localVariables(
     }),
     a!pagingInfo(startIndex: 1, batchSize: 50, sort: { a!sortInfo(field: "at", ascending: false), a!sortInfo(field: "tie", ascending: true) })
   ).data,
+
+  /* ---- the resolved case (prompts/007) ----
+     Everything below is read from the record: the stored status, the stored
+     resolvedOn, the stored cutoff, the case's own events and notes. Nothing is
+     computed from the clock, so a resolved case reads the same tomorrow. */
+  local!isResolved: a!defaultValue(index(local!st, "isResolved", false), false),
+  local!isStraightThrough: local!status = "Resolved - Straight Through",
+  local!resolvedOn: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{a0a31026-e28d-4526-9c51-19b314a2fb33}resolvedOn', null),
+  local!disposition: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{c01cfb58-c4ed-4c25-82b2-d819b8bc8952}disposition', null),
+  local!storedRemediation: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation', null),
+  local!cutoffStamp: if(a!isNullOrEmpty(local!cutoff), "", "cutoff " & text(local!cutoff, "d mmm hh:mm")),
+
+  /* Against cutoff: resolvedOn and the cutoff, nothing else. Whole seconds
+     first, then whole minutes rounded down, which is how the countdown counts. */
+  local!hasResTiming: and(not(a!isNullOrEmpty(local!resolvedOn)), not(a!isNullOrEmpty(local!cutoff))),
+  local!resSecs: if(local!hasResTiming, tointeger(round(86400 * todecimal(local!cutoff - local!resolvedOn), 0)), 0),
+  local!resAbsMin: tointeger(floor(abs(local!resSecs) / 60)),
+  local!resH: tointeger(floor(local!resAbsMin / 60)),
+  local!resM: local!resAbsMin - (local!resH * 60),
+  local!resTimingText: "Resolved " & local!resH & "h " & text(local!resM, "00") & "m "
+    & if(local!resSecs >= 0, "before cutoff", "after cutoff"),
+
+  /* Who resolved it: the newest Disposition Recorded entry that names a
+     person. local!activity is newest first, so the first match is the one. */
+  local!dispIdx: if(
+    a!isNullOrEmpty(local!activity),
+    {},
+    where(a!forEach(
+      items: local!activity,
+      expression: and(
+        tostring(index(fv!item, "title", "")) = "Disposition Recorded",
+        not(a!isNullOrEmpty(index(fv!item, "user", null)))
+      )
+    ))
+  ),
+  local!dispEntry: if(a!isNullOrEmpty(local!dispIdx), null, index(local!activity, index(local!dispIdx, 1, null), null)),
+  local!dispUser: index(local!dispEntry, "user", null),
+  local!dispAt: index(local!dispEntry, "at", null),
+  local!resolverName: if(
+    a!isNullOrEmpty(local!dispUser),
+    "",
+    user(local!dispUser, "firstName") & " " & user(local!dispUser, "lastName")
+  ),
+
+  /* THE NOTE WRITTEN WITH THE DISPOSITION. SO Case Comment has no field that
+     says which action wrote a row. SO_recordDispositionCase writes the note
+     and then, in the same run, the Disposition Recorded event: both stamped
+     now(), both as the person who submitted. So the note is the comment by
+     that person stamped at, or up to ten seconds before, that event. A comment
+     from Add Comment sits beside a Comment Added event of its own instead, and
+     an escalation reason beside an Escalated event. local!notes is newest
+     first, so the first match is the one nearest the event. */
+  local!dispNoteIdx: if(
+    or(a!isNullOrEmpty(local!dispAt), a!isNullOrEmpty(local!notes)),
+    {},
+    where(a!forEach(
+      items: local!notes,
+      expression: a!localVariables(
+        local!nAt: index(fv!item, 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', null),
+        local!gap: if(
+          a!isNullOrEmpty(local!nAt),
+          -1,
+          tointeger(round(86400 * todecimal(local!dispAt - local!nAt), 0))
+        ),
+        and(
+          tostring(index(fv!item, 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author', "")) = tostring(local!dispUser),
+          local!gap >= 0,
+          local!gap <= 10
+        )
+      )
+    ))
+  ),
+  local!dispNote: if(a!isNullOrEmpty(local!dispNoteIdx), null, index(local!notes, index(local!dispNoteIdx, 1, null), null)),
+  local!dispNoteText: if(
+    a!isNullOrEmpty(local!dispNote),
+    "",
+    a!defaultValue(index(local!dispNote, 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText', ""), "")
+  ),
+
+  /* THE VERDICT ON THE AGENT'S PROPOSAL. Straight-through is read from the
+     stored status. For a case a person resolved, the disposition is compared
+     with the straight-through code SO_remediationForCase returns for the case.
+     No verdict when the rule has no code for the case, when the text the rule
+     returns is not the text the case stores (the rule has moved on since the
+     case was triaged, so its code says nothing about this proposal), or when
+     the case has no score. */
+  local!hasScore: a!defaultValue(index(local!ar, "hasScore", false), false),
+  local!remForCase: if(
+    and(local!hasId, local!status = "Resolved - Analyst"),
+    rule!SO_remediationForCase(caseId: ri!caseId),
+    null
+  ),
+  local!stCode: index(local!remForCase, "stDisposition", null),
+  local!resVerdict: if(
+    not(local!hasScore),
+    "",
+    if(
+      local!isStraightThrough,
+      "Released by the agent without analyst review.",
+      if(
+        or(
+          local!status <> "Resolved - Analyst",
+          a!isNullOrEmpty(local!stCode),
+          a!defaultValue(index(local!remForCase, "remediation", ""), "") <> a!defaultValue(local!storedRemediation, "")
+        ),
+        "",
+        if(
+          local!stCode = a!defaultValue(local!disposition, ""),
+          "Accepted as proposed.",
+          "Different outcome chosen."
+        )
+      )
+    )
+  ),
+
+  /* ---- who pays the penalty (ruled 2026-11-13) ----
+     SO_failSide answers "ours" or "theirs" from the fail reason and the
+     trade's direction. The figure is a warning only when the fail is ours. */
+  local!failSide: rule!SO_failSide(
+    failReason: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason', null),
+    direction: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{bfa7d560-8c0e-49a4-8750-f72d72b461fa}direction', null)
+  ),
+  local!penOurs: a!defaultValue(local!failSide, "") = "ours",
 
   a!formLayout(
     backgroundColor: "#F3F5F8",
@@ -295,7 +435,9 @@ a!localVariables(
         showBorder: true,
         marginBelow: "STANDARD",
         decorativeBarPosition: "START",
-        decorativeBarColor: index(local!co, "color", "#3E7396"),
+        /* On a resolved case the bar is the status colour: the cutoff band
+           is the urgency of open work, and there is none left. */
+        decorativeBarColor: if(local!isResolved, index(local!st, "color", "#17715B"), index(local!co, "color", "#3E7396")),
         contents: a!columnsLayout(
           alignVertical: "TOP",
           columns: {
@@ -336,7 +478,8 @@ a!localVariables(
               a!tagField(
                 labelPosition: "COLLAPSED",
                 tags: {
-                  a!tagItem(text: index(local!band, "label", ""), backgroundColor: index(local!band, "color", "#4A5462")),
+                  /* No priority on a resolved case: there is nothing left to rank. */
+                  a!tagItem(showWhen: not(local!isResolved), text: index(local!band, "label", ""), backgroundColor: index(local!band, "color", "#4A5462")),
                   a!tagItem(text: index(local!st, "label", ""), backgroundColor: index(local!st, "color", "#454F5C"))
                 }
               )
@@ -390,14 +533,23 @@ a!localVariables(
               value: {
                 a!richTextItem(text: "Cutoff", color: "#6E7885", size: "SMALL"),
                 char(10),
+                /* A RESOLVED CASE HAS NO COUNTDOWN. The cell says "Resolved" in
+                   the status colour with the cutoff's own date and time under
+                   it: no countdown, no "Past cutoff", no red or amber, whatever
+                   the clock says. How the resolution stood against the cutoff
+                   is in the RESOLUTION card, from the two stored times. */
                 a!richTextItem(
-                  text: if(local!isPast, "Past cutoff", index(local!co, "countdown", "—")),
-                  color: index(local!co, "color", "#1B2330"), style: "STRONG",
-                  size: if(local!isPast, "STANDARD", "MEDIUM")
+                  text: if(local!isResolved, "Resolved", if(local!isPast, "Past cutoff", index(local!co, "countdown", "—"))),
+                  color: if(local!isResolved, index(local!st, "color", "#17715B"), index(local!co, "color", "#1B2330")), style: "STRONG",
+                  size: if(or(local!isResolved, local!isPast), "STANDARD", "MEDIUM")
                 ),
                 char(10),
                 a!richTextItem(
-                  text: if(local!isPast, "missed " & index(local!co, "atText", ""), "·  " & index(local!co, "atText", "")),
+                  text: if(
+                    local!isResolved,
+                    local!cutoffStamp,
+                    if(local!isPast, "missed " & index(local!co, "atText", ""), "·  " & index(local!co, "atText", ""))
+                  ),
                   color: "#6E7885", size: "SMALL"
                 )
               }
@@ -430,6 +582,117 @@ a!localVariables(
             ))
           }
         )
+      ),
+
+      /* ============ 2 · RESOLUTION — a resolved case only (prompts/007) ============
+         What was done, by whom, when, how it stood against the cutoff, what
+         the agent had proposed, and the note written with the disposition.
+         Label and value pairs in the screen's own style. A line with no data
+         is left off, and its column with it, so no gap is left in the row.
+         On a resolved case this card carries the timing, and the Timing card
+         in the rail is not shown. */
+      a!cardLayout(
+        showWhen: and(local!found, local!isResolved),
+        padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
+        contents: {
+          a!richTextDisplayField(labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+            value: a!richTextItem(text: "RESOLUTION", color: "#454F5C", size: "SMALL", style: "STRONG")),
+          a!columnsLayout(
+            showWhen: or(
+              not(a!isNullOrEmpty(local!disposition)),
+              local!isStraightThrough,
+              not(a!isNullOrEmpty(local!dispUser)),
+              not(a!isNullOrEmpty(local!resolvedOn))
+            ),
+            columns: {
+              a!columnLayout(
+                showWhen: not(a!isNullOrEmpty(local!disposition)),
+                contents: rule!SO_railFact(key: "Disposition", val: local!disposition, warn: false, sub: "", showWhen: true)
+              ),
+              /* Straight-through: the agent resolved it, and the chip says so,
+                 as it does on the agent card. A tag cannot sit inside rich
+                 text, so the label is one field and the chip and name a row. */
+              a!columnLayout(
+                showWhen: local!isStraightThrough,
+                contents: {
+                  a!richTextDisplayField(labelPosition: "COLLAPSED", marginBelow: "NONE",
+                    value: a!richTextItem(text: "Resolved by", color: "#6E7885", size: "SMALL")),
+                  a!sideBySideLayout(
+                    alignVertical: "MIDDLE", spacing: "DENSE", marginBelow: "STANDARD",
+                    items: {
+                      a!sideBySideItem(width: "MINIMIZE", item: a!tagField(
+                        labelPosition: "COLLAPSED",
+                        tags: a!tagItem(text: "AI", backgroundColor: "#E7F0F6", textColor: "#3E7396")
+                      )),
+                      a!sideBySideItem(item: a!richTextDisplayField(
+                        labelPosition: "COLLAPSED",
+                        value: a!richTextItem(text: "SO Triage Agent", color: "#1B2330", style: "STRONG", size: "STANDARD")
+                      ))
+                    }
+                  )
+                }
+              ),
+              a!columnLayout(
+                showWhen: and(not(local!isStraightThrough), not(a!isNullOrEmpty(local!dispUser))),
+                contents: rule!SO_railFact(key: "Resolved by", val: local!resolverName, warn: false, sub: "", showWhen: true)
+              ),
+              a!columnLayout(
+                showWhen: not(a!isNullOrEmpty(local!resolvedOn)),
+                contents: rule!SO_railFact(key: "Resolved", val: text(local!resolvedOn, "d mmm hh:mm"), warn: false, sub: "", showWhen: true)
+              ),
+              a!columnLayout(
+                showWhen: local!hasResTiming,
+                contents: a!richTextDisplayField(
+                  labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+                  value: {
+                    a!richTextItem(text: "Against cutoff", color: "#6E7885", size: "SMALL"),
+                    char(10),
+                    a!richTextItem(
+                      text: local!resTimingText,
+                      color: if(local!resSecs >= 0, "#17715B", "#B3261E"),
+                      style: "STRONG", size: "STANDARD"
+                    )
+                  }
+                )
+              )
+            }
+          ),
+          /* One sentence, then the verdict. The verdict is the bold phrase;
+             the sentence around it is plain ink (Working style, Prose). */
+          a!richTextDisplayField(
+            showWhen: not(a!isNullOrEmpty(local!storedRemediation)),
+            labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+            value: {
+              a!richTextItem(text: "Agent's proposal", color: "#6E7885", size: "SMALL"),
+              char(10),
+              a!richTextItem(
+                text: "Agent proposed " & local!storedRemediation
+                  & if(local!hasScore, " at auto-release score " & local!arScore & ", releases at " & local!arGate, "")
+                  & ".",
+                color: "#1B2330", size: "STANDARD"
+              ),
+              a!richTextItem(
+                showWhen: not(a!isNullOrEmpty(local!resVerdict)),
+                text: " " & local!resVerdict,
+                color: "#1B2330", style: "STRONG", size: "STANDARD"
+              )
+            }
+          ),
+          /* The note is by the person on the Disposition Recorded entry, by
+             the match above, so the name over it is that person's. The note
+             also stays in Activity. */
+          a!richTextDisplayField(
+            showWhen: and(not(local!isStraightThrough), not(a!isNullOrEmpty(local!dispNoteText))),
+            labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+            value: {
+              a!richTextItem(text: "Note", color: "#6E7885", size: "SMALL"),
+              char(10),
+              a!richTextItem(text: local!resolverName, color: "#1B2330", style: "STRONG", size: "STANDARD"),
+              char(10),
+              a!richTextItem(text: local!dispNoteText, color: "#1B2330", size: "STANDARD")
+            }
+          )
+        }
       ),
 
       /* ================= COLUMNS: main + rail ================= */
@@ -636,8 +899,27 @@ a!localVariables(
                 a!richTextDisplayField(labelPosition: "COLLAPSED", marginBelow: "STANDARD",
                   value: a!richTextItem(text: "EXPOSURE IF FAIL", color: "#454F5C", size: "SMALL", style: "STRONG")),
                 a!columnsLayout(columns: {
-                  a!columnLayout(contents: rule!SO_railFact(
-                    key: "Penalty accrual (CSDR)", val: index(local!pen, "dailyDisplay", "—"), warn: true, sub: "", showWhen: true)),
+                  /* WHO PAYS, on a line of its own, as the ops contact's phone
+                     is: SO_railFact puts `sub` after the value on the same
+                     line, and "Paid by the counterparty" does not fit there.
+                     Warning colour only when the fail is ours. */
+                  a!columnLayout(contents: a!richTextDisplayField(
+                    labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+                    value: {
+                      a!richTextItem(text: "Penalty accrual (CSDR)", color: "#6E7885", size: "SMALL"),
+                      char(10),
+                      a!richTextItem(
+                        text: index(local!pen, "dailyDisplay", "—"),
+                        color: if(local!penOurs, "#96590A", "#1B2330"),
+                        style: "STRONG", size: "STANDARD"
+                      ),
+                      a!richTextItem(
+                        showWhen: not(a!isNullOrEmpty(local!failSide)),
+                        text: char(10) & if(local!penOurs, "Paid by us", "Paid by the counterparty"),
+                        color: if(local!penOurs, "#96590A", "#454F5C"), size: "SMALL"
+                      )
+                    }
+                  )),
                   a!columnLayout(contents: rule!SO_railFact(
                     key: "Five-day fail cost", val: index(local!pen, "fiveDayDisplay", "—"), sub: "excl. funding", warn: false, showWhen: true)),
                   a!columnLayout(contents: a!richTextDisplayField(
@@ -1062,8 +1344,11 @@ a!localVariables(
               }
             ),
 
-            /* ---- 7b · TIMING — two native bars on one shared scale ---- */
+            /* ---- 7b · TIMING — two native bars on one shared scale ----
+               Not shown on a resolved case: the RESOLUTION card carries the
+               timing there, from the stored times and not from the clock. */
             a!cardLayout(
+              showWhen: not(local!isResolved),
               padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
               contents: {
                 a!richTextDisplayField(labelPosition: "COLLAPSED", marginBelow: "STANDARD",
