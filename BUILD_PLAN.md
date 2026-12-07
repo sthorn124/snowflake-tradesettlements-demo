@@ -51,7 +51,7 @@ Ruled by Scott in the planning chat on 2026-11-11. This section sets the order. 
 - ~~The Phase 6.5 build. Its prompt was drafted 2026-10-09 and needs reissuing against the current repo.~~ Built in three sessions, 2026-11-13 to 2026-12-07 (Order, item 3).
 - The hero story fix in the Snowflake packet (Phase 6.5, Hero story).
 - Documents brought in line with the build (Phase 6.5, Documents). With Phase 7 on hold, the one-pager's Act 3 lines on the evaluation suite, AI guardrails, AI cost by desk and Process HQ describe work that is not built.
-- Databricks (Phase 12).
+- Databricks (Phase 12). **Ruled next, 2026-12-07** (Phase 12 block).
 
 ## Build Phases
 
@@ -305,6 +305,8 @@ Proposed by the planning chat, not ruled
 The status-line copy above is the contract for the build prompt.
 
 ### Phase 12 — Databricks (scoped 2026-11-11; approach proposed, not ruled)
+
+**Next build, ruled by Scott 2026-12-07:** "databricks is wanted by the appian CTO". It starts with the three open gates below, in one short session. Before that session Scott loads one small table into `capital_markets.trade_settlement` and creates the Databricks connected system in Appian Designer himself, because it needs the service principal's OAuth secret, which stays out of chat and the repo. The approach below is still proposed, not ruled; the gates decide it.
 
 Environment, as reported by Scott on 2026-11-11 and not yet verified from NY
 - A Databricks workspace on AWS. Catalog `capital_markets`, schema `trade_settlement`. Scott owns the schema. The workspace admin owns the catalog.
