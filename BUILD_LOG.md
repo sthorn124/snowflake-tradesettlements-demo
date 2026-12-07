@@ -5209,3 +5209,47 @@ Promotion candidates: 1 found; none promoted; 1 listed.
 **The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-07 — Ruling applied: the header's Auto-release cell is muted on a case a person resolved (`SO_caseDetail` 16; second round of the `prompts/007` session, Claude Code)
+
+**Scope.** A second round of the session above, after its close-out was pushed (`640f09d`). That close-out asked Scott for one ruling, and he answered it: "Mute it". Every Appian call went through the Dev MCP (plugin 26.9.20, bundle build `20261116-162817`) as `scott.thorn@appian.com`, a direct member of `SO Supervisors`, so every read is full scope. No sail; nothing was read as `alex.analyst` or `sam.supervisor`. The runtime server's tools were not loaded or called. No throwaway object was created, nothing was deleted, no process was started and no row was written.
+
+### What changed on NY, by object (version from readback)
+
+- **`SO_caseDetail`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564319`) 15 → 16, saved 20:47:24 UTC by `scott.thorn@appian.com`, sent with version 15 as the concurrency guard. One edit, in the header's Auto-release cell: the lane word's colour was `local!laneColor`, and is now `if(and(local!isResolved, local!lane = "HELD"), "#6E7885", local!laneColor)`. The words, the bold weight and the size are as they were. The source read back after the update is byte-identical to `.work/SO_caseDetail.sail` (md5 `a3e70296…`), and differs from version 15 in that one item and its comment.
+- Nothing else. `SO_autoReleaseDisplay` is not changed: it still returns amber for a hold, for every consumer.
+
+### Decisions and why
+
+- **Muted is `#6E7885`.** It is the colour of the screen's labels and of "cutoff <time>" under the resolved Cutoff cell, which `project.md` calls the muted style. The word keeps its weight, so it still reads as the cell's value.
+- **Only a hold is muted, and only on a resolved case.** The ruling was asked and answered about the amber "Held for review" beside the green "Resolved". "Released without touch" keeps its green on a straight-through case: the release is the resolution, and the two greens agree. A case with no score already shows grey. An open case keeps every lane colour.
+- **Only the header's cell.** The agent card's lane line and its gate bar read the same `local!laneColor` and are not changed. `BUILD_PLAN.md` already rules it: "the agent card's hold reasoning stays as history".
+- **The change is on the screen, not in the rule.** The mute depends on where the lane is shown, and the rule serves other screens.
+- **No throwaway copy.** The change is one expression, the update validates before it saves, and the control is the pair of renders taken on the live object a minute before and straight after.
+- **Prepare was not pressed again.** The run of 19:15 UTC stopped reading Ready at 20:20:40 UTC, as the close-out said it would. The browser checklist starts with Prepare.
+
+### Verified, as `scott.thorn@appian.com` (full scope), through the Dev MCP
+
+- **Docs, before the edit:** `a!richTextItem`'s `color` takes any valid hex colour or STANDARD, ACCENT, POSITIVE, NEGATIVE, WARN, SECONDARY (Appian docs, "Rich Text Item"; the pack's `components/rich-text-instructions.md` says the same).
+- Every render is `testInterface` with `diagnostics.error: null`. Versions 15 and 16 were compared leaf by leaf with `.work/gen/render_leafdiff.py`.
+  - **Case 42 (standing, a person resolved it):** 3,851 leaves on both versions; 1 changed, 0 removed, 0 added. The one leaf is the cell's colour, `#96590A` → `#6E7885`. The cell reads "Auto-release", "Held for review" (STANDARD, STRONG, `#6E7885`), "score 58 · releases at 80".
+  - **Case 41 (standing, a person resolved it), version 16:** "Held for review" in `#6E7885`, "score 62 · releases at 80".
+  - **Case 198 (straight-through, the loaded run):** 4,038 leaves on both versions; 0 changed. "Released without touch" in `#17715B`.
+  - **Case 196 (the hero, open, held):** 3,724 leaves on both versions; 0 changed. "Held for review" in `#96590A`.
+  - **Case 197 (open, Escalated), version 16:** "Escalated to supervisor" in `#B3261E`.
+  - **The agent card on case 42, version 16:** its lane line still reads "Held for review" in `#96590A`, and the bar's filled cells are `#96590A`.
+- **Run state at 20:48 UTC:** `SO_demoRunState` returned HERO_PAST_CUTOFF, "Not ready. The hero case has under two hours to cutoff. Prepare the demo again." The three stories are in place (196 Pending Analyst, 197 Escalated, 198 Resolved - Straight Through), run record 17.
+
+### Not verified
+
+- What `alex.analyst` and `sam.supervisor` see. No sail.
+- How the grey reads beside the green "Resolved". The render carries the colour value and no paint. It is in step 5 of Scott's browser checklist.
+- The hero itself after a person's disposition on version 16. Cases 41 and 42 are in the same state (Resolved - Analyst with a score) and take the same branch.
+- A resolved case with no score, and a case a person resolved after it was escalated. No row on NY is in either state. Read from the rule: the first has the lane UNSCORED, which is already grey; the second has the lane HELD, and is muted.
+- Standing case 50 on version 16. Case 198 covers the straight-through branch.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 found; none. The staging section is as the entry above left it.
+
+**Promotion checkpoint: current through this entry.**

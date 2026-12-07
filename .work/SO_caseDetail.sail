@@ -572,7 +572,17 @@ a!localVariables(
               value: {
                 a!richTextItem(text: "Auto-release", color: "#6E7885", size: "SMALL"),
                 char(10),
-                a!richTextItem(text: index(local!ar, "pill", ""), color: local!laneColor, style: "STRONG", size: "STANDARD"),
+                /* On a resolved case a hold is history: the person's
+                   disposition superseded it. "Held for review" keeps its
+                   words and its weight and takes the muted colour in place
+                   of amber (ruled by Scott 2026-12-07). A release is the
+                   resolution itself and keeps its green. The agent card
+                   below is the agent's dated record and is not changed. */
+                a!richTextItem(
+                  text: index(local!ar, "pill", ""),
+                  color: if(and(local!isResolved, local!lane = "HELD"), "#6E7885", local!laneColor),
+                  style: "STRONG", size: "STANDARD"
+                ),
                 char(10),
                 a!richTextItem(
                   text: if(index(local!ar, "hasScore", false), "score " & local!arScore & " · releases at " & local!arGate, "not yet scored"),
