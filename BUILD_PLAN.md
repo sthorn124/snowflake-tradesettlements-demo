@@ -317,14 +317,14 @@ Approach proposed by the planning chat
 - The platform is chosen on the Demo Admin console before a run: Snowflake, both, or Databricks. "Both" reads predictions from Databricks and everything else from Snowflake.
 - Reads that reach trade data through the case become platform-aware. Counted in `.work/` on 2026-11-11: 144 field references from SO Settlement Case through its `trade` relationship, in `SO_caseDetail`, `SO_analystWatchlist`, `SO_supervisorCommand` and `SO_caseContext`.
 
-Gates, all open
+Gates, all open. Prompted on 2026-12-07 as `prompts/008-phase12-databricks-first-checks.md` (session 1: the first Databricks record type, one new relationship on `SO Settlement Case`, and the three gates); not yet run.
 - ✅ 2026-11-13: NY offers the Databricks connected system. Reported by Scott ("yes, NY offers the databricks connected system"); not read by a session. Appian documents it from release 26.10.
 - [ ] The service principal connects from NY and a record type reads one table.
 - [ ] An expression accepts a record field reference returned by a rule. This decides whether the four objects change once or need a deeper rewrite.
 - [ ] One timed read across Snowflake and Databricks at 50,000 rows.
 
 Steps, not started
-- [ ] Copy the five tables into `capital_markets.trade_settlement`, verified by one PASS/FAIL grid.
+- [ ] Copy the five tables into `capital_markets.trade_settlement`, verified by one PASS/FAIL grid. **Reported done by Scott 2026-12-07** ("ok all data recreated in databricks for those 5 tables"); not read by a session. The grid is `databricks/verify-baseline-copy.sql`: one statement, eight checks. Scott has not run it yet, so this stays open. `TOP_RISK_FACTORS` did not survive a plain CSV export (multi-line JSON); the planning chat gave Scott a query that exports it as one line of text, and how the column was finally loaded is not confirmed.
 - [ ] Five Databricks record types with their relationships and desk security.
 - [ ] The platform setting, platform-aware reads, and the provenance mark and header badge by platform.
 - [ ] "Both" mode.

@@ -325,6 +325,7 @@ Project files:
 - `hero-trade-spec.md`, `packet-spec.md`: the Phase 5 simulation packet contracts.
 - `fixtures/`: the P4-VERIFY fixture CSVs and `p4-verify-redate.py`. Superseded 2026-11-12 by `SO_redateStandingCases`; kept as the record that model was verified against.
 - `snowflake/`: every Snowsight script handed to Scott (setup, procedures, probes, one-grid verification). `hero-trade-delete.sql` is superseded and kept for history.
+- `databricks/`: every script handed to Scott for the Databricks SQL editor, from 2026-12-07. Same rule as Snowsight: evidence is one final statement returning one grid, `check_name | result | detail`. A session reads Databricks only through Appian.
 - `deploy-notes.md`: Snowflake-side deployment record — substitutions, PAT expiry, endpoint, known failure modes. Seed of the Phase 5 SC setup doc.
 
 ## Session Closeout
