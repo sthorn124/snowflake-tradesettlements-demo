@@ -310,7 +310,7 @@ The status-line copy above is the contract for the build prompt.
 
 Environment, as reported by Scott on 2026-11-11 and not yet verified from NY
 - A Databricks workspace on AWS. Catalog `capital_markets`, schema `trade_settlement`. Scott owns the schema. The workspace admin owns the catalog.
-- Personal access tokens are disabled in the workspace, so Appian connects as a service principal with an OAuth secret. Scott granted it USE SCHEMA and SELECT on the schema. USE CATALOG is the catalog owner's grant.
+- Personal access tokens are disabled in the workspace, so Appian connects as a service principal with an OAuth secret. Scott granted it USE SCHEMA and SELECT on the schema. USE CATALOG is the catalog owner's grant; Scott confirmed on 2026-12-07 that the service principal has it. The workspace admin created the service principal on 2026-11-11 and sent Scott its client ID and an OAuth secret. "Can use" on the SQL warehouse is not confirmed: Scott cannot see the warehouse's permissions.
 
 Approach proposed by the planning chat
 - Duplicate record types in NY: five Databricks-backed record types beside the five Snowflake-backed ones. Nothing existing changes.
