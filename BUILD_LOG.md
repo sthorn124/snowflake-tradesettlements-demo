@@ -5419,3 +5419,149 @@ Promotion candidates: 5 found; none promoted; 5 listed. The supplemental's sourc
 **The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-11 — Phase 12 session 2: the other four Databricks record types, the relationships among the five, `databricksTrade`, and the desk rule (`prompts/009`, Claude Code)
+
+**Scope.**
+- `prompts/009-phase12-databricks-record-types.md`, one session in Claude Code, about 21:28 to 22:10 UTC. The prompt was pasted whole; it equals the banked file.
+- Every Appian call went through the Dev MCP (server `appian`; plugin 26.9.35, both halves build `20261207-185142`, "No action needed"; 232 tools, every design family present) as `scott.thorn@appian.com`. `loggedInUser()` read that name; the account is a member of `SO Supervisors` and not of `SO Analysts` (read by `a!isUserMemberOfGroup`), so every read below is full scope.
+- Groups read back: `SO Users` holds `SO Administrators`, `SO Analysts` and `SO Supervisors` (siblings); `SO Analysts` has one member, `alex.analyst`; `SO Supervisors` has 12 users, among them `sam.supervisor`; `SO Demo Admins` is outside the tree.
+- No sail, by the prompt. Databricks was reached only through Appian. A prompt hook in this Claude Code install urged loading Databricks skills; it was not followed, by the prompt's rule. The runtime server was not loaded or called.
+- The per-session ritual ran: `SO_redateStandingCases` through `testProcessModel` (process 268490900), "OK standing cases re-dated: 17 cases, 12 comments, 14 events. Clock 2026-12-11 21:00 UTC."
+
+**Read:**
+- appian-supplemental (2026-12-08) `SKILL.md` and `references/record-types.md` (§5, §6, §7, record lists, views and actions).
+- The pack's `SKILL.md`, `relationship-patterns.md`, `security.md` (record types, record-level security, pitfalls) and `security-patterns.md` (groups, record-level pointer).
+- Docs-search before Part 2, on relationships and record-level security for Databricks-backed record types:
+  - a Databricks record type on direct data access is an unsynced record type, and relationships and record-level security are available on it;
+  - common fields must be Text, Integer, User or Group, of the same type on both sides; many-to-one needs a unique related field, one-to-many a unique base field, one-to-one both;
+  - "Write or delete related records" (CASCADING) needs the same data source, tables not views, and one-to-many or one-to-one;
+  - joins and security rules are applied in the query to the source where possible.
+
+**Preflight flags:**
+- The `reference/toolchain.md` §1 pin (`20260930-110421`) is behind NY's build.
+- sail's version could not be read cleanly.
+- Every persona sail session is expired or errors; the default `~/.sail` holds a `fraud.specialist` session.
+- The Kiro copies of the skills differ from the Claude Code copies; the Claude Code copies match the repo and the plugin.
+
+### Part 1: four record types, created by Scott in Designer
+
+**The Snowflake twins, read back first:**
+- `SO Trade` (`8539c3b7-b402-4ba9-b5a0-e8c09a4980bd`, version 7): 14 fields, title `instrumentId`, two record-level rules.
+- `SO Counterparty` (`caca5336-9c5e-4fd9-9a75-1e5d72316dd3`, version 3): 8 fields, title `name`.
+- `SO Instrument` (`553867ce-5f08-44a8-a81c-ed5450f2897d`, version 4): 9 fields, title `ticker`.
+- `SO Settlement History` (`c80aeca9-1f81-4f12-864e-1a9723566d33`, version 5): 6 fields, title `status`.
+- `SO Trade Predictions` (`b1967741-7f64-4259-a3af-ef2c6ea2e3bf`, version 2): 4 fields, title `riskTier`.
+- Only `SO Trade` has record-level rules. All five: administrator `SO Administrators`, viewer `SO Users`, default no access.
+
+**Designer steps went to Scott** for the four (connected system, table, direct data access, key, every field name and type, description, key field as title). He answered "The four exist".
+- `SO Databricks Trade` (`48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a`) already existed before the session as version 1, a shell with no source. Scott completed it; version 4 when first read.
+
+**The four as read back (all `sourceType: DATABASE`, `dataSourceName` `SO Databricks Data Source`, schema `trade_settlement`, every string column VARCHAR(255)):**
+- `SO Databricks Trade`, table `trades`: 14 fields, names and Appian types equal to `SO Trade`; key `tradeId` (`a15c0e31-1e3b-4157-b1ae-eeaba6d12a3c`); title `tradeId`.
+- `SO Databricks Counterparty` (`3880dd51-7c1f-4087-90fd-40624aa94bef`), table `counterparties`: 8 fields, names and types equal; key `counterpartyId` (`2a10f981-8074-4a60-bdd3-10da6a325352`); title `name`.
+- `SO Databricks Instrument` (`1a3a6ac3-4564-4d41-8bbb-b48e685953b7`), table `instruments`: 11 fields; the twin's 9 with equal names and types (key `instrumentId`, `4c4506f9-2f83-4f53-8920-8212e991030d`), plus `tickerOrig` (`7ac9a58a-e360-423c-acb4-52c38977ca03`, TICKER_ORIG) and `nameOrig` (`80eedf47-0245-415b-b09f-fd69c8fc9fe6`, NAME_ORIG); title `ticker`.
+- `SO Databricks Settlement History` (`b04f7f2e-80a5-4cbb-b47e-450fdcd8eb13`), table `settlement_history`: 6 fields, names and types equal; key `tradeId` (`5261713b-8795-4783-a3dc-4cec9c16ca90`); title `status`.
+- Every field UUID is in `.work/gen/p12_fieldmap.json`.
+
+**Every difference from the twins:**
+- `SO Databricks Instrument` has two fields the twin lacks, `tickerOrig` and `nameOrig`. On five rows they hold the generator's original names, e.g. INS0001 `tickerOrig` "MUN000", `nameOrig` "MUN000 Bond 0" (ticker "TOKYO 4.32 11/31"). Scott did not mention them.
+- `SO Databricks Trade Prediction` has `topRiskFactors`, which the twin does not map (session 1, deliberate).
+- Record titles: Counterparty, Instrument and Settlement History take the twin's title (`name`, `ticker`, `status`), not the key the prompt asked for. Trade and Trade Prediction take the key; their twins take `instrumentId` and `riskTier`.
+- Display names: Trade `instrumentId` "Instrument ID" and `counterpartyId` "Counterparty ID" (twin "…Id"); Counterparty `opsContactName` "Ops Contact Name" and `opsContactPhone` "Ops Contact Phone" (twin "Contact Name", "Contact Phone Number"); Settlement History `counterpartyId` "Counterparty Id" (twin "Counterparty ID").
+- Source types: every Databricks string is VARCHAR(255) where Snowflake's carry their lengths; decimal columns read DOUBLE (Snowflake's `quantity` reads DECIMAL); `daysLate` BIGINT on both. Appian types are equal everywhere.
+- `SO Databricks Trade Prediction`'s description still ends with a stray `"`; its title is now `tradeId` (version 3, Scott).
+
+**Pass conditions, as `scott.thorn@appian.com` (one `validateExpression`, values read through the error message):**
+- Row counts: Trade 50,000, Counterparty 50, Instrument 200, Settlement History 50,000. PASS.
+- `TRD9` ids: 0 on the Databricks trade and history types (Snowflake: 15 on `SO Trade`, the loaded run's demo trades; 0 on history). PASS.
+- Settlement History `FAILED`: 6,416 on both. PASS.
+- Field names and types: equal on all twin fields; the extra fields above are the differences.
+- Five named rows per type, every field compared cell by cell with the twin (generator `.work/gen/p12_twin_compare.py`), each with a control comparing row 1 of one side against row 2 of the other:
+  - Trade, TRD000001, TRD012727, TRD026800, TRD045027, TRD050000: 70 of 70 cells equal; control differs on 12 of 14 fields.
+  - Counterparty, CP0001, CP0013, CP0025, CP0037, CP0050 (positions 1, 13, 25, 37, 50 of the twin's sorted keys): 40 of 40; control 8 of 8.
+  - Instrument, INS0001, INS0050, INS0100, INS0150, INS0200: 45 of 45; control 8 of 9.
+  - Settlement History, the five trade ids above (SETTLED, FAILED insufficient_securities, FAILED insufficient_securities, SETTLED, FAILED funding_gap): 30 of 30; control 6 of 6.
+  - Trade Prediction was compared in session 1.
+
+### Part 2: relationships
+
+**The eight relationships among the five Snowflake types, read with `listRecordTypeRelationships`, copied to the Databricks types with `addRecordTypeRelationship` (one call per declaring type):**
+
+| Declared on | Name | Type | Key | Update | Snowflake UUID | Databricks UUID |
+|---|---|---|---|---|---|---|
+| Trade | `tradePredictions` | ONE_TO_ONE | tradeId → tradeId | NON_CASCADING | `7f009e9f-4b6e-4372-beb0-4b155aa300d5` | `24e7272c-d047-49c5-9439-50c2dc4acfd9` |
+| Trade | `counterparty` | MANY_TO_ONE | counterpartyId → counterpartyId | NON_CASCADING | `eab4eb75-cb43-43fc-a4a5-bea724b02294` | `ff841e87-8be1-4152-80d2-ba5630df63a9` |
+| Trade | `instrument` | MANY_TO_ONE | instrumentId → instrumentId | NON_CASCADING | `2cbb6339-86b2-4618-8f47-59aa1081075e` | `eea3c531-4ab0-49c4-a577-fb778d942674` |
+| Trade Prediction(s) | `trade` | ONE_TO_ONE | tradeId → tradeId | NON_CASCADING | `b043f244-ac93-4a94-b022-bf7e4b302e6c` | `3fe92c71-4854-4cc2-9218-2b95aca8cde3` |
+| Counterparty | `trade` | ONE_TO_MANY | counterpartyId → counterpartyId | CASCADING | `08d51d40-2608-45db-9495-904f061ef73c` | `0b77fcfc-2888-4bc0-9b01-bc9beb9c521d` |
+| Instrument | `trade` | ONE_TO_MANY | instrumentId → instrumentId | NON_CASCADING | `a2734e45-20f3-4e2b-b10b-aa6733714f1a` | `92507985-5f72-44e5-ba9f-c260b49b0d97` |
+| Settlement History | `trade` | ONE_TO_ONE | tradeId → tradeId | NON_CASCADING | `68a4ae92-1d2c-4dc1-8943-5dfcb1875738` | `07634856-3b52-451c-bb7e-1c06e77f925a` |
+| Settlement History | `counterparty` | MANY_TO_ONE | counterpartyId → counterpartyId | NON_CASCADING | `4e2bbc45-0d86-4c79-932a-7c71a2e6564e` | `9d5b850b-8b44-4781-9c77-f99a73818551` |
+
+- Read back with `listRecordTypeRelationships` on all five Databricks types: names, types, keys and targets as above; update behaviour as in each write's response.
+- **Decision: the CASCADING setting on Counterparty → trade was copied**, as the twin has it. Nothing in the build writes through it.
+- **Not copied:** `SO Trade.settlementCase` (one-to-many to `SO Settlement Case`, `4c1e2143-e21b-4e21-8815-25bff1b30ae8`). It is not among the five, and the prompt allowed one change on the case side.
+- **Each relationship exercised on both platforms in one `validateExpression`** (generator `.work/gen/p12_relcheck.py`), all equal: TRD012727's prediction tier Critical, counterparty Liberty Trust, instrument TOKYO 4.32 11/31; its prediction's and its history's trade desk EQ_FLOW; its history's counterparty Liberty Trust; CP0013's trades counted through the relationship 1,027 (direct count 1,027); INS0100's 256 (direct 256).
+
+**`SO Settlement Case`** (`09405a10-06c7-4368-9d5e-41a148dffd15`), version 25 → 26.
+- New relationship `databricksTrade` (`22080c0c-bbed-4f50-9d92-d7d3e27e7709`): MANY_TO_ONE, `tradeID` (`e030ef7d-9626-47f2-90ca-fe586a435e6f`) → `SO Databricks Trade.tradeId` (`a15c0e31-…`), NON_CASCADING. `trade` and `databricksPrediction` are unchanged.
+- Read against the before-state (`getRecordType`, `listRecordTypeActions`, `getObjectSecurity` before the write): the 16 fields, the 8 relationships it had, the two record-level rules (`2c2a610e-…` supervisors, `1bd2807b-…` analysts on desk EQ_FLOW), record events, the hidden Related Actions view and the title expression (shown in record-field-URN form by the write's response) are unchanged. The 4 actions read back with the same UUIDs, keys and visibility expressions; object security unchanged.
+- The response repeated session 1's two search warnings and omitted `listColumns`; not re-read with `getRecordType`.
+
+**The screens after the change**, as the design account, after the re-date: `SO_analystWatchlist` 2,761 ms, `SO_caseDetail` (case 42) 2,600 ms, `SO_supervisorCommand` 2,337 ms, all `diagnostics.error: null`.
+
+**Pass condition: the 17 standing cases (`P4-VERIFY`), read through `trade` and through `databricksTrade`.**
+- Two throwaway rules (`zzSO_p12CaseReadSF`, `zzSO_p12CaseReadDB`; sources kept in `.work/gen/`, generator `p12_caseread.py`) read case id, trade id, desk, direction, notional, ticker, instrument name, counterparty name, counterparty risk tier, fail probability and risk tier, one through each path.
+- 17 rows on each; 187 of 187 cells equal; 0 empty data cells; control (Snowflake row 1 against Databricks row 2) differs on 6 of 9 fields. PASS.
+- The cases read SO-36 to SO-52; desks EQ_FLOW (13), CREDIT, FI_TRADING, FX_DESK, ETF_MM.
+
+### Part 3: security
+
+| Record type | Administrator | Viewer | Record-level rules |
+|---|---|---|---|
+| `SO Trade` | `SO Administrators` | `SO Users` | `79ece368-…` `SO Supervisors`, all rows; `30b5237d-…` `SO Analysts`, desk = EQ_FLOW |
+| `SO Databricks Trade` (version 7 → 8) | `SO Administrators` | `SO Users` | `60ed06e9-3145-455c-b2ff-b3722137cb4b` `SO Supervisors`, all rows; `37dfb6ea-21bc-406c-b6e3-61b1840b3507` `SO Analysts`, desk (`67e6203f-…`) = EQ_FLOW |
+| `SO Trade Predictions` / `SO Databricks Trade Prediction` | `SO Administrators` | `SO Users` | none / none |
+| `SO Counterparty` / `SO Databricks Counterparty` | `SO Administrators` | `SO Users` | none / none |
+| `SO Instrument` / `SO Databricks Instrument` | `SO Administrators` | `SO Users` | none / none |
+| `SO Settlement History` / `SO Databricks Settlement History` | `SO Administrators` | `SO Users` | none / none |
+
+- Default "no access" on all ten. Object security on the four new types was already equal to the twins when read; no write was needed. The one security write was `updateRecordType(securityRules)` on `SO Databricks Trade`, in the twin's order, read back in its response.
+- As the design account after the write: `SO Databricks Trade` returns 50,000 rows. Desk EQ_FLOW: 9,939 on Databricks, 9,947 on Snowflake, of which 8 are `TRD9` demo trades. So `alex.analyst` should see 9,939 Databricks trades; that is not checked here (no sail, and no screen reads these types yet).
+
+### Part 4: timing
+
+- **Method:** `testRule`'s `diagnostics.durationMs` on two wrapper rules, `zzSO_p12TimeSF` and `zzSO_p12TimeDB`, each `length(rule!<the reader>())`, so a run printed only "17". The first run of each wrapper was its warm-up; then three runs each, alternating Snowflake and Databricks, one call at a time, about 21:50 UTC. The readers had already run once each in the comparison above.
+- **Times in ms (warm-up; runs 1, 2, 3):**
+  - through `trade` (Snowflake): 777; 1,083, 868, 801.
+  - through `databricksTrade` (Databricks): 1,528; 691, 720, 944.
+- One direct run of the Snowflake reader before the wrappers took 1,011 ms (not counted).
+
+### Throwaway objects
+
+- Four `zz` rules, created and deleted this session under the prompt's yes: `zzSO_p12CaseReadSF` (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641340`), `zzSO_p12CaseReadDB` (`_641346`), `zzSO_p12TimeSF` (`_641352`), `zzSO_p12TimeDB` (`_641358`).
+- `getObjectDependents`: each reader had only its wrapper and the application; each wrapper only the application. Wrappers deleted first.
+- Checked by absence: `listExpressionRules` and `listInterfaces` for "zz" in the application return 0 items; `getExpressionRule` on all four UUIDs returns HTTP 404.
+
+### Not verified
+
+- What `alex.analyst` and `sam.supervisor` see on any page, and the desk rule on `SO Databricks Trade` as an analyst (no sail; no screen reads the Databricks types yet).
+- Geometry of the three screens (browser).
+- Whether `SO Databricks Instrument`'s `tickerOrig` and `nameOrig` columns also exist in Snowflake's `INSTRUMENTS`; no Snowflake record type maps them.
+- `SO Settlement Case`'s `listColumns` after the write (not among the prompt's checks; session 1 saw it unchanged by the same kind of write).
+
+Browser and persona checklist: `TODO.md`, Phase 12 block.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 new; 3 triggers fired and ruled; none promoted. Promotion happens in the Kiro workspace copy of the supplemental.
+
+- **[RE-STAGED 2026-12-11, not re-tried] `[limit listDatabaseTables createRecordType]` the Dev MCP cannot list the tables of, or create a record type on, a Snowflake or Databricks connected system.** Its trigger fired (four more record types on such a source). The prompt gave the creation to Designer and the build is the one the limit was measured on (26.9.35), so the call was not made again. *New trigger: the next Dev MCP build.*
+- **[MEASURED AGAIN 2026-12-11, held at gate 3] A Databricks-backed record type reads back `sourceType: DATABASE`, its `dataSourceName` is the connected system's UUID, and a Databricks string column reads back as VARCHAR(255).** Now five record types over two sessions; decimals read DOUBLE, integers BIGINT, timestamps TIMESTAMP. It passes the noun test and is rule-shaped, but it contradicts no doc and cost no time. *New trigger: the first session that relies on a Databricks column's length.*
+- **[CONTRADICTED IN PART 2026-12-11] `testRule` honours `maxResponseSizeBytes`.** Its trigger fired: on `zzSO_p12CaseReadSF`, whose result is a List of Map of 17 rows (about 5 KB), 300 was asked and the whole result came back with `truncated: false`. The cuts seen before were on Text results. Re-staged narrower: *`testRule` cut a Text result at `maxResponseSizeBytes` and did not cut a List of Map result (26.9.35).* *New trigger: the next `testRule` call that sets the parameter on a result that is not Text.*
+- **Unchanged:** the two "returned by a rule" candidates of session 1 (their trigger is the first screen that reads its record type or field from a rule).
+
+**The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
+
+**Promotion checkpoint: current through this entry.**
