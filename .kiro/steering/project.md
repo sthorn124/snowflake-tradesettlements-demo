@@ -101,7 +101,7 @@ The canon above is what is stored and what rules, processes and the agent read. 
 
 ## Databricks environment (Phase 12; measured from NY 2026-12-11)
 
-- **The Phase 12 approach is proposed, not ruled** (`BUILD_PLAN.md`, Phase 12). Nothing in this section decides it.
+- **The Phase 12 approach was ruled by Scott on 2026-12-11** (`BUILD_PLAN.md`, Phase 12): Databricks record types beside the Snowflake ones, and three Prepare buttons on the Demo Admin console (using Snowflake, using Databricks, using both), each loading the 15 demo trades for its mode. The buttons are not built: the console still has its one button.
 - Catalog `capital_markets`, schema `trade_settlement`: the five baseline tables, copied from Snowflake on 2026-12-07 without the 15 `TRD9` demo trades (`databricks/verify-baseline-copy.sql`, all PASS, run by Scott).
 - Appian connects through **`SO Databricks Data Source`** (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121`), created by Scott in Designer on 2026-12-11. It signs in as a service principal with an OAuth secret. **The repo is public: the connected system's hostname, HTTP path, client ID and secret are never read, printed or recorded.** Its name and UUID are the only record.
 - **Measured through `SO Databricks Trade Prediction`, as the design account:**
@@ -115,14 +115,14 @@ The canon above is what is stored and what rules, processes and the agent read. 
 - **The Dev MCP cannot list the tables of, or create a record type on, this connected system, nor on `SO Snowflake Data Source`.**
   - `listDatabaseTables` and `createRecordType` answer HTTP 400 and list only relational sources: three JDBC data sources and one MariaDB connected system (2026-12-11, plugin 26.9.35).
   - A Databricks record type is created in Designer. Once it exists, the Dev MCP reads it, queries it and relates to it.
-  - The column types of the other four Databricks tables are not read from Appian. `databricks/columns-against-snowflake.sql` lists them.
+  - The column types of the other four Databricks tables are not read from Appian until their record types exist. A session then reads them back from each record type, as it did for `trade_predictions`. `databricks/columns-against-snowflake.sql` lists them too, and Scott does not need to run it (planning chat, 2026-12-11).
 - **A record field reference can come from a rule** (`prompts/008` Part 2). Fields, filters, sorts, reads from a row, relationship paths and the record type itself all returned the same values by rule as written in place. One rule can return the Snowflake path or the Databricks path.
 - **Timing over the 17 standing cases**, `testRule` server time after a warm-up:
   - case → Snowflake prediction: 1,126 / 626 / 859 ms;
   - case → Databricks prediction: 361 / 298 / 417 ms;
   - one query reading both: 913 / 668 / 551 ms;
   - a count by tier over the whole Databricks table: 254 / 272 / 253 ms.
-  - Whether Appian sends Databricks the trade ids or fetches the whole table is not known from Appian. `databricks/appian-query-history.sql` shows it.
+  - Whether Appian sends Databricks the trade ids or fetches the whole table is not known from Appian. `databricks/appian-query-history.sql` shows it. The build does not need the answer (planning chat, 2026-12-11); it is wanted only before someone tells a client what Appian fetches.
 
 ### Databricks deliverables (BINDING, from 2026-12-07)
 

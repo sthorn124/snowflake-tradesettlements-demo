@@ -304,7 +304,7 @@ Proposed by the planning chat, not ruled
 
 The status-line copy above is the contract for the build prompt.
 
-### Phase 12 — Databricks (scoped 2026-11-11; approach proposed, not ruled)
+### Phase 12 — Databricks (scoped 2026-11-11; approach ruled 2026-12-11)
 
 **Next build, ruled by Scott 2026-12-07:** "databricks is wanted by the appian CTO". It starts with the three open gates below, in one short session. Before that session Scott copies all five baseline tables into `capital_markets.trade_settlement` (his call, 2026-12-07: every mode needs them, so they go in at the start; exported from Snowsight as CSV and uploaded in the Databricks UI, without the 15 demo trades, whose ids start `TRD9` and which Prepare re-creates on every run) and creates the Databricks connected system in Appian Designer himself, because it needs the service principal's OAuth secret, which stays out of chat and the repo. The approach below is still proposed, not ruled; the gates decide it.
 
@@ -312,9 +312,10 @@ Environment, as reported by Scott on 2026-11-11 and not yet verified from NY
 - A Databricks workspace on AWS. Catalog `capital_markets`, schema `trade_settlement`. Scott owns the schema. The workspace admin owns the catalog.
 - Personal access tokens are disabled in the workspace, so Appian connects as a service principal with an OAuth secret. Scott granted it USE SCHEMA and SELECT on the schema. USE CATALOG is the catalog owner's grant; Scott confirmed on 2026-12-07 that the service principal has it. The workspace admin created the service principal on 2026-11-11 and sent Scott its client ID and an OAuth secret. "Can use" on the SQL warehouse is not confirmed: Scott cannot see the warehouse's permissions.
 
-Approach proposed by the planning chat
+Approach, proposed by the planning chat on 2026-11-11 and ruled by Scott on 2026-12-11
 - Duplicate record types in NY: five Databricks-backed record types beside the five Snowflake-backed ones. Nothing existing changes.
-- The platform is chosen on the Demo Admin console before a run: Snowflake, both, or Databricks. "Both" reads predictions from Databricks and everything else from Snowflake.
+- The platform is chosen by the button that prepares the demo. Scott, 2026-12-11: "prepare the demo" will become 3 buttons "prepare the demo using databricks", "prepare the demo using snowflake", and "prepare the demo using both". The three buttons replace the one Prepare button of 2026-11-12 when they are built. "Both" reads predictions from Databricks and everything else from Snowflake; that definition is the plan's, and Scott did not restate it.
+- Each button loads the 15 demo trades into the platform or platforms it names (Scott, 2026-12-11: "yes, that's obviously how we'll design the 15 trades"). Without that, a case on a demo trade, the hero among them, has no prediction to read from Databricks.
 - Reads that reach trade data through the case become platform-aware. Counted in `.work/` on 2026-11-11: 144 field references from SO Settlement Case through its `trade` relationship, in `SO_caseDetail`, `SO_analystWatchlist`, `SO_supervisorCommand` and `SO_caseContext`.
 
 Gates. Prompted on 2026-12-07, updated 2026-12-11, as `prompts/008-phase12-databricks-first-checks.md` (session 1: the first Databricks record type, one new relationship on `SO Settlement Case`, and the three gates); run 2026-12-11 in Claude Code, every read as `scott.thorn@appian.com` (detail: `Closeout.md` and `BUILD_LOG.md`, 2026-12-11).
@@ -325,9 +326,9 @@ Gates. Prompted on 2026-12-07, updated 2026-12-11, as `prompts/008-phase12-datab
 
 Steps, not started
 - ✅ 2026-12-07: Copy the five tables into `capital_markets.trade_settlement`, verified by one PASS/FAIL grid. Reported by Scott ("ok all data recreated in databricks for those 5 tables", then "1 passed all checks"); not read by a session. The grid is `databricks/verify-baseline-copy.sql`: one statement, eight checks (row counts, ids, no demo trades, fail rate, risk tiers, links between tables, column types, risk factors filled in). `TOP_RISK_FACTORS` did not survive a plain CSV export (multi-line JSON); the planning chat gave Scott a query that exports it as one line of text, and how the column was finally loaded is not confirmed.
-- [ ] Five Databricks record types with their relationships and desk security. One exists from 2026-12-11, `SO Databricks Trade Prediction`, with no record-level rule; `SO Settlement Case` has a `databricksPrediction` relationship to it. Created in Designer: the Dev MCP cannot create a record type on this connected system.
-- [ ] Scott rules on the approach above, after reading the 2026-12-11 close-out. Until then it stays proposed.
-- [ ] The platform setting, platform-aware reads, and the provenance mark and header badge by platform.
+- [ ] Five Databricks record types with their relationships and desk security. One exists from 2026-12-11, `SO Databricks Trade Prediction`, with no record-level rule; `SO Settlement Case` has a `databricksPrediction` relationship to it. Created in Designer: the Dev MCP cannot create a record type on this connected system. The other four are prompted as `prompts/009-phase12-databricks-record-types.md` (2026-12-11), not yet run.
+- ✅ 2026-12-11: Scott ruled yes on the approach above, with the three Prepare buttons.
+- [ ] The three Prepare buttons on the Demo Admin console (using Snowflake, using Databricks, using both), each loading the 15 demo trades for its mode; platform-aware reads through one rule that returns the field; and the provenance mark and header badge by platform.
 - [ ] "Both" mode.
 - [ ] Databricks-only mode: Load and Reset procedures, and the Ask panel on Genie.
 
