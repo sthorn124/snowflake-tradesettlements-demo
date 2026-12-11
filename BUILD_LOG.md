@@ -5565,3 +5565,13 @@ Promotion candidates: 0 new; 3 triggers fired and ruled; none promoted. Promotio
 **The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-11 — Ruling: `SO Databricks Instrument` keeps `tickerOrig` and `nameOrig` (Claude Code, the same session as the entry above)
+
+**Scope.** No Appian call; repo files only.
+
+- **Scott's ruling, on the question the entry above left open:** "Keep them". `SO Databricks Instrument` keeps `tickerOrig` and `nameOrig`; no Designer change.
+- **Correction to the entry above.** Its "Not verified" list says whether Snowflake's `INSTRUMENTS` has `TICKER_ORIG` and `NAME_ORIG` was not read. The repo already answers it: `snowflake/snowflake-mockup-columns.sql` added both columns on 2026-09-02 to hold the ticker and name from before the rewrite (this log, 2026-09-02), and the Designer additions that day left them off `SO Instrument` on purpose (`TODO.md`, Done, 2026-09-02). The Databricks copy of 2026-12-07 carried them over. Not read live this session. So the two twins differ in these two fields, by ruling.
+- Updated: `TODO.md` (the ruling closed), `BUILD_PLAN.md` (the Phase 12 item waits only on the titles ruling), `.kiro/steering/project.md`, `Closeout.md`.
+
+**Promotion checkpoint: current through this entry.**
