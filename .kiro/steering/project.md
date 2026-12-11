@@ -130,6 +130,7 @@ The canon above is what is stored and what rules, processes and the agent read. 
 ### Databricks deliverables (BINDING, from 2026-12-07)
 
 - **There is no Databricks execution path from a session.** A session reads Databricks only through Appian: record types on `SO Databricks Data Source`, through the Dev MCP. It never uses a CLI, an SDK, REST or a Databricks plugin, even when one is present.
+- **One exception, from 2026-12-11: Appian writes the 15 demo trades to Databricks.** It follows from Scott's ruling that each Prepare button loads the demo trades into the platform it names. The writes go only to `trades` and `trade_predictions`, only to a run's fifteen exact `TRD9` ids, and only through this application's own objects (`prompts/010`; not built yet). A session runs them through the Dev MCP and never reaches Databricks itself. For this the service principal holds MODIFY on those two tables (`databricks/grant-demo-feed-write.sql`, Scott's to run).
 - **Anything that must run inside Databricks is a script for Scott in `databricks/`**, run in the Databricks SQL editor. Its evidence is **one final statement returning one grid**, `check_name | result | detail`, with `result` PASS or FAIL per check, as for Snowsight (Snowsight deliverables, below).
 - **A script prints no hostname, HTTP path, client ID, secret or user name.** The repo is public.
 
