@@ -5253,3 +5253,169 @@ Promotion candidates: 1 found; none promoted; 1 listed.
 Promotion candidates: 0 found; none. The staging section is as the entry above left it.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-11 — Phase 12 session 1: `SO Databricks Trade Prediction`, the `databricksPrediction` relationship, and the three gates (`prompts/008`, Claude Code)
+
+**Scope.**
+- `prompts/008-phase12-databricks-first-checks.md`, one session in Claude Code, about 19:50 to 21:15 UTC.
+- Every Appian call went through the Dev MCP (server `appian`; plugin 26.9.35, bundle build `20261207-185142` after the update below) as `scott.thorn@appian.com`. `loggedInUser()` read that name, and the account is a direct member of `SO Supervisors`, so every read is full scope.
+- Groups read back: `SO Users` holds `SO Administrators`, `SO Analysts` and `SO Supervisors` (siblings); `SO Analysts` has one member, `alex.analyst`; `SO Supervisors` has 12 users, among them `sam.supervisor` and the design account.
+- No sail, by the prompt. Databricks was reached only through Appian. The runtime server was not loaded or called.
+- The per-session ritual ran: `SO_redateStandingCases` through `testProcessModel` (process 536924132), "OK standing cases re-dated: 17 cases, 12 comments, 14 events. Clock 2026-12-11 20:00 UTC."
+
+**Read:**
+- appian-supplemental (2026-12-08) `references/record-types.md` and `references/expressions.md`.
+- The pack's `relationship-patterns.md`, `expression-rules.md` and `query-record-type-patterns.md`.
+- Docs-search on Databricks-backed record types and on queries across two sources:
+  - those record types are read live, and relationships to them are allowed;
+  - a query across sources is pushed down when it can be, and otherwise runs "unbounded", reading the rows first, which the Query Performance Monitor shows.
+
+**Preflight flags:**
+- The `reference/toolchain.md` §1 pin (`20260930-110421`) is behind NY's build.
+- sail's version could not be read cleanly.
+- Every persona sail session is expired or errors.
+- The default `~/.sail` holds a session (`fraud.specialist`).
+
+### The Dev MCP update (machine only; nothing on NY)
+
+**Every tool was refused at session start:** "Refused: this MCP server and the DevMCP plugin on https://ny.appiancloud.com come from different builds. The plugin (version 26.9.35, built 20261207-185142) expects MCP bundle a549b18f2f672ef2; this server is bundle c7381857c984617b, built 20261116-162817. To fix: install the MCP server bundle this plugin serves, from https://ny.appiancloud.com/suite/plugins/servlet/stateless/dev-mcp-bundle — it always matches the installed plugin. …"
+
+**Scott asked for the update from `~/Downloads/appian-dev-toolkit.tar.gz`.**
+- First attempt: the session pointed `~/.claude.json`'s `appian` entry at the Kiro workspace's server.
+- Scott: "do not point it at the one in the appian-sc-workspace. that is for kiro only."
+- The entry was reverted. It now equals the backup of 2026-12-11.
+
+**What was installed:**
+- The toolkit was extracted into `~/appian-dev-mcp-server`, the folder the entry already names, and `uv sync` was run.
+- The old install moved to `~/appian-dev-mcp-server-rollback-20261116-162817`. It needs `uv sync` before it runs again.
+- After Scott reconnected, `getDevMcpVersionInfo` read both halves `20261207-185142`, "No action needed".
+
+**Skills:**
+- `~/.claude/skills/appian-supplemental` was replaced with the Kiro workspace copy (2026-12-08, with `references/`).
+- `~/.claude/skills/appian` was updated to composer `09f2e13` with the workspace's `install-skills.sh --skills-client claude`.
+- The old copies are in `~/appian-skill-rollback/`.
+- The repo's `skills/appian-supplemental/` was copied from the Kiro workspace, which Scott named the source of truth.
+
+**Not done:**
+- `setup-mac.sh` was not run, so `sail` and `appian-dev` were not repointed.
+- `~/.kiro` was not touched. Its `mcp.json` names `~/appian-dev-mcp-server`, so a Kiro session using it now runs the new build.
+
+### What changed on NY, by object (versions from readback)
+
+- **`SO Databricks Trade Prediction`** (`28621f4b-00ec-47c8-ae83-eabd37396cca`), new, version 2.
+  - Created by Scott in Designer from the session's steps, after the Dev MCP refused (Part 1, below).
+  - Source `SO Databricks Data Source` (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121`), table `trade_predictions`, schema `trade_settlement`. Read live; `sourceType: DATABASE`.
+  - Fields:
+    - `tradeId` (`77c0ab75-0ed3-487b-be46-79dad1b6fc39`, key, Text, VARCHAR(255));
+    - `failProbability` (`56778571-1863-4777-b1e8-9b0950fb2581`, Decimal, DOUBLE);
+    - `riskTier` (`3c588950-7f36-4322-8407-4719fb9fa2e5`, Text, VARCHAR(255));
+    - `topRiskFactors` (`ea7fe561-cc6a-42d0-bcdd-6678c028762b`, Text, VARCHAR(255));
+    - `scoredAt` (`95f05ed0-1f78-4e58-b7d3-67a67dfd673b`, Date and Time, TIMESTAMP).
+  - Security: administrator `SO Administrators`, viewer `SO Users`, default no access, as `SO Trade Predictions` reads back. No record-level rule.
+  - The description ends with a stray `"`, and the title expression is `riskTier`. Both are in TODO for Designer.
+- **`SO Settlement Case`** (`09405a10-06c7-4368-9d5e-41a148dffd15`), version 24 → 25.
+  - One new relationship, `databricksPrediction` (`4d2f0c6b-c438-4b0a-8394-1dcb97042bbf`): MANY_TO_ONE, `tradeID` (`e030ef7d-…`) → `tradeId` (`77c0ab75-…`), NON_CASCADING, added with `addRecordTypeRelationship`.
+  - Read back afterwards against the before-state saved at the start of Part 3, all unchanged: the 16 fields, the 7 relationships it had, the two record-level rules, the 4 actions (same UUIDs, visibility expressions), the object security, record events and the hidden Related Actions view.
+  - The `addRecordTypeRelationship` response showed the title expression in record-field-URN form and no `listColumns`. A `getRecordType` afterwards shows both as before.
+  - The response warned: "Search enabled but fields not explicitly configured…" and "Search enabled but no custom placeholder text."
+  - No reverse relationship was added: the prompt allowed one change. The pack's "declare both sides" convention is not followed here.
+
+### Part 1: the connection and one record type
+
+- **`SO Databricks Data Source`** was found with `listConnectedSystems` in the application, under the name the prompt expected (type `DatabricksConnectedSystem`). Nothing but its name and UUID was read.
+- **`listDatabaseTables(dataSourceName: "_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121")`** returned: "API error (HTTP 400): Data source not found or not available for record types: '_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121'. Valid values are: '_a-0000ebae-dc00-8000-9bb5-011c48011c48_10766' (AW MariaDB Connected System), 'jdbc/adventureworks' (jdbc/adventureworks), 'jdbc/AW_DFI' (jdbc/AW_DFI), 'jdbc/Appian' (jdbc/Appian)". `SO Snowflake Data Source` is refused the same way.
+- **`createRecordType(sourceType: DATABASE, dataSourceName: <the Databricks connected system>, createTable: false, tableName: trade_predictions, schema: trade_settlement, recordIdColumn: TRADE_ID, …)`** returned: "API error (HTTP 400): Requested data source not found or not available for record types: '_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121'. Valid values for 'dataSourceName' are: '_a-0000ebae-dc00-8000-9bb5-011c48011c48_10766' (AW MariaDB Connected System), 'jdbc/adventureworks' (jdbc/adventureworks), 'jdbc/AW_DFI' (jdbc/AW_DFI), 'jdbc/Appian' (jdbc/Appian). GET /data-sources lists them with their database types."
+- **After the refusal:** Designer steps went to Scott, and Part 2 ran while he created the record type.
+- **Pass conditions, through the new record type:**
+  - 50,000 rows, 0 `TRD9`.
+  - Critical 1,824, High 10,637, Medium 16,995, Low 20,544.
+  - TRD000001 (0.1443, Low), TRD012727 (0.7595, Critical), TRD026800 (0.7913, Critical), TRD045027 (0.1195, Low) and TRD050000 (0.7175, High) are equal on both record types. Scored-at is `2026-08-26 08:31:18` UTC on both, with no offset.
+  - All PASS.
+- **`topRiskFactors`:** one line of text per trade, 66 to 74 characters on those five. TRD045027 reads "Counterparty Risk=0.0695; Large Notional=0.02; Large Notional=0.05".
+- **Columns:** the four other tables' Databricks types could not be read from Appian. `databricks/columns-against-snowflake.sql` (new) lists all 42 expected columns against the Appian field and Snowflake type, read back from the four Snowflake record types and `SO Trade Predictions` this session. Not yet run.
+
+### Part 2: a record field reference returned by a rule
+
+- **Catalogue,** from the deployed sources: `SO_caseDetail` 16 has 155 references, `SO_analystWatchlist` 26 has 127, `SO_supervisorCommand` 12 has 57, `SO_caseContext` 5 has 28. Breakdown in `Closeout.md`.
+- **Ways found:** a query's fields, filters, sorts, reads from a returned row, relationship paths, the record type in a query, and record links. No aggregations or record grids.
+- **Every way was tested** with the reference in place and returned by `zzSO_p12Ref` (a rule that takes a key and returns a field reference), on the 17 standing cases, with a control that had to differ. All give equal results:
+  - W1, fields, own and through `trade` → `tradePredictions` (17/17);
+  - W2, filter (1 and 17 rows);
+  - W3, sort (descending order equal, ascending and unsorted differ);
+  - W4, reads with `index()` and `[]`;
+  - W5, the record type returned by a rule in `a!queryRecordType` (17/17);
+  - W5b, the same in `a!queryRecordByIdentifier`;
+  - W6, the same in `a!recordLink`, through a `zz` interface: same record type, identifier and record reference;
+  - W7, after Part 3: one rule returning the Snowflake or the Databricks path (`zzSO_p12PredRef`). Snowflake by rule equals in place, and Databricks by rule equals Snowflake by rule.
+- **Validation:** every object was accepted by the object validator; every run returned `diagnostics.error: null`.
+
+### Part 3: the timed read
+
+- **After the relationship:** `SO_analystWatchlist` and `SO_caseDetail` (case 46) rendered with `diagnostics.error: null` (3,106 and 3,975 ms), as the design account.
+- **Reads a, b and c returned the same fail probability and risk tier for all 17 `P4-VERIFY` cases.**
+  - a: through `trade` to Snowflake.
+  - b: through `databricksPrediction`.
+  - c: the 17 trade ids, then an "in" filter on `SO Databricks Trade Prediction`.
+  - One query reading both platforms agreed on 17 of 17 rows.
+- **Counts by tier:**
+  - Databricks: 1,824 / 10,637 / 16,995 / 20,544, and 0 `TRD9`.
+  - Snowflake: 1,826 / 10,638 / 17,000 / 20,551, and 15 `TRD9`.
+  - The loaded run's 15 demo trades are the whole difference.
+- **Timing method:** `testRule`'s `diagnostics.durationMs`, one `zz` rule per read, the first run of each rule as its warm-up.
+  - a, b, c and the counts ran in passes from 21:00:01 to 21:00:49 UTC; the read of both platforms ran from 21:03:27 to 21:03:38.
+  - Times in ms (warm-up; runs 1, 2, 3):
+    - a: 605; 1,126, 626, 859.
+    - b: 274; 361, 298, 417.
+    - c: 414; 263, 407, 187.
+    - both: 1,745; 913, 668, 551.
+    - tiers on Snowflake: 402; 314, 351, 261.
+    - tiers on Databricks: 268; 254, 272, 253.
+- **Join or fetch for b:** not known from Appian.
+  - The case is in Appian's database, so Databricks can at most receive the 17 ids.
+  - b's times are of the order of c's and of a whole-table count, which does not rule out a full fetch.
+  - `databricks/appian-query-history.sql` (new) lists from Databricks' query history every statement on `trade_predictions` that day and the rows each returned. Not yet run.
+
+### Throwaway objects
+
+- **Seventeen `zz` objects,** all deleted under the prompt's yes:
+  - interface `zzSO_p12LinkProbe`;
+  - rules `zzSO_p12Ref`, `zzSO_p12RefRecordType`, `zzSO_p12WayFields`, `zzSO_p12WayFilter`, `zzSO_p12WaySort`, `zzSO_p12WayRead`, `zzSO_p12WayRecordType`, `zzSO_p12WayRecordTypeById`, `zzSO_p12ReadA`, `zzSO_p12ReadB`, `zzSO_p12ReadC`, `zzSO_p12TierSF`, `zzSO_p12TierDB`, `zzSO_p12PredRef`, `zzSO_p12WaySwitch` and `zzSO_p12ReadBoth`.
+  - UUIDs `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641201` to `_641313`.
+- **Order:** `getObjectDependents` on the three rules others called listed only `zz` objects and the application, and leaves went first.
+- **Checked by absence:** `listExpressionRules` and `listInterfaces` for "zz" in the application return 0 items, and `getExpressionRule` on `_641201` returns HTTP 404.
+
+### Not verified
+
+- What `alex.analyst` and `sam.supervisor` see (no sail). The supervisor page after the relationship.
+- Which tables Appian's service account can see in Databricks.
+- The other four tables' Databricks column types.
+- Whether read b fetched the whole table.
+
+Browser checklist: `TODO.md`, Phase 12 block.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 5 found; none promoted; 5 listed. The supplemental's source of truth is the Kiro workspace copy (Scott, this session), so promotion happens there.
+
+- **NEW, STAGED (gate 1, one session with controls): a record type returned by a rule works as `recordType` in `a!queryRecordType`, `a!queryRecordByIdentifier` and `a!recordLink`.**
+  - It contradicts the `a!queryRecordType` docs, which say the record type must be referenced directly from the `recordType!` domain.
+  - Measured on 26.9.35, each against the same expression written in place.
+  - *Trigger: the first screen built to read its record type from a rule (Phase 12's platform-aware reads).*
+- **NEW, STAGED (gate 1): a record field reference returned by a rule works in a query's fields, a filter, a sort and a read from a returned row, including a path through two relationships.**
+  - One rule can switch between two relationship paths to two sources.
+  - Docs say nothing either way; it earns its place only if a session doubts it.
+  - *Trigger: the same.*
+- **NEW, STAGED (gate 1) `[limit listDatabaseTables createRecordType]`: the Dev MCP cannot list the tables of, or create a record type on, a Snowflake or Databricks connected system.**
+  - The refusal lists only relational sources: three JDBC data sources and one MariaDB connected system.
+  - Designer creates the record type; the Dev MCP then reads, queries and relates to it.
+  - *Trigger: the next Dev MCP build, or the next record type on such a source.*
+- **NEW, STAGED (gate 1): a Databricks-backed record type reads back `sourceType: DATABASE`, its `dataSourceName` is the connected system's UUID, and a Databricks string column reads back as VARCHAR(255).**
+  - *Trigger: the next Databricks record type.*
+- **STRENGTHENED, still staged: `testRule` honours `maxResponseSizeBytes`.**
+  - Seen again on 26.9.35: `truncated: true` at 120 and 260 bytes, with `diagnostics` intact.
+  - That makes two sessions in one direction, which is not reproduction by the gate's terms.
+- **Unchanged:** the 2026-12-07 candidate on `testProcessModel` date-and-time parameters did not fire, because no process this session took one. The tool's own description now documents the "yyyy-MM-dd HH:mm:ss" form.
+
+**The header checkpoint line at the top of this file is still stale.** Unchanged; the Blocking item in `TODO.md` stays open.
+
+**Promotion checkpoint: current through this entry.**

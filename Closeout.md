@@ -1,197 +1,360 @@
-# Closeout — 2026-12-07 — Phase 6.5 session 3: the resolved case on the case screen, four small fixes, and the muted Auto-release cell (`prompts/007`)
+# Closeout — 2026-12-11 — Phase 12 session 1: Appian reads Databricks, a field can come from a rule, and the read across both platforms is timed (`prompts/008`)
+
+- **Does Appian read Databricks from NY?** Yes: the new record type `SO Databricks Trade Prediction` reads all 50,000 rows of `trade_predictions` through `SO Databricks Data Source`, and its values match Snowflake's. Scott had to create it in Designer, because the Dev MCP cannot list or create on that connected system.
+- **Can a screen take its field from a rule?** Yes: every way the four objects use a record field reference gave the same values when a rule returned the reference. One rule that returns either the Snowflake path or the Databricks path gave the same 17 rows on both.
+- **How long does the read across both platforms take, beside the Snowflake-only read?** About the same. One query over the 17 standing cases read the case from Appian, the Snowflake prediction through `trade` and the Databricks prediction through `databricksPrediction` in 913, 668 and 551 ms. The Snowflake-only read took 1,126, 626 and 859 ms. Whether Appian sent Databricks the 17 trade ids or fetched the whole table cannot be told from Appian; `databricks/appian-query-history.sql` will show it.
 
 The session ran in Claude Code. The `credits.py` step was skipped, because `CREDITS.md` is built from Kiro's own records.
 
 ## Scope and identity
 
-- Prompt: `prompts/007-phase65-resolved-case.md`, in one session of two rounds. No mockup, by Scott's ruling of 2026-12-07.
-  - **Round 1** built the prompt and was closed out and pushed (`640f09d`). It asked Scott for one ruling.
-  - **Round 2** applied his answer, "Mute it": the header's Auto-release cell on a case a person resolved.
-- Every Appian call went through the Dev MCP (server `appian`, plugin 26.9.20, bundle build `20261116-162817`, about 227 tools, every design family present) as `scott.thorn@appian.com`. The reader rule printed `loggedInUser()` on every read in round 1, and every event the action models wrote names that account. Version 16 of the case screen was saved by that account.
-- Groups read back this session: `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors`. `SO Supervisors` has 12 direct users, the design account among them, and no group. `SO Analysts` has one member, `alex.analyst`. `SO Demo Admins` has 10 users and sits outside the tree. So every read below is full scope.
-- No sail, by the prompt. The persona sessions on the machine are expired. Nothing was read as `alex.analyst` or `sam.supervisor`.
-- The runtime server's tools were never loaded or called. One helper agent made one read-only render of the Demo Admin console under the same account, in round 1.
-- Preflight flags, none a gate:
-  - The Dev MCP bundle (build `20261116-162817`, plugin 26.9.20) differs from the pin in `reference/toolchain.md` §1 (`20260930-110421`). The App Market has 26.9.30. Download paths: `https://ny.appiancloud.com/suite/plugins/servlet/stateless/downloads` and `https://ny.appiancloud.com/suite/plugins/servlet/stateless/dev-mcp-bundle`. Say "run the update procedure" to be walked through it.
-  - sail differs from its pin. It was not used.
-  - `appian-supplemental`: the Claude Code copy equals the repo copy (2026-11-10.4). The copy under `~/.kiro` is newer (2026-11-20.2). Which way to sync is Scott's call; nothing was overwritten.
-  - Appian's skill under `~/.claude/skills/appian` has a different manifest from the running bundle; the copy under `~/.kiro/skills/appian` matches, and its references were the ones read (interface checklist, card, columns and side-by-side layouts, rich text, process models).
-- The session pressed Prepare twice, both in round 1 (19:06:26 and 19:15:06 UTC). Each ran the re-date. Round 2 started no process and wrote no row.
+- **Prompt:** `prompts/008-phase12-databricks-first-checks.md`, one session, about 19:50 to 21:15 UTC.
+- **Account:** every Appian call went through the Dev MCP (server `appian`) as `scott.thorn@appian.com`. `loggedInUser()` read that name, and the account is a direct member of `SO Supervisors`, so every read below is full scope.
+- **Groups read back:**
+  - `SO Users` holds `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Analysts` and `SO Supervisors` are siblings.
+  - `SO Analysts` has one member, `alex.analyst`.
+  - `SO Supervisors` has 12 users, among them `sam.supervisor` and the design account.
+- **No sail**, by the prompt. Nothing was read as `alex.analyst` or `sam.supervisor`.
+- **Databricks was reached only through Appian.** No CLI, SDK, REST call or plugin touched it. Two scripts for Scott are in `databricks/`.
+- **The runtime server** was not loaded and not called.
+- **Docs-search** was consulted before Part 1, on two questions:
+  - **Databricks-backed record types:** they are read live, not synced, and relationships to them are allowed.
+  - **Queries across two sources:** Appian pushes the join down when it can. Otherwise it runs the query "unbounded", reading the rows first, and the Query Performance Monitor shows such queries.
+- **Per-session ritual:** `SO_redateStandingCases` ran through `testProcessModel` (process 536924132) before any screen was rendered. It returned "OK standing cases re-dated: 17 cases, 12 comments, 14 events. Clock 2026-12-11 20:00 UTC."
+- **Preflight flags (none is a gate):**
+  - The pin in `reference/toolchain.md` §1 (`20260930-110421`) describes an older build. That file is owned by the template.
+  - sail's version could not be read cleanly.
+  - Every persona sail session is expired or errors.
+  - The default `~/.sail` holds a session (`fraud.specialist`), and it should be empty.
 
-## Where NY stands
+### The Dev MCP was updated during the session, on the machine only
 
-- **Loaded run:** cases 196 (hero, Pending Analyst, score 0.60), 197 (escalation, Escalated, 0.38) and 198 (straight-through, Resolved - Straight Through, 0.88, Settled - Corrected), loaded 19:15:34 UTC (run record 17). The three stories are in place.
-- **The run no longer reads Ready.** At 20:48 UTC `SO_demoRunState` returned "Not ready. The hero case has under two hours to cutoff. Prepare the demo again." Ready ended at 20:20:40 UTC (3:20 PM Eastern), two hours before the hero's cutoff, as expected. **Press Prepare before presenting.** The console was rendered in round 1 only, when it read "Ready to present. Loaded today at 2:15 PM by Scott Thorn."
-- No throwaway object and no test case is left on NY.
+- **Why:**
+  - NY's plugin is now 26.9.35 (build `20261207-185142`), and the local server was the 2026-11-16 build.
+  - The server refused every tool: "Refused: this MCP server and the DevMCP plugin on https://ny.appiancloud.com come from different builds. The plugin (version 26.9.35, built 20261207-185142) expects MCP bundle a549b18f2f672ef2; this server is bundle c7381857c984617b, built 20261116-162817. …"
+- **What was done, on Scott's instruction:** a separate install, so that two demos can run at once.
+  - `~/appian-dev-mcp-server` now holds the toolkit from `~/Downloads/appian-dev-toolkit.tar.gz` (build `20261207-185142`, bundle `a549b18f2f672ef2`).
+  - `uv sync` was run, and `import lcp_mcp_server` works.
+  - **Rollback:** the old install is at `~/appian-dev-mcp-server-rollback-20261116-162817`. It needs `uv sync` before it runs again, because its folder moved.
+  - The Kiro install in `~/appian-sc-workspace` was not used and not changed.
+- **`~/.claude.json`:**
+  - Its `appian` entry is as it was before the session; it was compared with the backup of 2026-12-11.
+  - For a few minutes it pointed at the sc-workspace server. Scott said no, and the change was reverted.
+- **After Scott reconnected:** `getDevMcpVersionInfo` read plugin 26.9.35, both halves `20261207-185142`, "No action needed".
+- **Skills:**
+  - `~/.claude/skills/appian-supplemental` was replaced with the Kiro workspace copy (version 2026-12-08, with its `references/`).
+  - `~/.claude/skills/appian` was updated to the bundle's skills (composer `09f2e13`).
+  - The old copies are in `~/appian-skill-rollback/`.
+  - The repo's `skills/appian-supplemental/` now equals the Kiro workspace copy.
+- **Not done:**
+  - `setup-mac.sh` was not run, so `sail` and `appian-dev` still point where they did.
+  - `~/.kiro` was not touched. Its `mcp.json` points at `~/appian-dev-mcp-server`, so a Kiro session that uses that entry now runs the new build too.
 
-## What changed, by object (versions from readback)
+## What changed on NY, by object (versions from readback)
 
-| Object | UUID | Version |
-|---|---|---|
-| `SO_caseDetail` (interface) | `_a-0000f057-1da8-8000-9c4b-011c48011c48_564319` | 14 → 15, saved 19:04:18 UTC; 15 → 16, saved 20:47:24 UTC |
-| `SO_assignCase` (process model), node 3 | `0000f04e-7ef7-8000-2336-7f0000014e7a` | 13.0 → 14.0, saved 19:04:19 UTC |
-| `SO Case Comment` row 49 (standing case SO-45) | record type `c8cdbb02-1f27-4a90-933b-752f65b0f617` | `commentText` only |
+| Object | UUID | Change | Version |
+|---|---|---|---|
+| `SO Databricks Trade Prediction` (new record type) | `28621f4b-00ec-47c8-ae83-eabd37396cca` | Created by Scott in Designer, from the steps the session wrote after the Dev MCP refused | 2 |
+| `SO Settlement Case` | `09405a10-06c7-4368-9d5e-41a148dffd15` | One new relationship, `databricksPrediction` (`4d2f0c6b-c438-4b0a-8394-1dcb97042bbf`): MANY_TO_ONE, `tradeID` → `tradeId`, NON_CASCADING | 24 → 25 |
+| Standing cases, comments and events | — | Times moved by the per-session re-date | — |
 
-Not changed on NY: the watchlist, the supervisor screen, every rule and constant (`SO_autoReleaseDisplay` among them), every record type and group, `SO_recordDispositionCase` (it already writes `resolvedOn`), the other action models, the triage model, the agent, the 17 standing cases, the other 11 standing comments and all 14 standing events.
+### `SO Databricks Trade Prediction`
 
-In the repo: `.work/SO_caseDetail.sail` is the deployed version 16 (fetched after the update and byte-identical to the file that was sent, md5 `a3e70296…`). `.work/gen/render_leaves.py` is new: it prints one saved render's text leaves with colour, size and weight. `.work/gen/zz_caseRows.sail` is the newer source of the throwaway reader rule. `.kiro/steering/project.md` has the new screen rule, with the muted cell.
+**Source:**
+- `SO Databricks Data Source` (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121`, a Databricks connected system).
+- Table `trade_predictions`, schema `trade_settlement`.
+- Read live, not synced.
+- `getRecordType` reports `sourceType: DATABASE` for it, where the Snowflake types read `SNOWFLAKE`.
 
-## Part 1: the case screen on a resolved case
+**Fields:**
 
-A case is resolved when its stored status is "Resolved - Straight Through" or "Resolved - Analyst".
+| Field | UUID | Appian type | Column, as Appian reads it |
+|---|---|---|---|
+| `tradeId` (key) | `77c0ab75-0ed3-487b-be46-79dad1b6fc39` | Text | `TRADE_ID` VARCHAR(255) |
+| `failProbability` | `56778571-1863-4777-b1e8-9b0950fb2581` | Decimal | `FAIL_PROBABILITY` DOUBLE |
+| `riskTier` | `3c588950-7f36-4322-8407-4719fb9fa2e5` | Text | `RISK_TIER` VARCHAR(255) |
+| `topRiskFactors` | `ea7fe561-cc6a-42d0-bcdd-6678c028762b` | Text | `TOP_RISK_FACTORS` VARCHAR(255) |
+| `scoredAt` | `95f05ed0-1f78-4e58-b7d3-67a67dfd673b` | Date and Time | `SCORED_AT` TIMESTAMP |
 
-**The RESOLUTION card.** First card under the header row, full width, on resolved cases only. Built from the screen's own card, `SO_railFact` and its type sizes.
+**Security:**
+- Administrator `SO Administrators`, viewer `SO Users`, default no access. That is the same as `SO Trade Predictions`, as read back from it.
+- No record-level rule, as the prompt says; the TODO item is added.
 
-- **Disposition:** the stored code.
-- **Resolved by:** the first and last name of the person on the case's newest Disposition Recorded entry. Straight-through: the AI chip and "SO Triage Agent". No entry naming a person: the line is left out.
-- **Resolved:** the stored `resolvedOn`, in Activity's format ("7 Dec 14:10").
-- **Against cutoff:** "Resolved Xh MMm before cutoff" in green or "after cutoff" in red, from `resolvedOn` and the cutoff. The clock is not read.
-- **Agent's proposal:** "Agent proposed <stored proposed remediation> at auto-release score N, releases at G." and one verdict in bold ink.
-- **Note:** the note written with the disposition, under its writer's name. It also stays in Activity.
+**Two details to tidy in Designer:**
+- The description ends with a stray `"`, which came from the brief.
+- The record title is the risk tier.
 
-**The header and the Timing card.**
+### `SO Settlement Case`, read back after the change
 
-- The priority chip is not shown; the status chip stays.
-- The Cutoff cell reads "Resolved" in the status colour over "cutoff 7 Dec 17:12" in the muted style.
-- **The Auto-release cell (version 16, ruled by Scott: "Mute it").** On a case a person resolved, "Held for review" is shown in the muted colour (`#6E7885`), not amber. The words, the bold weight and the size stay. "Released without touch" keeps its green on a straight-through case. An open case keeps every lane colour.
-- The Timing card is not shown.
-- The agent card is unchanged. It still shows the hold in amber with its bar, as the agent's dated record.
+- **Same as before:** the 16 fields, the 7 relationships it had (same UUIDs, types and update behaviour), and both record-level rules (`SO Supervisors`; `SO Analysts` with desk `EQ_FLOW`).
+- **Also unchanged:**
+  - the 4 actions: Record Disposition, Assign, Escalate, Add Comment (same UUIDs and visibility);
+  - the object security: administrator `SO Administrators`, viewer `SO Users`, default no access;
+  - record events on, the Related Actions view hidden, the title expression.
+- **Only difference:** the new relationship.
+- **Screens:** `SO_analystWatchlist` and `SO_caseDetail` (case 46) rendered with `diagnostics.error: null` afterwards.
 
-**How the disposition note is told from an added comment.** `SO Case Comment` has no field for the kind of note. Read in `SO_recordDispositionCase`: node 5 writes the note with `author: pp!initiator` and `createdOn: now()`, and node 4 writes the Disposition Recorded event with `user: pp!initiator` and `timestamp: now()`, in the same run. The card takes as the note the newest comment whose author is the person on that event and whose `createdOn` is from 0 to 10 seconds before the event's time. Measured on four runs today (cases 191, 192, 194, 195): the note and the event carried the same second each time. On case 191 a comment added 17 seconds before the disposition was not taken as the note. **Limit:** an Add Comment followed within 10 seconds by a Record Disposition with no note, by the same person, would show as the note.
+## Part 1: the connection and one record type
 
-## Part 2: the four small fixes
+- **The connected system:**
+  - `SO Databricks Data Source`, the name the prompt expected. Found with `listConnectedSystems` in the application.
+  - Its hostname, HTTP path, client ID and secret were never read or printed.
+- **Listing the tables was refused.**
+  - `listDatabaseTables(dataSourceName: "_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121")` returned: "API error (HTTP 400): Data source not found or not available for record types: '_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121'. Valid values are: '_a-0000ebae-dc00-8000-9bb5-011c48011c48_10766' (AW MariaDB Connected System), 'jdbc/adventureworks' (jdbc/adventureworks), 'jdbc/AW_DFI' (jdbc/AW_DFI), 'jdbc/Appian' (jdbc/Appian)".
+  - The same call on `SO Snowflake Data Source` is refused the same way.
+  - So the session could not list what Appian sees in `capital_markets.trade_settlement`.
+- **Creating the record type was refused.**
+  - `createRecordType(sourceType: DATABASE, dataSourceName: <the Databricks connected system>, createTable: false, tableName: trade_predictions, schema: trade_settlement, …)` returned: "API error (HTTP 400): Requested data source not found or not available for record types: '_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121'. Valid values for 'dataSourceName' are: '_a-0000ebae-dc00-8000-9bb5-011c48011c48_10766' (AW MariaDB Connected System), 'jdbc/adventureworks' (jdbc/adventureworks), 'jdbc/AW_DFI' (jdbc/AW_DFI), 'jdbc/Appian' (jdbc/Appian). GET /data-sources lists them with their database types."
+  - The tool's `sourceType` offers DATABASE, WEB_SERVICE, PROCESS and SALESFORCE only.
+  - The session wrote Designer steps for Scott and did Part 2 while it waited. Scott created the record type.
+- **Pass conditions,** read through `SO Databricks Trade Prediction` as `scott.thorn@appian.com`:
+  - 50,000 rows, 0 trade ids starting `TRD9`. **PASS.**
+  - Critical 1,824, High 10,637, Medium 16,995, Low 20,544. **PASS.**
+  - Five trades, equal on both record types, with no hour offset in scored-at. **PASS.**
 
-1. **Penalty.** Under "Penalty accrual (CSDR)" a sub-line from `SO_failSide`: "Paid by us" with the figure in the warning colour as before, or "Paid by the counterparty" with the figure in plain ink. No answer from the rule: no sub-line, plain ink.
-2. **Activity** does not list the Comment Added event. The event is still written (event 550 on case 191). The note shows.
-3. **`SO_assignCase` node 3** writes "Assigned to <first and last name>". If the directory holds no name for the account it writes the username.
-4. **SO-45.** Comment 49 was confirmed to exist, then written once by id. Its second sentence now ends "so chasing the counterparty for funding has time to complete even inside this short window."
+    | Trade | Fail probability | Risk tier | Scored at (UTC), both platforms |
+    |---|---|---|---|
+    | TRD000001 | 0.1443 | Low | 2026-08-26 08:31:18 |
+    | TRD012727 | 0.7595 | Critical | 2026-08-26 08:31:18 |
+    | TRD026800 | 0.7913 | Critical | 2026-08-26 08:31:18 |
+    | TRD045027 | 0.1195 | Low | 2026-08-26 08:31:18 |
+    | TRD050000 | 0.7175 | High | 2026-08-26 08:31:18 |
 
-**Standing entries that still show a username:** one. Event 113 on case 36 reads "Assigned to alex.analyst from the EQ_FLOW watchlist." It was left, as the prompt says.
+- **What `topRiskFactors` holds:**
+  - One line of text per trade, 66 to 74 characters on the five read: factor=contribution pairs separated by "; ".
+  - TRD000001 reads "Counterparty Risk=0.10425; Low Base Risk=0.02; Normal Operations=0.01".
+  - TRD045027 reads "Counterparty Risk=0.0695; Large Notional=0.02; Large Notional=0.05", with the same factor twice. Reported as read.
+  - Nothing reads the field.
 
-## Decisions
+### The five Databricks tables against the Snowflake record types
 
-- **"cutoff <time>" carries its date** ("cutoff 7 Dec 17:12", Activity's format). `SO_cutoffDisplay`'s own time text marks the next day as "+1", and that mark is relative to today, which a resolved case must not read.
-- **The header's bar takes the status colour on a resolved case.** It was the cutoff band's colour, which goes red or amber with the clock.
-- **The straight-through verdict is read from the stored status and needs only a score.** The two conditions "the rule has no code" and "the rule's text is not the stored text" are applied to cases a person resolved. This is a reading of the prompt.
-- **The penalty line is built on the screen, not through `SO_railFact`'s inline sub-text**, because the prompt asks for a sub-line. The Ops contact line on the same card is built the same way. "Paid by the counterparty" is in the screen's secondary ink (`#454F5C`).
-- **The verdict is bold ink with no colour.** The screen's rule is that emphasis is weight, and only "Against cutoff" carries a semantic colour on the card.
-- **A line with nothing to show is left out and the others close up**, so the card has no gap.
-- **"Different outcome chosen." was shown on a second case of the same run:** the escalation story, case 192, dispositioned "Failed - Penalty Accrued" where the rule's straight-through code is "Settled - Funding Received".
-- **Two throwaway cases under `ZZ-P007`** (194 and 195, on standing trades TRD030639 and TRD026551) were created with a cutoff of 12:00 UTC today, so that a disposition would land after the cutoff. Case 195 was given `counterparty_default`, the reason with no straight-through code, and triaged. Both are deleted.
-- **`TODO.md`'s `SO_riskTierDisplay` item for the case screen was not taken.** It is not in the prompt.
-- **The muted cell (round 2):**
-  - **Muted is `#6E7885`.** It is the colour of the screen's labels and of "cutoff <time>" under the resolved Cutoff cell, which `project.md` calls the muted style.
-  - **Only a hold is muted, and only on a resolved case.** The ruling was asked and answered about the amber "Held for review" beside the green "Resolved". On a straight-through case the release is the resolution, so its green stays.
-  - **Only the header's cell.** The agent card reads the same lane colour and is not changed: `BUILD_PLAN.md` says "the agent card's hold reasoning stays as history".
-  - **The change is on the screen, not in `SO_autoReleaseDisplay`.** The rule serves other screens, and the mute depends on where the lane is shown.
-  - **No throwaway copy was made for it.** The change is one expression, the update validates before it saves, and the control is the pair of renders taken on the live object a minute before and straight after.
-  - **Prepare was not pressed again** after the Ready window ended. The browser checklist starts with it.
+Appian could not list the Databricks columns, so the Databricks types of four tables are not read. `databricks/columns-against-snowflake.sql` lists every column with its Databricks type beside the Appian field and Snowflake type below, and marks each one PASS or FAIL. Until Scott runs it, the differences below are the only ones known.
 
-## Verified, as `scott.thorn@appian.com` (full scope), through the Dev MCP
+**`trade_predictions`** (Databricks types as Appian reads them through the new record type)
 
-Every render below is `SO_caseDetail` through `testInterface` with `diagnostics.error: null`. Times on screen are the design account's, UTC−5.
+| Column | Databricks (as Appian reads it) | `SO Trade Predictions` field | Appian type | Snowflake type | Difference |
+|---|---|---|---|---|---|
+| TRADE_ID | VARCHAR(255) | tradeId | Text | VARCHAR(20) | **Length: 255 against 20.** Display name "Trade ID" against "Trade Id" |
+| FAIL_PROBABILITY | DOUBLE | failProbability | Decimal | DOUBLE | none |
+| RISK_TIER | VARCHAR(255) | riskTier | Text | VARCHAR(10) | **Length: 255 against 10** |
+| SCORED_AT | TIMESTAMP | scoredAt | Date and Time | TIMESTAMP | none; values equal, no offset |
+| TOP_RISK_FACTORS | VARCHAR(255) | not mapped | Text on the new type | VARIANT | **One line of text in Databricks; a VARIANT array in Snowflake, not mapped there** |
 
-**Before the first live update, on a throwaway copy with the same source** (`zz_SO_caseDetail_007`, byte-identical to what was then deployed):
+The record type names differ too: `SO Trade Predictions` (plural, Snowflake) against `SO Databricks Trade Prediction`.
 
-- **Open case, leaf by leaf.** Case 36 rendered on live version 14 and on the copy at the same moment: 3,810 leaves against 3,818; 0 changed, 0 removed, 8 added. All eight belong to one new item, "Paid by us" in the warning colour.
-- Cases 188 and 190 of the earlier run, and standing cases 41, 42 and 50, read as they do below.
+**`trades`** (`SO Trade`)
 
-**On the live version 15** (read back byte-identical to the file sent). Version 16 differs from it in one colour, shown further down.
+| Column | Field | Appian type | Snowflake type | Databricks type |
+|---|---|---|---|---|
+| TRADE_ID | tradeId (key) | Text | VARCHAR(20) | not read |
+| TRADE_DATE | tradeDate | Date | DATE | not read |
+| EXPECTED_SETTLEMENT_DATE | expectedSettlementDate | Date | DATE | not read |
+| INSTRUMENT_ID | instrumentId | Text | VARCHAR(10) | not read |
+| COUNTERPARTY_ID | counterpartyId | Text | VARCHAR(10) | not read |
+| DIRECTION | direction | Text | VARCHAR(4) | not read |
+| NOTIONAL | notional | Decimal | DOUBLE | not read |
+| CURRENCY | currency | Text | VARCHAR(3) | not read |
+| BROKER_CONFIRMATION_LAG_HRS | brokerConfirmationLagHrs | Decimal | DOUBLE | not read |
+| TRADER_ID | traderId | Text | VARCHAR(10) | not read |
+| DESK | desk | Text | VARCHAR(20) | not read |
+| QUANTITY | quantity | Decimal | DECIMAL | not read |
+| IS_MATCHED | isMatched | Boolean | BOOLEAN | not read |
+| MATCHED_AT | matchedAt | Date and Time | TIMESTAMP | not read |
 
-- **Hero resolved by a person (case 191).** After Record Disposition, Settled - Partial Release, with a note:
-  - Chips: "Resolved · analyst" only. No "Urgent".
-  - Cutoff cell: "Resolved" in green over "cutoff 7 Dec 17:12". No countdown.
-  - RESOLUTION: "Settled - Partial Release"; "Scott Thorn"; "7 Dec 14:10"; "Resolved 3h 01m before cutoff" in green; "Agent proposed Accept partial delivery / chase counterparty at auto-release score 72, releases at 80." then " Accepted as proposed."; Note, "Scott Thorn", "Accepted 60% partial delivery from Diamond Trust; balance chased for tomorrow's first cycle."
-  - No Timing card. The note is also an entry in Activity.
-  - Rows read back: status Resolved - Analyst, `resolvedOn` 19:10:48 UTC, cutoff 22:12:02 UTC, comment 207 and event 552 both at 19:10:48.
-- **The other verdict (case 192).** "Failed - Penalty Accrued"; "Agent proposed Treasury funding chase at auto-release score 42, releases at 80." then " Different outcome chosen."; the note under "Scott Thorn".
-- **Straight-through (case 198, IFX GY / Rosewood Trust, the final run).** "Resolved · straight through"; Resolved by: the AI chip and "SO Triage Agent"; "7 Dec 14:16"; "Resolved 8h 59m before cutoff"; "Agent proposed Correct & resubmit at auto-release score 88, releases at 80." then " Released by the agent without analyst review."; no Note line; no Timing card.
-- **Penalty.**
-  - Hero, open (cases 191 and 196): "~1.9K EUR / day" in plain ink, "Paid by the counterparty".
-  - Straight-through (case 198): "~63.48 EUR / day" in the warning colour, "Paid by us" in the same colour.
-  - Case 192 (a funding gap on a BUY): "Paid by us" in the warning colour.
-- **Standing resolved cases.** None errors.
-  - 41: Settled - Corrected; Alex Analyst; 7 Dec 13:45; "Resolved 14h 45m before cutoff"; "Agent proposed Correct & resubmit at auto-release score 62, releases at 80." "Accepted as proposed."; no note; "Paid by us".
-  - 42: Settled - Borrow Executed; Alex Analyst; 7 Dec 13:45; "Resolved 16h 45m before cutoff"; "Agent proposed Arrange cover borrow / partial release at auto-release score 58, releases at 80." "Accepted as proposed."; no note; "Paid by us".
-  - 50: Settled - Borrow Executed; the AI chip and "SO Triage Agent"; 7 Dec 13:45; "Resolved 13h 15m before cutoff"; "… at auto-release score 86, releases at 80." "Released by the agent without analyst review."; no note; "Paid by us".
-- **Resolved after the cutoff (case 194, `ZZ-P007`, never triaged).** "Resolved 7h 12m after cutoff" in red. No proposal line, because the case stores no remediation. The note shows. The header's Auto-release cell reads "Not yet scored".
-- **A reason with no straight-through code (case 195, `ZZ-P007`, `counterparty_default`).** "Agent proposed Credit-risk escalation at auto-release score 92, releases at 80." and no verdict. "Resolved 7h 14m after cutoff" in red. Penalty in plain ink, "Paid by the counterparty".
-- **Activity.**
-  - After Add Comment on case 191: a "Note" entry under Scott Thorn with the text, and no Comment Added entry.
-  - After Assign on case 191: "Assigned" over "Assigned to Alex Analyst". The process variable read the same.
-  - After a person's Escalate on case 193: "Escalated" over "Escalated: <reason>", and a "Note" with the reason. Both entries.
-- **An open case still has its Timing card, its countdown and its priority chip** (cases 191 and 196 before the disposition, case 193).
-- **No case id:** the "This case is not available to you." card, error null.
-- **SO-45, comment 49.**
-  - Before: 504 characters, author empty, equal to the transcription character for character, the old sentence present once.
-  - After: 524 characters, equal to the old text with only that sentence ending swapped, the old ending present 0 times and the new one once, author still empty, `createdOn` unchanged.
-  - The whole comment now reads: "TRD005533 is a sell of GBP/SEK 1-Month Forward at 101.3M GBP notional, predicted to fail on a funding gap at 81% probability. Broker confirmation lag is 0.5 hours against roughly 3.0 hours remaining to cutoff, so chasing the counterparty for funding has time to complete even inside this short window. Eagle Rock Capital is high risk tier at a 20.3% twelve-month fail rate against the 9.2% book average, and the notional is large for the desk; those two facts, not the timing, are what hold this back from automatic release."
-- **Cleanup.**
-  - `ZZ-P007`: events 555 to 560 and comments 210 to 212 were deleted first and read as absent while cases 194 and 195 still existed. Then the two cases, which read back NOT FOUND.
-  - The three throwaway design objects each return HTTP 404: `zz_SO_caseDetail_007` (`…_636622`), `zz_SO_p007_rows` (`…_636616`), `zz_SO_p007_cmp` (`…_636642`).
-- **The final Prepare** (19:15:06 UTC, run record 17): `SO_demoRunState` read READY and the console rendered "Environment OK · data 50,000/50,000 · 9/9 connections" and "Status: Ready to present. Loaded today at 2:15 PM by Scott Thorn." in green, the button enabled, "Loaded now: 15 demo trades · 3 cases", nothing in red.
+**`counterparties`** (`SO Counterparty`)
 
-**On the live version 16, against version 15** (read back byte-identical to the file sent; the two versions compared leaf by leaf with `.work/gen/render_leafdiff.py`, renders a minute apart):
+| Column | Field | Appian type | Snowflake type | Databricks type |
+|---|---|---|---|---|
+| COUNTERPARTY_ID | counterpartyId (key) | Text | VARCHAR(10) | not read |
+| NAME | name | Text | VARCHAR(100) | not read |
+| TYPE | type | Text | VARCHAR(20) | not read |
+| REGION | region | Text | VARCHAR(30) | not read |
+| RISK_TIER | riskTier | Text | VARCHAR(10) | not read |
+| HISTORICAL_FAIL_RATE | historicalFailRate | Decimal | DOUBLE | not read |
+| OPS_CONTACT_NAME | opsContactName | Text | VARCHAR(120) | not read |
+| OPS_CONTACT_PHONE | opsContactPhone | Text | VARCHAR(30) | not read |
 
-- **Docs, before the edit:** `a!richTextItem`'s `color` takes any valid hex colour or one of six named values (Appian docs, "Rich Text Item"; the pack's `components/rich-text-instructions.md`).
-- **Case 42 (a person resolved it):** 3,851 leaves on both; 1 changed, 0 removed, 0 added. The one leaf is the cell's colour, `#96590A` → `#6E7885`. The cell reads "Auto-release", "Held for review" (bold, `#6E7885`), "score 58 · releases at 80".
-- **Case 41 (a person resolved it), version 16:** "Held for review" in `#6E7885`, "score 62 · releases at 80".
-- **Case 198 (straight-through):** 4,038 leaves on both; 0 changed. "Released without touch" in green (`#17715B`).
-- **Case 196 (the hero, open, held):** 3,724 leaves on both; 0 changed. "Held for review" in amber (`#96590A`).
-- **Case 197 (open, Escalated), version 16:** "Escalated to supervisor" in red (`#B3261E`).
-- **The agent card on case 42, version 16:** "Held for review" and the bar's filled cells are still amber.
-- **Run state at 20:48 UTC:** as under "Where NY stands".
+**`instruments`** (`SO Instrument`)
+
+| Column | Field | Appian type | Snowflake type | Databricks type |
+|---|---|---|---|---|
+| INSTRUMENT_ID | instrumentId (key) | Text | VARCHAR(10) | not read |
+| TICKER | ticker | Text | VARCHAR(20) | not read |
+| NAME | name | Text | VARCHAR(100) | not read |
+| ASSET_CLASS | assetClass | Text | VARCHAR(20) | not read |
+| CURRENCY | currency | Text | VARCHAR(3) | not read |
+| AVG_VOLATILITY | avgVolatility | Decimal | DOUBLE | not read |
+| MARKET_CAP_TIER | marketCapTier | Text | VARCHAR(10) | not read |
+| ISIN | isin | Text | VARCHAR(12) | not read |
+| CSD | csd | Text | VARCHAR(40) | not read |
+
+**`settlement_history`** (`SO Settlement History`)
+
+| Column | Field | Appian type | Snowflake type | Databricks type |
+|---|---|---|---|---|
+| TRADE_ID | tradeId (key) | Text | VARCHAR(20) | not read |
+| STATUS | status | Text | VARCHAR(10) | not read |
+| ACTUAL_SETTLEMENT_DATE | actualSettlementDate | Date | DATE | not read |
+| FAIL_REASON | failReason | Text | VARCHAR(50) | not read |
+| DAYS_LATE | daysLate | Integer | BIGINT | not read |
+| COUNTERPARTY_ID | counterpartyId | Text | VARCHAR(10) | not read |
+
+## Part 2: can a screen take its record field from a rule?
+
+**Uses found.** The deployed sources were read and every record field reference in them was catalogued:
+
+| Object | Version | References | How they are used |
+|---|---|---|---|
+| `SO_caseDetail` | 16 | 155 | 81 reads from a returned row (50 through a relationship, 31 own); 54 in a query's fields; 8 in filters; 5 as the record type; 4 in sorts; 3 record links (one to `SO Instrument`) |
+| `SO_analystWatchlist` | 26 | 127 | 45 in fields; about 60 reads from a row into maps, rules, locals, `if`, `text` and `user()`; 6 in filters; 4 as the record type; 3 in sorts; 3 record links |
+| `SO_supervisorCommand` | 12 | 57 | 29 reads from a row; 22 in fields; 2 as the record type; 2 in sorts; 1 filter (on `SO Settlement History`); 1 record link |
+| `SO_caseContext` | 5 | 28 | 27 references held in locals, used as `a!queryRecordByIdentifier` fields and read as `local!c[local!fX]` |
+
+The four objects use no aggregations, measures or record grids. Every filter and sort is on a field of the queried record type itself.
+
+**Method:**
+- Each way was tested with the reference written in place and with the reference returned by `zzSO_p12Ref`. That rule takes a key and returns a field reference, own or through `trade` → `tradePredictions`.
+- Every comparison ran on the 17 standing cases, and each had a control that had to differ.
+- Every `zz` object was accepted by the object validator, and every run returned `diagnostics.error: null`.
+
+| Way | Result by rule | Control | Verdict |
+|---|---|---|---|
+| In a query's fields (`a!queryRecordType` and `a!queryRecordByIdentifier`), own field and a two-hop relationship field | 17 of 17 rows equal; by-identifier equal | without the relationship fields: unequal | **works** |
+| In a filter | case 46: 1 row, equal; session filter: 17 rows, equal | unfiltered: 20 rows | **works** |
+| In a sort | descending order equal (52, 46, 42, 41, 50, 47, 40, 48, 43, 38, 49, 36, 51, 44, 45, 37, 39) | ascending and unsorted differ | **works** |
+| Reading a value from a returned row, `index()` and `[]`, own field and through a relationship, the reference held in a local | all equal | false where it should be | **works** |
+| A rule returning the record type, as `a!queryRecordType`'s `recordType` | 17 of 17 equal | — | **works**, although the function's docs say the record type must be referenced directly |
+| The same in `a!queryRecordByIdentifier` | equal | — | **works** |
+| A rule returning the record type in `a!recordLink` (zz interface, `testInterface`) | same record type, identifier 52, same record reference | — | **works** |
+| One rule (`zzSO_p12PredRef`) returning either the Snowflake path or the Databricks path, built after Part 3's relationship existed | Snowflake by rule equals in place; Databricks by rule equals Snowflake by rule; 17 rows | — | **works** |
+
+## Part 3: one timed read across both platforms
+
+**Pass conditions,** all as `scott.thorn@appian.com`:
+
+- **a, b and c return the same fail probability and risk tier for all 17 cases.** **PASS.**
+  - a reads through `trade` to `SO Trade Predictions`.
+  - b reads through `databricksPrediction`.
+  - c takes the 17 trade ids, then queries `SO Databricks Trade Prediction` with an "in" filter.
+  - A fourth read, in one query, returned both platforms' values side by side and they agreed on 17 of 17 rows.
+
+  | Case | Trade | p(fail) | Tier |
+  |---|---|---|---|
+  | 36 | TRD026800 | 0.7913 | Critical |
+  | 37 | TRD030639 | 0.7523 | Critical |
+  | 38 | TRD021300 | 0.7653 | Critical |
+  | 39 | TRD001089 | 0.8295 | Critical |
+  | 40 | TRD010391 | 0.8023 | Critical |
+  | 41 | TRD040157 | 0.8213 | Critical |
+  | 42 | TRD012727 | 0.7595 | Critical |
+  | 43 | TRD000136 | 0.8733 | Critical |
+  | 44 | TRD026551 | 0.8533 | Critical |
+  | 45 | TRD005533 | 0.8063 | Critical |
+  | 46 | TRD040366 | 0.9233 | Critical |
+  | 47 | TRD006739 | 0.7433 | High |
+  | 48 | TRD032042 | 0.7008 | High |
+  | 49 | TRD046440 | 0.4798 | Medium |
+  | 50 | TRD049072 | 0.3628 | Medium |
+  | 51 | TRD023894 | 0.2063 | Low |
+  | 52 | TRD045027 | 0.1195 | Low |
+
+- **The counts by tier over the whole table are equal, apart from demo trades.** **PASS.**
+  - Databricks: Critical 1,824, High 10,637, Medium 16,995, Low 20,544, and 0 `TRD9` trades.
+  - Snowflake: Critical 1,826, High 10,638, Medium 17,000, Low 20,551, and 15 `TRD9` trades.
+  - **A run is loaded:** its 15 demo trades are the whole difference (2 + 1 + 5 + 7), and 3 cases on NY are outside `P4-VERIFY`.
+
+**How the reads were timed:**
+- Each read is one `zz` expression rule, run with `testRule`.
+- The time is the `diagnostics.durationMs` the Dev MCP reports for the evaluation on the server, not the round trip to this machine.
+- Each rule's first run is its warm-up.
+- a, b, c and the two counts ran in four passes (the warm-ups, then three rounds), in that order, from 21:00:01 to 21:00:49 UTC. The read of both platforms ran afterwards, from 21:03:27 to 21:03:38, its warm-up and three runs back to back.
+- Read a was not run again beside it, because its rule had already been deleted.
+
+| Read | What it reads | Warm-up | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|---|---|
+| a | 17 cases (Appian) → `trade` → prediction (Snowflake) | 605 | 1,126 | 626 | 859 |
+| b | 17 cases (Appian) → `databricksPrediction` (Databricks) | 274 | 361 | 298 | 417 |
+| c | 17 cases (Appian), then Databricks filtered to the 17 ids | 414 | 263 | 407 | 187 |
+| both | one query: 17 cases → Snowflake prediction through `trade`, and Databricks prediction | 1,745 | 913 | 668 | 551 |
+| tiers, Snowflake | count by tier and a `TRD9` count, whole table | 402 | 314 | 351 | 261 |
+| tiers, Databricks | the same | 268 | 254 | 272 | 253 |
+
+Times are in milliseconds. Every source table has 50,000 rows; the Snowflake predictions and trades have 50,015 with the loaded run.
+
+**Did Appian join inside Databricks, or fetch the whole table?** It cannot be told from Appian.
+- The case lives in Appian's own database. So the most Appian can do is send Databricks the trade ids it needs. It cannot join inside Databricks.
+- b took 298 to 417 ms. c took 187 to 414 ms, and it sends Databricks an explicit filter of 17 ids. A count over the whole table took 253 to 272 ms.
+- Times of that size do not rule out a fetch of the whole table.
+- `databricks/appian-query-history.sql` reads Databricks' query history for 2026-12-11 19:00 to 24:00 UTC. It lists every statement on `trade_predictions` with the rows it returned. More than 100 rows is a FAIL, meaning the whole table was fetched.
+- Docs-search says Appian's Query Performance Monitor also marks queries it ran unbounded.
+
+## Throwaway objects
+
+Seventeen `zz` objects were created this session and deleted under the prompt's yes:
+- **Interface:** `zzSO_p12LinkProbe`.
+- **Rules:** `zzSO_p12Ref`, `zzSO_p12RefRecordType`, `zzSO_p12WayFields`, `zzSO_p12WayFilter`, `zzSO_p12WaySort`, `zzSO_p12WayRead`, `zzSO_p12WayRecordType`, `zzSO_p12WayRecordTypeById`, `zzSO_p12ReadA`, `zzSO_p12ReadB`, `zzSO_p12ReadC`, `zzSO_p12TierSF`, `zzSO_p12TierDB`, `zzSO_p12PredRef`, `zzSO_p12WaySwitch` and `zzSO_p12ReadBoth`.
+
+How the deletes were checked:
+- `getObjectDependents` on the three rules others called listed only this session's `zz` objects and the application.
+- Leaves were deleted first.
+- Afterwards `listExpressionRules` and `listInterfaces` for "zz" in the application return 0 items, and a get on `zzSO_p12Ref` returns HTTP 404.
+
+The record type and the relationship are kept.
 
 ## Not verified
 
-- **What `alex.analyst` and `sam.supervisor` see.** No sail. Every read and render is the design account's.
-- **Geometry and paint:** whether the card's lines wrap or are cut off, the width of its columns, the AI chip beside "SO Triage Agent", and how the grey "Held for review" reads beside the green "Resolved". The renders carry colour values and no geometry.
-- **The forms and the page after a submit.** The four actions were started through `testProcessModel`, not from the record header. That the card appears without a refresh after Record Disposition is step 5 of the browser checklist.
-- **An open case whose fail is the counterparty's, leaf by leaf against version 14.** The comparison was on case 36, where the fail is ours. The hero was read on version 15 (figure in plain ink, the sub-line) but not compared leaf by leaf.
-- **Three branches of the card were not reached:** a person-resolved case with no Disposition Recorded entry naming a person; a case whose stored remediation differs from what the rule returns now; a scored case with no stored remediation. No row on NY is in any of those states.
-- **The username fallback in `SO_assignCase`.** Every account tried has a name.
-- **The muted cell on the hero itself after a person's disposition.** Cases 41 and 42 are in the same state and take the same branch.
-- **The muted cell on two states no row is in:** a resolved case with no score (already grey, read from the rule), and a case a person resolved after it was escalated (a hold by the rule, so muted).
+- **What `alex.analyst` and `sam.supervisor` see.** No sail.
+- **Which tables Appian's service account can see in Databricks.** The Dev MCP cannot list them, and Designer's table picker was not reported. Only `trade_predictions` was read.
+- **The Databricks column types of the other four tables.** Waiting for `columns-against-snowflake.sql`.
+- **Whether read b fetched the whole Databricks table.** Waiting for `appian-query-history.sql`.
+- **The supervisor screen after the relationship.** The prompt names the watchlist and the case screen; `SO_supervisorCommand` was not rendered.
+- **Geometry.** Nothing on a screen changed.
 
-## Findings
+## Browser checklist (Scott)
 
-- **On the first Prepare of the session the straight-through story was held.** Case 193 came back from the agent with a score of 0 and an empty assessment (comment 205 has no text). Its entry reads "Held for analyst review: auto-release score 0, releases at 80 — proposed Correct & resubmit." The console said "Not ready. The straight-through case is Awaiting review, not Resolved · straight through. Prepare the demo again." The next Prepare scored the same story 0.88 and released it. One draw. The process instance was not read. Nothing this session changed is on the triage path.
-- **"Against cutoff" is green whenever the resolution precedes the cutoff, whatever the code.** Case 192 read "Failed - Penalty Accrued" beside "Resolved 2h 25m before cutoff" in green. That pairing was made by the test; the line is built as the prompt says.
-- **`testProcessModel` took a Date and Time input** ("2026-12-07 12:00:00") and stored it as 12:00 UTC. An older note in the log says the cutoff could not be passed that way.
-- **`testProcessModel` on `SO_triageCase` returned a transport timeout while the run completed.** The rows showed the triage had finished. It was not run again. The supplemental already records this.
-- **The Prepare left the earlier run's comments in the table, hidden**, as before. The open Reset item in `TODO.md` carries it.
+1. Open the Watchlist. It loads as before.
+2. Open any case from it. It loads as before.
+3. Open the Supervisor page. It loads as before.
+4. As `alex.analyst` and as `sam.supervisor`: nothing changes on any page.
+
+## For Scott to run in Databricks
+
+- `databricks/columns-against-snowflake.sql`: one grid, a row per column of the five tables, PASS or FAIL against the Appian field type.
+- `databricks/appian-query-history.sql`: one grid, a row per statement Appian sent for `trade_predictions` today. It needs SELECT on `system.query.history`; if that is refused, the error is the answer for now. Query history keeps statements for a limited time, so run it soon.
 
 ## Rulings needed
 
-None. The one ruling round 1 asked for (the Auto-release cell on a resolved case) was answered "Mute it" and is built.
-
-## Operator's browser checklist (Scott)
-
-1. Demo Admin: press Prepare the demo and wait for "Ready to present".
-2. Open the SAP GY / Diamond Trust case. The penalty figure says "Paid by the counterparty" and is not amber.
-3. Add Comment, type a line, submit. Activity shows your note and no "Comment Added" entry.
-4. Assign the case to anyone. The new Activity entry shows the person's name, not a username.
-5. Record Disposition, choose Settled - Partial Release, type a note, submit. Do not refresh. The RESOLUTION card is at the top: your name, the time, "Resolved … before cutoff", "Accepted as proposed.", your note. The header reads "Resolved", with no countdown and no "Urgent" chip. Its Auto-release cell reads "Held for review" in grey, not amber. There is no Timing card.
-6. Cases page: open the IFX GY / Rosewood Trust case. The card says "SO Triage Agent" and "Released by the agent without analyst review." Its penalty figure says "Paid by us" and is amber.
-7. As `sam.supervisor`: open the FX case SO-45. The agent's text says "so chasing the counterparty for funding has time to complete even inside this short window."
-8. Look at the new card at your usual zoom: nothing wraps badly or is cut off.
-9. Demo Admin: press Prepare the demo again.
+- **The Phase 12 approach** in `BUILD_PLAN.md` is still proposed. It is Scott's to rule on, now that the three gates have answers.
+- **The promotion candidates below** go into the supplemental through the Kiro workspace copy, which Scott named the source of truth this session. They are staged here, not promoted.
 
 ## Promotion candidates
 
-Promotion candidates: 1 found; none promoted; 1 listed. Round 2 found none.
+Promotion candidates: 5 found; none promoted; 5 listed (staged in `BUILD_LOG.md`).
 
-- **Staged, gate 1 (one observation):** `testProcessModel` accepts a Date and Time process parameter as "yyyy-MM-dd HH:mm:ss" and the value is taken as UTC. Trigger: the next process started through `testProcessModel` with a date-and-time parameter, on any build.
-- **Unchanged, staged:** `testRule` honours `maxResponseSizeBytes`; a node input expression is stored with or without a leading "=".
-- **Unchanged, ruled and waiting for the template repo:** the two candidates of 2026-11-13 (an agent's rule tool takes its inputs from the rule as it stands; a record action's page is released when its activity chain ends).
+1. A record type returned by a rule works as `a!queryRecordType`'s and `a!queryRecordByIdentifier`'s `recordType`, and in `a!recordLink`. This contradicts the function's docs.
+2. A record field reference returned by a rule, including a path through two relationships, works in a query's fields, a filter, a sort and a read from a returned row.
+3. `[limit]` The Dev MCP's `listDatabaseTables` and `createRecordType` refuse a Snowflake or Databricks connected system. The refusal lists only relational sources: three JDBC data sources and one MariaDB connected system.
+4. A record type on a Databricks connected system reads back as `sourceType: DATABASE`, and a Databricks string column reads back as VARCHAR(255).
+5. `testRule` honours `maxResponseSizeBytes`, seen again on 26.9.35 (`truncated: true` at 120 and 260 bytes). This was already staged.
 
 ## TODO changes
 
-TODO changes: closed the SO-45 item, the two session 1 items (two Activity entries for one act; the assignee's username) and the Auto-release cell ruling (Scott: "Mute it"; built as version 16). Added a section for this session: the browser checks owed (nine steps, step 5 now includes the grey cell), the agent run that returned nothing, the three branches not reached, and the limit of finding the disposition note by time. Added today's versions to the open item on the Dev MCP pins.
+- **Closed:** "Run `prompts/008`".
+- **Added in the Phase 12 block:**
+  - Scott runs the two Databricks scripts.
+  - The record-level rule for `SO Databricks Trade Prediction` arrives with the other four record types.
+  - The record type's description and title.
+  - Which tables Designer's picker listed.
+  - Scott's ruling on the approach.
+  - The browser and persona checks of `prompts/008`.
+- **Added under Before demo:**
+  - The default `~/.sail` holds a session.
+  - Kiro's user-level `appian` entry now runs the new Dev MCP build.
+  - `reference/toolchain.md`'s pin is behind.
 
-## BUILD_PLAN changes
+## `BUILD_PLAN.md` changes
 
-- Order, item 3: session 3 recorded as built, with the ruling that followed (version 16) and what is left in Phase 6.5 (the Documents list and the hero-story line).
-- Phase 6.5, Resolution panel: all five items ticked, 2026-12-07. The banner item also names version 16 and the muted cell.
-- Phase 6.5, Found in session 1: the three open items ticked (two Activity entries for one act, the Comment Added body, the assignee's username).
-- Candidates after Phase 11: the Phase 6.5 build struck through as built.
+- The three open gates are ticked, each with its answer.
+- The line saying the gates are prompted and "not yet run" now says they ran 2026-12-11.
+- "Five Databricks record types" stays open, noting that one exists without desk security.
+- A new open item: Scott rules on the approach.

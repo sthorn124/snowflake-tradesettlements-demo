@@ -99,11 +99,48 @@ The canon above is what is stored and what rules, processes and the agent read. 
 - **APPIAN READS SNOWFLAKE `TIMESTAMP_NTZ` AS UTC** (measured 2026-09-10). `TRD000009`'s `MATCHED_AT`, generated as NTZ 19:11, reads back `gmt 19:11` and renders `14:11` for a UTC−4 user. **A "now" written from Snowflake must be the UTC wall clock (`SYSDATE()`), never session-local `CURRENT_TIMESTAMP()` cast to NTZ** — that is off by the session's UTC offset, silently. **The session is NOT UTC:** probe P9 measured the Snowsight session at America/Los_Angeles (`CURRENT_TIMESTAMP` 12:52 −0700 against `SYSDATE` 19:52). **`TRADE_PREDICTIONS.SCORED_AT` carries `DEFAULT CURRENT_TIMESTAMP()`**, so any writer that omits it stamps the Pacific wall clock, which Appian reads as UTC — seven hours old. Packet writes set it explicitly, and packet dates use the UTC date (`SYSDATE()::DATE`), not the Pacific `CURRENT_DATE`.
 - Fallback path if MCP misbehaves: `SNOWFLAKE.CORTEX.DATA_AGENT_RUN` is callable as SQL through the data-source connection (structured messages body, not bare strings).
 
+## Databricks environment (Phase 12; measured from NY 2026-12-11)
+
+- **The Phase 12 approach is proposed, not ruled** (`BUILD_PLAN.md`, Phase 12). Nothing in this section decides it.
+- Catalog `capital_markets`, schema `trade_settlement`: the five baseline tables, copied from Snowflake on 2026-12-07 without the 15 `TRD9` demo trades (`databricks/verify-baseline-copy.sql`, all PASS, run by Scott).
+- Appian connects through **`SO Databricks Data Source`** (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641121`), created by Scott in Designer on 2026-12-11. It signs in as a service principal with an OAuth secret. **The repo is public: the connected system's hostname, HTTP path, client ID and secret are never read, printed or recorded.** Its name and UUID are the only record.
+- **Measured through `SO Databricks Trade Prediction`, as the design account:**
+  - 50,000 rows, and no `TRD9`.
+  - Tiers Critical 1,824 / High 10,637 / Medium 16,995 / Low 20,544, the Snowflake baseline.
+  - Five named trades equal to Snowflake in fail probability, risk tier and scored-at, with no hour offset: scored-at reads `2026-08-26 08:31:18` UTC on both.
+- **What Appian reads differently from Snowflake:**
+  - A Databricks string column reads back as VARCHAR(255). Snowflake's carry their lengths, e.g. `TRADE_ID` VARCHAR(20).
+  - `getRecordType` reports `sourceType: DATABASE` for the record type, not `SNOWFLAKE`.
+  - `TOP_RISK_FACTORS` is one line of text, such as "Counterparty Risk=0.10425; Low Base Risk=0.02; Normal Operations=0.01". In Snowflake it is a VARIANT array that no record type maps. One of the five trades read (TRD045027) names the same factor twice.
+- **The Dev MCP cannot list the tables of, or create a record type on, this connected system, nor on `SO Snowflake Data Source`.**
+  - `listDatabaseTables` and `createRecordType` answer HTTP 400 and list only relational sources: three JDBC data sources and one MariaDB connected system (2026-12-11, plugin 26.9.35).
+  - A Databricks record type is created in Designer. Once it exists, the Dev MCP reads it, queries it and relates to it.
+  - The column types of the other four Databricks tables are not read from Appian. `databricks/columns-against-snowflake.sql` lists them.
+- **A record field reference can come from a rule** (`prompts/008` Part 2). Fields, filters, sorts, reads from a row, relationship paths and the record type itself all returned the same values by rule as written in place. One rule can return the Snowflake path or the Databricks path.
+- **Timing over the 17 standing cases**, `testRule` server time after a warm-up:
+  - case → Snowflake prediction: 1,126 / 626 / 859 ms;
+  - case → Databricks prediction: 361 / 298 / 417 ms;
+  - one query reading both: 913 / 668 / 551 ms;
+  - a count by tier over the whole Databricks table: 254 / 272 / 253 ms.
+  - Whether Appian sends Databricks the trade ids or fetches the whole table is not known from Appian. `databricks/appian-query-history.sql` shows it.
+
+### Databricks deliverables (BINDING, from 2026-12-07)
+
+- **There is no Databricks execution path from a session.** A session reads Databricks only through Appian: record types on `SO Databricks Data Source`, through the Dev MCP. It never uses a CLI, an SDK, REST or a Databricks plugin, even when one is present.
+- **Anything that must run inside Databricks is a script for Scott in `databricks/`**, run in the Databricks SQL editor. Its evidence is **one final statement returning one grid**, `check_name | result | detail`, with `result` PASS or FAIL per check, as for Snowsight (Snowsight deliverables, below).
+- **A script prints no hostname, HTTP path, client ID, secret or user name.** The repo is public.
+
 ## Appian application (NY environment)
 
 - App **Settlement Operations**, prefix **SO**. Groups: `SO Users` (parent) > `SO Analysts`, `SO Supervisors` (siblings; supervisors are not members of analysts, read back 2026-11-11); `SO Demo Admins` outside the tree. Business groups Viewer; process initiators where they start things; the Demo Admin site and its page are gated to **Demo Admins only — a gate on where the console appears, not on what it can read**. A demo presenter therefore holds **both** `SO Demo Admins` (to see the site and to start Load/Reset) **and** `SO Supervisors` (to hold viewer on the record types the console queries, and to give intake full-desk scope); the console preflights the second one and refuses to query without it. Demo users: `alex.analyst` (SO Analysts), `sam.supervisor` (SO Supervisors). Act 3's Designer tour runs as the presenter's own admin account, never a persona.
 - Connected systems: `SO Snowflake Data Source` (native 26.6 Snowflake Data Source template — the plain "Snowflake" tile is the AppMarket plugin and is never used); `SO Snowflake MCP` (generic MCP connected system, bearer PAT).
 - Record types on Snowflake via **direct data access, never sync** (the no-copy story is the demo's argument): `SO Trade` (TRADES), `SO Trade Prediction` (TRADE_PREDICTIONS, 1:1 on trade_id), `SO Counterparty` (COUNTERPARTIES, N:1 from Trade — Phase 1). Record-level security: analysts scoped by `desk`, supervisors see all — defined on SO Trade only, inherited per appian-supplemental §12. **`alex.analyst` is desk EQ_FLOW; the SO Analysts security rule is hardcoded to that desk (production would map user→desk).** Consequence for readbacks: any row count taken as an analyst is EQ_FLOW-scoped, never a total (appian-supplemental §5).
+- **`SO Databricks Trade Prediction`** (`28621f4b-00ec-47c8-ae83-eabd37396cca`, from 2026-12-11) reads Databricks `trade_predictions` live, not synced, through `SO Databricks Data Source`.
+  - Fields: `tradeId` (key), `failProbability`, `riskTier`, `topRiskFactors`, `scoredAt`.
+  - Object security as `SO Trade Predictions`: administrator `SO Administrators`, viewer `SO Users`. No record-level rule until the other four Databricks record types are built.
+  - Created in Designer (Databricks environment, above).
+  - **`SO Settlement Case` has a `databricksPrediction` relationship to it** (`4d2f0c6b-c438-4b0a-8394-1dcb97042bbf`, many-to-one on the trade id, non-cascading), beside `trade`. No screen, rule or process reads either yet.
+  - The Snowflake twin's name is plural on NY, `SO Trade Predictions`, where this file says `SO Trade Prediction`.
 - Appian-native record types (cloud DB): `SO Demo Run` (operator tooling, added 2026-11-12: one row per press of Prepare the demo — runName, status PREPARING / LOADED / FAILED, message, startedBy, startedOn, updatedOn; read by `SO_demoRunState` and by nothing on a persona screen; no record-level rule, so any `SO Users` member can read it); `SO Settlement Case` — caseId, tradeId, sessionId, status, failReason, proposedRemediation, confidenceScore, **disposition (Text, codes only)**, **assignee (User type — powers the `assigneeUser` relationship and the Assign action's picker)**, desk, cutoffTs, created/resolved timestamps; `SO Case Comment` (createdOn is a plain DATETIME stamped explicitly by the Add Comment write path — not auto-managed; deliberate, matches the events pattern). Every demo-created row carries sessionId. Audit is native record events on SO Settlement Case (Event History + Event Type generated; RELATED_RECORDS security added by hand; 7 seeded event types; app-wide commenting disabled so the comment field carries process-composed audit detail. **Comment column width MEASURED 2026-08-28 through the production Write Records node: 4000 characters** — a 4000-char write stored 4000 with no truncation, so the `getRecordType` readback of VARCHAR(255) UNDER-reports the real column).
 - **WHO WROTE A CASE COMMENT IS ITS `author`, AND TWO SCREENS DEPEND ON IT — 2026-11-13.** `SO Case Comment` holds two kinds of row. The triage lanes write the agent's assessment with `author` null (`SO_triageCase` nodes 21, 31 and 41), and all 12 standing comments are of that kind. Record Disposition (its note), Add Comment and Escalate (its reason) write `author` = `pp!initiator`. Measured on NY by query filter: 15 rows with no author and 1 with one. **The agent card on the case screen and the watchlist's preview read the newest comment with no author, and no other.** Before `SO_caseDetail` version 14 and `SO_analystWatchlist` version 26 they read the newest comment whoever wrote it, so a disposition note appeared under "SO Triage Agent". **The comments that have an author are entries in the case screen's Activity panel**, titled "Note", under the writer's name, in time order with the events. A new write path for a comment sets `author` for a person and leaves it null only for the agent.
 - The Dev MCP design account is a member of SO Supervisors — its readbacks are full-scope.
@@ -131,7 +168,7 @@ The operating core's §2 runs first, in full (plan gate, design-surface check an
 
 1. **Identity (§2.8):** the Dev MCP runs as `scott.thorn`, member of `SO Supervisors` — every readback is full-scope unless stated otherwise; the runtime server is banned (table above).
 2. **Per-session ritual (§2.7):** any session that renders a Phase 4 screen runs `SO_redateStandingCases` first (Repeatability, below).
-3. **There is no Snowflake execution path from a session.** All Snowflake DDL/DML is delivered as a script for Scott to run in Snowsight, written to `snowflake/`. Never attempt to connect to Snowflake directly. Snowflake *data* is readable through the Appian record layer (`listRecordData`, `testRule` over the record types) — that is a read path, not an execution path.
+3. **There is no Snowflake or Databricks execution path from a session** (Databricks deliverables, under Databricks environment). All Snowflake DDL/DML is delivered as a script for Scott to run in Snowsight, written to `snowflake/`. Never attempt to connect to Snowflake directly. Snowflake *data* is readable through the Appian record layer (`listRecordData`, `testRule` over the record types) — that is a read path, not an execution path.
 
 ## Snowsight deliverables (BINDING, every phase — ruled 2026-09-11)
 
