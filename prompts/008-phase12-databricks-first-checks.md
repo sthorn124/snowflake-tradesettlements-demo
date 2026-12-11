@@ -4,8 +4,8 @@ This session starts Phase 12 (Databricks). It builds one record type and one rel
 
 Before this session, Scott:
 
-- Copied the five baseline tables into Databricks (2026-12-07): catalog `capital_markets`, schema `trade_settlement`, tables `counterparties`, `instruments`, `trades`, `settlement_history`, `trade_predictions`. The 15 demo trades, whose ids start `TRD9`, are left out on purpose.
-- Created the connected system `SO Databricks Data Source` in Designer. Appian signs in to Databricks as a service account.
+- Copied the five baseline tables into Databricks (2026-12-07): catalog `capital_markets`, schema `trade_settlement`, tables `counterparties`, `instruments`, `trades`, `settlement_history`, `trade_predictions`. The 15 demo trades, whose ids start `TRD9`, are left out on purpose. His check `databricks/verify-baseline-copy.sql` returned PASS on all eight rows.
+- Created the Databricks connected system in Designer (2026-12-11). Its Test Connection passed. Appian signs in to Databricks as a service account, which has been given access to the catalog, the schema and the SQL warehouse.
 
 Rules for this session:
 
@@ -19,17 +19,18 @@ Rules for this session:
 
 ## Part 1: The connection and one record type
 
-1. Confirm `SO Databricks Data Source` exists in the Settlement Operations application.
+1. Find the Databricks connected system in the Settlement Operations application. Its expected name is `SO Databricks Data Source`. If it has another name, use the one that exists, report its name, and do not rename it.
 2. List what Appian can see in `capital_markets.trade_settlement`: the tables, and each table's columns and types. All five tables must be there.
-3. If the connected system is missing, or a table cannot be seen, say exactly what is missing. A table that cannot be seen means the service account lacks a Databricks permission. Then do Part 2 only and close out.
-4. Create the record type `SO Databricks Trade Prediction` on the table `trade_predictions`.
+3. If a read from Databricks times out, the SQL warehouse may be starting. Wait a minute and try once more before you report a failure.
+4. If the connected system is missing, or a table cannot be seen, say exactly what is missing. A table that cannot be seen means the service account lacks a Databricks permission. Then do Part 2 only and close out.
+5. Create the record type `SO Databricks Trade Prediction` on the table `trade_predictions`.
    - Direct data access. Never sync.
    - Primary key: the trade id.
    - The same field names and types as `SO Trade Prediction`, read back from that record type.
    - One more field, `topRiskFactors`, for the column `TOP_RISK_FACTORS`. In Databricks that column is expected to hold one line of text per trade. Report what it holds. Nothing reads it yet.
    - Object security: the same as `SO Trade Prediction`, read back from it. No record-level rule yet. Add a `TODO.md` item saying the rule arrives with the other four record types.
    - If the Dev MCP cannot create a record type on this source, write the Designer steps for Scott to create this one record type. Do Part 2 while Parts 1 and 3 wait for him.
-5. Build nothing for the other four tables. In the close-out give one table per Databricks table: each column, its Databricks type, and the field and type it matches on the Snowflake record type (`SO Trade`, `SO Counterparty`, `SO Instrument`, `SO Settlement History`). Mark every difference.
+6. Build nothing for the other four tables. In the close-out give one table per Databricks table: each column, its Databricks type, and the field and type it matches on the Snowflake record type (`SO Trade`, `SO Counterparty`, `SO Instrument`, `SO Settlement History`). Mark every difference.
 
 Pass conditions, read through the new record type:
 
@@ -59,7 +60,7 @@ Why it matters: with predictions on Databricks and trades on Snowflake, one quer
    - b. Through `databricksPrediction`.
    - c. With no relationship: take the 17 trade ids, then query `SO Databricks Trade Prediction` filtered to those ids.
 3. Read the count by risk tier over the whole table, once on `SO Trade Prediction` and once on `SO Databricks Trade Prediction`.
-4. Run each read three times. Time them all the same way and say how. Report every time, not an average.
+4. Before timing, make one warm-up read on each platform, so a warehouse that is starting does not count. Then run each read three times. Time them all the same way and say how. Report every time, not an average.
 
 Pass conditions:
 
