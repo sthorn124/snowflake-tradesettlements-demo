@@ -5575,3 +5575,13 @@ Promotion candidates: 0 new; 3 triggers fired and ruled; none promoted. Promotio
 - Updated: `TODO.md` (the ruling closed), `BUILD_PLAN.md` (the Phase 12 item waits only on the titles ruling), `.kiro/steering/project.md`, `Closeout.md`.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-11 — Ruling: three Databricks record titles stay as their twins'; the Phase 12 record-type item is ticked (Claude Code, the same session)
+
+**Scope.** No Appian call; repo files only.
+
+- **Scott's ruling:** "Keep twins' titles". `SO Databricks Counterparty` keeps `name`, `SO Databricks Instrument` `ticker`, `SO Databricks Settlement History` `status`, as read back in the session-2 entry. No Designer change. `SO Databricks Trade` and `SO Databricks Trade Prediction` keep the trade id.
+- **`BUILD_PLAN.md`:** "Five Databricks record types with their relationships and desk security" is ticked. Every part of `prompts/009` passed, and both differences Part 1 listed (the two instrument fields, the three titles) are ruled. The desk rule as `alex.analyst` stays a TODO for the session that switches the screens, as the prompt asked.
+- Updated: `TODO.md`, `BUILD_PLAN.md`, `.kiro/steering/project.md`, `Closeout.md`.
+
+**Promotion checkpoint: current through this entry.**

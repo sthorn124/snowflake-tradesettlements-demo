@@ -53,7 +53,7 @@ The control compares row 1 of one side with row 2 of the other, so a check that 
 **Every difference from the twins:**
 - `SO Databricks Instrument` has two extra fields, `tickerOrig` and `nameOrig` (Databricks columns `TICKER_ORIG`, `NAME_ORIG`: the generator's original names, e.g. "MUN000", "MUN000 Bond 0"). Snowflake's `INSTRUMENTS` has the same two columns, added on 2026-09-02 to hold the ticker and name from before the rewrite, and `SO Instrument` leaves them out on purpose. **Kept, by Scott's ruling ("Keep them").**
 - `SO Databricks Trade Prediction` has `topRiskFactors`, which the twin does not map (session 1, deliberate).
-- Titles: Counterparty, Instrument and Settlement History take the twin's title (`name`, `ticker`, `status`), not the key the prompt asked for. Trade and Trade Prediction take the key. **Ruling needed.**
+- Titles: Counterparty, Instrument and Settlement History take the twin's title (`name`, `ticker`, `status`), not the key the prompt asked for. Trade and Trade Prediction take the key. **Kept, by Scott's ruling ("Keep twins' titles").**
 - Display names: Trade "Instrument ID" / "Counterparty ID" (twin "…Id"); Counterparty "Ops Contact Name" / "Ops Contact Phone" (twin "Contact Name" / "Contact Phone Number"); Settlement History "Counterparty Id" (twin "Counterparty ID").
 - Source types: Databricks strings VARCHAR(255), decimals DOUBLE (Snowflake `quantity` DECIMAL). Appian types are equal everywhere.
 
@@ -107,7 +107,8 @@ The control compares row 1 of one side with row 2 of the other, so a check that 
 ## Rulings
 
 - **Given:** `SO Databricks Instrument` keeps `tickerOrig` and `nameOrig` (Scott: "Keep them"). No Designer change.
-- **Needed: three record titles** (Counterparty, Instrument, Settlement History) follow their twins (`name`, `ticker`, `status`) where the prompt asked for the key: keep, or set the key in Designer? No screen shows these records by title.
+- **Given:** Counterparty, Instrument and Settlement History keep their twins' titles (`name`, `ticker`, `status`), where the prompt asked for the key (Scott: "Keep twins' titles"). No Designer change.
+- None needed.
 
 ## Promotion candidates
 
@@ -118,13 +119,13 @@ Promotion candidates: 0 new; 3 triggers fired and ruled; none promoted (promotio
 
 ## TODO changes
 
-Closed: run `prompts/009`; which tables the picker lists (all five at least); record-level rule for `SO Databricks Trade Prediction` (none, as its twin). Updated: the prediction tidy (only the description is left); the browser and persona checks now cover `prompts/009`. Added and closed: ruling on `tickerOrig` / `nameOrig` (kept). Added: ruling on the three titles; the desk rule on `SO Databricks Trade` checked as a persona in the session that switches the screens.
+Closed: run `prompts/009`; which tables the picker lists (all five at least); record-level rule for `SO Databricks Trade Prediction` (none, as its twin). Updated: the prediction tidy (only the description is left); the browser and persona checks now cover `prompts/009`. Added and closed: ruling on `tickerOrig` / `nameOrig` (kept); ruling on the three titles (twins' titles kept). Added: the desk rule on `SO Databricks Trade` checked as a persona in the session that switches the screens.
 
 ## BUILD_PLAN.md changes
 
-"Five Databricks record types with their relationships and desk security" stays unticked, with what was built, the kept instrument fields, and what is left: the titles ruling. The persona check belongs to the screen-switch session.
+"Five Databricks record types with their relationships and desk security" is ticked (✅ 2026-12-11): every part passed, and both differences Part 1 listed are ruled. The persona check of the desk rule belongs to the screen-switch session (`TODO.md`).
 
 ## Files
 
-- `BUILD_LOG.md`: the session-2 entry, and a short entry for the ruling, which also corrects the session-2 entry's "not read" note on Snowflake's two columns. `.kiro/steering/project.md`: the five Databricks record types, their relationships and security, the extra instrument columns, the timing. `BUILD_PLAN.md`, `TODO.md`, this file.
+- `BUILD_LOG.md`: the session-2 entry, and two short entries for the rulings; the first also corrects the session-2 entry's "not read" note on Snowflake's two columns. `.kiro/steering/project.md`: the five Databricks record types, their relationships and security, the extra instrument columns, the timing. `BUILD_PLAN.md`, `TODO.md`, this file.
 - New in `.work/gen/`: `p12_fieldmap.json` (every twin field's UUID on both platforms), `p12_twin_compare.py`, `p12_relcheck.py`, `p12_caseread.py`, and the two reader rules it writes.
