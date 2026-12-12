@@ -1,0 +1,86 @@
+/* SO_demoFeedDatabricksRecords: the run's 15 trades and 15 predictions as Databricks record
+   values, built from SO_demoFeedRows for SO_simulateFeedDatabricks (Phase 12, prompts/010).
+   Values as SIMULATE_FEED writes them in Snowflake:
+     run date       the UTC date of loadedAt (todate() of a Date and Time is the UTC date);
+     trade date     the day before the run date, settling on the run date (T+1);
+     matched at     18:mm UTC on the trade date, mm from the row;
+     scored at      loadedAt, the time of the load;
+     top risk factors  one line in the shape of the Databricks baseline,
+       "Counterparty Risk=<2.5 x historical fail rate>; <factor>=<n>; <factor>=<n>",
+       the rate read from SO Databricks Counterparty.
+   Inputs: runCode (the code SO_demoRunIds returns), loadedAt. Returns trades and predictions,
+   both empty when either input is empty. */
+if(
+  or(a!isNullOrEmpty(ri!runCode), a!isNullOrEmpty(ri!loadedAt)),
+  a!map(trades: {}, predictions: {}),
+a!localVariables(
+  local!rows: rule!SO_demoFeedRows(),
+  local!runDate: todate(ri!loadedAt),
+  local!tradeDate: local!runDate - 1,
+  local!rates: a!queryRecordType(
+    recordType: @{K},
+    fields: {@{K.counterpartyId}, @{K.historicalFailRate}},
+    filters: a!queryFilter(
+      field: @{K.counterpartyId},
+      operator: "in",
+      value: touniformstring(index(local!rows, "counterpartyId", {}))
+    ),
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50)
+  ).data,
+  local!rateIds: touniformstring(
+    a!forEach(items: local!rates, expression: fv!item[@{K.counterpartyId}])
+  ),
+  a!map(
+    trades: a!forEach(
+      items: local!rows,
+      expression: @{D}(
+        @{D.tradeId}: "TRD9" & ri!runCode & fv!item.seq,
+        @{D.tradeDate}: local!tradeDate,
+        @{D.expectedSettlementDate}: local!runDate,
+        @{D.instrumentId}: fv!item.instrumentId,
+        @{D.counterpartyId}: fv!item.counterpartyId,
+        @{D.direction}: fv!item.direction,
+        @{D.notional}: fv!item.notional,
+        @{D.currency}: fv!item.currency,
+        @{D.brokerConfirmationLagHrs}: fv!item.lagHrs,
+        @{D.traderId}: fv!item.traderId,
+        @{D.desk}: fv!item.desk,
+        @{D.quantity}: fv!item.quantity,
+        @{D.isMatched}: true(),
+        @{D.matchedAt}: datetime(
+          year(local!tradeDate),
+          month(local!tradeDate),
+          day(local!tradeDate),
+          18,
+          fv!item.matchedMinute,
+          0
+        )
+      )
+    ),
+    predictions: a!forEach(
+      items: local!rows,
+      expression: a!localVariables(
+        local!hit: wherecontains(tostring(fv!item.counterpartyId), local!rateIds),
+        local!rate: if(
+          length(local!hit) = 0,
+          null,
+          index(local!rates, local!hit[1], null)[@{K.historicalFailRate}]
+        ),
+        @{Q}(
+          @{Q.tradeId}: "TRD9" & ri!runCode & fv!item.seq,
+          @{Q.failProbability}: fv!item.failProbability,
+          @{Q.riskTier}: fv!item.riskTier,
+          @{Q.topRiskFactors}: if(
+            a!isNullOrEmpty(local!rate),
+            null,
+            "Counterparty Risk=" & (2.5 * local!rate)
+              & "; " & fv!item.factor1 & "=" & fv!item.contribution1
+              & "; " & fv!item.factor2 & "=" & fv!item.contribution2
+          ),
+          @{Q.scoredAt}: ri!loadedAt
+        )
+      )
+    )
+  )
+)
+)

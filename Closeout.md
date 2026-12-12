@@ -1,131 +1,165 @@
-# Closeout — 2026-12-11 — Phase 12 session 2: the other four Databricks record types, related and secured as their Snowflake twins
+# Closeout — 2026-12-11 — Phase 12 session 3: the 15 demo trades load into and clear from Databricks
 
-**Do all five Databricks record types return the same data as their Snowflake twins?** Yes: the row counts match, no `TRD9` demo trade is in Databricks, 6,416 settlements are `FAILED` on both, five named rows per type are equal field by field, and the 17 standing cases read the same nine fields through `trade` and through `databricksTrade` (187 of 187 cells).
+**How does Appian write to Databricks?** With Write Records and Delete Records on the Databricks record types. These run as the service principal of `SO Databricks Data Source`, and Databricks accepts them only because `trades` and `trade_predictions` now have the `catalogManaged` table feature, which Scott turned on during the session by his own ruling.
 
-**Are they related and secured the same way?** Yes: the eight relationships among the five have the twins' names, types, keys and update behaviour; all five have the twins' object security; `SO Databricks Trade` has `SO Trade`'s two desk rules and the other four have none, like their twins. This was read as the design account only, not as `alex.analyst`.
+**Do the load and reset work, and do the 15 rows equal the Snowflake packet?** Yes. A load gives `OK run=ZZP010 trades=15 predictions=15 high_or_critical=3`, a reset gives `trades_deleted=15 predictions_deleted=15` and then `0` and `0`, and all 15 rows equal Snowflake's `DEMO` run row by row on every value except dates and times.
 
-**What could the Dev MCP not do, so that Scott did it in Designer?** Create the four record types: the Dev MCP cannot create a record type on the Databricks connected system (or list its tables), so Scott created them from the session's steps. The relationships, the security, every read and every check went through the Dev MCP.
+**Is the 50,000-row baseline untouched?** Yes. It was read before the first write and after every write and delete, and stayed at 50,000 rows per table with the same tiers and column sums; the last read is byte-identical to the first.
+
+**What did Scott do in Designer, if anything?** Nothing. He ran two Databricks scripts instead: the MODIFY grant before the session, and `databricks/enable-catalog-commits.sql` during it.
 
 ## Scope and identity
 
-- `prompts/009-phase12-databricks-record-types.md`, pasted whole (it equals the banked file). One session, **run in Claude Code**, about 21:28 to 22:10 UTC. The `credits.py` step was skipped: credits come from Kiro's records.
-- Every Appian call: the Dev MCP (server `appian`, plugin 26.9.35, both halves build `20261207-185142`, "No action needed", 232 tools) as `scott.thorn@appian.com`, a member of `SO Supervisors` and not of `SO Analysts`, so every read is full scope.
-- Groups read back: `SO Users` > `SO Administrators`, `SO Analysts` (1 member, `alex.analyst`), `SO Supervisors` (12 users, among them `sam.supervisor`); `SO Demo Admins` outside the tree.
-- No sail, by the prompt. Databricks only through Appian. The runtime server was not loaded or called. A Claude Code hook suggested Databricks skills; not followed, by the prompt.
-- Ritual: `SO_redateStandingCases`, "OK standing cases re-dated: 17 cases, 12 comments, 14 events. Clock 2026-12-11 21:00 UTC."
-- Preflight flags: the `reference/toolchain.md` §1 pin is behind NY's build; sail's version could not be read; every persona sail session is expired or errors, and the default `~/.sail` holds a `fraud.specialist` session; the Kiro copies of the skills differ from the Claude Code copies (which match the repo and the plugin).
-- Read: appian-supplemental `SKILL.md` and `references/record-types.md`; the pack's `SKILL.md`, `relationship-patterns.md`, `security.md`, `security-patterns.md`; docs-search on relationships and record-level security for Databricks-backed record types (before Part 2).
+- **The session ran in Claude Code.** The `credits.py` step was skipped (CLAUDE.md).
+- **Reads:** every read and design call was made through the Dev MCP as `scott.thorn@appian.com`, a member of `SO Supervisors` (full scope).
+- **Writes:** every write and delete in Databricks ran as the service principal of `SO Databricks Data Source`, in processes the design account started.
+- **Not used:** sail, personas and the runtime server.
+- **Run name:** every test used `ZZP010`, whose ids are `TRD9ZZP01001` to `TRD9ZZP01015`. No other id was written.
 
-## What changed on NY, by object (versions from readback)
+## What happened, in order
 
-| Object | Change | Version |
-|---|---|---|
-| `SO Databricks Trade` `48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a` | Completed by Scott in Designer (it existed as an empty shell, version 1); three relationships; two record-level rules | 8 |
-| `SO Databricks Counterparty` `3880dd51-7c1f-4087-90fd-40624aa94bef` | New, by Scott in Designer; one relationship | 3 |
-| `SO Databricks Instrument` `1a3a6ac3-4564-4d41-8bbb-b48e685953b7` | New, by Scott in Designer; one relationship | 3 |
-| `SO Databricks Settlement History` `b04f7f2e-80a5-4cbb-b47e-450fdcd8eb13` | New, by Scott in Designer; two relationships | 4 |
-| `SO Databricks Trade Prediction` `28621f4b-00ec-47c8-ae83-eabd37396cca` | One relationship (title set to the trade id by Scott earlier) | 4 |
-| `SO Settlement Case` `09405a10-06c7-4368-9d5e-41a148dffd15` | New relationship `databricksTrade` `22080c0c-bbed-4f50-9d92-d7d3e27e7709`, many-to-one on the trade id, non-cascading | 25 → 26 |
+1. **Part 1: Write Records refused.**
+   - Write Records on both Databricks tables was refused by Databricks: `TRANSACTION_NOT_SUPPORTED.WRITE_NON_CATALOG_MANAGED_TABLE`.
+   - The cause: Appian sends a MERGE inside a transaction, and Databricks writes in a transaction only to tables that have the `catalogManaged` feature.
+   - Delete Records on an absent id gave 0, with no error.
+2. **Scott's ruling.** The prompt's fallback was SQL through an integration. Scott replaced it: "no we should just enable the table features instead of doing all this".
+3. **The script.** The session wrote `databricks/enable-catalog-commits.sql`. Scott ran it: "Ran it, all PASS".
+4. **The probe again.** The write probe wrote and deleted one trade and one prediction. Deleting the prediction left its trade intact.
+5. **Part 2: the build.** Three rules and two process models.
+6. **Part 3: the checks.** All ten passed, and a negative control of the comparison check failed where it should.
+7. **Cleanup.** The three `zz` objects were deleted, and their absence was read back.
 
-All Databricks types: `sourceType: DATABASE`, source `SO Databricks Data Source`, read live. Field UUIDs: `.work/gen/p12_fieldmap.json`. Relationship UUIDs on both platforms: `BUILD_LOG.md`, 2026-12-11 session 2.
+## What changed, by object (NY, application Settlement Operations)
 
-`SO Settlement Case` read against its before-state: 16 fields, its other 8 relationships, its two record-level rules, its 4 actions (same UUIDs and visibility expressions), object security, record events and the hidden Related Actions view, all unchanged. Nothing else existing changed: no screen, rule or process model.
-
-## Part 1: the four record types
-
-**Pass conditions, as `scott.thorn@appian.com`:**
-
-| Check | Databricks | Snowflake | Result |
+| Object | UUID | Version | What it is |
 |---|---|---|---|
-| Trade rows | 50,000 | 50,015 (15 are the loaded run's `TRD9`) | PASS |
-| Counterparty rows | 50 | 50 | PASS |
-| Instrument rows | 200 | 200 | PASS |
-| Settlement History rows | 50,000 | 50,000 | PASS |
-| `TRD9` on trade / history | 0 / 0 | 15 / 0 | PASS |
-| History `FAILED` | 6,416 | 6,416 | PASS |
-| Trade, 5 rows × 14 fields (TRD000001, TRD012727, TRD026800, TRD045027, TRD050000) | 70 of 70 equal | | PASS (control differs 12/14) |
-| Counterparty, 5 × 8 (CP0001, CP0013, CP0025, CP0037, CP0050) | 40 of 40 | | PASS (control 8/8) |
-| Instrument, 5 × 9 (INS0001, INS0050, INS0100, INS0150, INS0200) | 45 of 45 | | PASS (control 8/9) |
-| Settlement History, 5 × 6 (the five trade ids; 3 FAILED, 2 SETTLED) | 30 of 30 | | PASS (control 6/6) |
+| `SO_demoFeedRows` | `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641379` | 1 | The 15 demo rows, defined once in Appian. They equal `SIMULATE_FEED`'s two VALUES lists on all 17 values of all 15 rows. |
+| `SO_demoRunIds` | `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641385` | 1 | The procedures' run-name rule, returning the refusal sentence, the run code and the fifteen ids. |
+| `SO_demoFeedDatabricksRecords` | `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641391` | 1 | The 15 trade and 15 prediction record values for a run code and load time. |
+| `SO_simulateFeedDatabricks` | `0001f0d9-8ebe-8000-3104-7f0000014e7a` | created | Loads a run into Databricks. Counterpart of `SIMULATE_FEED`. |
+| `SO_resetSessionDatabricks` | `0001f0d9-8ee5-8000-3106-7f0000014e7a` | created | Clears a run from Databricks. Counterpart of `RESET_SESSION`. |
 
-The control compares row 1 of one side with row 2 of the other, so a check that could not fail would show.
+- **Security on the two models:** `SO_simulateRun`'s role map, read back the same: administrator `SO Administrators`, viewer the same three groups, initiator the same one group.
+- **The rules:** they sit in "SO Rules & Constants" and inherit its security.
+- **Repo files:**
+  - Databricks: `databricks/enable-catalog-commits.sql` (committed earlier in the session).
+  - Outlines: `.work/pm_SO_simulateFeedDatabricks.md` and `.work/pm_SO_resetSessionDatabricks.md`.
+  - Generators and checks, in `.work/gen/`: `p12_feed_models.py`, `p12_feed_check.py` with `p12_feed_check.sailt`, the three rule sources, `zz_p12dbState.sailt`, and the Phase 12 additions to `expand.py`.
+- **Throwaways:** `zz_p12dbState` (rule), `zz_p12WriteProbe` (process model) and `zz_p12FeedCheck` (rule) were created and deleted.
+  - Before deletion, each had the application as its only dependent.
+  - After deletion, each read back as not found.
+  - No `zz` rule or process model is left in the application.
+- **Nothing else changed:**
+  - no existing object was changed;
+  - no case was written and no agent ran;
+  - Prepare, `SO_simulateRun`, `SO_resetRun` and `SO_intakeRun` were not run.
 
-**Every difference from the twins:**
-- `SO Databricks Instrument` has two extra fields, `tickerOrig` and `nameOrig` (Databricks columns `TICKER_ORIG`, `NAME_ORIG`: the generator's original names, e.g. "MUN000", "MUN000 Bond 0"). Snowflake's `INSTRUMENTS` has the same two columns, added on 2026-09-02 to hold the ticker and name from before the rewrite, and `SO Instrument` leaves them out on purpose. **Kept, by Scott's ruling ("Keep them").**
-- `SO Databricks Trade Prediction` has `topRiskFactors`, which the twin does not map (session 1, deliberate).
-- Titles: Counterparty, Instrument and Settlement History take the twin's title (`name`, `ticker`, `status`), not the key the prompt asked for. Trade and Trade Prediction take the key. **Kept, by Scott's ruling ("Keep twins' titles").**
-- Display names: Trade "Instrument ID" / "Counterparty ID" (twin "…Id"); Counterparty "Ops Contact Name" / "Ops Contact Phone" (twin "Contact Name" / "Contact Phone Number"); Settlement History "Counterparty Id" (twin "Counterparty ID").
-- Source types: Databricks strings VARCHAR(255), decimals DOUBLE (Snowflake `quantity` DECIMAL). Appian types are equal everywhere.
+## How the two models work
 
-## Part 2: relationships
+**Both models refuse first, then act.**
+- **First check:** `P4-VERIFY`, matched by name and case-insensitively.
+  - The load model says "REFUSED: P4-VERIFY is the built-in test data, not a demo run. Nothing was sent to Databricks."
+  - The reset model says "… Nothing was deleted."
+- **Second check:** a run name that breaks the rule. The message is the procedures' own REFUSED sentence.
 
-- **The eight among the five,** copied from the twins with `addRecordTypeRelationship` and read back with `listRecordTypeRelationships`: Trade → `tradePredictions` (1:1), `counterparty` (N:1), `instrument` (N:1); Trade Prediction → `trade` (1:1); Counterparty → `trade` (1:N, CASCADING as the twin); Instrument → `trade` (1:N); Settlement History → `trade` (1:1), `counterparty` (N:1).
-- **Each exercised on both platforms, all equal:** TRD012727 → tier Critical, counterparty Liberty Trust, instrument TOKYO 4.32 11/31; prediction → trade desk EQ_FLOW; history → trade desk EQ_FLOW and counterparty Liberty Trust; CP0013 → 1,027 trades through the relationship (1,027 direct); INS0100 → 256 (256).
-- **`databricksTrade`** added on `SO Settlement Case` (above).
-- **Pass condition, the 17 standing cases (`P4-VERIFY`, SO-36 to SO-52):** desk, direction, notional, ticker, instrument name, counterparty name, counterparty risk tier, fail probability and risk tier, read once through `trade` and once through `databricksTrade`: 17 rows each, 187 of 187 cells equal (with case and trade id), no empty value, control differs 6/9. PASS.
-- **The screens, as the design account after the change:** `SO_analystWatchlist`, `SO_caseDetail` (case 42) and `SO_supervisorCommand` all `diagnostics.error: null` (2,761, 2,600, 2,337 ms).
-- Not copied: `SO Trade.settlementCase` (to `SO Settlement Case`), which is not among the five; the prompt allowed one change on the case side.
+**Load (`SO_simulateFeedDatabricks`).**
+- Writes the 15 trades, then the 15 predictions, with Write Records.
+- Stops at a failed write with "Databricks write failed: " followed by the error word for word.
+- Ends by counting the run's ids in both record types, and the High or Critical tiers among the predictions.
+- **Values:**
+  - the trade date is the day before the load's UTC date, and the trade settles on that date;
+  - matched-at is 18:mm UTC on the trade date;
+  - scored-at is the load time;
+  - `topRiskFactors` reads "Counterparty Risk=<2.5 × the counterparty's historical fail rate>; <factor>=<n>; <factor>=<n>". The rate is read from `SO Databricks Counterparty`.
+- **Loading twice** updates the same 15 rows, because the write is a MERGE on the trade id.
 
-## Part 3: security
+**Reset (`SO_resetSessionDatabricks`).**
+- Deletes the 15 predictions, then the 15 trades, with Delete Records. Each is given exactly the fifteen ids.
+- **Its counts are Delete Records' own output:** the rows actually deleted, not the ids sent.
 
-| | Administrator | Viewer | Record-level rules |
-|---|---|---|---|
-| `SO Trade` | `SO Administrators` | `SO Users` | `SO Supervisors` all rows; `SO Analysts` desk = EQ_FLOW |
-| `SO Databricks Trade` | `SO Administrators` | `SO Users` | `SO Supervisors` all rows (`60ed06e9-…`); `SO Analysts` desk = EQ_FLOW (`37dfb6ea-…`) |
-| the other four twins | `SO Administrators` | `SO Users` | none |
-| the other four Databricks types | `SO Administrators` | `SO Users` | none |
+**Shared.** Neither model touches a case, starts intake or calls Snowflake. Neither is wired to anything yet.
 
-- Default "no access" on all ten. The four new types already had the twins' object security; the one write was the two rules on `SO Databricks Trade`.
-- As the design account after the write: 50,000 Databricks trades; desk EQ_FLOW 9,939 on Databricks and 9,947 on Snowflake (8 of them `TRD9`).
-- **What `alex.analyst` sees cannot be checked here:** no screen reads these types yet, and this session had no sail. He should see 9,939 Databricks trades. A TODO item puts the check in the session that switches the screens.
+## Verified (all through the Dev MCP as the design account)
 
-## Part 4: timing
+| Check | Result |
+|---|---|
+| 1. Load `ZZP010` | `OK run=ZZP010 trades=15 predictions=15 high_or_critical=3`. Exactly 15 trades and 15 predictions carry the run's ids, and there are no other `TRD9` rows. |
+| 2. Values | 15 of 15 rows equal `SO_demoFeedRows` and Snowflake's `DEMO` run, row number by row number, on: instrument, counterparty, direction, notional, currency, lag, trader, desk, quantity, matched, fail probability and tier. |
+| 3. Dates and times | 15 of 15 rows are correct (load on 12 December UTC): trade date 2026-12-11, settlement date 2026-12-12, matched-at 18:mm UTC with the row's minute, scored-at 03:07:53 UTC (the load ran at 03:07:52.660). |
+| 4. `topRiskFactors` | 15 of 15 are as built. Each has three "name=value" parts, and its Counterparty Risk text equals, character for character, that of a baseline row of the same counterparty. |
+| 5. Relationships | 15 of 15 trades reach their prediction, counterparty and instrument. 8 are on EQ_FLOW. |
+| 6. Second load | Same message, still 15 and 15. Checks 2 to 5 pass again, with scored-at updated to the second load (03:10:48 UTC). |
+| 7. Reset | `OK run=ZZP010 trades_deleted=15 predictions_deleted=15`. A second reset gives `trades_deleted=0 predictions_deleted=0`, with no error. |
+| 8. Refusals | `P4-VERIFY` and a 14-character name were refused by both models with the exact sentences. No write node ran. This check ran first. |
+| 9. Baseline | After every step: 50,000 base rows per table; tiers 1,824 / 10,637 / 16,995 / 20,544; the same column sums. |
+| 10. End state | No `ZZP010` row. Snowflake's 15 `DEMO` rows and all 20 cases are as at the start. The final state read is byte-identical to the first. No `zz` object is left. |
+| Timing | Load: 14.9 s and 16.4 s. Reset: 7.0 s, and 3.8 s when there was nothing to delete. |
 
-- **Method:** `testRule`'s `diagnostics.durationMs` on two wrapper rules that each ran one reader and returned only the row count. First run of each wrapper as its warm-up, then three runs each, alternating Snowflake and Databricks, one call at a time, about 21:50 UTC.
-- **Times in ms (warm-up; runs 1, 2, 3):**
-  - through `trade` (Snowflake): 777; 1,083, 868, 801.
-  - through `databricksTrade` (Databricks): 1,528; 691, 720, 944.
-- A direct run of the Snowflake reader before the wrappers: 1,011 ms (not counted).
+**Negative control.** The check behind 2 to 5 was run once with the expected rows reversed and the load date moved a day. Results: values 1 of 15, dates 0 of 15, factor shape 1 of 15. The check can fail.
 
-## Throwaway objects
-
-`zzSO_p12CaseReadSF` (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641340`), `zzSO_p12CaseReadDB` (`_641346`), `zzSO_p12TimeSF` (`_641352`) and `zzSO_p12TimeDB` (`_641358`): created and deleted this session under the prompt's yes, wrappers first after `getObjectDependents`. The "zz" listings of rules and interfaces in the application are empty, and all four UUIDs return HTTP 404. The readers' sources are kept in `.work/gen/`.
+**One fix to the check, not the data.** For CP0037 and CP0028, the lowest baseline trade id leads with Extended Settlement, not Counterparty Risk. The check now compares against a baseline row of the same counterparty that leads with Counterparty Risk.
 
 ## Not verified
 
-- Anything as `alex.analyst` or `sam.supervisor` (no sail), including the desk rule on `SO Databricks Trade`.
-- The geometry of the three screens (browser).
-- `SO Settlement Case`'s `listColumns` after the write (not among the prompt's checks).
+- **The models' failed-write branch was not run.**
+  - It reads Write Records' `ErrorOccurred` output. When Databricks refused, the probe showed that output as true, with the error text.
+  - No write failed once the models existed.
+  - The break-test is written into the TODO item for re-creating a table, the one moment the feature is naturally absent.
+- **No page was rendered and no persona read anything.** Nothing user-facing changed: no screen, no record type, and no rule a screen reads.
+- **Not tried:** whether restoring a table from Databricks history keeps the feature.
 
-## Checklist for Scott (browser and personas)
+## Browser and persona checklist (Scott)
 
-1. Open the Watchlist: it loads as before.
-2. Open any case from it: it loads as before.
-3. Open the Supervisor page: it loads as before.
-4. As `alex.analyst` and as `sam.supervisor`: nothing changes on any page.
+1. Open the Watchlist, one case from it, and the Supervisor page. Each loads as before.
+2. Open the Demo Admin console. It looks as before, with its one Prepare button.
+3. As `alex.analyst` and as `sam.supervisor`: nothing changes on any page.
 
 ## Rulings
 
-- **Given:** `SO Databricks Instrument` keeps `tickerOrig` and `nameOrig` (Scott: "Keep them"). No Designer change.
-- **Given:** Counterparty, Instrument and Settlement History keep their twins' titles (`name`, `ticker`, `status`), where the prompt asked for the key (Scott: "Keep twins' titles"). No Designer change.
-- None needed.
+- **Made this session.** Scott: "no we should just enable the table features instead of doing all this".
+  - This replaced the prompt's SQL route.
+  - No HTTP connected system, warehouse constant or integration was built.
+- **Needed.** None.
 
 ## Promotion candidates
 
-Promotion candidates: 0 new; 3 triggers fired and ruled; none promoted (promotion happens in the Kiro workspace copy of the supplemental).
-- The Dev MCP's limit on Snowflake and Databricks record types: re-staged, not re-tried (same build). Next trigger: the next Dev MCP build.
-- "A Databricks string column reads back VARCHAR(255)": measured again on four more record types; held at gate 3 (it contradicts no doc and cost no time).
-- "`testRule` honours `maxResponseSizeBytes`": contradicted in part. 300 bytes asked on a List of Map result and the whole 5 KB came back, `truncated: false`; re-staged as "cuts a Text result, not a List of Map".
+**1 found; listed.**
+
+**The trap.** Write Records on a Databricks record type with direct data access sends a transactional MERGE. Databricks refuses it unless the table has `catalogManaged`.
+
+**The working form.** Once the feature is on:
+- Write Records and Delete Records both work;
+- writing the same key again updates the row;
+- Delete Records counts the rows it actually deleted.
+
+**The gates.** All five pass. The evidence was measured before and after the feature, on both tables. It supplements the 26.10 data-sync docs page, which lists Databricks as writable and names no table requirement.
+
+**Why it is not promoted.** The skill's source of truth is the Kiro workspace, which this session does not edit. Trigger: Scott's next promotion pass there.
 
 ## TODO changes
 
-Closed: run `prompts/009`; which tables the picker lists (all five at least); record-level rule for `SO Databricks Trade Prediction` (none, as its twin). Updated: the prediction tidy (only the description is left); the browser and persona checks now cover `prompts/009`. Added and closed: ruling on `tickerOrig` / `nameOrig` (kept); ruling on the three titles (twins' titles kept). Added: the desk rule on `SO Databricks Trade` checked as a persona in the session that switches the screens.
+- **Closed:**
+  - "Give Appian's Databricks login write permission on two tables";
+  - "Run `prompts/010`".
+- **Added, done:** "Turn on `catalogManaged`".
+- **Added, open:**
+  - the 15 demo rows are defined in two places (`SO_demoFeedRows` and `SIMULATE_FEED`), so a change to one is a change to the other;
+  - re-run `databricks/enable-catalog-commits.sql` if either table is re-created, with the failed-write break-test before it;
+  - the browser and persona checks of `prompts/010`.
 
-## BUILD_PLAN.md changes
+## BUILD_PLAN changes
 
-"Five Databricks record types with their relationships and desk security" is ticked (✅ 2026-12-11): every part passed, and both differences Part 1 listed are ruled. The persona check of the desk rule belongs to the screen-switch session (`TODO.md`).
+- **Phase 12 "Load and clear the 15 demo trades in Databricks from Appian":** ticked ✅ 2026-12-11.
+- **The three-buttons item:** now notes that the two Databricks models need `cons!` constants for the Start Process node.
 
-## Files
+## project.md changes
 
-- `BUILD_LOG.md`: the session-2 entry, and two short entries for the rulings; the first also corrects the session-2 entry's "not read" note on Snowflake's two columns. `.kiro/steering/project.md`: the five Databricks record types, their relationships and security, the extra instrument columns, the timing. `BUILD_PLAN.md`, `TODO.md`, this file.
-- New in `.work/gen/`: `p12_fieldmap.json` (every twin field's UUID on both platforms), `p12_twin_compare.py`, `p12_relcheck.py`, `p12_caseread.py`, and the two reader rules it writes.
+- **Databricks deliverables:**
+  - the exception now names the two models;
+  - a new entry covers how Appian writes to Databricks: what it sends, the refusal, the ruling, re-creating a table, and the docs.
+- **Appian application:** a new entry lists the two models and three rules, with their UUIDs, the factor format, the Snowflake equality and the timings.
+- **Files in this repo:** the new `.work/gen` generators.
+
+## Next
+
+The three Prepare buttons (BUILD_PLAN Phase 12), which will start these two models for the Databricks and Both modes.

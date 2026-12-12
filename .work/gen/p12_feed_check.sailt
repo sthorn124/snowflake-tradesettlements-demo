@@ -1,0 +1,131 @@
+/* Phase 12 session 3 (prompts/010), Part 3 checks 2-5, read through validateExpression as the
+   design account (no object is created). Reads the run's 15 Databricks trades with their
+   prediction, counterparty and instrument through the relationships, the Snowflake run DEMO's
+   15 through SO Trade and SO Trade Predictions, and SO_demoFeedRows, and compares them row
+   number by row number. Placeholders filled by p12_feed_check.py: RUNCODE, SFCODE, LOADED
+   (the load's pv!loadedAt as datetime(...) in UTC). */
+a!localVariables(
+  local!dbIds: a!forEach(items: enumerate(15) + 1, expression: "TRD9" & "RUNCODE" & text(fv!item, "00")),
+  local!sfIds: a!forEach(items: enumerate(15) + 1, expression: "TRD9" & "SFCODE" & text(fv!item, "00")),
+  local!loadedAt: LOADED,
+  local!runDate: todate(local!loadedAt),
+  local!rows: rule!SO_demoFeedRows(),
+  local!db: a!queryRecordType(
+    recordType: @{D},
+    fields: {
+      @{D.tradeId}, @{D.tradeDate}, @{D.expectedSettlementDate}, @{D.instrumentId}, @{D.counterpartyId},
+      @{D.direction}, @{D.notional}, @{D.currency}, @{D.brokerConfirmationLagHrs}, @{D.traderId},
+      @{D.desk}, @{D.quantity}, @{D.isMatched}, @{D.matchedAt},
+      @{D>tradePredictions.tradeId}, @{D>tradePredictions.failProbability}, @{D>tradePredictions.riskTier},
+      @{D>tradePredictions.topRiskFactors}, @{D>tradePredictions.scoredAt},
+      @{D>counterparty.counterpartyId}, @{D>counterparty.historicalFailRate}, @{D>instrument.instrumentId}
+    },
+    filters: a!queryFilter(field: @{D.tradeId}, operator: "in", value: local!dbIds),
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50, sort: a!sortInfo(field: @{D.tradeId}, ascending: true))
+  ).data,
+  local!sf: a!queryRecordType(
+    recordType: @{T},
+    fields: {
+      @{T.tradeId}, @{T.instrumentId}, @{T.counterpartyId}, @{T.direction}, @{T.notional}, @{T.currency},
+      @{T.brokerConfirmationLagHrs}, @{T.traderId}, @{T.desk}, @{T.quantity}, @{T.isMatched},
+      @{T>tradePredictions.failProbability}, @{T>tradePredictions.riskTier}
+    },
+    filters: a!queryFilter(field: @{T.tradeId}, operator: "in", value: local!sfIds),
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50, sort: a!sortInfo(field: @{T.tradeId}, ascending: true))
+  ).data,
+  local!eqFlow: a!queryRecordType(
+    recordType: @{D},
+    fields: @{D.tradeId},
+    filters: {
+      a!queryFilter(field: @{D.tradeId}, operator: "in", value: local!dbIds),
+      a!queryFilter(field: @{D.desk}, operator: "=", value: "EQ_FLOW")
+    },
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1),
+    fetchTotalCount: true
+  ).totalCount,
+  local!perRow: a!forEach(
+    items: enumerate(15) + 1,
+    expression: a!localVariables(
+      local!e: local!rows[fv!item],
+      local!d: local!db[fv!item],
+      local!s: local!sf[fv!item],
+      local!seq: text(fv!item, "00"),
+      local!pairs: {
+        a!map(n: "tradeId", ok: and(local!d[@{D.tradeId}] = "TRD9" & "RUNCODE" & local!seq, local!s[@{T.tradeId}] = "TRD9" & "SFCODE" & local!seq)),
+        a!map(n: "instrumentId", ok: and(local!d[@{D.instrumentId}] = local!e.instrumentId, local!s[@{T.instrumentId}] = local!e.instrumentId)),
+        a!map(n: "counterpartyId", ok: and(local!d[@{D.counterpartyId}] = local!e.counterpartyId, local!s[@{T.counterpartyId}] = local!e.counterpartyId)),
+        a!map(n: "direction", ok: and(local!d[@{D.direction}] = local!e.direction, local!s[@{T.direction}] = local!e.direction)),
+        a!map(n: "notional", ok: and(local!d[@{D.notional}] = local!e.notional, local!s[@{T.notional}] = local!e.notional)),
+        a!map(n: "currency", ok: and(local!d[@{D.currency}] = local!e.currency, local!s[@{T.currency}] = local!e.currency)),
+        a!map(n: "lag", ok: and(local!d[@{D.brokerConfirmationLagHrs}] = local!e.lagHrs, local!s[@{T.brokerConfirmationLagHrs}] = local!e.lagHrs)),
+        a!map(n: "traderId", ok: and(local!d[@{D.traderId}] = local!e.traderId, local!s[@{T.traderId}] = local!e.traderId)),
+        a!map(n: "desk", ok: and(local!d[@{D.desk}] = local!e.desk, local!s[@{T.desk}] = local!e.desk)),
+        a!map(n: "quantity", ok: and(local!d[@{D.quantity}] = local!e.quantity, local!s[@{T.quantity}] = local!e.quantity)),
+        a!map(n: "isMatched", ok: and(local!d[@{D.isMatched}] = true(), local!s[@{T.isMatched}] = true())),
+        a!map(n: "failProbability", ok: and(local!d[@{D>tradePredictions.failProbability}] = local!e.failProbability, local!s[@{T>tradePredictions.failProbability}] = local!e.failProbability)),
+        a!map(n: "riskTier", ok: and(local!d[@{D>tradePredictions.riskTier}] = local!e.riskTier, local!s[@{T>tradePredictions.riskTier}] = local!e.riskTier))
+      },
+      local!dates: {
+        a!map(n: "tradeDate", ok: local!d[@{D.tradeDate}] = local!runDate - 1),
+        a!map(n: "settle", ok: local!d[@{D.expectedSettlementDate}] = local!runDate),
+        a!map(n: "matchedAt", ok: local!d[@{D.matchedAt}] = datetime(year(local!runDate - 1), month(local!runDate - 1), day(local!runDate - 1), 18, local!e.matchedMinute, 0)),
+        a!map(n: "scoredAt", ok: and(
+          local!d[@{D>tradePredictions.scoredAt}] >= local!loadedAt - intervalds(0, 2, 0),
+          local!d[@{D>tradePredictions.scoredAt}] <= local!loadedAt + intervalds(0, 2, 0)
+        ))
+      },
+      local!trf: tostring(local!d[@{D>tradePredictions.topRiskFactors}]),
+      local!expTrf: "Counterparty Risk=" & (2.5 * local!d[@{D>counterparty.historicalFailRate}])
+        & "; " & local!e.factor1 & "=" & local!e.contribution1
+        & "; " & local!e.factor2 & "=" & local!e.contribution2,
+      local!base: tostring(index(a!queryRecordType(
+        recordType: @{D},
+        fields: {@{D.tradeId}, @{D>tradePredictions.topRiskFactors}},
+        filters: {
+          a!queryFilter(field: @{D.counterpartyId}, operator: "=", value: local!e.counterpartyId),
+          a!queryFilter(field: @{D.tradeId}, operator: "not starts with", value: "TRD9"),
+          /* a baseline row that leads with Counterparty Risk, as most do (project.md: 48,157 of 50,000) */
+          a!queryFilter(field: @{D>tradePredictions.topRiskFactors}, operator: "starts with", value: "Counterparty Risk=")
+        },
+        pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1, sort: a!sortInfo(field: @{D.tradeId}, ascending: true))
+      ).data, 1, null)[@{D>tradePredictions.topRiskFactors}]),
+      local!segs: split(local!trf, "; "),
+      a!map(
+        seq: local!seq,
+        valuesBad: joinarray(a!forEach(items: local!pairs, expression: if(fv!item.ok, {}, fv!item.n)), ","),
+        datesBad: joinarray(a!forEach(items: local!dates, expression: if(fv!item.ok, {}, fv!item.n)), ","),
+        trfOk: local!trf = local!expTrf,
+        shapeOk: and(
+          length(local!segs) = 3,
+          length(split(local!base, "; ")) = 3,
+          index(local!segs, 1, "") = index(split(local!base, "; "), 1, "x"),
+          and(a!forEach(items: local!segs, expression: length(split(fv!item, "=")) = 2))
+        ),
+        relOk: and(
+          local!d[@{D>tradePredictions.tradeId}] = local!d[@{D.tradeId}],
+          local!d[@{D>counterparty.counterpartyId}] = local!d[@{D.counterpartyId}],
+          local!d[@{D>instrument.instrumentId}] = local!d[@{D.instrumentId}]
+        ),
+        trf: local!trf,
+        base: local!base
+      )
+    )
+  ),
+  "db=" & length(local!db) & " sf=" & length(local!sf)
+  & " | check2 rows with every value equal (rule, Snowflake): " & count(where(a!forEach(items: local!perRow, expression: len(fv!item.valuesBad) = 0)))
+  & " | check3 rows with every date right: " & count(where(a!forEach(items: local!perRow, expression: len(fv!item.datesBad) = 0)))
+  & " | check4 topRiskFactors as expected: " & count(where(a!forEach(items: local!perRow, expression: fv!item.trfOk)))
+  & ", baseline shape and same Counterparty Risk text as a baseline row of the same counterparty: " & count(where(a!forEach(items: local!perRow, expression: fv!item.shapeOk)))
+  & " | check5 rows reaching prediction, counterparty and instrument: " & count(where(a!forEach(items: local!perRow, expression: fv!item.relOk)))
+  & ", EQ_FLOW=" & local!eqFlow
+  & " | bad: " & joinarray(a!forEach(items: local!perRow, expression: if(
+      and(len(fv!item.valuesBad) = 0, len(fv!item.datesBad) = 0, fv!item.trfOk, fv!item.shapeOk, fv!item.relOk), {},
+      fv!item.seq & "[" & fv!item.valuesBad & "/" & fv!item.datesBad & "/" & fv!item.trfOk & "/" & fv!item.shapeOk & "/" & fv!item.relOk & "]")), ";")
+  & " | row01 as read: tradeDate=" & text(local!db[1][@{D.tradeDate}], "yyyy-mm-dd")
+  & " settle=" & text(local!db[1][@{D.expectedSettlementDate}], "yyyy-mm-dd")
+  & " matchedAt(UTC)=" & text(gmt(local!db[1][@{D.matchedAt}]), "yyyy-mm-dd hh:mm:ss")
+  & " scoredAt(UTC)=" & text(gmt(local!db[1][@{D>tradePredictions.scoredAt}]), "yyyy-mm-dd hh:mm:ss")
+  & " notional=" & local!db[1][@{D.notional}] & " quantity=" & local!db[1][@{D.quantity}]
+  & " | row15 matchedAt(UTC)=" & text(gmt(local!db[15][@{D.matchedAt}]), "yyyy-mm-dd hh:mm:ss")
+  & " | topRiskFactors: " & joinarray(a!forEach(items: local!perRow, expression: fv!item.seq & " " & fv!item.trf & " (baseline row: " & fv!item.base & ")"), " ;; ")
+)

@@ -51,6 +51,31 @@ REL = {  # (source type, relationship name) -> (relationship uuid, target type)
  ("P","trade"): ("b043f244-ac93-4a94-b022-bf7e4b302e6c","T"),
 }
 
+# Phase 12 (added 2026-12-11, prompts/010): the Snowflake and Databricks twins, every field
+# from p12_fieldmap.json (read from NY in prompts/008 and 009), and the relationships among
+# them from the BUILD_LOG table of 2026-12-11 session 2.
+#   T SO Trade, P SO Trade Predictions, O SO Counterparty, N SO Instrument (Snowflake)
+#   D SO Databricks Trade, Q SO Databricks Trade Prediction, K SO Databricks Counterparty,
+#   I SO Databricks Instrument
+import json as _json, pathlib as _pl
+_MAP = _json.loads((_pl.Path(__file__).parent / "p12_fieldmap.json").read_text())
+for _sf, _db, _pair in (("T","D","trade"), ("P","Q","prediction"), ("O","K","counterparty"), ("N","I","instrument")):
+    _p = _MAP[_pair]
+    RT[_sf] = (_p["sf"]["uuid"], _p["sf"]["name"])
+    RT[_db] = (_p["db"]["uuid"], _p["db"]["name"])
+    F.setdefault(_sf, {}).update({f[0]: f[1] for f in _p["fields"]})
+    F[_db] = {f[0]: f[2] for f in _p["fields"]}
+    F[_db].update({f[0]: f[1] for f in _p.get("dbOnly", [])})
+REL.update({
+ ("T","tradePredictions"): ("7f009e9f-4b6e-4372-beb0-4b155aa300d5","P"),
+ ("T","counterparty"): ("eab4eb75-cb43-43fc-a4a5-bea724b02294","O"),
+ ("T","instrument"): ("2cbb6339-86b2-4618-8f47-59aa1081075e","N"),
+ ("D","tradePredictions"): ("24e7272c-d047-49c5-9439-50c2dc4acfd9","Q"),
+ ("D","counterparty"): ("ff841e87-8be1-4152-80d2-ba5630df63a9","K"),
+ ("D","instrument"): ("eea3c531-4ab0-49c4-a577-fb778d942674","I"),
+ ("Q","trade"): ("3fe92c71-4854-4cc2-9218-2b95aca8cde3","D"),
+})
+
 def ref(tok):
     m = re.fullmatch(r"([A-Z])(?:>(\w+))?(?:\.(\w+))?", tok)
     if not m: sys.exit(f"bad token @{{{tok}}}")

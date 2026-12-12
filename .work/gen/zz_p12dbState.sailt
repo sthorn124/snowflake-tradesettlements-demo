@@ -1,0 +1,100 @@
+/* zz throwaway, Phase 12 session 3 (prompts/010): one line of state, read before the first
+   Databricks write and after every one. Identity; the Databricks baseline (rows whose id does
+   not start TRD9) as counts, tiers and sums; any TRD9 or null-key rows; the run's fifteen ids;
+   Snowflake's TRD9 rows; every case. Delete in the same session. */
+a!localVariables(
+  local!ids: if(
+    a!isNullOrEmpty(ri!runCode),
+    {"-"},
+    a!forEach(items: enumerate(15) + 1, expression: "TRD9" & ri!runCode & text(fv!item, "00"))
+  ),
+  local!cnt: a!forEach(
+    items: {
+      /* 1-5 Databricks trades: all, base, TRD9, null key, the run's ids */
+      a!map(rt: @{D}, k: @{D.tradeId}, op: "not null", v: null),
+      a!map(rt: @{D}, k: @{D.tradeId}, op: "not starts with", v: "TRD9"),
+      a!map(rt: @{D}, k: @{D.tradeId}, op: "starts with", v: "TRD9"),
+      a!map(rt: @{D}, k: @{D.tradeId}, op: "is null", v: null),
+      a!map(rt: @{D}, k: @{D.tradeId}, op: "in", v: local!ids),
+      /* 6-10 Databricks predictions, the same five */
+      a!map(rt: @{Q}, k: @{Q.tradeId}, op: "not null", v: null),
+      a!map(rt: @{Q}, k: @{Q.tradeId}, op: "not starts with", v: "TRD9"),
+      a!map(rt: @{Q}, k: @{Q.tradeId}, op: "starts with", v: "TRD9"),
+      a!map(rt: @{Q}, k: @{Q.tradeId}, op: "is null", v: null),
+      a!map(rt: @{Q}, k: @{Q.tradeId}, op: "in", v: local!ids),
+      /* 11-12 Snowflake TRD9 trades and predictions */
+      a!map(rt: @{T}, k: @{T.tradeId}, op: "starts with", v: "TRD9"),
+      a!map(rt: @{P}, k: @{P.tradeId}, op: "starts with", v: "TRD9")
+    },
+    expression: a!queryRecordType(
+      recordType: fv!item.rt,
+      fields: {fv!item.k},
+      filters: a!queryFilter(field: fv!item.k, operator: fv!item.op, value: fv!item.v),
+      pagingInfo: a!pagingInfo(1, 1),
+      fetchTotalCount: true
+    ).totalCount
+  ),
+  local!allTrades: a!queryRecordType(
+    recordType: @{D},
+    fields: {@{D.tradeId}},
+    pagingInfo: a!pagingInfo(1, 1),
+    fetchTotalCount: true
+  ).totalCount,
+  local!allPreds: a!queryRecordType(
+    recordType: @{Q},
+    fields: {@{Q.tradeId}},
+    pagingInfo: a!pagingInfo(1, 1),
+    fetchTotalCount: true
+  ).totalCount,
+  local!tiers: a!queryRecordType(
+    recordType: @{Q},
+    fields: a!aggregationFields(
+      groupings: a!grouping(field: @{Q.riskTier}, alias: "tier"),
+      measures: {
+        a!measure(function: "COUNT", field: @{Q.tradeId}, alias: "n"),
+        a!measure(function: "SUM", field: @{Q.failProbability}, alias: "p")
+      }
+    ),
+    filters: a!queryFilter(field: @{Q.tradeId}, operator: "not starts with", value: "TRD9"),
+    pagingInfo: a!pagingInfo(1, 10, a!sortInfo(field: "tier", ascending: true))
+  ).data,
+  local!tradeSums: a!queryRecordType(
+    recordType: @{D},
+    fields: a!aggregationFields(
+      measures: {
+        a!measure(function: "SUM", field: @{D.notional}, alias: "notional"),
+        a!measure(function: "SUM", field: @{D.quantity}, alias: "qty"),
+        a!measure(function: "SUM", field: @{D.brokerConfirmationLagHrs}, alias: "lag")
+      }
+    ),
+    filters: a!queryFilter(field: @{D.tradeId}, operator: "not starts with", value: "TRD9"),
+    pagingInfo: a!pagingInfo(1, 1)
+  ).data,
+  local!sfTrd9: a!queryRecordType(
+    recordType: @{T},
+    fields: {@{T.tradeId}},
+    filters: a!queryFilter(field: @{T.tradeId}, operator: "starts with", value: "TRD9"),
+    pagingInfo: a!pagingInfo(1, 100, a!sortInfo(field: @{T.tradeId}, ascending: true))
+  ).data,
+  local!cases: a!queryRecordType(
+    recordType: @{C},
+    fields: {@{C.caseID}, @{C.status}, @{C.sessionID}, @{C.tradeID}},
+    pagingInfo: a!pagingInfo(1, 500, a!sortInfo(field: @{C.caseID}, ascending: true))
+  ).data,
+  "user=" & loggedInUser()
+    & " sup=" & a!isUserMemberOfGroup(loggedInUser(), cons!SO_SUPERVISORS_GROUP)
+    & " ana=" & a!isUserMemberOfGroup(loggedInUser(), cons!SO_ANALYSTS_GROUP)
+    & " | DB trades all=" & local!allTrades & " notnull=" & local!cnt[1] & " base=" & local!cnt[2]
+    & " trd9=" & local!cnt[3] & " nullkey=" & local!cnt[4] & " run=" & local!cnt[5]
+    & " baseSums notional=" & text(index(local!tradeSums, 1, null).notional, "#,##0.00")
+    & " qty=" & text(index(local!tradeSums, 1, null).qty, "#,##0.00")
+    & " lag=" & text(index(local!tradeSums, 1, null).lag, "#,##0.00")
+    & " | DB preds all=" & local!allPreds & " notnull=" & local!cnt[6] & " base=" & local!cnt[7]
+    & " trd9=" & local!cnt[8] & " nullkey=" & local!cnt[9] & " run=" & local!cnt[10]
+    & " baseTiers " & joinarray(a!forEach(items: local!tiers, expression: fv!item.tier & "=" & fv!item.n & "/p" & text(fv!item.p, "0.0000")), " ")
+    & " | SF trd9 trades=" & local!cnt[11] & " preds=" & local!cnt[12]
+    & " ids=" & joinarray(a!forEach(items: local!sfTrd9, expression: fv!item[@{T.tradeId}]), ",")
+    & " | cases n=" & length(local!cases) & " "
+    & joinarray(a!forEach(items: local!cases, expression:
+        fv!item[@{C.caseID}] & ":" & fv!item[@{C.sessionID}] & ":" & fv!item[@{C.tradeID}] & ":" & left(fv!item[@{C.status}], 12)), ",")
+)
