@@ -1,0 +1,10 @@
+SO_triageCase node 11 "Unpack agent output + derive routing", output pv!lagHrs (prompts/011, 2026-12-12)
+
+before:
+=todecimal_26r9(a!defaultValue(a!queryRecordByIdentifier(recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case', identifier: pv!caseId, fields: {'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{1fc597a6-609f-4609-b2a8-7bdcfe018122}brokerConfirmationLagHrs'})['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.relationships.{1507a3f2-0feb-4df3-80f8-7b1a28e192c7}trade.fields.{1fc597a6-609f-4609-b2a8-7bdcfe018122}brokerConfirmationLagHrs'], 0))
+
+after:
+=a!localVariables(local!f: rule!SO_dataRef(dataMode: rule!SO_dataMode(), key: "case.trade.brokerConfirmationLagHrs"), todecimal_26r9(a!defaultValue(index(a!queryRecordByIdentifier(recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case', identifier: pv!caseId, fields: {local!f}), local!f, null), 0)))
+
+The other outputs of the node are unchanged. Nodes 9 (SO_caseContext) and 11 (SO_remediationForCase) call
+rules that read the mode themselves when no dataMode is passed.

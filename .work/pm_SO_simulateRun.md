@@ -4,7 +4,9 @@ Read from NY on 2026-11-11 through the Dev MCP (`getProcessModel`) as `scott.tho
 
 Started synchronously by the console's Load button with `runName` = `cons!SO_DEMO_RUN_NAME` (`DEMO`). Every node runs as the initiator.
 
-Variables: `runName` (Text, parameter, required), `message` (Text).
+**From 2026-12-12 (`prompts/011`, version 5.0; saved 4.0 then 5.0 that day):** a `startIntake` parameter (Boolean, not required, default `true()`). `SO_prepareRunSteps` passes false and starts intake itself, once, after every load for the data mode has succeeded.
+
+Variables: `runName` (Text, parameter, required), `startIntake` (Boolean, parameter, not required, default true), `message` (Text).
 
 | Order | Node (id) | Reads | Writes |
 |---|---|---|---|
@@ -12,7 +14,7 @@ Variables: `runName` (Text, parameter, required), `message` (Text).
 | 2 | XOR "Built-in test data?" (3) | `pv!runName` = `P4-VERIFY` | Routes: yes to 4, otherwise to 5 |
 | 3 | Script "Refuse built-in test data" (4) | | `pv!message` = "REFUSED: P4-VERIFY is the built-in test data, not a demo run. Nothing was sent to Snowflake." Then End |
 | 4 | Call Integration "Load feed in Snowflake (SO_simulateFeed)" (5) | `pv!runName`; the integration's response | Snowflake: `SIMULATE_FEED` for the run (the packet's trades and predictions). `pv!message` = the first value of `Result.body.data`, verbatim; or "No result from Snowflake…" when that is empty; or "Snowflake call failed: …" when the call fails |
-| 5 | XOR "Feed loaded?" (6) | `left(pv!message, 7) = "OK run="` | Routes: yes to 7, otherwise to End |
+| 5 | XOR "Feed loaded?" (6) | `left(pv!message, 7) = "OK run="` and `startIntake` (default true) | Routes: both to 7, otherwise to End |
 | 6 | Start Process "Start intake (SO_intakeRun, async)" (7) | `cons!SO_PM_INTAKE_RUN`, `pv!runName` | Starts `SO_intakeRun` asynchronously with `runName`. The node's `ProcessInfo` output is not saved |
 | 7 | End (2) | | |
 

@@ -1,165 +1,177 @@
-# Closeout — 2026-12-11 — Phase 12 session 3: the 15 demo trades load into and clear from Databricks
+# Closeout — 2026-12-12 — Phase 12 session 4: the data mode and the three Prepare buttons
 
-**How does Appian write to Databricks?** With Write Records and Delete Records on the Databricks record types. These run as the service principal of `SO Databricks Data Source`, and Databricks accepts them only because `trades` and `trade_predictions` now have the `catalogManaged` table feature, which Scott turned on during the session by his own ruling.
+**Where is the mode stored and what reads it?** It is the `dataMode` field on the newest `SO Demo Run` row, written by `SO_prepareRun`. `SO_dataMode` reads it. The three screens, the console, five rules, the case record title and `SO_triageCase` node 11 read every trade and prediction field through `SO_dataRef` for that mode.
 
-**Do the load and reset work, and do the 15 rows equal the Snowflake packet?** Yes. A load gives `OK run=ZZP010 trades=15 predictions=15 high_or_critical=3`, a reset gives `trades_deleted=15 predictions_deleted=15` and then `0` and `0`, and all 15 rows equal Snowflake's `DEMO` run row by row on every value except dates and times.
+**Does each button load the right platform and reach Ready?** Yes. Through the model the buttons start, as the design account:
+- Snowflake loaded 15 trades into Snowflake only and read "Ready to present on Snowflake." 48 seconds after the press.
+- Databricks loaded into Databricks only and read Ready after 63 to 67 seconds.
+- Both loaded into both and read Ready after 70 seconds.
 
-**Is the 50,000-row baseline untouched?** Yes. It was read before the first write and after every write and delete, and stayed at 50,000 rows per table with the same tiers and column sums; the last read is byte-identical to the first.
+**Do the screens and the agent's case context show the same figures in every mode, and really read the chosen platform?** Yes.
+- The 17 standing cases' `SO_caseContext` is identical in all three modes.
+- The screens differ only in the platform named, the Snowflake marks, the record links and the clock.
+- The demo cases' values equal the chosen platform's rows and read empty in the other platform's mode.
+- In BOTH, the trade references are Snowflake's and the prediction references are Databricks'.
 
-**What did Scott do in Designer, if anything?** Nothing. He ran two Databricks scripts instead: the MODIFY grant before the session, and `databricks/enable-catalog-commits.sql` during it.
+**Does a failed Databricks write stop Prepare and show its message?** Yes. With MODIFY taken off `trade_predictions`, Prepare using Databricks closed FAILED after 13 seconds, at the step that clears Databricks. The console showed the whole "Databricks write failed: …" message instead of Ready. After the GRANT it read Ready.
+
+**What happened with the header badge?** Nothing. "Appian + Snowflake" was never built: the analyst site's branding is the default, and no interface holds the text. There was nothing to make mode-aware, and nothing was changed.
 
 ## Scope and identity
 
-- **The session ran in Claude Code.** The `credits.py` step was skipped (CLAUDE.md).
-- **Reads:** every read and design call was made through the Dev MCP as `scott.thorn@appian.com`, a member of `SO Supervisors` (full scope).
-- **Writes:** every write and delete in Databricks ran as the service principal of `SO Databricks Data Source`, in processes the design account started.
-- **Not used:** sail, personas and the runtime server.
-- **Run name:** every test used `ZZP010`, whose ids are `TRD9ZZP01001` to `TRD9ZZP01015`. No other id was written.
+- **Who ran what.**
+  - Every read, render and check ran through the Dev MCP as `scott.thorn@appian.com`, a member of `SO Supervisors` (full scope).
+  - Every Databricks write and delete ran as the service principal of `SO Databricks Data Source`, started by processes the design account initiated.
+  - No sail and no persona, by the prompt. The runtime server was not used.
+- **Session.** It ran in Claude Code. The `credits.py` step was skipped, so no credits or elapsed-time line comes from Kiro's records.
+- **Your part.** Scott ran the two SQL lines of check 4 in the Databricks SQL editor ("REVOKE done", "GRANT done").
 
-## What happened, in order
+## What changed, by object (version before → after, read back at close-out)
 
-1. **Part 1: Write Records refused.**
-   - Write Records on both Databricks tables was refused by Databricks: `TRANSACTION_NOT_SUPPORTED.WRITE_NON_CATALOG_MANAGED_TABLE`.
-   - The cause: Appian sends a MERGE inside a transaction, and Databricks writes in a transaction only to tables that have the `catalogManaged` feature.
-   - Delete Records on an absent id gave 0, with no error.
-2. **Scott's ruling.** The prompt's fallback was SQL through an integration. Scott replaced it: "no we should just enable the table features instead of doing all this".
-3. **The script.** The session wrote `databricks/enable-catalog-commits.sql`. Scott ran it: "Ran it, all PASS".
-4. **The probe again.** The write probe wrote and deleted one trade and one prediction. Deleting the prediction left its trade intact.
-5. **Part 2: the build.** Three rules and two process models.
-6. **Part 3: the checks.** All ten passed, and a negative control of the comparison check failed where it should.
-7. **Cleanup.** The three `zz` objects were deleted, and their absence was read back.
+| Object | Before → after | Change |
+|---|---|---|
+| `SO Demo Run` (record type) | 3 → 4 | Text field `dataMode` |
+| `SO_dataMode` (new rule) | — → 1 | The newest run row's mode; empty or unknown is SNOWFLAKE |
+| `SO_dataRef` (new rule) | — → 1 | 129 keys; SNOWFLAKE today's reference, DATABRICKS the twin, BOTH Databricks for predictions and Snowflake for the rest. Generated by `.work/gen/p12_dataref.py` |
+| `SO_onwardDeliveries` | 1 → 2 | Reads through `SO_dataRef`; optional `dataMode` |
+| `SO_remediationForCase` | 1 → 2 | The same |
+| `SO_caseContext` | 5 → 6 | Reads through `SO_dataRef` |
+| `SO_intakePlan` | 2 → 3 | The same; in BOTH, two queries joined by trade id |
+| `SO_demoRunState` | 5 → 7 | Packet and load stamp on the mode's platforms; the Ready line names the platform |
+| `SO_caseDetail` | 16 → 17 | Every trade, instrument, counterparty, prediction and history reference, and the three record links, through `SO_dataRef`; mark and tooltips follow the mode |
+| `SO_supervisorCommand` | 12 → 13 | The same |
+| `SO_analystWatchlist` | 26 → 27 | The same; passes the mode to the rail |
+| `SO_watchlistPreviewRail` | 16 → 17 | Its Risk profile mark shows in SNOWFLAKE mode only |
+| `SO Settlement Case` (record type) | 26 → 27 | The record title reads the ticker through `SO_dataRef` |
+| `SO_demoAdminConsole` | 18 → 20 | Three buttons; checks on the mode's platforms, named |
+| `SO_prepareRun` | 4.0 → 5.0 | `dataMode` parameter, written on the run row; an unknown mode refused before any write |
+| `SO_prepareRunSteps` | 2.0 → 3.0 | Clears Appian and both platforms; re-dates; loads the mode's platforms; intake once; a failed step closes the row FAILED word for word |
+| `SO_simulateRun` | 3.0 → 5.0 | `startIntake` parameter (default true) |
+| `SO_triageCase` | 26.0 → 27.0 | Node 11 reads the confirmation lag through `SO_dataRef` |
+| `SO_PM_SIMULATE_FEED_DATABRICKS`, `SO_PM_RESET_SESSION_DATABRICKS` (new constants) | — → 1 | The two Databricks models |
 
-## What changed, by object (NY, application Settlement Operations)
+- **Throwaway.** `zz_p12modeCheck` was created and used for every value check. It was deleted after check 6: its only dependent was the application, `getExpressionRule` returned 404, and the application lists no `zz` rule, interface, process model or constant.
+- **Repo.**
+  - New sources: `.work/p12new/` (every changed rule and interface as deployed), `.work/gen/rule_SO_dataMode.sail` and `rule_SO_dataRef.sail`.
+  - New generators: `p12_dataref.py`, `p12_moderefs.py`, `p12_console_patch.py`, `p12_modecheck.py` and `render_rowdiff.py`.
+  - Process model outlines updated: `pm_SO_prepareRun.md`, `pm_SO_prepareRunSteps.md`, `pm_SO_simulateRun.md`, `pm_SO_triageCase.md`.
 
-| Object | UUID | Version | What it is |
-|---|---|---|---|
-| `SO_demoFeedRows` | `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641379` | 1 | The 15 demo rows, defined once in Appian. They equal `SIMULATE_FEED`'s two VALUES lists on all 17 values of all 15 rows. |
-| `SO_demoRunIds` | `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641385` | 1 | The procedures' run-name rule, returning the refusal sentence, the run code and the fifteen ids. |
-| `SO_demoFeedDatabricksRecords` | `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641391` | 1 | The 15 trade and 15 prediction record values for a run code and load time. |
-| `SO_simulateFeedDatabricks` | `0001f0d9-8ebe-8000-3104-7f0000014e7a` | created | Loads a run into Databricks. Counterpart of `SIMULATE_FEED`. |
-| `SO_resetSessionDatabricks` | `0001f0d9-8ee5-8000-3106-7f0000014e7a` | created | Clears a run from Databricks. Counterpart of `RESET_SESSION`. |
+## How it works
 
-- **Security on the two models:** `SO_simulateRun`'s role map, read back the same: administrator `SO Administrators`, viewer the same three groups, initiator the same one group.
-- **The rules:** they sit in "SO Rules & Constants" and inherit its security.
-- **Repo files:**
-  - Databricks: `databricks/enable-catalog-commits.sql` (committed earlier in the session).
-  - Outlines: `.work/pm_SO_simulateFeedDatabricks.md` and `.work/pm_SO_resetSessionDatabricks.md`.
-  - Generators and checks, in `.work/gen/`: `p12_feed_models.py`, `p12_feed_check.py` with `p12_feed_check.sailt`, the three rule sources, `zz_p12dbState.sailt`, and the Phase 12 additions to `expand.py`.
-- **Throwaways:** `zz_p12dbState` (rule), `zz_p12WriteProbe` (process model) and `zz_p12FeedCheck` (rule) were created and deleted.
-  - Before deletion, each had the application as its only dependent.
-  - After deletion, each read back as not found.
-  - No `zz` rule or process model is left in the application.
-- **Nothing else changed:**
-  - no existing object was changed;
-  - no case was written and no agent ran;
-  - Prepare, `SO_simulateRun`, `SO_resetRun` and `SO_intakeRun` were not run.
+1. **A press records the mode.** A button starts `SO_prepareRun` with its mode, and the run row carries it.
+2. **The steps clear everything, then load by mode.**
+   - `SO_prepareRunSteps` clears the last run from Appian and Snowflake (`SO_resetRun`) and from Databricks (`SO_resetSessionDatabricks`), whatever the mode.
+   - It re-dates the standing cases.
+   - It loads Snowflake in SNOWFLAKE and BOTH, and Databricks in DATABRICKS and BOTH.
+   - It starts intake once, after every load for the mode succeeded.
+3. **Every reader follows the mode.** It reads the mode once and gets each reference from `SO_dataRef`. In DATABRICKS mode a case reads its trade through `databricksTrade` and its prediction through `databricksPrediction`. In BOTH, predictions come from Databricks and everything else from Snowflake.
+4. **The Snowflake mark appears only where the value came from Snowflake.** Databricks values carry no mark, because there is no Databricks logo yet. Their tooltips say "Live from Databricks — …".
+5. **The Ready line names the platform.** "Ready to present on Snowflake.", "… on Databricks." or "… on Snowflake and Databricks.", then "Loaded today at <time> by <name>."
 
-## How the two models work
+## Verified (as the design account)
 
-**Both models refuse first, then act.**
-- **First check:** `P4-VERIFY`, matched by name and case-insensitively.
-  - The load model says "REFUSED: P4-VERIFY is the built-in test data, not a demo run. Nothing was sent to Databricks."
-  - The reset model says "… Nothing was deleted."
-- **Second check:** a run name that breaks the rule. The message is the procedures' own REFUSED sentence.
+| Check | Run | Steps closed | Last case event | State |
+|---|---|---|---|---|
+| 1 Snowflake | 19 | +16 s | +48 s | "Ready to present on Snowflake. Loaded today at 11:46 AM by Scott Thorn." |
+| 2 Databricks | 20 | +29 s | +67 s | "Ready to present on Databricks. Loaded today at 11:49 AM by Scott Thorn." |
+| 3 Both | 21 | +37 s | +70 s | "Ready to present on Snowflake and Databricks. Loaded today at 11:54 AM by Scott Thorn." |
+| 4 Databricks, MODIFY revoked | 22 | +13 s, FAILED | none | "The last run did not finish. Prepare the demo again." and the failure message |
+| 4 Databricks, after the GRANT | 23 | +32 s | +63 s | "Ready to present on Databricks. Loaded today at 1:38 PM by Scott Thorn." |
+| 6 Snowflake, last | 24 | +20 s | +52 s | "Ready to present on Snowflake. Loaded today at 1:40 PM by Scott Thorn." |
 
-**Load (`SO_simulateFeedDatabricks`).**
-- Writes the 15 trades, then the 15 predictions, with Write Records.
-- Stops at a failed write with "Databricks write failed: " followed by the error word for word.
-- Ends by counting the run's ids in both record types, and the High or Critical tiers among the predictions.
-- **Values:**
-  - the trade date is the day before the load's UTC date, and the trade settles on that date;
-  - matched-at is 18:mm UTC on the trade date;
-  - scored-at is the load time;
-  - `topRiskFactors` reads "Counterparty Risk=<2.5 × the counterparty's historical fail rate>; <factor>=<n>; <factor>=<n>". The rate is read from `SO Databricks Counterparty`.
-- **Loading twice** updates the same 15 rows, because the write is a MERGE on the trade id.
+In every Ready run the three stories routed as scripted: the hero case Pending Analyst, the escalation case Escalated, and the straight-through case Resolved - Straight Through.
 
-**Reset (`SO_resetSessionDatabricks`).**
-- Deletes the 15 predictions, then the 15 trades, with Delete Records. Each is given exactly the fifteen ids.
-- **Its counts are Delete Records' own output:** the rows actually deleted, not the ids sent.
+- **Check 1, Snowflake.**
+  - The 17 standing cases rendered with no error, and their contexts were compared with the "before" saved at session start.
+  - Every difference was the clock: countdowns, hours remaining, "(N hours from now)" one hour less on 9 cases, and SO-45 turning red and Urgent at 1h 41m to cutoff. The four resolved cases showed no difference.
+  - Each demo case read 14 of 14 trade and 4 of 4 prediction values equal to Snowflake. Control: the same cases read empty in DATABRICKS mode.
+- **Check 2, Databricks.**
+  - Platforms: 15 demo trades and predictions in Databricks, none in Snowflake.
+  - Values: each demo case read 14 of 14 and 4 of 4 values equal to the Databricks rows, and scored-at equal to the Databricks load. Control: SNOWFLAKE mode read empty.
+  - Standing cases: the 17 contexts were identical to check 1's. The case screens changed only in:
+    - the platform named in tooltips and the grounding line;
+    - the Snowflake marks, all gone;
+    - the record links, which point at the Databricks twins (same default summary view);
+    - the clock.
+  - Pages: the Watchlist had no Snowflake mark. The Supervisor page kept one, on the Ask panel, which stays on Snowflake by ruling. Both pages showed the same figures as in Snowflake mode.
+  - The console read "Baseline trades (Databricks) 50,000", "Baseline predictions (Databricks) 50,000" and "Demo trades (Databricks) 15".
+- **Check 3, Both.**
+  - Platforms: 15 demo trades and predictions on both.
+  - Values: trade values equal on both platforms; prediction values equal to Databricks (scored-at read 11:54, Databricks' load; Snowflake's says 11:53). Matched-at comes from Snowflake: `SO_dataRef` in BOTH returns references equal to the Snowflake ones for trade keys and to the Databricks ones for prediction keys. The two platforms' references were never equal to each other (the control).
+  - Standing cases: the 17 contexts were identical. The screens differed only in the prediction values' marks and tooltips and the grounding line.
+  - The straight-through case scored 92 in check 1 and 90 here. That is the agent's variance; the lane was the same.
+- **Check 4, a failed Databricks write.**
+  - The chain stopped at the clearing step, whose first delete removes predictions. No re-date, load or intake ran.
+  - The run row and the console carry the same 710-character message: "Databricks write failed: Unable to write to or delete from the source due to system error. … DELETE FROM `trade_settlement`.`trade_predictions` WHERE … FAILED. Error Message: PERMISSION_DENIED: Principal '<service principal>' does not have DELETE on Table 'capital_markets.trade_settlement.trade_predictions'., Error code: BAD_REQUEST". The principal's name is replaced here.
+  - The console showed the status line in amber, "Not prepared" in red, and the message.
+  - After the GRANT: Ready.
+- **Check 5, the search.** I downloaded all 16 interfaces, 32 rules and 14 process models fresh.
+  - Only `SO_dataRef` and `zz_p12modeCheck` (since deleted) hold a UUID of the five Snowflake record types or of the case's `trade` link.
+  - No process model references them.
+  - `getObjectDependents` on the five lists only `SO_dataRef`, `zz_p12modeCheck`, the related record types and the application.
+- **Check 6, the end state.** Ready on Snowflake. 15 demo trades in Snowflake and none in Databricks. No `zz` object left.
+- **Break-test, not asked.** `SO_prepareRun` with mode "ORACLE" returned "REFUSED: ORACLE is not a data mode. Use SNOWFLAKE, DATABRICKS or BOTH. Nothing was changed.", wrote no run row, and left the state unchanged.
+- **Word budgets.** The console's healthy view is 53 words in SNOWFLAKE and DATABRICKS mode and 55 in BOTH, with the longest sentence 12 words (budgets 60 and 15).
 
-**Shared.** Neither model touches a case, starts intake or calls Snowflake. Neither is wired to anything yet.
+## Not verified, and why
 
-## Verified (all through the Dev MCP as the design account)
+- **Persona checks.** Nothing ran as a persona, because the prompt ruled out sail. Not checked: `alex.analyst` seeing only EQ_FLOW through `SO Databricks Trade`'s desk rule, and `sam.supervisor` seeing every desk.
+- **Geometry.** The three buttons' layout and the longest Ready line's fit are browser-only.
+- **The console's baseline-failure lines.** They show only when a count is not 50,000, and nothing forced that, so they were never rendered.
+- **The buttons' disabled state after the page's own press.** That is page behaviour; `testInterface` does not click. The Running state itself was read from the rule during the runs.
+- **The load's failed-write branch** (`SO_simulateFeedDatabricks`). The refused write in check 4 was the clearing step's delete, which runs first.
+- **"About two minutes".** The console still says it, while press to Ready measured 48 to 70 seconds. Left as it is, by the prompt ("No other status line changes").
 
-| Check | Result |
-|---|---|
-| 1. Load `ZZP010` | `OK run=ZZP010 trades=15 predictions=15 high_or_critical=3`. Exactly 15 trades and 15 predictions carry the run's ids, and there are no other `TRD9` rows. |
-| 2. Values | 15 of 15 rows equal `SO_demoFeedRows` and Snowflake's `DEMO` run, row number by row number, on: instrument, counterparty, direction, notional, currency, lag, trader, desk, quantity, matched, fail probability and tier. |
-| 3. Dates and times | 15 of 15 rows are correct (load on 12 December UTC): trade date 2026-12-11, settlement date 2026-12-12, matched-at 18:mm UTC with the row's minute, scored-at 03:07:53 UTC (the load ran at 03:07:52.660). |
-| 4. `topRiskFactors` | 15 of 15 are as built. Each has three "name=value" parts, and its Counterparty Risk text equals, character for character, that of a baseline row of the same counterparty. |
-| 5. Relationships | 15 of 15 trades reach their prediction, counterparty and instrument. 8 are on EQ_FLOW. |
-| 6. Second load | Same message, still 15 and 15. Checks 2 to 5 pass again, with scored-at updated to the second load (03:10:48 UTC). |
-| 7. Reset | `OK run=ZZP010 trades_deleted=15 predictions_deleted=15`. A second reset gives `trades_deleted=0 predictions_deleted=0`, with no error. |
-| 8. Refusals | `P4-VERIFY` and a 14-character name were refused by both models with the exact sentences. No write node ran. This check ran first. |
-| 9. Baseline | After every step: 50,000 base rows per table; tiers 1,824 / 10,637 / 16,995 / 20,544; the same column sums. |
-| 10. End state | No `ZZP010` row. Snowflake's 15 `DEMO` rows and all 20 cases are as at the start. The final state read is byte-identical to the first. No `zz` object is left. |
-| Timing | Load: 14.9 s and 16.4 s. Reset: 7.0 s, and 3.8 s when there was nothing to delete. |
+## Browser checklist (Scott)
 
-**Negative control.** The check behind 2 to 5 was run once with the expected rows reversed and the load date moved a day. Results: values 1 of 15, dates 0 of 15, factor shape 1 of 15. The check can fail.
+1. **Console layout.** Open the Demo Admin console. You should see:
+   - three buttons, in this order: "Prepare the demo using Databricks", "Prepare the demo using Snowflake", "Prepare the demo using both";
+   - one verdict line, "Environment OK · data 50,000/50,000 · 9/9 connections";
+   - Details collapsed.
+2. **Databricks Prepare.** Press "Prepare the demo using Databricks".
+   - All three buttons go grey and the line reads "Preparing the demo. About two minutes. Refresh this page to check."
+   - Refresh after about a minute: "Ready to present on Databricks. Loaded today at <time> by <your name>." in green.
+3. **Screens in Databricks mode.** Open the Watchlist, the hero case and the Supervisor page.
+   - The figures are the same as in Snowflake mode.
+   - No Snowflake logo on the Watchlist or the case screen. On the Supervisor page the logo appears only on the Ask panel.
+   - Hovering a fail-probability value shows "Live from Databricks — …".
+4. **Header.** In each mode the site header shows the default logo and "Settlement Operations" (there is no badge).
+5. **Personas in Databricks mode.** As `alex.analyst`, the Watchlist shows EQ_FLOW cases only. As `sam.supervisor`, it shows every desk.
+6. **Both, then Snowflake last.** Press "using both", then "using Snowflake" last. The lines read "Ready to present on Snowflake and Databricks." and then "Ready to present on Snowflake."
 
-**One fix to the check, not the data.** For CP0037 and CP0028, the lowest baseline trade id leads with Extended Settlement, not Counterparty Risk. The check now compares against a baseline row of the same counterparty that leads with Counterparty Risk.
+## Deviations from the prompt
 
-## Not verified
+- **`SO_watchlistPreviewRail` changed.** The prompt did not name it and the search could not find it: it holds no record reference, but it draws its own Snowflake mark.
+- **`SO_simulateRun` changed** (`startIntake`), so that intake starts once after every load.
+- **The case record title reads the ticker by one query on the case.** Whether a record title loads a related field named by a reference a rule returns was not measured.
+- **Two readers run two queries in BOTH mode**, joined by trade id: `SO_intakePlan`, and the Watchlist's batch band.
+- **`SO_prepareRun` refuses an unknown mode.** The prompt did not ask for this; the break-test above covers it.
+- **The BOTH load's message is "Snowflake: <message> | Databricks: <message>".** The prompt did not specify one.
+- **The pack's and the supplemental's interface and site references were read after the first interface writes, not before.** This is a lapse of the load order.
 
-- **The models' failed-write branch was not run.**
-  - It reads Write Records' `ErrorOccurred` output. When Databricks refused, the probe showed that output as true, with the error text.
-  - No write failed once the models existed.
-  - The break-test is written into the TODO item for re-creating a table, the one moment the feature is naturally absent.
-- **No page was rendered and no persona read anything.** Nothing user-facing changed: no screen, no record type, and no rule a screen reads.
-- **Not tried:** whether restoring a table from Databricks history keeps the feature.
+## Rulings needed
 
-## Browser and persona checklist (Scott)
-
-1. Open the Watchlist, one case from it, and the Supervisor page. Each loads as before.
-2. Open the Demo Admin console. It looks as before, with its one Prepare button.
-3. As `alex.analyst` and as `sam.supervisor`: nothing changes on any page.
-
-## Rulings
-
-- **Made this session.** Scott: "no we should just enable the table features instead of doing all this".
-  - This replaced the prompt's SQL route.
-  - No HTTP connected system, warehouse constant or integration was built.
-- **Needed.** None.
+None. The badge is a TODO item for you to raise if the demo needs it.
 
 ## Promotion candidates
 
-**1 found; listed.**
-
-**The trap.** Write Records on a Databricks record type with direct data access sends a transactional MERGE. Databricks refuses it unless the table has `catalogManaged`.
-
-**The working form.** Once the feature is on:
-- Write Records and Delete Records both work;
-- writing the same key again updates the row;
-- Delete Records counts the rows it actually deleted.
-
-**The gates.** All five pass. The evidence was measured before and after the feature, on both tables. It supplements the 26.10 data-sync docs page, which lists Databricks as writable and names no table requirement.
-
-**Why it is not promoted.** The skill's source of truth is the Kiro workspace, which this session does not edit. Trigger: Scott's next promotion pass there.
+Promotion candidates: 2 new found (1 staged for the skill; 1 project rule written into `project.md`); 1 method note, not a candidate; 2 earlier triggers fired (1 passes all five gates and is listed for the workspace, 1 held at gate 3); none promoted here. The skill's source of truth is the Kiro workspace.
+- **Listed for the workspace.** A record type returned by a rule works as `recordType` in `a!queryRecordType`, `a!queryRecordByIdentifier` and `a!recordLink`. It contradicts the `a!queryRecordType` page.
+- **Staged, gate 1.** `=` compares two record field references by what they point at, so a lookup rule's answer can be asserted without reading data.
+- **Project rule, applied.** A Databricks error quoted into the repo has the principal's name replaced by `<service principal>`.
+- **Dropped.** "`getObjectDependents` misses a relationship-path reference in a process model". The session's own reads showed it listed `SO_triageCase`.
 
 ## TODO changes
 
-- **Closed:**
-  - "Give Appian's Databricks login write permission on two tables";
-  - "Run `prompts/010`".
-- **Added, done:** "Turn on `catalogManaged`".
-- **Added, open:**
-  - the 15 demo rows are defined in two places (`SO_demoFeedRows` and `SIMULATE_FEED`), so a change to one is a change to the other;
-  - re-run `databricks/enable-catalog-commits.sql` if either table is re-created, with the failed-write break-test before it;
-  - the browser and persona checks of `prompts/010`.
+TODO changes:
+- Closed "Run `prompts/011`".
+- Updated the desk-rule persona item (now Scott's, before the next demo in Databricks mode), the `prompts/010` checks item (the console has three buttons) and the `catalogManaged` re-create item (the reset's failed-write branch is proven; the load's is not).
+- Added the browser and persona checks of `prompts/011`, the header badge that was never built, and the console's unrendered baseline-failure lines.
 
 ## BUILD_PLAN changes
 
-- **Phase 12 "Load and clear the 15 demo trades in Databricks from Appian":** ticked ✅ 2026-12-11.
-- **The three-buttons item:** now notes that the two Databricks models need `cons!` constants for the Start Process node.
+Ticked "The data mode and the three Prepare buttons" and "'Both' mode" (2026-12-12). Which agent and Ask panel BOTH uses stays with the Databricks AI item.
 
-## project.md changes
+## Credits and time
 
-- **Databricks deliverables:**
-  - the exception now names the two models;
-  - a new entry covers how Appian writes to Databricks: what it sends, the refusal, the ruling, re-creating a table, and the docs.
-- **Appian application:** a new entry lists the two models and three rules, with their UUIDs, the factor format, the Snowflake equality and the timings.
-- **Files in this repo:** the new `.work/gen` generators.
-
-## Next
-
-The three Prepare buttons (BUILD_PLAN Phase 12), which will start these two models for the Databricks and Both modes.
+The session ran in Claude Code, so `credits.py` was skipped and Kiro's records hold nothing for it. The checks ran from 16:45 to 18:41 UTC, including the wait for Scott's two SQL lines.
