@@ -5585,3 +5585,33 @@ Promotion candidates: 0 new; 3 triggers fired and ruled; none promoted. Promotio
 - Updated: `TODO.md`, `BUILD_PLAN.md`, `.kiro/steering/project.md`, `Closeout.md`.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-11 — Phase 12 session 3, Part 1: Write Records is refused on both Databricks tables (`prompts/010`, Claude Code; in progress, the session's close-out entry follows)
+
+**Scope.** Dev MCP as `scott.thorn@appian.com`, member of `SO Supervisors` (full scope). Writes to Databricks run as the service principal of `SO Databricks Data Source`, not as the design account. No sail.
+
+- **Probe:** throwaway process model `zz_p12WriteProbe` (`0001f0d9-5cdd-8000-3103-7f0000014e7a`), one Write Records node per table, writing packet row 01 under id `TRD9ZZP01001`; reader rule `zz_p12dbState` (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641368`) for the baseline. Both are deleted at the session's close-out.
+- **Write Records on `SO Databricks Trade`** (process 268490906): the process completed and the node's error output read, word for word:
+  > Cannot write to or delete from the source because this operation is not supported for the Databricks table.
+  > Error Details: Statement execution failed 01f1f5bb-573f-1426-962c-b5fd0fce1045 -> MERGE INTO \`trade_settlement\`.\`trades\` AS target USING (SELECT src.* FROM (VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)) AS src(\`TRADE_ID\`,\`TRADE_DATE\`,\`EXPECTED_SETTLEMENT_DATE\`,\`INSTRUMENT_ID\`,\`COUNTERPARTY_ID\`,\`DIRECTION\`,\`NOTIONAL\`,\`CURRENCY\`,\`BROKER_CONFIRMATION_LAG_HRS\`,\`TRADER_ID\`,\`DESK\`,\`QUANTITY\`,\`IS_MATCHED\`,\`MATCHED_AT\`)) ON target.\`TRADE_ID\` = src.\`TRADE_ID\` WHEN MATCHED THEN UPDATE SET (every column) WHEN NOT MATCHED THEN INSERT (every column) VALUES (every column)
+  > FAILED. Error Message: [TRANSACTION_NOT_SUPPORTED.WRITE_NON_CATALOG_MANAGED_TABLE] Failed to execute the statement. Table \`capital_markets\`.\`trade_settlement\`.\`trades\` does not have table feature 'catalogManaged' enabled. Only tables with this feature enabled can be written to in a transaction. Please enable this feature and then retry the transaction., Error code: BAD_REQUEST
+
+  The column lists are abbreviated here as "(every column)"; the statement named all fourteen columns in each clause.
+- **Write Records on `SO Databricks Trade Prediction`** (process 536924136): the same refusal, statement `01f1f5bb-6a8f-1ba3-ba66-d4199fc8ea52`, `MERGE INTO \`trade_settlement\`.\`trade_predictions\`` over `TRADE_ID, FAIL_PROBABILITY, RISK_TIER, TOP_RISK_FACTORS, SCORED_AT`, ending "Table \`capital_markets\`.\`trade_settlement\`.\`trade_predictions\` does not have table feature 'catalogManaged' enabled."
+- **Delete Records on the absent id** (process 52465): no error, 0 deleted. It proves nothing about a present row, because nothing was there to delete.
+- **The refusal is Databricks', not the permission:** Appian sends a MERGE inside a transaction, and Databricks writes in a transaction only to tables with the `catalogManaged` feature. Turning the feature on is a change to the tables, which the prompt rules out, so the session follows Part 1 step 3: SQL through an integration to the SQL Statement Execution API.
+- **Baseline, read three times after the runs through the Databricks record types:** trades and predictions 50,000 each, 0 `TRD9`, 0 null keys, tiers 1,824 / 10,637 / 16,995 / 20,544, column sums unchanged (the DOUBLE quantity sum reads `.39` or `.40` on reads with no write between, so it is compared to 0.05). Snowflake rows and the 20 cases as at the start.
+- **Waiting on Scott:** the HTTP connected system `SO Databricks API` and the constant `SO_DATABRICKS_WAREHOUSE_ID`, in Designer (steps given in the session).
+- **Promotion candidate (STAGED, gate 1):** Write Records on a record type over a Databricks table (Databricks data source, not synced) sends a MERGE in a transaction, and Databricks refuses it unless the table has the `catalogManaged` feature. Delete Records on a present row was not tried, because nothing could be written. Working form: SQL through an integration. Trigger: the next build that writes to a Databricks record type, or a Databricks table with the feature turned on.
+
+**Promotion checkpoint: current through this entry.**
+
+## 2026-12-11 — Ruling: turn on the table feature instead of a SQL route (`prompts/010`, Claude Code, the same session)
+
+**Scope.** No Appian call; repo files only.
+
+- **Scott's ruling, on the entry above:** "no we should just enable the table features instead of doing all this". This replaces Part 1 step 3 of `prompts/010`. The two Designer objects that entry was waiting on (`SO Databricks API`, `SO_DATABRICKS_WAREHOUSE_ID`) are not needed, and no integration is built.
+- **`databricks/enable-catalog-commits.sql`, for Scott:** `ALTER TABLE … SET TBLPROPERTIES ('delta.feature.catalogManaged' = 'supported')` on `trades` and `trade_predictions` only, then one grid (managed Delta tables, 50,000 rows each, no `TRD9`, the four tiers). From Databricks' "Catalog commits" page, read 2026-12-11: the tables must be Unity Catalog managed; turning the feature on for an existing table needs Runtime 18.0 or above; an ALTER must not be cancelled while it runs; the feature can be dropped again.
+- **What proves it is Appian, not the grid:** the Part 1 write probe runs again once Scott has run the script.
+
+**Promotion checkpoint: current through this entry.**
