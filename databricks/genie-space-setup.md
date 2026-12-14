@@ -41,37 +41,38 @@ One thing the description promises that the data makes hard: "top risk factors".
 
 ## 3. General instructions (Configure > Instructions > Text, or Configure > Text)
 
-**What the space holds, from 2026-12-14.** Scott pressed "Improve with Genie" on the planning chat's seven-rule draft. Genie checked the draft against the tables and kept all seven rules with the same values. It added three: late settlements are the failed trades, there are two risk tiers, and actual fail rates differ from the stored ones. Its text, word for word:
+**What the space holds, from 2026-12-14.** Scott pressed "Improve with Genie" on the planning chat's seven-rule draft. Genie checked the draft against the tables and kept all seven rules. Over three rounds that day it added the guidance on late settlements, the two risk tiers and actual against stored fail rates; moved the definitions into stored entries (below); and took in two changes the planning chat asked for: the open-trades sentence, and "high risk" removed as another way of saying at-risk. The text, word for word:
 
 ```
 This space answers questions from a settlements desk about trade settlement fails, late settlements, and predicted settlement risk.
 
 Settlement outcomes
-- A settlement fail is a row in settlement_history with STATUS = 'FAILED'. Every trade has exactly one settlement outcome. The fail rate is failed trades divided by all trades in settlement_history.
+- A settlement fail is a trade matching the "Failed settlements" filter. Each row in settlement_history is one trade's final outcome. A trade that has not reached settlement yet has no row there. Count fails with the "Failed trade count" measure and compute fail rates with the "Settlement fail rate" measure.
 - Use actual outcomes in settlement_history for fail rates by default. Use a counterparty's stored HISTORICAL_FAIL_RATE only when the user asks for the stored, reference, or historical rate on the counterparty record. That column is a fraction: 0.1989 means 19.89 percent. When both are relevant, show them side by side and label them clearly.
-- "Late" settlements are the same trades as fails: only failed trades have DAYS_LATE above zero, and settled trades always settled on time. Report lateness as days late among failed trades.
+- "Late" settlements are the same trades as fails: only failed trades have days late, and settled trades always settled on time. Use the "Average days late on fails" measure for lateness.
 
 Predicted risk
-- trade_predictions holds one model prediction per trade: FAIL_PROBABILITY from 0 to 1, and RISK_TIER, one of Critical, High, Medium, Low. "At risk", "high risk", or "likely to fail" means the predicted RISK_TIER is High or Critical.
+- trade_predictions holds one model prediction per trade: FAIL_PROBABILITY from 0 to 1, and a predicted risk tier of Critical, High, Medium, or Low. "At risk" or "likely to fail" means the "At-risk trades (predicted)" filter.
 - There are two different risk tiers: the model's predicted tier in trade_predictions (Critical, High, Medium, Low) and the counterparty's assigned tier in counterparties (high, medium, low). When a user says "risk tier" without context, use the predicted tier for questions about trades and the counterparty tier for questions about counterparties, and say which one you used.
 
 Reporting rules
 - Whenever you give a rate or a percentage, also give the numerator and the denominator.
 - Never add NOTIONAL across different currencies. The data has no exchange rates. Report notional for each currency, or give trade counts.
-- Show asset classes as Equity, Bond, ETF and FX forward, not the stored codes equity, bond, etf and fx_forward.
-- Show fail reasons in plain words: insufficient securities, funding gap, counterparty default, operational error.
+- Show asset classes with the "Asset class label" expression and fail reasons with the "Fail reason label" expression, not the stored codes.
 ```
 
-**Two changes the planning chat proposed the same day. Neither is applied until Scott says so.**
+**What Genie stored beside the text, by its own report (2026-12-14). This chat has not seen the entries themselves.**
 
-1. "Every trade has exactly one settlement outcome." is wrong while a demo run is loaded. The 15 demo trades are open and have no settlement_history row (`packet-spec.md`: 50,015 trades against 50,000 outcomes). Proposed replacement: "Each row in settlement_history is one trade's final outcome. A trade that has not reached settlement yet has no row there."
-2. "high risk" is listed as another way of saying High or Critical, and High is also a tier. Proposed: remove it, so the sentence reads: "At risk" or "likely to fail" means the predicted RISK_TIER is High or Critical.
-
-**Genie also offered** to store the definitions (fail rate, failed count, "at risk", unmatched trades, the asset class and fail reason labels), the table joins and one example query as structured entries, and then to remove the duplicate definitions from this text. If Scott accepts, this section and section 4 change again. It also proposed hiding `NAME_ORIG` and `TICKER_ORIG` on instruments in the space, and turning off value lookup on `OPS_CONTACT_PHONE`.
+- Filters: failed settlements; at-risk trades, predicted High or Critical, which answers to "at risk", "likely to fail" and "predicted fails"; unmatched trades.
+- Measures: failed trade count, total trades, settlement fail rate, average days late on fails. The fail rate and the total count rows in settlement_history, not rows in trades, so open trades are left out. Genie confirmed this and wrote it into both definitions.
+- Expressions: a readable label for asset classes and one for fail reasons.
+- Joins: the four of section 4.
+- One example query: a counterparty's actual fail rate beside its stored one.
+- Column settings: `NAME_ORIG` and `TICKER_ORIG` on instruments are hidden from the space. Value lookup is off on `OPS_CONTACT_PHONE`. The table and Appian's record type are unchanged.
 
 **Figures Genie reported and this chat could not check:** only failed trades have DAYS_LATE, from 1 to 14; one counterparty's actual fail rate is 27.23 percent against a stored 21.23 percent.
 
-The planning chat's seven-rule draft is in this file's git history.
+The planning chat's seven-rule draft, and Genie's first rewrite, are in this file's git history.
 
 ## 4. Joins (Configure > Instructions > Joins, or Configure > Examples > Add > Joins)
 
@@ -82,9 +83,13 @@ The planning chat's seven-rule draft is in this file's git history.
 | trades | counterparties | `trades.COUNTERPARTY_ID = counterparties.COUNTERPARTY_ID` | Many to one |
 | trades | instruments | `trades.INSTRUMENT_ID = instruments.INSTRUMENT_ID` | Many to one |
 
+Genie added these four itself on 2026-12-14, with the same relationship types. There is nothing to add by hand.
+
 ## 5. Example queries (Configure > Instructions > SQL Queries, or Configure > Examples)
 
 The first five are the questions Snowflake's semantic model ships as verified queries, so Genie answers what Cortex answers. The sixth is the question a case screen's chip asks. For each: the question goes in the text field, the SQL under it.
+
+Where the demo asks them: questions 2, 4 and 5 are the three the Supervisor page offers, word for word. Question 6 is the case screen's second, with the case's asset class in place of Equity. The case screen's first, how a counterparty's fail rate compares with the rest of the book, is covered by the example Genie added. Its third, how a trade's notional compares with typical trades of its asset class, has no example in this file.
 
 **1. What is the overall settlement fail rate?**
 
