@@ -215,12 +215,15 @@ Results it reported:
 
 **The seventh example, written by Genie.** Question: "How does this trade's notional compare with typical Equity trades?" It takes the trade's notional, currency and asset class from the question and compares within that currency and asset class only. It returns the number of trades, the median and the average notional, how many times the median the trade is, and the share of trades at or below it. Run with sample values, a 2,500,000 USD Equity trade: 6,289 trades, median 162,185.03, average 475,363.61, about 15.4 times the median, larger than 96.9 percent.
 
-**Three benchmarks, all passing.**
+**Four benchmarks, all passing.** The first three ran together; the fourth was added and run on its own later the same day, and the first three were not rerun after it.
 
 | Benchmark question | Expected answer |
 |---|---|
 | What share of our trades failed to settle? | 6,416 of 50,000, 12.83% |
 | Which reason is behind the largest number of settlement failures? | Insufficient securities, 2,236 fails |
 | How many trades does the model say are likely to fail? | 12,461 (High plus Critical) |
+| How does this trade's 18.7M EUR notional compare with typical Equity trades? | 6,277 EUR Equity trades, median 164,729.43 EUR, average 506,104.79 EUR |
 
-**Not tested yet:** the notional comparison in a currency other than USD, and any question while open trades exist. Both are in `TODO.md`.
+The fourth is the hero case's question as the case screen composes it. Genie read the query its agent wrote: 18.7M became 18,700,000, and the comparison was with EUR Equity trades only, with no currency conversion. The answer added that the trade is about 113.5 times the median and larger than 99.9 percent of EUR Equity trades, with 4 bigger.
+
+**Not tested yet:** any question while open trades exist. It is in `TODO.md`.
