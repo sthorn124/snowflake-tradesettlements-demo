@@ -30,6 +30,7 @@ I_TICK = '<path d="M5 12.5l4.5 4.5L19 7.5"></path>'
 I_SPIN = '<path d="M21 12a9 9 0 1 1-6.2-8.6"></path>'
 I_OUT = '<path d="M7 17L17 7"></path><path d="M9 7h8v8"></path>'
 I_BACK = '<path d="M15 6l-6 6 6 6"></path>'
+I_DOWN = '<path d="M6 9l6 6 6-6"></path>'
 I_ARROW = '<path d="M4 12h15"></path><path d="M13 6l6 6-6 6"></path>'
 
 # ---------- small parts ----------
@@ -103,8 +104,8 @@ def source_card(p, state_tag, findings):
             f'{body}</div>')
 
 T_STORED = tag("At triage · 13:27", SLATE, SLATE_BG)
-T_LIVE = tag("Live · 16:31", GREEN, GREEN_BG)
-T_FAIL = tag("No answer · 16:31", AMBER, AMBER_BG)
+T_LIVE = tag("Live · 13:41", GREEN, GREEN_BG)
+T_FAIL = tag("No answer · 13:41", AMBER, AMBER_BG)
 
 # ---------- the Appian chat card ----------
 QUESTION = "How unusual is this trade?"
@@ -147,30 +148,52 @@ def conversation(state):
                 + f'<div style="font-size: 14px; line-height: 1.55; color: {INK}">{ANSWER_FAIL}</div>')
     raise ValueError(state)
 
-def appian_card(mode, state, uid):
-    asks = {"both": "Snowflake and Databricks", "sf": "Snowflake", "db": "Databricks"}[mode]
+def score_bar(score=65, gate=80):
+    return (f'<div role="img" aria-label="Score {score} of 100, releases at {gate}" style="position: relative; height: 6px; border-radius: 3px; background: #E9EDF2; margin-top: 7px">'
+            f'<div style="position: absolute; left: 0; top: 0; bottom: 0; width: {score}%; border-radius: 3px; background: {AMBER}"></div>'
+            f'<div style="position: absolute; left: {gate}%; top: -3px; width: 2px; height: 12px; background: {INK}"></div></div>')
+
+def agent_finding():
+    lab = f"font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: {META}"
+    why_l = f"flex: none; width: 84px; color: {META}; font-size: 12.5px; line-height: 1.5"
+    why_v = f"font-size: 13px; color: {INK}; line-height: 1.5; min-width: 0"
+    return (
+        f'<div style="padding: 4px 18px 16px; display: flex; flex-wrap: wrap; gap: 14px 36px">'
+        f'<div style="flex: 0 1 auto; max-width: 100%; min-width: 0"><div style="{lab}">Proposed remediation</div>'
+        f'<div style="font-size: 18px; font-weight: 700; color: {INK}; line-height: 1.3; margin-top: 4px">Accept partial delivery / chase counterparty</div></div>'
+        f'<div style="flex: 0 0 220px; min-width: 0"><div style="{lab}">Auto-release score</div>'
+        f'<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 26px; font-weight: 700; color: {AMBER}; line-height: 1.2">65</span>'
+        f'<span style="font-size: 13px; color: {SEC}">releases at 80</span></div>{score_bar()}</div>'
+        f'<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 3px">'
+        f'<div style="display: flex; gap: 10px"><div style="{why_l}">Why this fix</div><div style="{why_v}">The seller is short and nothing onward depends on this trade.</div></div>'
+        f'<div style="display: flex; gap: 10px"><div style="{why_l}">Why held</div><div style="{why_v}">A high-risk counterparty and an unusually large trade.</div></div>'
+        f'<div style="margin-top: 3px"><a href="#" style="font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px">Read the full assessment{svg(I_DOWN, 13)}</a></div>'
+        f'</div></div>')
+
+def chat_box(state, uid):
+    """Appian's chat component, approximated: everything in this box is drawn by a!agentChatField."""
     hidden = "position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"
     return (
-        f'<div style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid {LINE}; border-top: 4px solid {AP}; '
-        f'border-radius: 6px; box-shadow: {SHADOW}; display: flex; flex-direction: column">'
-        # our header: who is answering
-        f'<div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px 12px">{logo("A", AP_T, AP, "Appian")}'
-        f'<div style="min-width: 0"><div style="display: flex; align-items: center; gap: 8px">'
-        f'<div style="font-size: 14px; font-weight: 700; color: {INK}; line-height: 1.25">Appian agent</div>{ai_chip()}</div>'
-        f'<div style="font-size: 12px; color: {META}; line-height: 1.3">Asks {asks} over the live book. Nothing is copied.</div></div></div>'
-        # Appian's chat component, approximated
-        f'<div style="border-top: 1px solid {LINE}; display: flex; flex-direction: column; flex: 1 1 auto">'
-        f'<div style="display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid #E8ECF1">'
+        f'<div style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid {LINE}; border-radius: 6px; display: flex; flex-direction: column">'
+        f'<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E8ECF1">'
         f'<span style="display: inline-flex; color: #4B4DE8">{svg(I_SPARK, 18, sw=1.6)}</span>'
-        f'<div style="font-size: 16px; color: {INK}">Ask about this case</div></div>'
-        f'<div style="flex: 1 1 auto; min-height: 236px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">{conversation(state)}</div>'
-        f'<div style="padding: 0 18px 16px"><label for="q-{uid}" style="{hidden}">Your question</label>'
+        f'<div style="font-size: 16px; color: {INK}">Ask a follow-up</div></div>'
+        f'<div style="flex: 1 1 auto; min-height: 220px; padding: 16px; display: flex; flex-direction: column; gap: 12px">{conversation(state)}</div>'
+        f'<div style="padding: 0 16px 16px"><label for="q-{uid}" style="{hidden}">Your question</label>'
         f'<div style="position: relative"><textarea id="q-{uid}" rows="2" placeholder="Ask about this trade, its counterparty or the book" '
         f'style="display: block; width: 100%; box-sizing: border-box; min-height: 64px; border: 1px solid #C5CCD6; border-radius: 4px; '
         f'padding: 10px 56px 10px 12px; font: inherit; font-size: 13.5px; color: {INK}; resize: none"></textarea>'
         f'<button type="button" aria-label="Send" style="position: absolute; right: 6px; bottom: 10px; width: 44px; height: 44px; border: 0; '
         f'background: transparent; color: #8A94A3; cursor: pointer; display: flex; align-items: center; justify-content: center">{svg(I_SEND, 18)}</button>'
-        f'</div></div></div></div>')
+        f'</div></div></div>')
+
+def appian_head():
+    return (
+        f'<div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px 12px">{logo("A", AP_T, AP, "Appian")}'
+        f'<div style="min-width: 0; flex: 1 1 auto"><div style="display: flex; align-items: center; gap: 8px">'
+        f'<div style="font-size: 14px; font-weight: 700; color: {INK}; line-height: 1.25">Appian agent</div>{ai_chip()}</div>'
+        f'<div style="font-size: 12px; color: {META}; line-height: 1.3">SO Triage Agent · 14 Dec 13:27</div></div>'
+        f'{tag("Held for review", AMBER, AMBER_BG)}</div>')
 
 def sources(mode, state):
     if mode == "both":
@@ -186,11 +209,14 @@ def sources(mode, state):
             cards = [source_card(mode, T_STORED, [F("hist", mode), F("drivers", mode)])]
         else:
             cards = [source_card(mode, T_LIVE, [F("size", mode), F("tier", mode)])]
-    return ('<div style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">' + "".join(cards) + '</div>')
+    return ('<div style="flex: 2 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">' + "".join(cards) + '</div>')
 
 def band(mode, state, uid):
-    return ('<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">'
-            + appian_card(mode, state, uid) + sources(mode, state) + '</div>')
+    """One Appian card: the triage agent's decision on top, then the follow-up chat beside the platforms' findings."""
+    return (f'<div style="background: #FFFFFF; border: 1px solid {LINE}; border-top: 4px solid {AP}; border-radius: 6px; box-shadow: {SHADOW}">'
+            + appian_head() + agent_finding()
+            + f'<div style="border-top: 1px solid {LINE}; background: {SOFT}; border-radius: 0 0 6px 6px; padding: 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">'
+            + chat_box(state, uid) + sources(mode, state) + '</div></div>')
 
 # ---------- the rest of the case screen (context, Main only) ----------
 def skeleton(title, widths):
@@ -229,7 +255,7 @@ def full_screen(mode, state, uid):
               f'display: flex; flex-wrap: wrap; gap: 16px 28px">'
               + cell("Fail probability", "83%", "Critical", RED)
               + cell("Predicted reason", "Insufficient securities", "Diamond Trust")
-              + cell("Cutoff", "3h 05m", "to cutoff", AMBER)
+              + cell("Cutoff", "2h 49m", "cutoff 16:30", AMBER)
               + cell("Notional", "18.7M EUR", "210,000 shares")
               + cell("Auto-release", "Held for review", "score 65 · releases at 80", AMBER) + '</div>')
     rest = (f'<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">'
@@ -237,7 +263,7 @@ def full_screen(mode, state, uid):
             + skeleton("Trade &amp; counterparty", [92, 78, 85]) + skeleton("Exposure if fail", [64, 48])
             + skeleton("Recent settlement fails", [96, 96, 96, 70]) + skeleton("Activity", [88, 72, 80]) + '</div>'
             f'<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">'
-            + skeleton("Agent assessment", [94, 90, 96, 62, 80]) + skeleton("Timing", [86, 54]) + '</div></div>')
+            + skeleton("Timing", [86, 54]) + '</div></div>')
     return (appbar + f'<div style="max-width: 1280px; margin: 0 auto; padding: 14px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">'
             + f'<div>{crumb}</div>' + title + header + band(mode, state, uid) + rest + '</div>')
 
