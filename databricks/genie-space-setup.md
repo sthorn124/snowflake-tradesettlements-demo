@@ -227,3 +227,5 @@ Results it reported:
 The fourth is the hero case's question as the case screen composes it. Genie read the query its agent wrote: 18.7M became 18,700,000, and the comparison was with EUR Equity trades only, with no currency conversion. The answer added that the trade is about 113.5 times the median and larger than 99.9 percent of EUR Equity trades, with 4 bigger.
 
 **Not tested yet:** any question while open trades exist. It is in `TODO.md`.
+
+**To add, 2026-12-14: the triage agent's question.** From version 2 of its instructions, `SO_TriageAgentDatabricks` asks Genie one question on every run: "How many settlement fails has <counterparty name> had in total, and how many for each fail reason?" Scott adds it through the assistant as an example query with the counterparty's name as an input: one row per fail reason with its count of failed settlements, the counterparty's total, settlement_history rows only. He also adds a benchmark for it, worded differently.
