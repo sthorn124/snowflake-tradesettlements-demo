@@ -13,9 +13,29 @@ The warehouse (Configure > About, Default warehouse) is the one Appian's Databri
 
 ## 2. Description (Configure > About)
 
+The space keeps the description Databricks generated for it. Scott gave it for the record on 2026-12-14, word for word:
+
 ```
-Trade settlement fails for the settlements desk: 50,000 trades with their settlement outcomes, the model's fail predictions, counterparties and instruments.
+This Agent helps teams monitor trade settlement performance, identify drivers of failed or late settlements, and prioritize operational risk across trades, instruments, and counterparties.
+
+* Capabilities:
+   * Analyze settlement outcomes such as fail rates, late settlements, days late, and matched versus unmatched trades
+   * Identify high-risk trades using predicted fail probability, risk tier, and top risk factors
+   * Compare performance by counterparty, instrument, asset class, desk, trader, region, currency, and direction
+   * Highlight counterparties with elevated historical fail rates and operational risk characteristics
+   * Track settlement timeliness by trade date, expected settlement date, actual settlement date, and broker confirmation lag
+   * Support questions about which instruments, counterparties, or desks are associated with the most settlement issues and largest notionals at risk
+* Limitations:
+   * Cannot explain market prices, trading strategy performance, or P&L because pricing and returns data are not included
+   * Cannot provide full lifecycle or operational workflow detail beyond the available trade, matching, prediction, and settlement fields
+   * Cannot analyze exposure beyond recorded notional, quantity, and settlement-related attributes
+   * Cannot determine root cause from unstructured operational context outside recorded fail reasons and risk factors
+   * Cannot guarantee real-time status beyond the freshness of the underlying trade, settlement, and prediction data
 ```
+
+The planning chat's one-line draft was not used: "Trade settlement fails for the settlements desk: 50,000 trades with their settlement outcomes, the model's fail predictions, counterparties and instruments."
+
+One thing the description promises that the data makes hard: "top risk factors". In Databricks `TOP_RISK_FACTORS` is one line of text per trade ("Counterparty Risk=0.10425; Low Base Risk=0.02; …"), so Genie can show a trade's factors but would have to split text to count them across trades.
 
 ## 3. Instructions (Configure > Text)
 
