@@ -215,7 +215,7 @@ Results it reported:
 
 **The seventh example, written by Genie.** Question: "How does this trade's notional compare with typical Equity trades?" It takes the trade's notional, currency and asset class from the question and compares within that currency and asset class only. It returns the number of trades, the median and the average notional, how many times the median the trade is, and the share of trades at or below it. Run with sample values, a 2,500,000 USD Equity trade: 6,289 trades, median 162,185.03, average 475,363.61, about 15.4 times the median, larger than 96.9 percent.
 
-**Four benchmarks, all passing.** The first three ran together; the fourth was added and run on its own later the same day, and the first three were not rerun after it.
+**Four benchmarks here, and a fifth below, all passing.** The first three ran together; the fourth was added and run on its own later the same day, and the first three were not rerun after it.
 
 | Benchmark question | Expected answer |
 |---|---|
@@ -228,4 +228,8 @@ The fourth is the hero case's question as the case screen composes it. Genie rea
 
 **Not tested yet:** any question while open trades exist. It is in `TODO.md`.
 
-**To add, 2026-12-14: the triage agent's question.** From version 2 of its instructions, `SO_TriageAgentDatabricks` asks Genie one question on every run: "How many settlement fails has <counterparty name> had in total, and how many for each fail reason?" Scott adds it through the assistant as an example query with the counterparty's name as an input: one row per fail reason with its count of failed settlements, the counterparty's total, settlement_history rows only. He also adds a benchmark for it, worded differently.
+**Added 2026-12-14: the triage agent's question, by Genie's own report.** From version 2 of its instructions, `SO_TriageAgentDatabricks` asks Genie one question on every run: "How many settlement fails has <counterparty name> had in total, and how many for each fail reason?" Genie stored it as an example query with the counterparty's name as an input: one row per fail reason, using the fail reason labels, with the counterparty's total failed settlements repeated on each row; settlement_history rows only.
+
+Run for Diamond Trust, the hero's counterparty: 228 failed settlements in total. Insufficient securities 87, funding gap 67, operational error 37, counterparty default 37. So the hero's agent card should say 87 of 228 for insufficient securities, its most common reason.
+
+A fifth benchmark, passing on its own run: "Break down Diamond Trust's failed settlements by reason, and give me its overall number of fails."
