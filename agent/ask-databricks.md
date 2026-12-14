@@ -32,3 +32,19 @@ You answer questions from a settlements desk about trade settlement fails, risk 
 ## First test, in Agent Studio
 
 Ask "What is the overall settlement fail rate?" in the agent's chat test. The answer should be 12.83 percent, 6,416 of 50,000 trades: the baseline, which a demo run does not change because demo trades have no settlement history. This is also the first proof that Appian reaches the Genie space as the service principal.
+
+## What Appian's 26.10 documentation says about the chat component (read 2026-12-14)
+
+Read by the planning chat from docs.appian.com, the 26.10 pages for the agent chat component, the AI agent screen reference, MCP tools for AI agents and Monitor AI agents, and the latest AI agent reference. Nothing here was measured on NY, and NY's own version was not read.
+
+- **`debugMode`** (default false) shows each tool call's inputs and outputs in the chat, with the reasoning and the full timeline. The page calls it a development setting.
+- **`showReasoning`** defaults to true in 26.10: each action and its reasoning stay in the timeline. False shows the current action only while it runs.
+- **`outputsSaveInto`** saves the agent's outputs at the end of a run, through `save!value.<output name>`. Each chat message is its own run within a session.
+- **Suggested actions** under an answer are automatic, when the agent sees a clear next step. Clicking one sends its label as the next message. No setting for them is documented.
+- **An agent can have other agents as tools** (the custom tool "AI Agent"), and a process agent can be a tool of a chat agent. The caution is two levels at most. The sub-agent runs as the main agent's initiator.
+- **Up to five tool calls run in parallel** in one reasoning step, by default.
+- **An MCP tool's name and description come from the MCP server.** No rename is documented.
+- **The run view in Monitor** shows each MCP call's tool name, request and response. It is a developer's view; no way to put run data on a page is documented.
+- **Where the chat field works:** cards, sections, columns, tabs, wizard steps. Not side-by-side layouts, grids, billboards, portals or the mobile app.
+- **A run stops at 30 tool calls.**
+- **Not documented:** the wording of the step line an end user sees ("Calling external system" on NY) or any way to change it; whether that line names a sub-agent when one is called.
