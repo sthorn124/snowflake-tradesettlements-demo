@@ -130,9 +130,11 @@ def main(root):
      In the form of verification-summary.sql: INSERT ... SELECT into a
      session-temporary table, CALL then RESULT_SCAN(LAST_QUERY_ID()), one
      exception handler, no SELECT ... INTO, bracket notation for the VARIANT.
-     Three things are new to this account and not yet run: a variable that holds
-     the definition, SHOW GRANTS read with RESULT_SCAN (both before the change),
-     and the SEMANTIC_VIEW clause (checks 07 to 09, after it).
+     Three things were new to this account: a variable that holds the definition,
+     SHOW GRANTS read with RESULT_SCAN, and the SEMANTIC_VIEW clause.
+
+   RUN
+     2026-12-14, by Scott, as FINSERVADMIN: nine checks, all PASS, 8.9 seconds.
    ============================================================================ */
 EXECUTE IMMEDIATE $$
 DECLARE

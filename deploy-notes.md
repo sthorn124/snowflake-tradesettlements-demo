@@ -21,6 +21,7 @@ Running record of the Snowflake deployment: what was changed from the shipped zi
 - **Agent smoke test**: the guide's two-string `DATA_AGENT_RUN` call is stale — the current API wants a structured request body (`$${"messages":[{"role":"user","content":[{"type":"text","text":"…"}]}]}$$`). Verified answer: 12.83% (6,416/50,000).
 - **Streamlit**: deployed via the container-runtime dialog (compute pool `SYSTEM_COMPUTE_POOL_CPU`, query warehouse COMPUTE_WH), matching the original build's snowflake.yml, not the guide's warehouse-runtime suggestion. App `TRADE_SETTLEMENT_DASHBOARD` in FINSERV.TRADE_SETTLEMENT.
 - **Zip hygiene**: the shipped zip contained the developer's Python venv (hidden folders; ~300MB incl. libllvmlite.dylib) which broke folder uploads. If re-downloading: strip `.venv`/`venv`/`__pycache__`/`.git`/`.DS_Store` before any upload. Flagged to Snowflake for a re-cut.
+- **Semantic view changed 2026-12-14**: one field added, `RISK_FACTORS` on TRADE_PREDICTIONS (the three entries of `TOP_RISK_FACTORS` as one line of text), and that table's description. Replaced by `snowflake/semantic-view-add-risk-factors.sql`, which calls `SYSTEM$CREATE_SEMANTIC_VIEW_FROM_YAML` in verify-only mode first and then for real; the procedure replaces an existing view and keeps its grants (read back: OWNERSHIP and SELECT to FINSERVADMIN, before and after). The definition is now in the repo: `snowflake/semantic-view-with-risk-factors.yaml`, and the one before it. `SYSTEM$READ_YAML_FROM_SEMANTIC_VIEW('<view>')` reads a view's definition back.
 
 ## MCP server
 
@@ -44,6 +45,7 @@ Running record of the Snowflake deployment: what was changed from the shipped zi
 - Cortex hang → pre-scored batch already in TRADE_PREDICTIONS (inference is TRUNCATE-then-INSERT idempotent; rerun run_inference.sql to restore pristine predictions in one shot).
 - Cold warehouse first-query lag (~5-10s) → pre-warm before showings.
 - PAT expiry → regenerate, update the MCP connected system; expiry date above is the tripwire.
+- **The Streamlit app's Agent Chat tab errors (seen 2026-12-14)**: "Agent error: (1304) … 000937 (22023): SQL compilation error: error line Request is malformed. Please make sure request body follows the format in …/cortex-agents-run". Not investigated; the app's code is not in the repo. The message is about the request the app sends, which fits the stale two-string call noted under Deployment deltas. The same question, on the same day, was answered by the agent in its own Preview. The demo does not use this app: Appian's Ask panel calls the agent itself with the structured body. The app's URL names `TRADESETTLEMENTFAILPREDICTIONS`; these notes call it `TRADE_SETTLEMENT_DASHBOARD`, and which is the object's name is not checked.
 
 ## Appian-side MCP servers and executing identity (2026-09-02)
 
