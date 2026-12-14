@@ -193,6 +193,34 @@ ORDER BY failed_trades DESC
 
 Share > add the service principal that `SO Databricks Data Source` signs in as > Can Run. That principal already reads the five tables through the warehouse: Appian's Databricks record types work that way.
 
+Scott, 2026-12-14: "service principal already has can share". The planning chat read that as the principal already holding access to the space. The proof is the chat agent's first test question in Agent Studio (`agent/ask-databricks.md`).
+
 ## 7. Check
 
 In the space's own chat, ask "What is the overall settlement fail rate?". The answer should be 12.83 percent, 6,416 of 50,000.
+
+## 8. What Genie stored and ran on 2026-12-14, by its own report
+
+Scott gave Genie the six queries of section 5 and asked it to store them with its own definitions, run each, write a seventh, and add benchmarks. This chat has not seen the stored entries.
+
+**The six examples.** Every question's wording is as in section 5. Genie changed the SQL in two ways:
+
+- Examples 1, 2 and 4 count settlement rows through its total-trades definition, not `count(*)`. Same results.
+- Example 6 uses its fail reason label, so a reason reads "Insufficient securities", with a capital.
+
+Results it reported:
+
+- Example 1: 6,416 failed of 50,000, 12.83 percent.
+- Example 3: Critical 1,824 (average fail probability 0.794), High 10,637 (0.650), Medium 16,995 (0.343), Low 20,544 (0.169). No open trades at the time: the tiers add up to 50,000. Its note on the example says open trades are counted once they exist.
+
+**The seventh example, written by Genie.** Question: "How does this trade's notional compare with typical Equity trades?" It takes the trade's notional, currency and asset class from the question and compares within that currency and asset class only. It returns the number of trades, the median and the average notional, how many times the median the trade is, and the share of trades at or below it. Run with sample values, a 2,500,000 USD Equity trade: 6,289 trades, median 162,185.03, average 475,363.61, about 15.4 times the median, larger than 96.9 percent.
+
+**Three benchmarks, all passing.**
+
+| Benchmark question | Expected answer |
+|---|---|
+| What share of our trades failed to settle? | 6,416 of 50,000, 12.83% |
+| Which reason is behind the largest number of settlement failures? | Insufficient securities, 2,236 fails |
+| How many trades does the model say are likely to fail? | 12,461 (High plus Critical) |
+
+**Not tested yet:** the notional comparison in a currency other than USD, and any question while open trades exist. Both are in `TODO.md`.
