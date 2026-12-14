@@ -232,4 +232,4 @@ The fourth is the hero case's question as the case screen composes it. Genie rea
 
 Run for Diamond Trust, the hero's counterparty: 228 failed settlements in total. Insufficient securities 87, funding gap 67, operational error 37, counterparty default 37. So the hero's agent card should say 87 of 228 for insufficient securities, its most common reason.
 
-A fifth benchmark, passing on its own run: "Break down Diamond Trust's failed settlements by reason, and give me its overall number of fails." All five benchmarks then passed together in one run, 5 of 5, the same day.
+A fifth benchmark, passing on its own run: "Break down Diamond Trust's failed settlements by reason, and give me its overall number of fails." All five benchmarks then passed together in one run, 5 of 5, the same day. A sixth was added after that, "How many trades are in the high risk tier?", and all six passed together: Genie answered 10,637, the High tier alone, said it used the model's predicted tier, and noted that "at risk" would be 12,461.
