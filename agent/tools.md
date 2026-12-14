@@ -79,6 +79,8 @@ Four tools. Three get built; one is deliberately NOT built and the reason matter
 **Input** — `message` (Text). Natural-language question.
 **Output** — the analyst's answer text.
 
+**From the agent card's triage half (`agent/triage-findings.md`, not applied until Scott says so) this tool comes off the triage agents and `settlement_risk_agent` goes on in its place,** by Scott's ruling of 2026-12-14 that the point is Appian's agent asking Snowflake's agent. The paragraph below is the reasoning that held until then; what survives of it is that an agent holds one Snowflake tool, never both.
+
 **Scope discipline** — this is the cheap lookup tool. Its sibling `settlement_risk_agent` is the expensive multi-step agent and is **deliberately NOT given to this agent**: a one-hop delegation is not needed for single-case triage, and its availability is what produced the Phase 1 three-call trace. Ask it counterparty- or market-level questions only, and only when the answer would change the remediation choice.
 
 **Depends on** the network policy to Snowflake. While the demo runs on the 24h bypass, this tool is the first thing that breaks when the bypass lapses.

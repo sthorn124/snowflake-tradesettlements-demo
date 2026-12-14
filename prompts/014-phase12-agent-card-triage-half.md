@@ -28,11 +28,11 @@ One full-width card directly under the header row; on a resolved case, under the
 
 | Stored mode | Pane | Finding | Lineage label | Table, then record link |
 |---|---|---|---|---|
-| SNOWFLAKE | Snowflake · Cortex Analyst | Counterparty history | Asked of Cortex Analyst | `SETTLEMENT_HISTORY` → the counterparty |
-| SNOWFLAKE | same pane | Risk drivers | Asked of Cortex Analyst | `TRADE_PREDICTIONS` → the prediction |
+| SNOWFLAKE | Snowflake · Cortex Agent | Counterparty history | Asked of the Cortex agent | `SETTLEMENT_HISTORY` → the counterparty |
+| SNOWFLAKE | same pane | Risk drivers | Asked of the Cortex agent | `TRADE_PREDICTIONS` → the prediction |
 | DATABRICKS | Databricks · Genie | Counterparty history | Asked of Genie | `settlement_history` → the counterparty |
 | DATABRICKS | same pane | Risk drivers | Read live | `trade_predictions` → the prediction |
-| BOTH | Snowflake · Cortex Analyst | Counterparty history | Asked of Cortex Analyst | `SETTLEMENT_HISTORY` → the counterparty |
+| BOTH | Snowflake · Cortex Agent | Counterparty history | Asked of the Cortex agent | `SETTLEMENT_HISTORY` → the counterparty |
 | BOTH | Databricks · Genie | Risk drivers | Asked of Genie | `trade_predictions` → the prediction |
 
 - A finding's first sentence is its headline. Its figure is the leading number, or the words before " is the top driver", and is larger than the rest of the line. What follows the first sentence is the detail line.
@@ -67,7 +67,7 @@ Also on the screen:
 
 ## Checks
 
-1. Prepare using Snowflake, then Databricks, then both. Each must end "Ready to present on …". Report each time beside 48, 80 and 70 seconds.
+1. Prepare using Snowflake, then Databricks, then both. Each must end "Ready to present on …". Report each time beside 48, 80 and 70 seconds; the Snowflake and both runs now wait on Snowflake's agent, 20 to 40 seconds an answer.
 2. After each Prepare, read the three demo cases' four fields. Compare each history finding's counts with the counterparty's FAILED rows, read through that mode's settlement history record type. Compare each drivers finding with the trade's factors in `SO_demoFeedRows`. Report them side by side.
 3. After each Prepare, render the hero's case screen and list the card's words. In SNOWFLAKE and DATABRICKS mode the other platform's name must appear nowhere on the page.
 4. Render one open and one resolved standing case.
@@ -85,7 +85,7 @@ As `alex.analyst`, prepared on both, the hero:
 5. The rail holds Timing, Activity, then Ask. Record Disposition still works from the header.
 
 As `alex.analyst`, prepared on Snowflake, the hero:
-6. One pane, "Snowflake · Cortex Analyst", holds both findings. Databricks is named nowhere on the page.
+6. One pane, "Snowflake · Cortex Agent", holds both findings. Databricks is named nowhere on the page.
 
 As `sam.supervisor`, prepared on both:
 7. The escalated case reads "Why escalated" with the confirmation sentence.
