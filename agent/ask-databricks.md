@@ -48,3 +48,14 @@ Read by the planning chat from docs.appian.com, the 26.10 pages for the agent ch
 - **Where the chat field works:** cards, sections, columns, tabs, wizard steps. Not side-by-side layouts, grids, billboards, portals or the mobile app.
 - **A run stops at 30 tool calls.**
 - **Not documented:** the wording of the step line an end user sees ("Calling external system" on NY) or any way to change it; whether that line names a sub-agent when one is called.
+
+## What was measured on NY (2026-12-14, Scott's screenshots, Designer preview)
+
+- **The agent has one output, `finding`** (Text), added by Scott for the probe. `SO_askPanel` does not read it.
+- **`outputsSaveInto` works.** `a!save(local!finding, save!value.finding)` filled a local variable when the answer finished, and a text field on the page showed it.
+- **The output is written separately from the answer.** Same figures, different sentence.
+- **Setting the output is one more step:** "Set a variable", 4.6 seconds, of which 4.4 is the model.
+- **`debugMode: true` shows a card per step:** "Used tool" or "Set a variable", a tick and a time. Opened: Tool UUID, one line of reasoning, a duration table, inputs, and what came back. No tool name, no platform, no logo.
+- **One run took about 36 seconds:** two "Used tool" steps of 18.2 and 13.4 seconds, then the output step. An earlier run with no output made one tool call in 12.7 seconds. Why this run made two is not known.
+- **With debug mode off**, the chat shows one step line while it works, "Calling external system".
+
