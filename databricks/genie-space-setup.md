@@ -1,0 +1,151 @@
+# Genie space setup (Databricks AI, Phase 12)
+
+What Scott puts into the Genie space that Appian's two Databricks agents call (`SO_TriageAgentDatabricks` and `SO_AskAgentDatabricks`, through the connected system `SO Databricks Genie MCP`). Databricks now calls a Genie space a Genie Agent; the menus may say either. Nothing here is a secret. The space's id and the workspace address are not recorded in this repo.
+
+The six queries below were checked by the planning chat on 2026-12-14 on a local engine against stand-in tables with these column names: each parses as Databricks SQL and returns the right figures there. None has run on Databricks. Press Run on each in the space before saving it.
+
+## 1. Data (Configure > Data)
+
+The five tables of `capital_markets.trade_settlement`, and nothing else:
+`trades`, `trade_predictions`, `settlement_history`, `counterparties`, `instruments`.
+
+The warehouse (Configure > About, Default warehouse) is the one Appian's Databricks connection uses.
+
+## 2. Description (Configure > About)
+
+```
+Trade settlement fails for the settlements desk: 50,000 trades with their settlement outcomes, the model's fail predictions, counterparties and instruments.
+```
+
+## 3. Instructions (Configure > Text)
+
+```
+This space answers questions from a settlements desk about trade settlement fails.
+
+- A settlement fail is a row in settlement_history with STATUS = 'FAILED'. The fail rate is failed trades divided by all trades in settlement_history.
+- Compute fail rates from settlement_history, unless the question asks for a counterparty's stored HISTORICAL_FAIL_RATE. That column is a fraction: 0.1989 means 19.89 percent.
+- trade_predictions holds the model's prediction for each trade: FAIL_PROBABILITY from 0 to 1, and RISK_TIER, one of Critical, High, Medium, Low. "At risk" means RISK_TIER is High or Critical.
+- Whenever you give a rate or a percentage, also give the numerator and the denominator.
+- Never add NOTIONAL across different currencies. The data has no exchange rates. Report notional for each currency, or give trade counts.
+- Show asset classes as Equity, Bond, ETF and FX forward, not the stored codes equity, bond, etf and fx_forward.
+- Show fail reasons in plain words: insufficient securities, funding gap, counterparty default, operational error.
+```
+
+## 4. Joins (Configure > Examples > Add > Joins)
+
+| Left table | Right table | Join condition | Relationship type |
+|---|---|---|---|
+| trades | trade_predictions | `trades.TRADE_ID = trade_predictions.TRADE_ID` | One to one |
+| trades | settlement_history | `trades.TRADE_ID = settlement_history.TRADE_ID` | One to one |
+| trades | counterparties | `trades.COUNTERPARTY_ID = counterparties.COUNTERPARTY_ID` | Many to one |
+| trades | instruments | `trades.INSTRUMENT_ID = instruments.INSTRUMENT_ID` | Many to one |
+
+## 5. Example queries (Configure > Examples)
+
+The first five are the questions Snowflake's semantic model ships as verified queries, so Genie answers what Cortex answers. The sixth is the question a case screen's chip asks. For each: the question goes in the text field, the SQL under it.
+
+**1. What is the overall settlement fail rate?**
+
+Expected on the baseline: 6,416 failed of 50,000, 12.83 percent.
+
+```sql
+SELECT
+  count_if(sh.STATUS = 'FAILED') AS failed_trades,
+  count(*) AS total_trades,
+  round(100.0 * count_if(sh.STATUS = 'FAILED') / count(*), 2) AS fail_rate_pct
+FROM capital_markets.trade_settlement.settlement_history sh
+```
+
+**2. Which counterparties have the highest settlement fail rates?**
+
+```sql
+SELECT
+  c.NAME AS counterparty,
+  c.RISK_TIER AS counterparty_risk_tier,
+  count_if(sh.STATUS = 'FAILED') AS failed_trades,
+  count(*) AS total_trades,
+  round(100.0 * count_if(sh.STATUS = 'FAILED') / count(*), 2) AS fail_rate_pct
+FROM capital_markets.trade_settlement.settlement_history sh
+JOIN capital_markets.trade_settlement.trades t
+  ON sh.TRADE_ID = t.TRADE_ID
+JOIN capital_markets.trade_settlement.counterparties c
+  ON t.COUNTERPARTY_ID = c.COUNTERPARTY_ID
+GROUP BY c.NAME, c.RISK_TIER
+ORDER BY fail_rate_pct DESC
+LIMIT 10
+```
+
+**3. How many trades are in each risk tier?**
+
+Expected on the baseline: Critical 1,824, High 10,637, Medium 16,995, Low 20,544. A loaded demo run adds 15 trades.
+
+```sql
+SELECT
+  p.RISK_TIER AS risk_tier,
+  count(*) AS trades,
+  round(avg(p.FAIL_PROBABILITY), 3) AS avg_fail_probability
+FROM capital_markets.trade_settlement.trade_predictions p
+GROUP BY p.RISK_TIER
+ORDER BY CASE p.RISK_TIER
+  WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 WHEN 'Medium' THEN 3 ELSE 4 END
+```
+
+**4. What is the settlement fail rate by asset class?**
+
+```sql
+SELECT
+  CASE i.ASSET_CLASS
+    WHEN 'equity' THEN 'Equity' WHEN 'bond' THEN 'Bond'
+    WHEN 'etf' THEN 'ETF' WHEN 'fx_forward' THEN 'FX forward'
+    ELSE i.ASSET_CLASS END AS asset_class,
+  count_if(sh.STATUS = 'FAILED') AS failed_trades,
+  count(*) AS total_trades,
+  round(100.0 * count_if(sh.STATUS = 'FAILED') / count(*), 2) AS fail_rate_pct
+FROM capital_markets.trade_settlement.settlement_history sh
+JOIN capital_markets.trade_settlement.trades t
+  ON sh.TRADE_ID = t.TRADE_ID
+JOIN capital_markets.trade_settlement.instruments i
+  ON t.INSTRUMENT_ID = i.INSTRUMENT_ID
+GROUP BY i.ASSET_CLASS
+ORDER BY fail_rate_pct DESC
+```
+
+**5. What is the notional at risk for High and Critical risk trades, by currency?**
+
+```sql
+SELECT
+  t.CURRENCY AS currency,
+  count(*) AS trades,
+  round(sum(t.NOTIONAL), 2) AS notional_at_risk
+FROM capital_markets.trade_settlement.trades t
+JOIN capital_markets.trade_settlement.trade_predictions p
+  ON t.TRADE_ID = p.TRADE_ID
+WHERE p.RISK_TIER IN ('High', 'Critical')
+GROUP BY t.CURRENCY
+ORDER BY notional_at_risk DESC
+```
+
+**6. What are the most common fail reasons for Equity trades?**
+
+```sql
+SELECT
+  replace(sh.FAIL_REASON, '_', ' ') AS fail_reason,
+  count(*) AS failed_trades
+FROM capital_markets.trade_settlement.settlement_history sh
+JOIN capital_markets.trade_settlement.trades t
+  ON sh.TRADE_ID = t.TRADE_ID
+JOIN capital_markets.trade_settlement.instruments i
+  ON t.INSTRUMENT_ID = i.INSTRUMENT_ID
+WHERE sh.STATUS = 'FAILED'
+  AND i.ASSET_CLASS = 'equity'
+GROUP BY sh.FAIL_REASON
+ORDER BY failed_trades DESC
+```
+
+## 6. Share
+
+Share > add the service principal that `SO Databricks Data Source` signs in as > Can Run. That principal already reads the five tables through the warehouse: Appian's Databricks record types work that way.
+
+## 7. Check
+
+In the space's own chat, ask "What is the overall settlement fail rate?". The answer should be 12.83 percent, 6,416 of 50,000.
