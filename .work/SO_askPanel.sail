@@ -7,6 +7,23 @@
  * her, so the caller passes a contextLine that is prepended to the question.
  * Nothing else about the two panels differs, and nothing else should.
  *
+ * ================= DATABRICKS MODE (2026-12-14, prompts/012 Part 3) =================
+ * dataMode is the caller's read of SO_dataMode. In DATABRICKS the panel is the
+ * same card with a #FF3621 bar, holding in this order: the Databricks mark and
+ * the title; the blurb the caller built for the mode; an a!agentChatField bound
+ * to the chat agent SO_AskAgentDatabricks, whose tool is Genie through the
+ * connected system SO Databricks MCP; and a Databricks provenance line under
+ * the chat. No chips and no wait line: the chat streams its own answer. The
+ * caller's three full questions go in the chat's welcome message, one per
+ * line, and its contextLine is the agent's one input, context.
+ * In SNOWFLAKE, BOTH or empty the panel is what it was. Every Databricks
+ * component has showWhen false there, so it is absent from the render; every
+ * Snowflake component has showWhen false in DATABRICKS. (Ruled 2026-12-14: in
+ * BOTH the Ask panels stay on Snowflake.)
+ * THE AGENT REFERENCE IS UUID-QUALIFIED. A name-only agent! reference did not
+ * resolve through the Dev MCP validator, and the chat field refuses a process
+ * agent ("The value must be an AI chat agent").
+ *
  * ================= THE THREE STATES =================
  * IDLE      — no question submitted yet. A prompt, nothing more.
  * ANSWERED  — answer text came back. Rendered with the provenance line.
@@ -73,6 +90,9 @@
  * keeps only type:"text"): working-out is not a finding.
  */
 a!localVariables(
+  /* DATABRICKS mode asks Genie through the chat agent; anything else is the
+     Snowflake panel as it was. */
+  local!isDb: a!defaultValue(ri!dataMode, "SNOWFLAKE") = "DATABRICKS",
   local!draft: "",
   local!submitted: null,
 
@@ -100,18 +120,45 @@ a!localVariables(
 
   a!cardLayout(
     padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
-    decorativeBarPosition: "TOP", decorativeBarColor: "#3E7396",
+    decorativeBarPosition: "TOP", decorativeBarColor: if(local!isDb, "#FF3621", "#3E7396"),
     contents: {
       a!richTextDisplayField(
         labelPosition: "COLLAPSED",
         value: {
-          rule!SO_snowflakeMark(showWhen: true),
+          rule!SO_snowflakeMark(showWhen: not(local!isDb)),
+          rule!SO_databricksMark(showWhen: local!isDb),
           a!richTextItem(text: "  " & ri!title, color: "#454F5C", size: "SMALL", style: "STRONG")
         }
       ),
       a!richTextDisplayField(
         labelPosition: "COLLAPSED", marginBelow: "STANDARD",
         value: a!richTextItem(text: ri!blurb, color: "#6E7885", size: "SMALL")
+      ),
+
+      /* ---------- DATABRICKS: THE CHAT (prompts/012 Part 3) ----------
+         height MEDIUM is the first value tried; the chat's own default is
+         FILL, which suits a full-page chat and not a card in a column. */
+      a!agentChatField(
+        showWhen: local!isDb,
+        agent: 'agent!{be5142b0-da31-4e46-a242-d707d320d0e3}SO_AskAgentDatabricks',
+        inputs: {context: ri!contextLine},
+        title: "Ask Genie",
+        placeholder: ri!placeholder,
+        welcomeMessage: "Ask your own question, or try one of these:"
+          & if(a!isNullOrEmpty(ri!questions), "", char(10) & joinarray(ri!questions, char(10))),
+        showSessionPicker: false,
+        height: "MEDIUM"
+      ),
+      a!richTextDisplayField(
+        showWhen: local!isDb,
+        labelPosition: "COLLAPSED", marginAbove: "STANDARD",
+        value: {
+          rule!SO_databricksMark(showWhen: true),
+          a!richTextItem(
+            text: "  Answered by Genie in Databricks over the live book — nothing copied, nothing synced.",
+            color: "#6E7885", size: "SMALL"
+          )
+        }
       ),
 
       /* THE SEEDED QUESTIONS ARE BUTTONS, one per row so a long question keeps
@@ -128,6 +175,7 @@ a!localVariables(
           local!chipLabel: a!defaultValue(index(ri!labels, fv!index, fv!item), fv!item),
           local!fullQuestion: fv!item,
           a!buttonArrayLayout(
+          showWhen: not(local!isDb),
           align: "START",
           marginBelow: "LESS",
           buttons: a!buttonWidget(
@@ -165,6 +213,7 @@ a!localVariables(
          a transient "Asking…" line cannot paint on a synchronous call, so the
          honest substitute is to tell the reader the duration up front. */
       a!richTextDisplayField(
+        showWhen: not(local!isDb),
         labelPosition: "COLLAPSED", marginAbove: "LESS", marginBelow: "NONE",
         value: a!richTextItem(
           text: "Answers are computed live in Snowflake and take 20–40 seconds.",
@@ -174,6 +223,7 @@ a!localVariables(
 
       /* ---------- THE ANSWER AREA ---------- */
       a!cardLayout(
+        showWhen: not(local!isDb),
         padding: "STANDARD", shape: "SEMI_ROUNDED", style: "#FAFBFC", showBorder: false,
         marginAbove: "STANDARD", marginBelow: "STANDARD",
         contents: {
@@ -218,6 +268,7 @@ a!localVariables(
       ),
 
       a!textField(
+        showWhen: not(local!isDb),
         labelPosition: "COLLAPSED",
         placeholder: ri!placeholder,
         value: local!draft,
@@ -226,6 +277,7 @@ a!localVariables(
         marginBelow: "LESS"
       ),
       a!buttonArrayLayout(
+        showWhen: not(local!isDb),
         align: "START", marginBelow: "NONE",
         buttons: a!buttonWidget(
           label: "Ask",

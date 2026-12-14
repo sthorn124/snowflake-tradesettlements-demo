@@ -23,7 +23,8 @@
  * probability and live-countdown values. Nothing exceeds STANDARD elsewhere and
  * there is no LARGE anywhere. Emphasis is weight and colour, never size.
  *
- * PROVENANCE, two tiers, via rule!SO_snowflakeMark and nothing else:
+ * PROVENANCE, two tiers, via rule!SO_snowflakeMark and rule!SO_databricksMark
+ * and nothing else (the mode decides which shows at each place, prompts/012):
  * FIELD-level marks on Snowflake INTELLIGENCE (fail probability, predicted
  * reason, the counterparty's 12-month fail rate); a CARD-level "live read" tag
  * on the wholly-Snowflake-served Trade & counterparty and Recent fails cards.
@@ -48,7 +49,8 @@ a!localVariables(
   /* PROVENANCE FOLLOWS THE DATA MODE (prompts/011): the Snowflake mark goes only on
      values read from Snowflake. Predictions are Snowflake in SNOWFLAKE mode only;
      trade, instrument, counterparty and settlement history in SNOWFLAKE and BOTH.
-     Databricks values carry no mark; their tooltips name Databricks. */
+     From 2026-12-14 (prompts/012) a value read from Databricks carries the
+     Databricks mark in the same place, so exactly one mark shows. */
   local!snowPred: local!dataMode = "SNOWFLAKE",
   local!snowTrade: local!dataMode <> "DATABRICKS",
   local!platPred: if(local!snowPred, "Snowflake", "Databricks"),
@@ -548,6 +550,7 @@ a!localVariables(
               value: {
                 a!richTextItem(text: "Fail probability ", color: "#6E7885", size: "SMALL"),
                 rule!SO_snowflakeMark(showWhen: local!snowPred),
+                rule!SO_databricksMark(showWhen: not(local!snowPred)),
                 char(10),
                 a!richTextItem(
                   text: if(a!isNullOrEmpty(local!prob), "—", tointeger(round(100 * local!prob, 0)) & "%"),
@@ -563,6 +566,7 @@ a!localVariables(
               value: {
                 a!richTextItem(text: "Predicted reason ", color: "#6E7885", size: "SMALL"),
                 rule!SO_snowflakeMark(showWhen: local!snowPred),
+                rule!SO_databricksMark(showWhen: not(local!snowPred)),
                 char(10),
                 a!richTextItem(text: index(local!fr, "label", "—"), color: "#1B2330", style: "STRONG", size: "STANDARD"),
                 char(10),
@@ -788,7 +792,8 @@ a!localVariables(
                       tooltip: "Every figure in this card is read live from " & local!platTrade & " — trade, instrument and counterparty.",
                       value: {
                         rule!SO_snowflakeMark(showWhen: local!snowTrade),
-                        a!richTextItem(text: if(local!snowTrade, " live read", "live read"), color: "#3E7396", size: "SMALL", style: "STRONG")
+                        rule!SO_databricksMark(showWhen: not(local!snowTrade)),
+                        a!richTextItem(text: " live read", color: "#3E7396", size: "SMALL", style: "STRONG")
                       }
                     ))
                   }
@@ -919,6 +924,7 @@ a!localVariables(
                     value: {
                       a!richTextItem(text: "12-mo fail rate ", color: "#6E7885", size: "SMALL"),
                       rule!SO_snowflakeMark(showWhen: local!snowTrade),
+                      rule!SO_databricksMark(showWhen: not(local!snowTrade)),
                       char(10),
                       a!richTextItem(
                         text: if(a!isNullOrEmpty(index(local!c, local!dr_case_counterparty_historicalFailRate, null)), "—",
@@ -1031,7 +1037,8 @@ a!localVariables(
                       tooltip: "Live from " & local!platTrade & " — this counterparty's settlement history.",
                       value: {
                         rule!SO_snowflakeMark(showWhen: local!snowTrade),
-                        a!richTextItem(text: if(local!snowTrade, " live read", "live read"), color: "#3E7396", size: "SMALL", style: "STRONG")
+                        rule!SO_databricksMark(showWhen: not(local!snowTrade)),
+                        a!richTextItem(text: " live read", color: "#3E7396", size: "SMALL", style: "STRONG")
                       }
                     ))
                   }
@@ -1401,10 +1408,11 @@ a!localVariables(
                   labelPosition: "COLLAPSED",
                   value: {
                     rule!SO_snowflakeMark(showWhen: local!snowTrade),
+                    rule!SO_databricksMark(showWhen: not(local!snowTrade)),
                     a!richTextItem(
                       text: a!match(
                         value: local!dataMode,
-                        equals: "DATABRICKS", then: "Grounded in live Databricks reads — trade · prediction · counterparty history",
+                        equals: "DATABRICKS", then: " Grounded in live Databricks reads — trade · prediction · counterparty history",
                         equals: "BOTH", then: " Grounded in live reads — trade · counterparty history from Snowflake, prediction from Databricks",
                         default: " Grounded in live Snowflake reads — trade · prediction · counterparty history"
                       ),
@@ -1505,7 +1513,13 @@ a!localVariables(
                too. */
             rule!SO_askPanel(
               title: "ASK ABOUT THIS CASE",
-              blurb: "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced.",
+              /* THE MODE PICKS WHERE THE PANEL ASKS (prompts/012 Part 3): Genie
+                 through SO_AskAgentDatabricks in DATABRICKS, Cortex in SNOWFLAKE
+                 and BOTH. The blurb names the same platform. */
+              dataMode: local!dataMode,
+              blurb: if(local!dataMode = "DATABRICKS",
+                "Answers computed in Databricks over all 50,000 trades — nothing copied, nothing synced.",
+                "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced."),
               /* SHORT LABELS, composed from the same case fields as the
                  questions and paired to them by position. The chip stays legible
                  at laptop width; the full question rides in the tooltip and is

@@ -61,6 +61,12 @@ Deployed 2026-09-01. Four changes: (a) mandatory timing arithmetic as decision s
 
 **Riding on the same probe: the RunSummary instruction test.** Change (d) is the first attempt to steer that field. Twelve runs of identical boilerplate then one fabrication established that it ignored everything upstream. If v4's runs produce run-descriptive summaries, instructions reach the field and the never-surface rule can relax to display-with-caution; if boilerplate or fabrication returns, the field ignores instructions and never-surface stands on closed evidence.
 
+### SO_TriageAgentDatabricks — NOT RUN. 2026-12-14 (`prompts/012` check 3)
+
+*No run of the Databricks triage agent exists.* The prompt's check 3 was to run version 7's three specimens in DATABRICKS mode on `SO_TriageAgentDatabricks`: clean `TRD016924` twice (straight through), concerning `TRD044567` (escalated, lag against hours remaining stated number against number), the hero (held for review below 80), no fail-reason code with an underscore, and every case storing the remediation the rule returns. It needs `SO_triageCase` to call that agent, and the node that would call it could not be created over the Dev MCP: the throwaway model `zz_SO_triageAgentProbe` was refused with `Unsupported node type: 'internal3.execute_ai_agent'. It is not in this site's process node palette` (`.work/pm_SO_triageCase.md`, 2026-12-14). The agent cannot be run from a session any other way (`getAgent` answers 401, and the runtime server is banned). So there are no scores to set beside version 7's 0.87 and 0.87, 0.42 and 0.65, and nothing is claimed about whether the Genie tool is called. **Trigger:** the session after the Databricks agent node exists in `SO_triageCase`; the pass conditions above stand as written.
+
+*What the session did run in DATABRICKS and BOTH mode:* Prepare's triage, which called `SO_TriageAgent` (node 10) on the three stories, read from the process history. Those are Snowflake-agent runs on Databricks-sourced context and are recorded in `BUILD_LOG.md`, not here.
+
 ### v7 — two changes, the three specimens re-run, all conditions met. 2026-11-13
 
 *Threshold unchanged at 0.80. Step 5 and one new paragraph; every other line of v6 word for word. Pasted into Agent Studio by Scott. Run through the Dev MCP (`testProcessModel`, initiator `scott.thorn@appian.com`) on `SO_triageCase` 26.0, whose node 11 now takes the stored remediation and the code from the rule.*

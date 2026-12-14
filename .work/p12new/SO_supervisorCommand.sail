@@ -64,8 +64,9 @@ a!localVariables(
   local!dataMode: rule!SO_dataMode(),
   /* PROVENANCE FOLLOWS THE DATA MODE (prompts/011): the Snowflake mark goes only on
      values read from Snowflake. Predictions are Snowflake in SNOWFLAKE mode only;
-     notional and settlement history in SNOWFLAKE and BOTH. Databricks values carry
-     no mark; their labels and tooltips name Databricks. */
+     notional and settlement history in SNOWFLAKE and BOTH. From 2026-12-14
+     (prompts/012) a value read from Databricks carries the Databricks mark in the
+     same place, so exactly one mark shows. */
   local!snowPred: local!dataMode = "SNOWFLAKE",
   local!snowTrade: local!dataMode <> "DATABRICKS",
   local!platPred: if(local!snowPred, "Snowflake", "Databricks"),
@@ -454,8 +455,14 @@ a!localVariables(
     items: local!escalated,
     expression: a!localVariables(
       local!e: fv!item,
-      local!waitHrs: if(a!isNullOrEmpty(index(local!e, "modifiedOn", null)), f#0.0,
-        todecimal_26r9(index(local!e, "modifiedOn", null) - now()) * -24),
+      /* TYPED ON EVERY ROW (2026-12-14). This is the sort key of escRows, and
+         todatasubset refuses a key whose rows differ in type. The f#0.0 literal
+         read back as type 198 under testInterface on the process-written case
+         (empty modifiedOn) while the stamped rows were type 2, and the page did
+         not render. todecimal_26r9 around the whole value makes it Number
+         (Decimal) on every row. */
+      local!waitHrs: todecimal_26r9(if(a!isNullOrEmpty(index(local!e, "modifiedOn", null)), 0,
+        todecimal_26r9(index(local!e, "modifiedOn", null) - now()) * -24)),
       local!lag: todecimal_26r9(index(local!e, "lag", 0)),
       local!hrs: todecimal_26r9(index(local!e, "hrsLeft", 0)),
       local!timingFails: and(index(local!e, "hasLag", false), or(index(local!e, "isPast", false), local!lag >= local!hrs)),
@@ -526,7 +533,8 @@ a!localVariables(
         tooltip: "Fail probabilities and predicted reasons are read live from " & local!platPred & "; case state is Appian's.",
         value: {
           rule!SO_snowflakeMark(showWhen: local!snowPred),
-          a!richTextItem(text: if(local!snowPred, " ", "") & "Predictions live from " & local!platPred, color: "#3E7396", size: "SMALL", style: "STRONG"),
+          rule!SO_databricksMark(showWhen: not(local!snowPred)),
+          a!richTextItem(text: " " & "Predictions live from " & local!platPred, color: "#3E7396", size: "SMALL", style: "STRONG"),
           /* THE DESK COUNT IS WHAT THE READER CAN SEE, not a hardcoded five.
              Under an analyst's row security this line honestly says "1 desk". */
           a!richTextItem(
@@ -573,6 +581,7 @@ a!localVariables(
             sub: "across " & local!openCount & " open item" & if(local!openCount = 1, "", "s"),
             accentColor: "#3E7396",
             snowMarked: local!snowTrade,
+            dbMarked: not(local!snowTrade),
             /* THE CONVERSION BASIS BELONGS WITH THE PROVENANCE NOTE, not in the
                sub-line. SO_kpiCard composes the two into one tooltip, so a reader
                who hovers the Snowflake mark gets both facts at once: where the
@@ -796,7 +805,8 @@ a!localVariables(
                                   tooltip: "Value at risk is " & local!platTrade & "-sourced notional, converted at indicative static rates.",
                                   value: {
                                     rule!SO_snowflakeMark(showWhen: local!snowTrade),
-                                    a!richTextItem(text: if(local!snowTrade, " value at risk", "value at risk"), color: "#3E7396", size: "SMALL", style: "STRONG")
+                                    rule!SO_databricksMark(showWhen: not(local!snowTrade)),
+                                    a!richTextItem(text: " value at risk", color: "#3E7396", size: "SMALL", style: "STRONG")
                                   }
                                 ))
                               }
@@ -909,7 +919,13 @@ a!localVariables(
                to answer, not the questions that sounded best. */
             rule!SO_askPanel(
               title: "ASK ACROSS THE BOOK",
-              blurb: "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced.",
+              /* THE MODE PICKS WHERE THE PANEL ASKS (prompts/012 Part 3): Genie
+                 through SO_AskAgentDatabricks in DATABRICKS, Cortex in SNOWFLAKE
+                 and BOTH. The blurb names the same platform. */
+              dataMode: local!dataMode,
+              blurb: if(local!dataMode = "DATABRICKS",
+                "Answers computed in Databricks over all 50,000 trades — nothing copied, nothing synced.",
+                "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced."),
               /* SHORT LABEL ON THE CHIP, FULL QUESTION SENT AND IN THE TOOLTIP.
                  Paired by position. The full text still reaches the agent and
                  still echoes in bold above the answer. */
@@ -1008,7 +1024,8 @@ a!localVariables(
                                       tooltip: "Live from " & local!platPred & " — the model's predicted fail reason on each open case.",
                                       value: {
                                         rule!SO_snowflakeMark(showWhen: local!snowPred),
-                                        a!richTextItem(text: if(local!snowPred, " predicted reasons", "predicted reasons"), color: "#3E7396", size: "SMALL", style: "STRONG")
+                                        rule!SO_databricksMark(showWhen: not(local!snowPred)),
+                                        a!richTextItem(text: " predicted reasons", color: "#3E7396", size: "SMALL", style: "STRONG")
                                       }
                                     ))
                                   }

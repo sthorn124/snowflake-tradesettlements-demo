@@ -74,7 +74,8 @@ a!localVariables(
   /* DATA MODE (prompts/011, 2026-12-12): the caller passes the mode it read once.
      The Risk profile panel holds the model's prediction and the counterparty's
      history, so its Snowflake mark shows only when both are read from Snowflake:
-     SNOWFLAKE mode. Empty is SNOWFLAKE, as SO_dataMode treats it. */
+     SNOWFLAKE mode. Empty is SNOWFLAKE, as SO_dataMode treats it. The mark follows
+     the prediction (prompts/012): the Databricks mark shows in DATABRICKS and BOTH. */
   local!railMode: upper(trim(tostring(a!defaultValue(ri!dataMode, "")))),
   local!riskAllSnow: not(or(local!railMode = "DATABRICKS", local!railMode = "BOTH")),
   local!r: ri!row,
@@ -483,6 +484,7 @@ a!localVariables(
             value: {
               a!richTextItem(text: "RISK PROFILE   ", color: "#454F5C", size: "SMALL", style: "STRONG"),
               rule!SO_snowflakeMark(showWhen: local!riskAllSnow),
+              rule!SO_databricksMark(showWhen: not(local!riskAllSnow)),
               a!richTextItem(text: " live read", color: "#3E7396", size: "SMALL", style: "STRONG")
             }
           ),

@@ -12,7 +12,9 @@
  * place money is formatted (SO_fmtMoney) and one place a KPI is laid out.
  *
  * snowMarked drives the glyph AND the card's accessible tooltip together, so a
- * marked figure can never render the mark without the explanation.
+ * marked figure can never render the mark without the explanation. dbMarked
+ * (prompts/012, 2026-12-14) does the same for the Databricks mark; a caller
+ * passes at most one of the two as true.
  *
  * THE SUB-LINE MUST FIT ONE LINE, and `tooltip` is what makes that affordable.
  * Six tiles in a row are only equal height while every sub is one line; one
@@ -28,6 +30,11 @@ a!localVariables(
     "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.",
     ""
   ),
+  local!dbNote: if(
+    a!defaultValue(ri!dbMarked, false),
+    "Live from Databricks — computed in Databricks over the trade and prediction data, not copied here.",
+    ""
+  ),
   local!extra: a!defaultValue(ri!tooltip, ""),
   a!cardLayout(
   padding: "LESS",
@@ -39,8 +46,8 @@ a!localVariables(
   contents: {
     a!richTextDisplayField(
       labelPosition: "COLLAPSED",
-      tooltip: local!snowNote
-        & if(and(len(local!snowNote) > 0, len(local!extra) > 0), "  ", "")
+      tooltip: local!snowNote & local!dbNote
+        & if(and(len(local!snowNote & local!dbNote) > 0, len(local!extra) > 0), "  ", "")
         & local!extra,
       value: {
         a!richTextItem(
@@ -53,8 +60,9 @@ a!localVariables(
            else, so the asset and its accessibility fallback live in one object.
            The mark carries no tooltip of its own, so the explanation rides on
            this field's tooltip above. showWhen keeps it off unmarked cards. */
-        a!richTextItem(text: if(a!defaultValue(ri!snowMarked, false), "  ", "")),
+        a!richTextItem(text: if(or(a!defaultValue(ri!snowMarked, false), a!defaultValue(ri!dbMarked, false)), "  ", "")),
         rule!SO_snowflakeMark(showWhen: a!defaultValue(ri!snowMarked, false)),
+        rule!SO_databricksMark(showWhen: a!defaultValue(ri!dbMarked, false)),
         char(10),
         a!richTextItem(
           text: a!defaultValue(ri!value, "—"),

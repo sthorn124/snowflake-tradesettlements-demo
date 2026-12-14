@@ -49,8 +49,9 @@
  * NOTE: a variable with refreshInterval CANNOT be saved into, which is why the
  * selection and the view-all toggle live in separate plain locals.
  *
- * PROVENANCE. The mark is rendered by rule!SO_snowflakeMark and by nothing else
- * on this screen. It marks Snowflake INTELLIGENCE only — the model's predicted
+ * PROVENANCE. The marks are rendered by rule!SO_snowflakeMark and
+ * rule!SO_databricksMark and by nothing else on this screen; at each place the
+ * mode decides which one shows (prompts/012). They mark INTELLIGENCE only — the model's predicted
  * reason and fail probability, the value-at-risk aggregate, the scoring batch
  * itself, and the "cleared by Snowflake scoring" disposition. Trade id,
  * counterparty and notional are Snowflake-RESIDENT and carry no mark.
@@ -76,7 +77,8 @@ a!localVariables(
   /* PROVENANCE FOLLOWS THE DATA MODE (prompts/011): the Snowflake mark goes only on
      values read from Snowflake. Predictions and the scoring that clears a trade are
      Snowflake in SNOWFLAKE mode only; notional (value at risk) in SNOWFLAKE and BOTH.
-     Databricks values carry no mark; their labels and tooltips name Databricks. */
+     From 2026-12-14 (prompts/012) a value read from Databricks carries the
+     Databricks mark in the same place, so exactly one mark shows. */
   local!snowPred: local!dataMode = "SNOWFLAKE",
   local!snowTrade: local!dataMode <> "DATABRICKS",
   local!platPred: if(local!snowPred, "Snowflake", "Databricks"),
@@ -768,7 +770,8 @@ a!localVariables(
         labelPosition: "COLLAPSED",
         value: {
           rule!SO_snowflakeMark(showWhen: local!snowPred),
-          a!richTextItem(text: if(local!snowPred, " ", "") & "Predictions live from " & local!platPred, size: "SMALL", color: "#3E7396", style: "STRONG"),
+          rule!SO_databricksMark(showWhen: not(local!snowPred)),
+          a!richTextItem(text: " " & "Predictions live from " & local!platPred, size: "SMALL", color: "#3E7396", style: "STRONG"),
           a!richTextItem(text: "  ·  last read " & text(local!lastRead, "hh:mm:ss") & "  ·  refreshes every 30s", size: "SMALL", color: "#6E7885")
         },
         tooltip: "Predictions are computed in " & local!platPred & " and read live; nothing is copied or synced."
@@ -797,6 +800,7 @@ a!localVariables(
             sub: "across " & local!openCount & " open item" & if(local!openCount = 1, "", "s"),
             accentColor: "#3E7396",
             snowMarked: local!snowTrade,
+            dbMarked: not(local!snowTrade),
             tooltip: local!fxBasisNote
           ),
           rule!SO_kpiCard(
@@ -852,7 +856,8 @@ a!localVariables(
                 labelPosition: "COLLAPSED",
                 value: {
                   rule!SO_snowflakeMark(showWhen: local!snowPred),
-                  a!richTextItem(text: if(local!snowPred, "  ", "") & "Latest scoring batch", size: "STANDARD", color: "#1B2330", style: "STRONG"),
+                  rule!SO_databricksMark(showWhen: not(local!snowPred)),
+                  a!richTextItem(text: "  " & "Latest scoring batch", size: "STANDARD", color: "#1B2330", style: "STRONG"),
                   a!richTextItem(
                     text: "  " & if(a!isNullOrEmpty(local!batchStamp), "time not recorded", text(local!batchStamp, "hh:mm")) & " today  ·  " & local!batchCount & " trade" & if(local!batchCount = 1, "", "s") & " on your desk",
                     size: "SMALL",
@@ -927,7 +932,8 @@ a!localVariables(
                       labelPosition: "COLLAPSED",
                       value: {
                         rule!SO_snowflakeMark(showWhen: local!snowPred),
-                        a!richTextItem(text: if(local!snowPred, "  ", "") & "Fail reason", size: "SMALL", color: "#3E7396", style: "STRONG"),
+                        rule!SO_databricksMark(showWhen: not(local!snowPred)),
+                        a!richTextItem(text: "  " & "Fail reason", size: "SMALL", color: "#3E7396", style: "STRONG"),
                         a!richTextItem(text: " and ", size: "SMALL", color: "#6E7885"),
                         a!richTextItem(text: "Fail risk", size: "SMALL", color: "#3E7396", style: "STRONG"),
                         a!richTextItem(text: " are model output — computed in " & local!platPred & ", read live, never copied here.", size: "SMALL", color: "#6E7885")
@@ -1384,7 +1390,8 @@ a!localVariables(
                                  the one disposition on this screen that IS a
                                  Snowflake decision; the agent's is not. */
                               rule!SO_snowflakeMark(showWhen: and(local!snowPred, index(fv!row, "isSnowCleared", false))),
-                              a!richTextItem(text: " ", showWhen: and(local!snowPred, index(fv!row, "isSnowCleared", false)), size: "SMALL"),
+                              rule!SO_databricksMark(showWhen: and(not(local!snowPred), index(fv!row, "isSnowCleared", false))),
+                              a!richTextItem(text: " ", showWhen: index(fv!row, "isSnowCleared", false), size: "SMALL"),
                               a!richTextItem(text: index(fv!row, "dispLine", ""), size: "SMALL", color: index(fv!row, "dispColor", "#454F5C"), style: "STRONG"),
                               char(10),
                               a!richTextItem(text: index(fv!row, "dispSub", ""), size: "SMALL", color: "#6E7885")

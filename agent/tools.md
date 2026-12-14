@@ -92,3 +92,15 @@ Four tools. Three get built; one is deliberately NOT built and the reason matter
 **Why it is not a tool.** The process model `SO_triageCase` already consumes the agent's structured output and writes those fields itself, on the branch that its own routing decided. Giving the agent a write tool would create a **second write path to the same two fields**, and §6's write-path census is explicit that audit coverage is defined by enumerating write paths — two paths to one field means either two audit stories or one silent one. It would also let a write happen before the confidence gate has decided anything, so a case could carry a remediation it was never routed for.
 
 **Consequence for the build** — the agent is read-only. Every mutation of a case in this application goes through a process model's Write Records node, error-wired, with its event gated on write success. Keep it that way.
+
+---
+
+## 5. The Genie tool, and the two Databricks agents (2026-12-14, `prompts/012`)
+
+**The tool.** An MCP tool on the connected system `SO Databricks MCP` (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641691`; the build sheets and the prompt call it `SO Databricks Genie MCP`, and its name on NY is `SO Databricks MCP`). It asks the Genie space over the five `capital_markets.trade_settlement` tables. Databricks names the tool after the space, beginning `query_space`. Its exact name and input are read in Agent Studio, not over the Dev MCP: `getAgent` answers 401 on NY. **Security:** viewer `SO Users`, read back 2026-12-14, so a persona's chat can call it (a chat agent's user must have permission on every tool the agent has). The Genie space's content is `databricks/genie-space-setup.md`.
+
+**`SO_TriageAgentDatabricks`** (`5c5e59d2-71fc-462c-8b8f-10a81ef11e9a`, process agent). `SO_TriageAgent` with the Genie tool in place of `snowflake_analyst`: `propose_remediation` and the Genie tool, the same input and five outputs. Build sheet `agent/instructions-databricks.md`. **Not called by anything yet.** `SO_triageCase` was to call it in DATABRICKS and BOTH mode from a second Execute AI Agent node; that node could not be created over the Dev MCP (`.work/pm_SO_triageCase.md`, 2026-12-14), so every mode still runs `SO_TriageAgent`.
+
+**`SO_AskAgentDatabricks`** (`be5142b0-da31-4e46-a242-d707d320d0e3`, chat agent). One optional Text input, `context`; no outputs; the Genie tool only. Build sheet `agent/ask-databricks.md`. Called by `SO_askPanel` version 7's `a!agentChatField` in DATABRICKS mode, by the UUID-qualified reference `'agent!{be5142b0-da31-4e46-a242-d707d320d0e3}SO_AskAgentDatabricks'`; the case screen passes its context line as `context`, the supervisor page passes an empty one.
+
+**Agent UUIDs from `listAgents` on 2026-12-14:** `SO_TriageAgent` `126a096b-787c-400c-ba21-6498d3ba0a0e`, `SO_TriageAgentDatabricks` `5c5e59d2-71fc-462c-8b8f-10a81ef11e9a`, `SO_AskAgentDatabricks` `be5142b0-da31-4e46-a242-d707d320d0e3`.
