@@ -308,9 +308,9 @@ def full_screen(mode, state, uid):
     rest = (f'<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">'
             f'<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">'
             + skeleton("Trade &amp; counterparty", [92, 78, 85]) + skeleton("Exposure if fail", [64, 48])
-            + skeleton("Recent settlement fails", [96, 96, 96, 70]) + skeleton("Activity", [88, 72, 80]) + '</div>'
+            + skeleton("Recent settlement fails", [96, 96, 96, 70]) + '</div>'
             f'<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">'
-            + skeleton("Timing", [86, 54]) + '</div></div>')
+            + skeleton("Timing", [86, 54]) + skeleton("Activity", [90, 62, 84, 48, 88, 70, 80, 56]) + '</div></div>')
     return (appbar + f'<div style="max-width: 1280px; margin: 0 auto; padding: 14px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">'
             + f'<div>{crumb}</div>' + title + header + band(mode, state, uid) + rest + '</div>')
 
