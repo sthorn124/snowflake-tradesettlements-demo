@@ -41,17 +41,37 @@ One thing the description promises that the data makes hard: "top risk factors".
 
 ## 3. General instructions (Configure > Instructions > Text, or Configure > Text)
 
-```
-This space answers questions from a settlements desk about trade settlement fails.
+**What the space holds, from 2026-12-14.** Scott pressed "Improve with Genie" on the planning chat's seven-rule draft. Genie checked the draft against the tables and kept all seven rules with the same values. It added three: late settlements are the failed trades, there are two risk tiers, and actual fail rates differ from the stored ones. Its text, word for word:
 
-- A settlement fail is a row in settlement_history with STATUS = 'FAILED'. The fail rate is failed trades divided by all trades in settlement_history.
-- Compute fail rates from settlement_history, unless the question asks for a counterparty's stored HISTORICAL_FAIL_RATE. That column is a fraction: 0.1989 means 19.89 percent.
-- trade_predictions holds the model's prediction for each trade: FAIL_PROBABILITY from 0 to 1, and RISK_TIER, one of Critical, High, Medium, Low. "At risk" means RISK_TIER is High or Critical.
+```
+This space answers questions from a settlements desk about trade settlement fails, late settlements, and predicted settlement risk.
+
+Settlement outcomes
+- A settlement fail is a row in settlement_history with STATUS = 'FAILED'. Every trade has exactly one settlement outcome. The fail rate is failed trades divided by all trades in settlement_history.
+- Use actual outcomes in settlement_history for fail rates by default. Use a counterparty's stored HISTORICAL_FAIL_RATE only when the user asks for the stored, reference, or historical rate on the counterparty record. That column is a fraction: 0.1989 means 19.89 percent. When both are relevant, show them side by side and label them clearly.
+- "Late" settlements are the same trades as fails: only failed trades have DAYS_LATE above zero, and settled trades always settled on time. Report lateness as days late among failed trades.
+
+Predicted risk
+- trade_predictions holds one model prediction per trade: FAIL_PROBABILITY from 0 to 1, and RISK_TIER, one of Critical, High, Medium, Low. "At risk", "high risk", or "likely to fail" means the predicted RISK_TIER is High or Critical.
+- There are two different risk tiers: the model's predicted tier in trade_predictions (Critical, High, Medium, Low) and the counterparty's assigned tier in counterparties (high, medium, low). When a user says "risk tier" without context, use the predicted tier for questions about trades and the counterparty tier for questions about counterparties, and say which one you used.
+
+Reporting rules
 - Whenever you give a rate or a percentage, also give the numerator and the denominator.
 - Never add NOTIONAL across different currencies. The data has no exchange rates. Report notional for each currency, or give trade counts.
 - Show asset classes as Equity, Bond, ETF and FX forward, not the stored codes equity, bond, etf and fx_forward.
 - Show fail reasons in plain words: insufficient securities, funding gap, counterparty default, operational error.
 ```
+
+**Two changes the planning chat proposed the same day. Neither is applied until Scott says so.**
+
+1. "Every trade has exactly one settlement outcome." is wrong while a demo run is loaded. The 15 demo trades are open and have no settlement_history row (`packet-spec.md`: 50,015 trades against 50,000 outcomes). Proposed replacement: "Each row in settlement_history is one trade's final outcome. A trade that has not reached settlement yet has no row there."
+2. "high risk" is listed as another way of saying High or Critical, and High is also a tier. Proposed: remove it, so the sentence reads: "At risk" or "likely to fail" means the predicted RISK_TIER is High or Critical.
+
+**Genie also offered** to store the definitions (fail rate, failed count, "at risk", unmatched trades, the asset class and fail reason labels), the table joins and one example query as structured entries, and then to remove the duplicate definitions from this text. If Scott accepts, this section and section 4 change again. It also proposed hiding `NAME_ORIG` and `TICKER_ORIG` on instruments in the space, and turning off value lookup on `OPS_CONTACT_PHONE`.
+
+**Figures Genie reported and this chat could not check:** only failed trades have DAYS_LATE, from 1 to 14; one counterparty's actual fail rate is 27.23 percent against a stored 21.23 percent.
+
+The planning chat's seven-rule draft is in this file's git history.
 
 ## 4. Joins (Configure > Instructions > Joins, or Configure > Examples > Add > Joins)
 
