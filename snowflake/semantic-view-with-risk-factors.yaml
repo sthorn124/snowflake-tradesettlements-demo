@@ -1,0 +1,393 @@
+name: TRADE_SETTLEMENT_ANALYTICS
+description: |
+  Trade settlement analytics model for predicting and monitoring settlement failures. Covers trades, predictions, counterparties, and instruments. Supports analysis of fail rates, risk tiers, counterparty exposure, and historical trends.
+execute_as: OWNER
+tables:
+  - name: COUNTERPARTIES
+    description: Counterparty reference data including risk classification.
+    base_table:
+      database: FINSERV
+      schema: TRADE_SETTLEMENT
+      table: COUNTERPARTIES
+    unique_keys:
+      - columns:
+          - COUNTERPARTY_ID
+    dimensions:
+      - name: COUNTERPARTY_ID
+        description: Unique counterparty identifier
+        expr: COUNTERPARTY_ID
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+        unique: true
+      - name: COUNTERPARTY_NAME
+        description: Counterparty name
+        expr: NAME
+        data_type: VARCHAR(100)
+        access_modifier: public_access
+      - name: COUNTERPARTY_RISK_TIER
+        description: Risk tier classification of counterparty
+        expr: RISK_TIER
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+        sample_values:
+          - low
+          - medium
+          - high
+      - name: COUNTERPARTY_TYPE
+        description: Type of counterparty
+        expr: TYPE
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+        sample_values:
+          - broker
+          - bank
+          - custodian
+      - name: REGION
+        description: Geographic region of the counterparty
+        expr: REGION
+        data_type: VARCHAR(30)
+        access_modifier: public_access
+        sample_values:
+          - NA
+          - EMEA
+          - APAC
+          - LATAM
+    metrics:
+      - name: AVG_HISTORICAL_FAIL_RATE
+        description: Average historical fail rate across counterparties
+        expr: AVG(HISTORICAL_FAIL_RATE)
+        access_modifier: public_access
+      - name: COUNTERPARTY_COUNT
+        description: Number of distinct counterparties
+        expr: COUNT(DISTINCT COUNTERPARTY_ID)
+        access_modifier: public_access
+  - name: INSTRUMENTS
+    description: Instrument reference data including asset class and volatility.
+    base_table:
+      database: FINSERV
+      schema: TRADE_SETTLEMENT
+      table: INSTRUMENTS
+    unique_keys:
+      - columns:
+          - INSTRUMENT_ID
+    dimensions:
+      - name: ASSET_CLASS
+        description: Asset class of the instrument
+        expr: ASSET_CLASS
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+        sample_values:
+          - equity
+          - bond
+          - etf
+          - fx_forward
+      - name: INSTRUMENT_CURRENCY
+        description: Currency of the instrument
+        expr: CURRENCY
+        data_type: VARCHAR(3)
+        access_modifier: public_access
+      - name: INSTRUMENT_ID
+        description: Unique instrument identifier
+        expr: INSTRUMENT_ID
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+        unique: true
+      - name: INSTRUMENT_NAME
+        description: Full instrument name
+        expr: NAME
+        data_type: VARCHAR(100)
+        access_modifier: public_access
+      - name: MARKET_CAP_TIER
+        description: Market capitalization tier
+        expr: MARKET_CAP_TIER
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+        sample_values:
+          - large
+          - mid
+          - small
+      - name: TICKER
+        description: Instrument ticker symbol
+        expr: TICKER
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+    metrics:
+      - name: AVG_VOLATILITY
+        description: Average volatility across instruments
+        expr: AVG(AVG_VOLATILITY)
+        access_modifier: public_access
+      - name: INSTRUMENT_COUNT
+        description: Number of distinct instruments
+        expr: COUNT(DISTINCT INSTRUMENT_ID)
+        access_modifier: public_access
+  - name: SETTLEMENT_HISTORY
+    description: Actual settlement outcomes for each trade - whether it settled or failed.
+    base_table:
+      database: FINSERV
+      schema: TRADE_SETTLEMENT
+      table: SETTLEMENT_HISTORY
+    unique_keys:
+      - columns:
+          - TRADE_ID
+    dimensions:
+      - name: ACTUAL_SETTLEMENT_DATE
+        description: Date the trade actually settled
+        expr: ACTUAL_SETTLEMENT_DATE
+        data_type: DATE
+        access_modifier: public_access
+      - name: FAIL_REASON
+        description: Reason for settlement failure (NULL if settled)
+        expr: FAIL_REASON
+        data_type: VARCHAR(50)
+        access_modifier: public_access
+        sample_values:
+          - insufficient_securities
+          - funding_gap
+          - counterparty_default
+          - operational_error
+      - name: STATUS
+        description: Settlement outcome
+        expr: STATUS
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+        sample_values:
+          - SETTLED
+          - FAILED
+      - name: TRADE_ID
+        description: Trade identifier (FK to TRADES)
+        expr: TRADE_ID
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+        unique: true
+    metrics:
+      - name: AVG_DAYS_LATE
+        description: Average number of days late for failed trades
+        expr: AVG(CASE WHEN DAYS_LATE > 0 THEN DAYS_LATE END)
+        access_modifier: public_access
+      - name: FAIL_COUNT
+        description: Number of trades that failed settlement
+        expr: COUNT(CASE WHEN STATUS = 'FAILED' THEN 1 END)
+        access_modifier: public_access
+      - name: FAIL_RATE
+        description: Percentage of trades that failed settlement
+        expr: "COUNT(CASE WHEN STATUS = 'FAILED' THEN 1 END) * 100.0 / NULLIF(COUNT(*), 0)"
+        access_modifier: public_access
+  - name: TRADES
+    description: "Individual trade records with settlement dates, notionals, and counterparty details."
+    base_table:
+      database: FINSERV
+      schema: TRADE_SETTLEMENT
+      table: TRADES
+    unique_keys:
+      - columns:
+          - TRADE_ID
+    dimensions:
+      - name: CURRENCY
+        description: Currency of the trade
+        expr: CURRENCY
+        data_type: VARCHAR(3)
+        access_modifier: public_access
+        sample_values:
+          - USD
+          - EUR
+          - GBP
+          - JPY
+      - name: DESK
+        description: Trading desk that executed the trade
+        expr: DESK
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+        sample_values:
+          - EQ_FLOW
+          - FI_TRADING
+          - FX_DESK
+          - ETF_MM
+          - CREDIT
+      - name: DIRECTION
+        description: Trade direction - BUY or SELL
+        expr: DIRECTION
+        data_type: VARCHAR(4)
+        access_modifier: public_access
+        sample_values:
+          - BUY
+          - SELL
+      - name: EXPECTED_SETTLEMENT_DATE
+        description: Expected date of settlement
+        expr: EXPECTED_SETTLEMENT_DATE
+        data_type: DATE
+        access_modifier: public_access
+      - name: TRADER_ID
+        description: ID of the trader who executed the trade
+        expr: TRADER_ID
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+      - name: TRADE_DATE
+        description: Date the trade was executed
+        expr: TRADE_DATE
+        data_type: DATE
+        access_modifier: public_access
+      - name: TRADE_ID
+        description: Unique trade identifier
+        expr: TRADE_ID
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+        unique: true
+    metrics:
+      - name: AVG_CONFIRMATION_LAG
+        description: Average broker confirmation lag in hours
+        expr: AVG(BROKER_CONFIRMATION_LAG_HRS)
+        access_modifier: public_access
+      - name: AVG_NOTIONAL
+        description: Average notional value per trade
+        expr: AVG(NOTIONAL)
+        access_modifier: public_access
+      - name: TOTAL_NOTIONAL
+        description: Total notional value of trades
+        expr: SUM(NOTIONAL)
+        access_modifier: public_access
+      - name: TOTAL_TRADES
+        description: Total number of trades
+        expr: COUNT(TRADE_ID)
+        access_modifier: public_access
+  - name: TRADE_PREDICTIONS
+    description: "ML model predictions for each trade: fail probability, risk tier and the three top risk factors behind the prediction."
+    base_table:
+      database: FINSERV
+      schema: TRADE_SETTLEMENT
+      table: TRADE_PREDICTIONS
+    unique_keys:
+      - columns:
+          - TRADE_ID
+    dimensions:
+      - name: RISK_FACTORS
+        description: "The top risk factors behind the prediction: the three factors that drive the fail probability of this trade, each followed by its contribution to it."
+        expr: "TOP_RISK_FACTORS[0]['factor']::VARCHAR || '=' || TOP_RISK_FACTORS[0]['contribution']::VARCHAR || '; ' || TOP_RISK_FACTORS[1]['factor']::VARCHAR || '=' || TOP_RISK_FACTORS[1]['contribution']::VARCHAR || '; ' || TOP_RISK_FACTORS[2]['factor']::VARCHAR || '=' || TOP_RISK_FACTORS[2]['contribution']::VARCHAR"
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        synonyms:
+          - top risk factors
+          - risk drivers
+        sample_values:
+          - "Counterparty Risk=0.10425; Low Base Risk=0.02; Normal Operations=0.01"
+      - name: RISK_TIER
+        description: Risk classification based on fail probability
+        expr: RISK_TIER
+        data_type: VARCHAR(10)
+        access_modifier: public_access
+        sample_values:
+          - Low
+          - Medium
+          - High
+          - Critical
+      - name: TRADE_ID
+        description: Trade identifier (FK to TRADES)
+        expr: TRADE_ID
+        data_type: VARCHAR(20)
+        access_modifier: public_access
+        unique: true
+    metrics:
+      - name: AVG_FAIL_PROBABILITY
+        description: Average predicted fail probability across trades
+        expr: AVG(FAIL_PROBABILITY)
+        access_modifier: public_access
+      - name: CRITICAL_RISK_COUNT
+        description: Number of trades classified as Critical risk
+        expr: COUNT(CASE WHEN RISK_TIER = 'Critical' THEN 1 END)
+        access_modifier: public_access
+      - name: HIGH_RISK_TRADE_COUNT
+        description: Number of trades classified as High or Critical risk
+        expr: "COUNT(CASE WHEN RISK_TIER IN ('High', 'Critical') THEN 1 END)"
+        access_modifier: public_access
+      - name: HIGH_RISK_TRADE_PROBABILITY_SUM
+        description: Sum of fail probabilities across high and critical risk trades (join with TRADES for notional-based risk exposure)
+        expr: "SUM(CASE WHEN RISK_TIER IN ('High', 'Critical') THEN FAIL_PROBABILITY ELSE 0 END)"
+        access_modifier: public_access
+relationships:
+  - name: TRADES_TO_COUNTERPARTIES
+    left_table: TRADES
+    right_table: COUNTERPARTIES
+    relationship_columns:
+      - left_column: COUNTERPARTY_ID
+        right_column: COUNTERPARTY_ID
+    join_type: inner
+  - name: TRADES_TO_INSTRUMENTS
+    left_table: TRADES
+    right_table: INSTRUMENTS
+    relationship_columns:
+      - left_column: INSTRUMENT_ID
+        right_column: INSTRUMENT_ID
+    join_type: inner
+  - name: TRADES_TO_PREDICTIONS
+    left_table: TRADES
+    right_table: TRADE_PREDICTIONS
+    relationship_columns:
+      - left_column: TRADE_ID
+        right_column: TRADE_ID
+    join_type: inner
+  - name: TRADES_TO_SETTLEMENT
+    left_table: TRADES
+    right_table: SETTLEMENT_HISTORY
+    relationship_columns:
+      - left_column: TRADE_ID
+        right_column: TRADE_ID
+    join_type: inner
+verified_queries:
+  - name: OVERALL_FAIL_RATE
+    sql: |
+      SELECT
+        COUNT(CASE WHEN sh.STATUS = 'FAILED' THEN 1 END) AS failed_trades,
+        COUNT(*) AS total_trades,
+        ROUND(COUNT(CASE WHEN sh.STATUS = 'FAILED' THEN 1 END) * 100.0 / COUNT(*), 2) AS fail_rate_pct
+      FROM FINSERV.TRADE_SETTLEMENT.TRADES t JOIN FINSERV.TRADE_SETTLEMENT.SETTLEMENT_HISTORY sh ON t.TRADE_ID = sh.TRADE_ID
+    question: What is the overall settlement fail rate?
+    verified_at: 1752624000
+    verified_by: system
+    use_as_onboarding_question: false
+  - name: TOP_FAILING_COUNTERPARTIES
+    sql: |
+      SELECT
+        c.NAME AS counterparty_name,
+        c.RISK_TIER,
+        COUNT(CASE WHEN sh.STATUS = 'FAILED' THEN 1 END) AS failed_trades,
+        COUNT(*) AS total_trades,
+        ROUND(COUNT(CASE WHEN sh.STATUS = 'FAILED' THEN 1 END) * 100.0 / COUNT(*), 2) AS fail_rate_pct
+      FROM FINSERV.TRADE_SETTLEMENT.TRADES t JOIN FINSERV.TRADE_SETTLEMENT.SETTLEMENT_HISTORY sh ON t.TRADE_ID = sh.TRADE_ID JOIN FINSERV.TRADE_SETTLEMENT.COUNTERPARTIES c ON t.COUNTERPARTY_ID = c.COUNTERPARTY_ID GROUP BY c.NAME, c.RISK_TIER ORDER BY fail_rate_pct DESC LIMIT 10
+    question: Which counterparties have the highest fail rate?
+    verified_at: 1752624000
+    verified_by: system
+    use_as_onboarding_question: false
+  - name: RISK_TIER_DISTRIBUTION
+    sql: |
+      SELECT
+        p.RISK_TIER,
+        COUNT(*) AS trade_count,
+        ROUND(AVG(p.FAIL_PROBABILITY), 3) AS avg_fail_probability,
+        ROUND(SUM(t.NOTIONAL), 2) AS total_notional
+      FROM FINSERV.TRADE_SETTLEMENT.TRADE_PREDICTIONS p JOIN FINSERV.TRADE_SETTLEMENT.TRADES t ON p.TRADE_ID = t.TRADE_ID GROUP BY p.RISK_TIER ORDER BY avg_fail_probability DESC
+    question: How many trades are in each risk tier?
+    verified_at: 1752624000
+    verified_by: system
+    use_as_onboarding_question: false
+  - name: FAIL_RATE_BY_ASSET_CLASS
+    sql: |
+      SELECT
+        i.ASSET_CLASS,
+        COUNT(CASE WHEN sh.STATUS = 'FAILED' THEN 1 END) AS failed_trades,
+        COUNT(*) AS total_trades,
+        ROUND(COUNT(CASE WHEN sh.STATUS = 'FAILED' THEN 1 END) * 100.0 / COUNT(*), 2) AS fail_rate_pct
+      FROM FINSERV.TRADE_SETTLEMENT.TRADES t JOIN FINSERV.TRADE_SETTLEMENT.SETTLEMENT_HISTORY sh ON t.TRADE_ID = sh.TRADE_ID JOIN FINSERV.TRADE_SETTLEMENT.INSTRUMENTS i ON t.INSTRUMENT_ID = i.INSTRUMENT_ID GROUP BY i.ASSET_CLASS ORDER BY fail_rate_pct DESC
+    question: What is the fail rate by asset class?
+    verified_at: 1752624000
+    verified_by: system
+    use_as_onboarding_question: false
+  - name: TOTAL_NOTIONAL_AT_RISK
+    sql: |
+      SELECT
+        p.RISK_TIER,
+        COUNT(*) AS trade_count,
+        ROUND(SUM(t.NOTIONAL), 2) AS total_notional_at_risk
+      FROM FINSERV.TRADE_SETTLEMENT.TRADE_PREDICTIONS p JOIN FINSERV.TRADE_SETTLEMENT.TRADES t ON p.TRADE_ID = t.TRADE_ID WHERE p.RISK_TIER IN ('High', 'Critical') GROUP BY p.RISK_TIER ORDER BY total_notional_at_risk DESC
+    question: What is the total notional value at risk for high and critical risk trades?
+    verified_at: 1752624000
+    verified_by: system
+    use_as_onboarding_question: false
