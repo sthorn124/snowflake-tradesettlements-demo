@@ -103,7 +103,7 @@ def source_card(p, state_tag, findings):
             f'<div style="font-size: 12px; color: {META}; line-height: 1.3">{P["agent"]}</div></div>{state_tag}</div>'
             f'{body}</div>')
 
-T_STORED = tag("At triage · 13:27", SLATE, SLATE_BG)
+T_WAIT = tag("Standing by", SLATE, SLATE_BG)
 T_LIVE = tag("Live · 13:41", GREEN, GREEN_BG)
 T_FAIL = tag("No answer · 13:41", AMBER, AMBER_BG)
 
@@ -178,7 +178,7 @@ def chat_box(state, uid):
         f'<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E8ECF1">'
         f'<span style="display: inline-flex; color: #4B4DE8">{svg(I_SPARK, 18, sw=1.6)}</span>'
         f'<div style="font-size: 16px; color: {INK}">Ask a follow-up</div></div>'
-        f'<div style="flex: 1 1 auto; min-height: 220px; padding: 16px; display: flex; flex-direction: column; gap: 12px">{conversation(state)}</div>'
+        f'<div style="flex: 1 1 auto; min-height: 170px; padding: 16px; display: flex; flex-direction: column; gap: 12px">{conversation(state)}</div>'
         f'<div style="padding: 0 16px 16px"><label for="q-{uid}" style="{hidden}">Your question</label>'
         f'<div style="position: relative"><textarea id="q-{uid}" rows="2" placeholder="Ask about this trade, its counterparty or the book" '
         f'style="display: block; width: 100%; box-sizing: border-box; min-height: 64px; border: 1px solid #C5CCD6; border-radius: 4px; '
@@ -195,26 +195,73 @@ def appian_head():
         f'<div style="font-size: 12px; color: {META}; line-height: 1.3">SO Triage Agent · 14 Dec 13:27</div></div>'
         f'{tag("Held for review", AMBER, AMBER_BG)}</div>')
 
+TRIAGE = {
+    "hist": dict(label="Counterparty history", stat="228", cap="settlement fails",
+                 detail="87 for insufficient securities, Diamond Trust's most common reason.", table="t_hist", link="Diamond Trust", phrase=False),
+    "drivers": dict(label="Risk drivers", stat="Counterparty risk", cap="is the top driver",
+                    detail="Trade size is second. Scored Critical at 83%.", table="t_pred", link="Prediction TRD9DEMO01", phrase=True),
+}
+
+def shelf_finding(p, kind):
+    """One triage finding, laid flat: the finding on the left, its lineage on the right."""
+    P = PLAT[p]; t = TRIAGE[kind]
+    size = "17px" if t["phrase"] else "22px"
+    node = "display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12.5px; line-height: 1.5"
+    lin = (f'<div style="flex: 0 1 auto; min-width: 0; background: #FFFFFF; border-radius: 4px; padding: 7px 11px 8px">'
+           f'<div style="font-size: 10.5px; letter-spacing: .4px; color: {META}; margin-bottom: 2px"><span style="font-weight: 700; text-transform: uppercase">Lineage</span> · read live</div>'
+           f'<div style="{node}">{mini(P["letter"], P["tint"], P["dark"])}<span style="font-weight: 700; color: {INK}">{P[t["table"]]}</span><span style="color: {META}">table</span></div>'
+           f'<div style="{node}"><span style="display: inline-flex; color: {META}">{svg(I_ARROW, 14)}</span>{mini("A", AP_T, AP)}'
+           f'<a href="#" style="font-weight: 700; display: inline-flex; align-items: center; gap: 3px">{t["link"]}{svg(I_OUT, 12)}</a></div></div>')
+    return (f'<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px">'
+            f'<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 2px">'
+            f'<div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: {META}">{t["label"]}</div>'
+            f'<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 7px">'
+            f'<span style="font-size: {size}; font-weight: 700; color: {INK}; line-height: 1.25">{t["stat"]}</span>'
+            f'<span style="font-size: 13.5px; font-weight: 600; color: {INK}; line-height: 1.4">{t["cap"]}</span></div>'
+            f'<div style="font-size: 12.5px; color: {SEC}; line-height: 1.45">{t["detail"]}</div></div>{lin}</div>')
+
+def shelf_tile(p, kinds):
+    P = PLAT[p]
+    rule_ = f'<div aria-hidden="true" style="flex: none; align-self: stretch; width: 1px; background: {LINE}"></div>'
+    body = rule_.join(shelf_finding(p, k) for k in kinds)
+    return (f'<div style="flex: 1 1 460px; min-width: 0; background: {SOFT}; border-radius: 6px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px">'
+            f'<div style="display: flex; align-items: center; gap: 8px">{logo(P["letter"], P["tint"], P["dark"], P["name"], 22)}'
+            f'<div style="font-size: 13px; color: {INK}"><span style="font-weight: 700">{P["name"]}</span> <span style="color: {META}">· {P["agent"]}</span></div></div>'
+            f'<div style="display: flex; flex-wrap: wrap; gap: 12px 18px">{body}</div></div>')
+
+def shelf(mode):
+    """What the triage agent drew on. Stored with the decision; a later question never changes it."""
+    tiles = (shelf_tile("sf", ["hist"]) + shelf_tile("db", ["drivers"])) if mode == "both" else shelf_tile(mode, ["hist", "drivers"])
+    return (f'<div style="padding: 0 18px 16px; display: flex; flex-direction: column; gap: 8px">'
+            f'<div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: {META}">Evidence at triage</div>'
+            f'<div style="display: flex; flex-wrap: wrap; gap: 12px">{tiles}</div></div>')
+
+STANDBY = {"both": {"sf": "Answers on trades and settlement history.", "db": "Answers on fail predictions."},
+           "sf": {"sf": "Answers on trades, settlement history and fail predictions."},
+           "db": {"db": "Answers on trades, settlement history and fail predictions."}}
+
+def line(text, color=SEC):
+    return f'<div style="font-size: 13px; color: {color}; line-height: 1.45">{text}</div>'
+
 def sources(mode, state):
-    if mode == "both":
-        if state in ("stored", "asking"):
-            cards = [source_card("sf", T_STORED, [F("hist", "sf")]), source_card("db", T_STORED, [F("drivers", "db")])]
-        elif state == "answered":
-            cards = [source_card("sf", T_LIVE, [F("size", "sf")]), source_card("db", T_LIVE, [F("tier", "db")])]
-        else:
-            cards = [source_card("sf", T_LIVE, [F("size", "sf")]),
-                     source_card("db", T_FAIL, [F("drivers", "db", "Showing the finding from triage, 13:27.")])]
+    """Where the latest answer came from. One card per platform: standing by, live, or no answer."""
+    plats = ["sf", "db"] if mode == "both" else [mode]
+    if state in ("stored", "asking"):
+        cards = [source_card(p, T_WAIT, [line(STANDBY[mode][p])]) for p in plats]
+    elif state == "answered":
+        cards = ([source_card("sf", T_LIVE, [F("size", "sf")]), source_card("db", T_LIVE, [F("tier", "db")])] if mode == "both"
+                 else [source_card(mode, T_LIVE, [F("size", mode), F("tier", mode)])])
     else:
-        if state in ("stored", "asking"):
-            cards = [source_card(mode, T_STORED, [F("hist", mode), F("drivers", mode)])]
-        else:
-            cards = [source_card(mode, T_LIVE, [F("size", mode), F("tier", mode)])]
-    return ('<div style="flex: 2 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">' + "".join(cards) + '</div>')
+        cards = [source_card("sf", T_LIVE, [F("size", "sf")]),
+                 source_card("db", T_FAIL, [line("Databricks did not return an answer to this question.")])]
+    return ('<div style="flex: 2 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">'
+            f'<div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: {META}; padding: 2px 2px 0">Sources for the latest answer</div>'
+            + "".join(cards) + '</div>')
 
 def band(mode, state, uid):
     """One Appian card: the triage agent's decision on top, then the follow-up chat beside the platforms' findings."""
     return (f'<div style="background: #FFFFFF; border: 1px solid {LINE}; border-top: 4px solid {AP}; border-radius: 6px; box-shadow: {SHADOW}">'
-            + appian_head() + agent_finding()
+            + appian_head() + agent_finding() + shelf(mode)
             + f'<div style="border-top: 1px solid {LINE}; background: {SOFT}; border-radius: 0 0 6px 6px; padding: 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">'
             + chat_box(state, uid) + sources(mode, state) + '</div></div>')
 
