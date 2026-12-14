@@ -5898,7 +5898,7 @@ Findings
 - **A `SO_TriageAgent` RunSummary read "This message was blocked because it contains language that violates our anti-harassment policy."** (run 32, instance 52629). The assessment and outputs were whole. RunSummary is shown nowhere; recorded for the eval, not acted on.
 
 **Promotion candidates (staged, gate 1):**
-- *A Dev MCP data write to one node keeps a Designer-picked v2 agent node's ACPs.* Trap: assuming any Dev MCP write to a model with a picked agent node destroys the pick, and sending the SC back to Designer for every change. Working form: write the other node, then read the agent node back. Trigger: the next Dev MCP write to a model that holds a Designer-picked agent node. Home: appian-supplemental `references/ai-agents.md`.
+- [TRIGGER FIRED 2026-12-14, fifth entry: passes all five gates; listed for promotion in the workspace copy] *A Dev MCP data write to one node keeps a Designer-picked v2 agent node's ACPs.* Trap: assuming any Dev MCP write to a model with a picked agent node destroys the pick, and sending the SC back to Designer for every change. Working form: write the other node, then read the agent node back. Trigger: the next Dev MCP write to a model that holds a Designer-picked agent node. Home: appian-supplemental `references/ai-agents.md`.
 - *`a!isNullOrEmpty` on an empty map is false.* Trap: `if(a!isNullOrEmpty(pv!map), fallback, …)` never falls back when the variable holds `a!map()`. Working form: test the key, `a!defaultValue(index(map, "key", null), fallback)`. Trigger: the next session that tests a map for emptiness; re-measure with `validateExpression` and a control. Home: appian-supplemental `references/expressions.md`.
 
 Promotion candidates: 2 new, staged; none promoted.
@@ -5929,5 +5929,69 @@ Findings
 Promotion candidates: none new this entry.
 
 TODO changes: closed "Node 16 runs as the process designer; node 10 runs as the initiator"; added "The Snowflake triage agent's RunSummary is sometimes blocked by a content filter".
+
+**Promotion checkpoint: current through this entry.**
+
+## 2026-12-14 (fifth entry) — Phase 12 session 6: the Databricks triage agent calls Genie on every run; node 10 replaced by node 17 and removed (`prompts/013`, Claude Code)
+
+**Scope.** Dev MCP as `scott.thorn@appian.com`, member of `SO Supervisors` (full scope), for every read, write, Prepare and process-variable read; identity read at session start (`loggedInUser()`; `SO Supervisors` yes, `SO Analysts` no, `SO Demo Admins` yes). No sail, by the prompt; no persona. Runtime server not used. Databricks reached only through Appian; the demo rows written to and deleted from Databricks went as the service principal of `SO Databricks Data Source`, started by processes the design account initiated. Preflight: plugin 26.9.35, build `20261207-185142` on both halves, App Market up to date; every persona sail session expired; `git pull` brought in `prompts/013`, version 2 of `agent/instructions-databricks.md` and the Genie space's example.
+
+**Read:** appian-supplemental `references/ai-agents.md` (the pick creates the agent inputs and outputs; a `data` write to the node deletes them) and `references/process-models.md` (a node with no incoming flow runs at process start); the pack's `references/process-models.md` was not reread this session.
+
+### Part 1: the Genie call
+
+- **Run 35, Prepare using Databricks**, pressed 20:48:11 UTC (process 536924380). "Ready to present on Databricks. Loaded today at 3:48 PM by Scott Thorn." Last triage write (event 713) at 20:49:31, about **80 s** from the press, against 63 to 67 s for the Databricks Prepares before the Genie call. The state read RUNNING at 20:49:22 and READY at 20:49:35.
+- **Every assessment holds one "Genie:" sentence, and every count in it equals the counterparty's FAILED rows in `SO Databricks Settlement History`** (read through `SO_dataRef("DATABRICKS", …)`, grouped by fail reason; the agent's context holds no fail counts):
+
+| Case | Lane, score | Counterparty | "Genie:" sentence (verbatim) | Settlement history, FAILED |
+|---|---|---|---|---|
+| 250 TRD9DEMO01 (hero), insufficient_securities | Pending Analyst, 0.65 | Diamond Trust (CP0023) | "Genie: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, which is its most common reason." | total 228; IS 87, FG 67, OE 37, CD 37 |
+| 251 TRD9DEMO02, funding_gap | Escalated, 0.30 | Horizon Securities (CP0027) | "Genie: Horizon Securities has 227 settlement fails in total, 70 of them for funding gap, and funding gap is not its most common reason (insufficient securities, 80, is)." | total 227; IS 80, FG 70, OE 46, CD 31 |
+| 252 TRD9DEMO03, operational_error | Resolved - Straight Through, 0.90 | Rosewood Trust (CP0037) | "Genie: Rosewood Trust has 49 settlement fails in total, 13 of them for operational error, and operational error is not its most common reason (insufficient securities is, with 15)." | total 49; IS 15, OE 13, CD 12, FG 9 |
+
+  - Diamond Trust's figures equal the Genie space's benchmark recorded in `databricks/genie-space-setup.md` (228; 87/67/37/37).
+  - The reader is `.work/gen/p13_genieCheck.sail`, run through `validateExpression`'s index error: no object created.
+  - Which node answered was not read from these runs' variables: the "Genie:" sentence is the Databricks agent's, so node 16 ran.
+
+### Part 2: node 10 replaced
+
+What changed, by object (`SO_triageCase`, `0000f04e-ff8f-8000-2381-7f0000014e7a`; every write publishes a version)
+- **57.0** (20:50:48): node 10 moved to (610, 60). Not asked for: node 17 was to take node 10's slot. Data sent as read back.
+- **58.0** (20:51:01): **node 17 "Execute SO_TriageAgent"** created, UUID `dd7af67d-63a5-4db3-817e-2c21d44d4759`: type `internal3.execute_ai_agent_v2`, `ActivityVersion` 2, `AgentUuid` `126a096b-787c-400c-ba21-6498d3ba0a0e` (`SO_TriageAgent`, equal to `listAgents`), `RunSummary` to `pv!runSummary`, `RunId` to `pv!runId`, unattended, run as the initiator, one flow to 14, at node 10's old slot.
+- **59.0** (20:51:07): gateway 15 given a third flow, to 17, label "Snowflake agent (new, shut)", condition `=false()`; default still 10. Node 17 had no incoming flow for the 6 s between 58.0 and 59.0; no Prepare was pressed and no new triage run existed, so nothing ran it. The shut flow was used rather than leaving it unconnected, because a node with no incoming flow runs at process start.
+- **60.0** (20:53:24, Scott in Designer): node 17 filled out as node 16. Read back: `_agentInput_caseContext` = `=pv!caseContext`; `_agentOutput_assessment`, `_remediation`, `_urgency`, `_confidence` (Number (Decimal Floating)), `_escalate` (Boolean) saved to `assessment`, `remediation`, `urgency`, `confidence`, `escalate`; `RunSummary`, `RunId` as created; `runAs: INITIATOR`; coordinates (616, 196); flow to 14.
+- **61.0** (20:53:46): gateway 15 only: default to 17 ("Snowflake agent"), node 16's condition unchanged, node 10 behind `=false()` ("Old Snowflake agent node (shut)") so that it kept an incoming flow until removed.
+- **62.0** (20:55:40): **node 10 removed** (`deleteProcessModelNode`, on Scott's yes in the prompt, after the run 36 check below). `getProcessModelNode` 10 then answered 403 "Not found or access denied". The tool left gateway 15's `=false()` condition pointing at 10 (its connection was gone).
+- **63.0** (20:56:01, the latest version at close-out): gateway 15's dangling condition removed: one condition (`=and(cons!SO_USE_DATABRICKS_AGENT, rule!SO_dataMode() <> "SNOWFLAKE")` to 16), default 17, description rewritten. `validateDesignObjects` on 63.0: no errors, no warnings; lint the two known findings (cleanup action, no terminating end event).
+- **Nodes 16 and 17 read back after every write** (57.0 to 63.0, node 17 from 60.0): their agent input, five agent outputs, `RunSummary`, `RunId`, run-as and flow unchanged each time.
+- `.work/pm_SO_triageCase.md` updated (rows 3a, 4 and 5, and a note for the day).
+
+Verified (as the design account)
+- **Run 36, Prepare using Snowflake, on 61.0** (pressed 20:53:55 UTC, process 268491188): "Ready to present on Snowflake. Loaded today at 3:54 PM by Scott Thorn." (READY by 20:55:22). Triage runs 52719 (case 253), 268491190 (254), 536924387 (255), all 61.0: `pv!agentOutputs` null, agent run ids 1055, 1056, 1057, full assessments, so **node 17 answered all three** (node 10 would have filled the map; node 16 is not reachable in SNOWFLAKE mode). Hero 0.62 Pending Analyst, "Accept partial delivery / chase counterparty"; escalation 0.25 Escalated, `windowBreached` true, "Broker confirmation lag is 26.07h against 2 hours remaining to cutoff, so the remediation cannot complete in time"; straight-through 0.90 Resolved - Straight Through, "Correct & resubmit". No "Genie:" in any of the three.
+- **Run 37, Prepare using Snowflake, on 63.0, after node 10's removal** (pressed 20:56:37 UTC, process 268491192): "Ready to present on Snowflake. Loaded today at 3:56 PM by Scott Thorn." read at 20:57:37. The last triage run ended 20:57:33, about 56 s after the press. Triage runs 52722 (case 256, analyst lane), 268491195 (257, escalate lane) and 536924392 (258, straight-through lane), all on 63.0, each passed "Which platform's agent?", then "Execute SO_TriageAgent", then "Case still exists?" (`listProcessEvents`, read by a subagent). On 63.0 node 17 is the only node of that name, so **node 17 answered all three**. `pv!agentOutputs` null, run ids 1058 to 1060; scores 0.62, 0.30 (`windowBreached` true) and 0.90; every error flag false; no "Genie:" in any assessment.
+- **End state:** NY prepared on Snowflake (run 37). Snowflake `TRD9` trades 15, predictions 15; Databricks 0 and 0 (through `SO_dataRef` in each mode).
+- No `zz` object was created; nothing to delete.
+
+Not verified, and why
+- **Personas and the browser.** No sail, by the prompt; Scott's five browser checks are in `TODO.md`.
+- **That the agent called Genie as a tool, rather than composing the sentence some other way,** is read from the counts only: matching counts on three counterparties the context gives no counts for. Agent Studio's monitor would show the call (browser check 4).
+- **That Designer no longer draws a broken image** (browser check 1).
+- **A persona's Prepare** running node 17: the Prepares here were pressed by the design account.
+
+Findings
+- **`deleteProcessModelNode` removes a gateway's connection to the deleted node and leaves the gateway's decision condition that targets it** (62.0; the connection list lost node 10, `decision.conditions` still held `=false()` → 10). The model still validated; the condition was removed by the next write. One observation.
+- **Every Dev MCP write this session left both Designer-picked v2 agent nodes whole**: an update to another node (57.0, node 10's coordinates; 59.0, 61.0, 63.0, the gateway), a node create (58.0) and a node delete (62.0). Node 16 through six writes, node 17 through three after its pick. This fires the trigger of the candidate staged in the third entry today.
+- **Snowflake agent hero score 0.62 on node 17**, against 0.60 and 0.65 on node 10 earlier today; the Databricks agent's hero 0.65 against 0.60. Within the agent's run-to-run spread seen today; not a finding about the node.
+- **Timing:** a Databricks Prepare with the Genie call took about 80 s to the last triage write (63 to 67 s before). A Snowflake Prepare on node 17 took about 56 s to the last triage write (run 37).
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 new, staged; 1 earlier trigger fired (it passes all five gates and is listed for promotion in the workspace copy); none promoted here. The skill's source of truth is the Kiro workspace.
+
+- **[TRIGGER FIRED 2026-12-14, this entry] *A Dev MCP data write to one node keeps a Designer-picked v2 agent node's agent inputs and outputs*** (staged in the third entry today). Re-tested deliberately: seven writes of three kinds (update another node, create a node, delete a node) on two picked nodes, each followed by a read of both; none lost anything. **Passes all five gates:** measured (reproduced across write kinds and nodes); survives the noun test ("a Dev MCP write to another node of a process model leaves a Designer-picked Execute AI Agent v2 node's `_agentInput_`/`_agentOutput_` entries in place"); earns its context cost (without it a session sends the SC back to Designer for every change to a model that holds a picked agent node); rule-shaped (trap: treating any write to the model as destructive; working form: write the other node, then read the agent node back; re-verify per Dev MCP build); contradiction named: it narrows the scope of appian-supplemental `agents/node-outputs-unreachable-over-mcp` (`references/ai-agents.md`), which says a write to the agent node itself deletes them and is silent on other nodes. **Listed for promotion** into the workspace copy's `references/ai-agents.md`, measured on 26.9.35.
+- **NEW, STAGED (gate 1): `deleteProcessModelNode` removes an XOR gateway's connection to the deleted node and leaves the gateway's decision condition that targets it.** Its description says it cleans up "all incoming/outgoing connections". Read back on 62.0: `connections` no longer listed node 10, `decision.conditions` still held `=false()` → 10. Whether 62.0 validated was not checked (the validator ran on 63.0, after the condition was removed). Working form: after deleting a node a gateway routes to by condition, read the gateway back and rewrite its decision. *Trigger: the next `deleteProcessModelNode` on a node a gateway routes to by condition; validate the model before the cleanup write.* Home: appian-supplemental `references/process-models.md`.
+- The other staged candidates are unchanged: `a!isNullOrEmpty(a!map())` (its trigger did not fire), the v1 palette entry (no v1 node is left in this application), and the two from the session 5 entry.
+
+TODO changes: closed "Make the three edits to `SO_TriageAgentDatabricks`'s instructions" (applied by Scott before the session; every run wrote the "Genie:" sentence), "Run `prompts/013`" and "Node 10, the Snowflake agent node, is a node type the site no longer offers"; added "Browser checks of `prompts/013`" and "Retire `pv!agentOutputs` and node 11's map branch".
 
 **Promotion checkpoint: current through this entry.**
