@@ -1,4 +1,4 @@
-# Closeout — 2026-12-14 — Phase 12 session 5: the Databricks mark, the Genie Ask panels and the Databricks triage agent, all built and checked as the design account
+# Closeout — 2026-12-14 — Phase 12 session 5: the Databricks mark, the Genie Ask panels and the Databricks triage agent, built and checked as the design account; both agent nodes run as the initiator
 
 **Does every value read from Databricks now carry the Databricks mark, and is Snowflake mode unchanged?** Yes, on the watchlist, the supervisor page and 20 case screens, as the design account.
 - **Snowflake mode** matches the renders taken before the change, apart from the clock: the same 144 Snowflake marks and no Databricks mark.
@@ -6,9 +6,10 @@
 - **Both mode** puts the Databricks mark on prediction places and the Snowflake mark everywhere else. On every screen the two together equal the Snowflake count.
 
 **Which agent ran in each mode, and how do you know?**
-- **Databricks and both mode run `SO_TriageAgentDatabricks`.** The six triage runs of the Databricks and both Prepares (runs 30 and 31) have no Snowflake-agent output map and do have a Databricks agent run id and assessment, so node 16, "Execute SO_TriageAgentDatabricks", answered.
-- **Snowflake mode runs `SO_TriageAgent`.** Run 32's straight-through run holds the Snowflake agent's output map, so node 10 answered.
+- **Databricks and both mode run `SO_TriageAgentDatabricks`.** The nine triage runs of three Prepares in those modes (runs 30, 31 and 33) have no Snowflake-agent output map and do have a Databricks agent run id and assessment, so node 16, "Execute SO_TriageAgentDatabricks", answered.
+- **Snowflake mode runs `SO_TriageAgent`.** One triage run from each of the two Snowflake Prepares after the switch (runs 32 and 34) holds the Snowflake agent's output map, so node 10 answered.
 - The gateway "Which platform's agent?" picks between them, from the data mode and the switch `SO_USE_DATABRICKS_AGENT`, which is now true.
+- Both agent nodes now run as the process initiator. You changed node 16 in Designer (version 56.0), and a Databricks Prepare after the change ran it.
 
 **Did the Databricks agent meet the specimens' pass conditions, with its scores beside version 7's?** Yes, on the first run of each:
 
@@ -30,9 +31,7 @@
 
 **Was anything refused or left undone?**
 - **One refusal.** The Dev MCP refused the old agent node type that node 10 uses: "Unsupported node type: 'internal3.execute_ai_agent'. It is not in this site's process node palette". On your ruling the Databricks node is the newer "Execute AI Agent" shape. I placed it and you filled it out.
-- **Left for you:**
-  - the browser and persona checks;
-  - node 16 runs as the process designer, while node 10 runs as the initiator (rulings, below).
+- **Left for you:** the browser and persona checks, below.
 
 ## Scope and identity
 
@@ -41,10 +40,11 @@
   - Every Databricks write and delete ran as the service principal of `SO Databricks Data Source`, started by processes the design account initiated.
   - No sail and no persona. The runtime server was not used. Databricks was reached only through Appian.
 - **Session.** It ran in Claude Code. The `credits.py` step was skipped, so no credits or elapsed-time line comes from Kiro's records.
-- **Three rounds.**
+- **Four rounds.**
   1. The first ran `prompts/012`: the marks, the Ask panels, and the agent node, which the Dev MCP refused.
   2. In the second, after you showed node 10 drawn as a broken image, you ruled for the newer agent shape. I laid `SO_triageCase` out on a grid, added the gateway and placed an empty node 16 behind a switch that was off.
   3. In the third, you filled node 16 out. I made node 11 read it, turned the switch on and ran the checks.
+  4. In the fourth, you set node 16 to run as the initiator. I read it back and ran a Prepare in Databricks mode, then one in Snowflake mode.
 - **Your part before the session.** The logo and its constant, the connected system, the Genie space and the two agents. The session confirmed each one it can read: the logo (34,061 bytes, in SO Artifacts, `SO Users` viewer), the constant `SO_DATABRICKS_LOGO`, the connected system and both agents. The Genie space cannot be read from Appian.
 
 ## What changed, by object (version before → after, read back)
@@ -58,15 +58,15 @@
 | `SO_caseDetail` | 17 → 19 | The marks (18); the Ask panel's mode and blurb (19) |
 | `SO_supervisorCommand` | 13 → 16 | The marks (14); the Ask panel's mode and blurb (15); the wait-hours sort key typed on every row (16, below) |
 | `SO_askPanel` | 6 → 7 | `dataMode` input; the Genie chat in DATABRICKS mode; a Default test case |
-| `SO_triageCase` | 27.0 → 55.0 | 28.0–53.0: gateway 15, empty node 16, node 8 to 15, every node on a grid. 54.0: your Designer save of node 16. 55.0: node 11 reads node 16's outputs |
+| `SO_triageCase` | 27.0 → 56.0 | 28.0–53.0: gateway 15, empty node 16, node 8 to 15, every node on a grid. 54.0: your Designer save of node 16. 55.0: node 11 reads node 16's outputs. 56.0: your change of node 16 to run as the initiator |
 | `SO_USE_DATABRICKS_AGENT` (new constant) | — → 2 | Boolean. Created false (1), set true (2) after node 16 was read back |
 | `SO_DATABRICKS_LOGO` | 1 → 1 | Not changed |
 
-- **Node 16, as you filled it out (read back from 54.0).**
+- **Node 16 as it stands (read back from 56.0).**
   - The input `caseContext` = `pv!caseContext`.
   - The agent's five outputs go straight into `pv!assessment`, `pv!remediation`, `pv!urgency`, `pv!confidence` and `pv!escalate`.
-  - It runs as the process designer.
-- **Why node 11 changed.**
+  - It runs as the process initiator.
+- **Why node 11 changed (55.0).**
   - Node 11 read four of those values from `pv!agentOutputs`, the one map node 10 returns. After node 16 that map is empty, so node 11 would have overwritten node 16's answer with an empty assessment and a score of 0.
   - Now each of the four reads takes the key from the map when it is there (node 10, as before) and the variable node 16 wrote otherwise.
   - The test had to be per key: "is the map empty" does not work, because `a!isNullOrEmpty(a!map())` is false.
@@ -81,7 +81,7 @@
 - **Repo.**
   - Sources as deployed: `.work/SO_databricksMark.sail`, `.work/SO_askPanel.sail`, `.work/SO_kpiCard.sail`, and the four screens in `.work/p12new/`.
   - Generators: `.work/gen/p12_marks_patch.py`, `p12_ask_patch.py`, `p12_sup_sortfix.py`; node 11's `.work/gen/triage_node11_dbagent.py` with its input `triage_node11_v53.json` (node 11 as read back on 54.0).
-  - `.work/pm_SO_triageCase.md`: nodes 15 and 16, the layout, the switch, node 11's change.
+  - `.work/pm_SO_triageCase.md`: nodes 15 and 16, the layout, the switch, node 11's change, node 16's run-as setting.
   - `agent/tools.md`: the Genie tool and the two Databricks agents. `agent/eval.md`: the Databricks agent's first runs.
   - `.kiro/steering/project.md`: the two marks, the Ask panels by mode, which agent runs in which mode and how the two nodes hand back their answer, the connected system's real name.
 
@@ -94,7 +94,7 @@
    - DATABRICKS: the Genie chat on `SO_AskAgentDatabricks`, with the case's context line as its `context` input (the supervisor page passes an empty one).
    - SNOWFLAKE, BOTH or empty: the Snowflake panel, as before.
 3. **Triage picks its agent at the gateway.**
-   - "Which platform's agent?" sends a DATABRICKS or BOTH case to "Execute SO_TriageAgentDatabricks" while `SO_USE_DATABRICKS_AGENT` is true. Every other case goes to "Execute SO_TriageAgent". Both continue to "Case still exists?", then node 11.
+   - "Which platform's agent?" sends a DATABRICKS or BOTH case to "Execute SO_TriageAgentDatabricks" while `SO_USE_DATABRICKS_AGENT` is true. Every other case goes to "Execute SO_TriageAgent". Both run as the account that started the process, and both continue to "Case still exists?", then node 11.
    - Setting the switch false puts every mode back on the Snowflake agent, with no change to the model.
    - **No Dev MCP write may touch node 16.** The inputs and outputs your agent pick created are deleted by any Dev MCP write to that node. A write to another node left them in place (measured once).
 
@@ -109,7 +109,9 @@
 | 29 | Snowflake | 18:31:15 | "Ready to present on Snowflake. Loaded today at 1:31 PM by Scott Thorn." | 10 (new layout, switch off) | 0.60 / 0.30 / 0.90 |
 | 30 | Databricks | 18:42:38 | "Ready to present on Databricks. Loaded today at 1:42 PM by Scott Thorn." | **16** | 0.60 / 0.25 / 0.90 |
 | 31 | Both | 18:45:27 | "Ready to present on Snowflake and Databricks. Loaded today at 1:45 PM by Scott Thorn." | **16** | 0.60 / 0.30 / 0.92 |
-| 32 | Snowflake, last | 18:46:58 | "Ready to present on Snowflake. Loaded today at 1:47 PM by Scott Thorn." | 10 | 0.60 / 0.30 / 0.92 |
+| 32 | Snowflake | 18:46:58 | "Ready to present on Snowflake. Loaded today at 1:47 PM by Scott Thorn." | 10 | 0.60 / 0.30 / 0.92 |
+| 33 | Databricks, after the run-as change | 19:15:05 | "Ready to present on Databricks. Loaded today at 2:15 PM by Scott Thorn." | **16** (56.0) | 0.60 / 0.20 / 0.90 |
+| 34 | Snowflake, last | 19:16:25 | "Ready to present on Snowflake. Loaded today at 2:16 PM by Scott Thorn." | 10 (56.0) | escalation 0.30; others not read |
 
 In every run the three demo cases landed where the story puts them: hero Pending Analyst, escalation Escalated, straight-through Resolved - Straight Through.
 
@@ -124,7 +126,7 @@ In every run the three demo cases landed where the story puts them: hero Pending
   - The Databricks marks equal check 1's Snowflake counts screen by screen, the Ask panel aside: its one Snowflake mark becomes two Databricks marks.
   - Both Ask panels render the Genie chat as specified. The case screen carries its context line (for the hero: "For context, the case in front of me is trade TRD9DEMO01 (SAP GY), asset class Equity, notional 18.7M EUR, counterparty Diamond Trust, desk EQ_FLOW."); the supervisor page carries an empty one.
   - 15 demo trades and 15 predictions in Databricks, none in Snowflake.
-  - **"The new node ran": passed on run 30**, all three cases.
+  - **"The new node ran": passed** on runs 30 and 33, all three cases each.
 - **Check 3, the specimens: passed** (table at the top). They ran in Databricks mode on cases created as version 7's were, with a cutoff 23 hours out.
   - The three stories, Snowflake agent beside Databricks agent: run 29 scored 0.60 / 0.30 / 0.90 and run 30 scored 0.60 / 0.25 / 0.90. Run 29 stands in for check 1's run 25, whose scores were not read before its cases were cleared.
   - The "9.2% dataset average" every assessment quotes is in the agent's own instructions.
@@ -134,26 +136,28 @@ In every run the three demo cases landed where the story puts them: hero Pending
   - The Ask panels are the Snowflake ones.
   - **"The new node ran": passed on run 31**, all three cases.
 - **Check 5, the end state.**
-  - NY is left prepared on Snowflake (run 32).
+  - NY is left prepared on Snowflake (run 34).
   - Databricks holds no demo trade and no demo prediction; Snowflake holds 15 of each.
   - No `zz` object and no specimen case is left.
 - **The triage model's writes, read back.**
   - 28.0–53.0: nodes 15 and 16 read back as created, node 8's flow points to 15 with its condition unchanged, every move echoed its coordinates.
-  - 54.0: node 16 as above.
+  - 54.0: node 16 filled out.
   - 55.0: node 11's ten outputs, four changed, and node 16 unchanged.
+  - 56.0: node 16 runs as the initiator, its input and five outputs unchanged; node 11 unchanged.
   - The switch reads back Boolean true. The gateway's condition evaluates true for DATABRICKS and BOTH, false for SNOWFLAKE.
 
 ## Not verified, and why
 
+- **That the run-as change matters for a persona.** Every Prepare here was pressed by the design account, which also published the model, so the initiator and the designer were the same account before and after the change. A Prepare pressed by another presenter is what would show it.
 - **The chat itself.** A test render stops at 5 seconds and cannot send a message. Whether Genie answers and what it says, whether the welcome line's line breaks show, and what `isChatAgent: false` means are browser checks.
 - **Personas.** No sail. Whether `alex.analyst` sees the Databricks logo and can use the chat agent (whose security the Dev MCP cannot read) is a browser check.
 - **Geometry.** The logo's size and line position beside each label; the chat's height; how Designer draws the triage model's flows.
-- **Whether the triage agent called Genie.** A process run does not show it. Three of the agent's own run summaries say it did not; that is its word only.
-- **Run 32's hero and escalation runs** were not read for which node answered. Their lanes need the agent's score, and the straight-through run showed node 10.
+- **Whether the triage agent called Genie.** A process run does not show it. The agent's own run summaries say it did not; that is its word only.
+- **Which node answered every Snowflake-mode run after the switch.** One run each from runs 32 and 34 was read; the other cases' lanes need the agent's score.
 
 ## Browser checklist (Scott)
 
-1. Open `SO_triageCase`: the flows can be followed, and both agent nodes flow into "Case still exists?". Nudge anything that still overlaps. If you still have a copy of the model open from before 18:41 UTC, close it without saving: saving it would undo node 11's change.
+1. Open `SO_triageCase`: the flows can be followed, and both agent nodes flow into "Case still exists?". Nudge anything that still overlaps.
 2. Demo Admin: press "Prepare the demo using Databricks" and wait for "Ready to present on Databricks."
 3. Open the hero (SAP GY / Diamond Trust). The agent card shows an assessment, and Auto-release reads "Held for review" with score 60. Its Ask card has:
    - an orange-red bar;
@@ -188,7 +192,11 @@ In every run the three demo cases landed where the story puts them: hero Pending
 
 ## Rulings needed
 
-- **Node 16 runs as the process designer; node 10 runs as the initiator.** Under the designer setting, the Databricks agent runs as whoever last published `SO_triageCase` (now you), whoever pressed Prepare. Nothing differed in today's runs. To match node 10, set node 16 to run as the initiator on its Assignment tab in Designer; a session does not write that node. Your call whether to.
+None open. Node 16's run-as setting was settled by your change.
+
+## Findings worth knowing
+
+- **The Snowflake agent's RunSummary was blocked twice** by a content filter: "This message was blocked because it contains language that violates our anti-harassment policy." (runs 32 and 34). The outputs were whole both times and the cases landed in their lanes. No Databricks agent summary was blocked in nine runs. RunSummary is shown nowhere; it is in `TODO.md` for the next change to that agent's instructions.
 
 ## Promotion candidates
 
@@ -205,17 +213,18 @@ TODO changes:
 - **Closed:**
   - "Build the two Databricks agents in Agent Studio" (both exist, read by `listAgents`);
   - "Create the Genie MCP connected system in Designer" (it exists as `SO Databricks MCP`);
-  - "Fill out node 16 'Execute SO_TriageAgentDatabricks' in `SO_triageCase` in Designer" (done by you, read back, switched on, checked; a duplicate copy of the item was removed);
-  - "Run `prompts/012`" (done in full now).
-- **Added:** "Browser checks of `prompts/012`"; "Node 16 runs as the process designer; node 10 runs as the initiator".
+  - "Fill out node 16 'Execute SO_TriageAgentDatabricks' in `SO_triageCase` in Designer" (done by you, read back, switched on, checked);
+  - "Run `prompts/012`" (done in full);
+  - "Node 16 runs as the process designer; node 10 runs as the initiator" (added this session, then done by you, read back, run).
+- **Added:** "Browser checks of `prompts/012`"; "The Snowflake triage agent's RunSummary is sometimes blocked by a content filter".
 
 ## BUILD_PLAN changes
 
-- "Databricks AI" is ticked ✅ 2026-12-14, with the browser and persona checks owed in `TODO.md`. Its text now says what was built and checked, and that Databricks and both mode triage with `SO_TriageAgentDatabricks`.
+- "Databricks AI" is ticked ✅ 2026-12-14, with the browser and persona checks owed in `TODO.md`. Its text says what was built and checked, that Databricks and both mode triage with `SO_TriageAgentDatabricks`, and that node 16 runs as the initiator.
 
 ## Credits and time
 
 The session ran in Claude Code, so `credits.py` was skipped and Kiro's records hold no credits or elapsed time for it.
-- **Prepares:** between 17:42 and 18:48 UTC.
+- **Prepares:** between 17:42 and 19:17 UTC.
 - **Triage model writes:** 18:28 to 18:30 and 18:41 UTC.
-- **Your Designer save:** 18:37 UTC.
+- **Your Designer saves:** 18:37 and 19:13 UTC.

@@ -5906,3 +5906,28 @@ Promotion candidates: 2 new, staged; none promoted.
 TODO changes: closed "Fill out node 16 …" (done by Scott, read back, switched on, checked); added "Node 16 runs as the process designer; node 10 runs as the initiator".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-14 (fourth entry) — Node 16 set to run as the initiator; one Prepare in each mode after it (Claude Code)
+
+**Scope.** Dev MCP as `scott.thorn@appian.com`, member of `SO Supervisors` (full scope). No sail, no persona, runtime server not used. Started by Scott's "I'll switch it" and "published".
+
+What changed, by object
+- **`SO_triageCase` node 16, by Scott in Designer** (published **56.0**, 19:13:23 UTC): the assignment now runs the node as the process initiator, as node 10 and every other node. No Dev MCP write this round.
+
+Verified (as the design account)
+- **Node 16 read back:** `runAs: INITIATOR`; `_agentInput_caseContext` = `=pv!caseContext` and the five `_agentOutput_` entries to `assessment`, `remediation`, `urgency`, `confidence`, `escalate`, unchanged; `RunSummary` and `RunId` unchanged; flow to 14. Node 11 read back with its 55.0 per-key outputs.
+- **Run 33, Prepare using Databricks** (pressed 19:15:05 UTC): "Ready to present on Databricks. Loaded today at 2:15 PM by Scott Thorn." Cases 244 Pending Analyst, 245 Escalated, 246 Resolved - Straight Through. Triage runs 268491172, 52708 and 268491173, all on 56.0: `pv!agentOutputs` null, agent run ids 1046, 1047, 1048, full assessments, so node 16 answered all three. Scores 0.60, 0.20, 0.90; the escalation with "Broker confirmation lag is 26.07h against 2 hours remaining to cutoff, so the remediation cannot complete in time".
+- **Run 34, Prepare using Snowflake, last** (pressed 19:16:25 UTC): "Ready to present on Snowflake. Loaded today at 2:16 PM by Scott Thorn." Cases 247 Pending Analyst, 248 Escalated, 249 Resolved - Straight Through. Triage run 536924376 (case 248, 56.0) holds the Snowflake agent's output map, so node 10 answered. The other two runs were not read.
+- **End state:** Databricks `TRD9` trades 0, predictions 0; Snowflake 15 and 15 (through `SO_dataRef` in each mode, `validateExpression` text read).
+
+Not verified, and why
+- **That the run-as change does anything for a persona.** Every Prepare here was started by the design account, which is also the account that published the model, so the initiator and the designer were the same account before and after the change. A Prepare pressed by a presenter who did not publish the model is what would show the difference; no persona ran this session.
+
+Findings
+- **The Snowflake agent's RunSummary was blocked a second time:** "This message was blocked because it contains language that violates our anti-harassment policy." (run 34, instance 536924376, the escalation case; the first was run 32's straight-through case). The outputs were whole both times, and no Databricks agent RunSummary was blocked in nine runs. RunSummary is shown nowhere; recorded in `TODO.md` for whoever next changes the agent's instructions.
+
+Promotion candidates: none new this entry.
+
+TODO changes: closed "Node 16 runs as the process designer; node 10 runs as the initiator"; added "The Snowflake triage agent's RunSummary is sometimes blocked by a content filter".
+
+**Promotion checkpoint: current through this entry.**
