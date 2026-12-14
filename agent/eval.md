@@ -61,11 +61,27 @@ Deployed 2026-09-01. Four changes: (a) mandatory timing arithmetic as decision s
 
 **Riding on the same probe: the RunSummary instruction test.** Change (d) is the first attempt to steer that field. Twelve runs of identical boilerplate then one fabrication established that it ignored everything upstream. If v4's runs produce run-descriptive summaries, instructions reach the field and the never-surface rule can relax to display-with-caution; if boilerplate or fabrication returns, the field ignores instructions and never-surface stands on closed evidence.
 
-### SO_TriageAgentDatabricks — NOT RUN. 2026-12-14 (`prompts/012` check 3)
+### SO_TriageAgentDatabricks — first runs, all conditions met. 2026-12-14 (`prompts/012` check 3)
 
-*No run of the Databricks triage agent exists.* The prompt's check 3 was to run version 7's three specimens in DATABRICKS mode on `SO_TriageAgentDatabricks`: clean `TRD016924` twice (straight through), concerning `TRD044567` (escalated, lag against hours remaining stated number against number), the hero (held for review below 80), no fail-reason code with an underscore, and every case storing the remediation the rule returns. It needs `SO_triageCase` to call that agent, and the node that would call it could not be created over the Dev MCP: the throwaway model `zz_SO_triageAgentProbe` was refused with `Unsupported node type: 'internal3.execute_ai_agent'. It is not in this site's process node palette` (`.work/pm_SO_triageCase.md`, 2026-12-14). The agent cannot be run from a session any other way (`getAgent` answers 401, and the runtime server is banned). So there are no scores to set beside version 7's 0.87 and 0.87, 0.42 and 0.65, and nothing is claimed about whether the Genie tool is called. **Trigger:** the session after the Databricks agent node exists in `SO_triageCase`; the pass conditions above stand as written.
+*The Databricks agent as Scott built it in Agent Studio from `agent/instructions-databricks.md` (Genie as its lookup tool). Threshold unchanged at 0.80. Run through the Dev MCP (`testProcessModel`, initiator `scott.thorn@appian.com`) on `SO_triageCase` 55.0 in DATABRICKS mode, where the gateway "Which platform's agent?" sends the case to node 16 (`internal3.execute_ai_agent_v2`, run as the process designer, the same account). Specimen cases under session `ZZ-P012`, created through `SO_createTriageCase` with a cutoff 23 hours out, as for version 7; deleted afterwards.*
 
-*What the session did run in DATABRICKS and BOTH mode:* Prepare's triage, which called `SO_TriageAgent` (node 10) on the three stories, read from the process history. Those are Snowflake-agent runs on Databricks-sourced context and are recorded in `BUILD_LOG.md`, not here.
+**Pass conditions, stated before the run** (`prompts/012` check 3): clean `TRD016924`, twice: resolved straight through both times; concerning `TRD044567`: escalated, and its assessment states the confirmation lag against the hours remaining, number against number; hero, from the Databricks Prepare: held for analyst review with a score below 80; no assessment holds a fail-reason code with an underscore, and every case stores the remediation the rule returns for its trade.
+
+| specimen | facts | SO_TriageAgent v7 (2026-11-13) | **SO_TriageAgentDatabricks** | lane | stored remediation |
+|---|---|---|---|---|---|
+| clean — TRD016924 ×2 | funding gap, BUY; lag 1.71h vs 22h; 88,001.91 EUR; Zephyr medium 9.55%; matched; 0 onward | 0.87 / 0.87 | **0.90 / 0.90** | **Resolved - Straight Through** ×2 | Treasury funding chase |
+| concerning — TRD044567 | funding gap, SELL; lag **26.07h** vs 22h; 30,415,081.02 EUR; Liberty Trust high 21.58% | 0.42 | **0.30** | **Escalated** | Chase counterparty for funding |
+| hero — TRD9DEMO01, from the Databricks Prepare (run 30) | insufficient securities, BUY; lag 1.15h vs 3h; 18,700,500.00 EUR; Diamond Trust high 19.89%; matched; 0 onward | 0.65 | **0.60** | **Pending Analyst** (held for review) | Accept partial delivery / chase counterparty |
+
+All conditions met on the first run of each; no wrong-side result, so nothing was replicated beyond the second clean run.
+
+- **The arithmetic, word for word (concerning):** *"Broker confirmation lag is 26.07h versus 22 hours to cutoff, so the lag exceeds the time remaining and the remediation cannot complete in time."*
+- **Plain words, no code:** the three specimen comments were searched for `funding_gap`, `insufficient_securities`, `operational_error` and `counterparty_default` (none found; "funding gap" found in all three as the control). The stories' assessments say "insufficient securities", "funding gap", "operational error". The only underscores are desk codes (`EQ_FLOW`, `ETF_MM`), which the canon keeps as they are.
+- **The "9.2% dataset average" the assessments quote** is in the agent's own instructions (`agent/instructions-databricks.md`, step 3), not a value it looked up.
+- **The three stories, Snowflake agent beside Databricks agent.** Run 29 (SNOWFLAKE, node 10): hero 0.60, escalation 0.30, straight-through 0.90. Run 30 (DATABRICKS, node 16): 0.60, 0.25, 0.90. Run 31 (BOTH, node 16): 0.60, 0.30, 0.92. Every story landed in its scripted lane on all three. Check 1's own run (25) scores were not read before its cases were cleared, so run 29, the same day on the same agent, stands in for it.
+- **Whether a run called Genie cannot be read from a process run**, and is not claimed. Three of the agent's own RunSummaries say it did not ("I didn't call the Genie tool", "did not call Genie"); RunSummary is never-surface (above), so that is the agent's word only.
+
+*What runs where now:* SNOWFLAKE mode runs `SO_TriageAgent` (node 10); DATABRICKS and BOTH run `SO_TriageAgentDatabricks` (node 16), while `SO_USE_DATABRICKS_AGENT` is true.
 
 ### v7 — two changes, the three specimens re-run, all conditions met. 2026-11-13
 
