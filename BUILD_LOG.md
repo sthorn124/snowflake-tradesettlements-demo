@@ -5815,3 +5815,38 @@ Promotion candidates: 3 new, staged; none promoted. The skill's source of truth 
 TODO changes: closed "Build the two Databricks agents in Agent Studio" (both exist, read by `listAgents`) and "Create the Genie MCP connected system in Designer" (it exists as `SO Databricks MCP`); marked "Run `prompts/012`" done in part; added "Add the Databricks agent node to `SO_triageCase` in Designer" and "Browser checks of `prompts/012`".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-14 (later) — `SO_triageCase` laid out on a grid; the gateway "Which platform's agent?" and an empty v2 agent node for Scott to fill out (Claude Code)
+
+**Scope.** Dev MCP as `scott.thorn@appian.com`, member of `SO Supervisors` (full scope). No sail, no persona, runtime server not used. Asked in the session by Scott after he opened `SO_triageCase` in Designer: "i need you to format this. this is a disaster and impossible to work with cuz i can't tell what connects to what. while you're in there, add the gateway and then i'll add the agent shapes. i think you can even add the execute ai agent shape yourself...i just need to fill it out." Before that he asked why the newer "Execute AI Agent" shape was not used, and showed node 10 drawn as a broken image: **a ruling for the v2 node type**, which `prompts/012` had ruled out.
+
+**Read:** this skill's `references/process-models.md` (the entries on nodes with no incoming flow, Designer saves moving coordinates, publish on every write) and `references/ai-agents.md` (the v2 node's ACPs: created by the Designer pick, deleted by any Dev MCP data write to the node); `getProcessModelNodeTypeSchema` for `internal3.execute_ai_agent_v2`. The pack's `references/process-models.md` was not reread this round.
+
+**Why node 10 draws as a broken image.** Its type, `internal3.execute_ai_agent`, is not in the site's palette (`listProcessModelNodeTypes`, 2026-12-14), so Designer has no icon for it. It still runs (nine triage runs on 2026-12-14).
+
+What changed, by object
+- **`SO_USE_DATABRICKS_AGENT`** (new constant) `_a-0000f0d8-4312-8000-9c6b-011c48011c48_641794`, Boolean, `false`; read back through `validateExpression`: type Boolean, value false, the gate expression false. **Not asked for:** it keeps node 16 from running before Scott fills it out, without a Dev MCP write to the model after his Designer save, and it is the fallback to the Snowflake agent.
+- **`SO_triageCase`** `0000f04e-ff8f-8000-2381-7f0000014e7a`, each write published (draft and 27.0 were both 2026-12-12 before, so no Designer save had happened since the last Dev MCP publish):
+  - node 16 "Execute SO_TriageAgentDatabricks" created: `internal3.execute_ai_agent_v2`, `ActivityVersion` 2, `AgentUuid` `5c5e59d2-71fc-462c-8b8f-10a81ef11e9a`, outputs `RunSummary` → `pv!runSummary`, `RunId` → `pv!runId`, unattended as the initiator, flow to node 14, at (610, 410). No agent input and no `agentOutputs` mapping: the Designer pick creates those.
+  - node 15 "Which platform's agent?" created: XOR, condition `=and(cons!SO_USE_DATABRICKS_AGENT, rule!SO_dataMode() <> "SNOWFLAKE")` to 16 ("Databricks agent"), default to 10 ("Snowflake agent"), at (470, 300).
+  - node 8 "Context resolved?": its "context resolved" flow and condition re-pointed from 10 to 15; condition text unchanged; moved to (330, 300).
+  - every other node moved (positions only): Start (60,300), 9 (190,300), 10 (610,190), 14 (750,300), 11 (890,300), 13 (1030,300), 3 (1170,300), 4 (1310,300), 5 (1450,300), 12 (1590,300); escalate lane 20–23 at x 1740/1890/2040/2190 y 100, straight-through 30–33 the same x at y 300, analyst 40–43 at y 500; End (2340,300). Done by a subagent with position-only `updateProcessModelNode` calls; it sent the last two (nodes 43 and 2) together rather than one after the other, so both were read back.
+  - Old positions: Start (80,300), 9 (160,300), 8 (205,200), 10 (250,300), 14 (295,380), 11 (340,300), 13 (340,420), 3 (430,300), 4 (520,300), 5 (620,300), 12 (730,300), escalate lane 20–23 at x 880/1000/1120/1240 y 120, straight-through 30–33 the same x at y 300, analyst 40–43 at y 470, End (1400,300).
+  - Order of the three wiring writes: node 16, then node 15, then node 8, seconds apart. Between them node 16, then node 15, had no incoming flow, and a node with no incoming flow runs at process start (appian-supplemental); no triage process started in that window (`listProcessInstances`: all 39 instances are on version 27.0 or earlier, and the newest started at 18:13:29 UTC, before the first write).
+
+Verified (as the design account): 
+- `listObjectVersions`: published 28.0 to 53.0 are this round's 26 writes (3 wiring, 23 moves); 53.0 and the draft saved 18:30:11 UTC. No Designer save between the last Dev MCP publish of 2026-12-12 and the first write.
+- Nodes 15 and 16 read back as created (`getProcessModelNode`). Node 8 echoed its flow and condition to 15, condition text unchanged. Nodes 2 and 43 read back at (2340,300) and (2190,500). The other 21 moves echoed their coordinates and the flow counts they had before (1, 2 or 3).
+- The gate is shut: `and(cons!SO_USE_DATABRICKS_AGENT, rule!SO_dataMode() <> "SNOWFLAKE")` evaluates false, so every case takes the default flow to node 10.
+- **Run 29 on the re-wired model** (Prepare using Snowflake, pressed 18:31:15 UTC, triage on version 53.0, last run ended 18:32:11): "Ready to present on Snowflake. Loaded today at 1:31 PM by Scott Thorn."; cases 229 Pending Analyst, 230 Escalated, 231 Resolved - Straight Through. The last two outcomes need `pv!agentOutputs`, which only node 10 fills (node 16 maps no agent output), so the cases passed the gateway to node 10. NY is left prepared on Snowflake.
+- First write 18:28:26 UTC (version 28.0), last 18:30:11 (53.0).
+
+Not verified, and why
+- How Designer draws the flows after the move: the Dev MCP stores no flow geometry, so the canvas is Scott's to look at.
+- Node 16 cannot run yet (the switch is false), so nothing about the Databricks agent is verified.
+
+Promotion candidates: none new this round. The v1-palette candidate staged above gains a second observation, a picture of Designer drawing node 10 as a broken image; it stays at gate 1 because it is the same fact seen twice, not a re-test.
+
+TODO changes: rewrote "Add the Databricks agent node to `SO_triageCase` in Designer" as "Fill out node 16 'Execute SO_TriageAgentDatabricks' in `SO_triageCase` in Designer", with the steps for the v2 node and the switch.
+
+**Promotion checkpoint: current through this entry.**
