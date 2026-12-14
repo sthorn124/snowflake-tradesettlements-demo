@@ -166,7 +166,10 @@ For the agent card's triage half (`prompts/014`; `project.md`, Working style, "T
 ## 3. `SO_TriageAgentBoth` (both mode): new
 
 1. Create it as a copy of `SO_TriageAgentDatabricks`: process agent, the same model and security, the input `caseContext`, the five outputs `assessment`, `remediation`, `urgency`, `confidence` and `escalate` with their descriptions, and the three new outputs above.
-2. Tools: `propose_remediation`; `snowflake_analyst` (the tool `trade_settlement_analyst` of `SO Snowflake MCP`, as on `SO_TriageAgent`); and both Genie tools of `SO Databricks MCP`.
+2. Tools, four of them. Give each the name and description it has on the agent it is copied from, because the instructions call the tools by those names.
+   - **The remediation rule.** The expression rule `SO_remediationForReason`, added as a tool, as on the other two triage agents. The instructions call it `propose_remediation`. It returns the fix, its urgency and the straight-through code.
+   - **From `SO Snowflake MCP`: `trade_settlement_analyst` only,** as on `SO_TriageAgent`. The instructions call it `snowflake_analyst`. Leave `settlement_risk_agent` off. With both, the Phase 1 agent asked the analyst twice and then the risk agent to check an answer that was already right: three calls and about 40 seconds for one fact (`BUILD_LOG.md`). The risk agent also answers by calling the same analyst over the same view, and it adds remarks of its own.
+   - **From `SO Databricks MCP`: both Genie tools,** the one beginning `query_space` and the one beginning `poll_response`.
 3. Its instructions are this text:
 
 {block(bo)}
