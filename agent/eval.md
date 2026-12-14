@@ -81,7 +81,26 @@ All conditions met on the first run of each; no wrong-side result, so nothing wa
 - **The three stories, Snowflake agent beside Databricks agent.** Run 29 (SNOWFLAKE, node 10): hero 0.60, escalation 0.30, straight-through 0.90. Run 30 (DATABRICKS, node 16): 0.60, 0.25, 0.90. Run 31 (BOTH, node 16): 0.60, 0.30, 0.92. Every story landed in its scripted lane on all three. Run 33 (DATABRICKS, node 16 now run as the initiator, `SO_triageCase` 56.0): 0.60, 0.20, 0.90, the same lanes. Check 1's own run (25) scores were not read before its cases were cleared, so run 29, the same day on the same agent, stands in for it.
 - **Whether a run called Genie cannot be read from a process run**, and is not claimed. Three of the agent's own RunSummaries say it did not ("I didn't call the Genie tool", "did not call Genie"); RunSummary is never-surface (above), so that is the agent's word only.
 
-*What runs where now:* SNOWFLAKE mode runs `SO_TriageAgent` (node 10); DATABRICKS and BOTH run `SO_TriageAgentDatabricks` (node 16), while `SO_USE_DATABRICKS_AGENT` is true.
+### SO_TriageAgentDatabricks, version 2 of its instructions — the Genie call is required. 2026-12-14 (`prompts/013` Part 1)
+
+*Scott made the three edits in Agent Studio (`agent/instructions-databricks.md`). One Prepare using Databricks (run 35), started through the Dev MCP as `scott.thorn@appian.com`, on `SO_triageCase` 56.0, node 16. No specimen runs: the prompt asked for the Prepare's three stories only. Written into this file by the planning chat from the session's close-out.*
+
+**The check.** The agent's context holds no count of fails, so a "Genie:" sentence whose counts equal the settlement history can only have come from the tool. The reference counts are the counterparty's `FAILED` rows in `SO Databricks Settlement History`, read as the design account.
+
+| story | score, lane | the "Genie:" sentence, word for word | failed settlements in the history |
+|---|---|---|---|
+| hero, TRD9DEMO01, Diamond Trust | 0.65, Pending Analyst | "Genie: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, which is its most common reason." | 228: insufficient securities 87, funding gap 67, operational error 37, counterparty default 37 |
+| escalation, TRD9DEMO02, Horizon Securities | 0.30, Escalated | "Genie: Horizon Securities has 227 settlement fails in total, 70 of them for funding gap, and funding gap is not its most common reason (insufficient securities, 80, is)." | 227: insufficient securities 80, funding gap 70, operational error 46, counterparty default 31 |
+| straight-through, TRD9DEMO03, Rosewood Trust | 0.90, Resolved - Straight Through | "Genie: Rosewood Trust has 49 settlement fails in total, 13 of them for operational error, and operational error is not its most common reason (insufficient securities is, with 15)." | 49: insufficient securities 15, operational error 13, counterparty default 12, funding gap 9 |
+
+- Three of three sentences match, and every story landed in its lane. Scores beside version 1's run 30: 0.65 / 0.30 / 0.90 against 0.60 / 0.25 / 0.90.
+- Diamond Trust's counts also equal what the Genie space returned when Scott ran the example query there the same day.
+- The Prepare took about 80 seconds to the last triage write, against 63 to 67 before the call was required.
+- Not seen: the tool call itself, in Agent Studio's monitor. The specimens (clean, concerning) have not run on version 2.
+
+**`SO_TriageAgent` through node 17, the same session.** Node 10 was replaced by node 17, of node 16's type, and removed (`SO_triageCase` 63.0). Two Prepares using Snowflake ran node 17: hero 0.62 and 0.62, escalation 0.25 and 0.30, straight-through 0.90 and 0.90, each in its lane, no "Genie:" sentence. The specimens were not run on node 17.
+
+*What runs where now:* SNOWFLAKE mode runs `SO_TriageAgent` (node 17); DATABRICKS and BOTH run `SO_TriageAgentDatabricks` (node 16), while `SO_USE_DATABRICKS_AGENT` is true.
 
 ### v7 — two changes, the three specimens re-run, all conditions met. 2026-11-13
 

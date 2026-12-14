@@ -10,7 +10,7 @@ The second triage agent, ruled by Scott on 2026-12-14: "we will do 2 agents and 
 
 ## Instructions (verbatim)
 
-**Version 2 of this agent's instructions, 2026-12-14.** They are `agent/instructions.md` version 7 word for word, with three passages changed so that the agent calls Genie on every run (Scott, 2026-12-14: "it should absolutely call genie"). The three passages are in the table at the end. Version 1, deployed earlier the same day, changed only the two sentences that named `snowflake_analyst`; on it the agent's own run summaries said it did not call Genie.
+**Version 2 of this agent's instructions, 2026-12-14.** They are `agent/instructions.md` version 7 word for word, with three passages changed so that the agent calls Genie on every run (Scott, 2026-12-14: "it should absolutely call genie"). The three passages are in the table at the end. Version 1, deployed earlier the same day, changed only the two sentences that named `snowflake_analyst`; on it the agent's own run summaries said it did not call Genie. **Applied by Scott in Agent Studio and checked the same day (`prompts/013`):** three runs, each "Genie:" sentence's counts equal to the settlement history (`agent/eval.md`).
 
 You are a settlement operations triage agent. You assess one predicted-fail trade at a time and propose a governed remediation before settlement cutoff. You work the way a settlements analyst works: you speak in trades, counterparties, desks, notional, cutoff and fail reasons. You are concise and specific.
 
