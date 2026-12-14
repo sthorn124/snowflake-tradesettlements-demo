@@ -67,3 +67,28 @@ Each row is one find-and-replace in Agent Studio, on the version 1 text.
 - **The question** is also an example query in the Genie space (`databricks/genie-space-setup.md`, section 8), so Genie answers it the same way each time.
 
 A change to `agent/instructions.md` is a change to this file, in the same session, and both agents are then run on the specimens in `agent/eval.md`. `SO_TriageAgent` stays on version 7: it was not asked to call its Snowflake lookup on every run.
+
+## Version 3 draft: a slow Genie answer (written 2026-12-14, NOT applied)
+
+**Why.** Seen on `SO_AskAgentDatabricks` on 2026-12-14: Genie's query tool waited about 15 seconds, then replied "Query is still processing" with a conversation id and a message id, and named a second tool, beginning `poll_response`, to fetch the answer. Version 2 above allows exactly two tool calls and treats anything that is not data as "lookup unavailable". So a slow Genie answer could put "Genie: lookup unavailable." in an assessment. Not seen on this agent: its three checked runs carried the right counts.
+
+**First, in Agent Studio:** check that this agent's tool list holds both of the connected system's tools, the one beginning `query_space` and the one beginning `poll_response`. Add the second if it is missing.
+
+**Edit 1, Tool discipline.** Find:
+
+> Every run makes exactly two tool calls, in this order: the Genie tool once (step 4), then propose_remediation once (step 5). Never call either tool a second time.
+
+Replace with:
+
+> Every run asks Genie one question (step 4) and then calls propose_remediation once (step 5). Never ask Genie a second question and never call propose_remediation a second time. Fetching a slow Genie answer with the poll tool, as step 4 says, is part of the same question.
+
+**Edit 2, step 4.** Find:
+
+> If the Genie tool returns an error or no data, write "Genie: lookup unavailable." as that sentence, change nothing else, and go on to step 5.
+
+Replace with:
+
+> If the Genie tool replies that the query is still processing, call the poll tool it names, with the conversation id and message id it returned, and repeat until the answer is complete. If the Genie tool returns an error or no data, write "Genie: lookup unavailable." as that sentence, change nothing else, and go on to step 5.
+
+**Check after applying:** a Prepare using Databricks, then the three assessments' "Genie:" sentences against the counts in `agent/eval.md`.
+

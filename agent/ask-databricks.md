@@ -56,6 +56,10 @@ Read by the planning chat from docs.appian.com, the 26.10 pages for the agent ch
 - **The output is written separately from the answer.** Same figures, different sentence.
 - **Setting the output is one more step:** "Set a variable", 4.6 seconds, of which 4.4 is the model.
 - **`debugMode: true` shows a card per step:** "Used tool" or "Set a variable", a tick and a time. Opened: Tool UUID, one line of reasoning, a duration table, inputs, and what came back. No tool name, no platform, no logo.
-- **One run took about 36 seconds:** two "Used tool" steps of 18.2 and 13.4 seconds, then the output step. An earlier run with no output made one tool call in 12.7 seconds. Why this run made two is not known.
+- **One run took about 36 seconds:** two "Used tool" steps of 18.2 and 13.4 seconds, then the output step. An earlier run with no output made one tool call in 12.7 seconds.
+- **The two steps were one question and one fetch of its answer.** The first step called the tool beginning `query_space` (model 3.3 seconds, the call 14.9). It came back with "Query is still processing", a conversation id, a message id and status ASKING_AI, and named a second tool, beginning `poll_response`. The second step (model 3.7 seconds, the call 9.7) came back COMPLETED; its inputs were not in the screenshot. So the connected system offers two tools and this agent has both. The Tools line above names one.
+- **What the agent sent Genie:** the whole context line, then "Question:" and the question as typed, then a sentence of its own, "Include the total number of Diamond Trust trades if available." Step 1 of the instructions tells it to put the context in front. Nothing tells it to add a request. That added sentence is where the 1,014 in the answer came from.
+- **Planning figures for a live answer:** about 20 seconds when Genie answers inside the first call, about 36 when it does not. Each tool call costs 3 to 4 seconds of model time before it starts.
+- **For the next version of these instructions:** send the question as the person wrote it and add nothing; use the context only to replace words such as "this trade" with the name; when the tool says the query is still processing, fetch the answer with the poll tool.
 - **With debug mode off**, the chat shows one step line while it works, "Calling external system".
 
