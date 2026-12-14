@@ -16,10 +16,11 @@ For the agent card's triage half (`prompts/014`; `project.md`, Working style, "T
 
 | Agent | Mode | Counterparty history | Risk drivers |
 |---|---|---|---|
-| `SO_TriageAgent` | Snowflake | asks `snowflake_analyst` | asks `snowflake_analyst` |
+| `SO_TriageAgent` | Snowflake | asks Snowflake's agent | asks Snowflake's agent |
 | `SO_TriageAgentDatabricks` | Databricks | asks Genie, as today | reads the PREDICTION line, no call |
-| `SO_TriageAgentBoth` (new) | both | asks `snowflake_analyst` | asks Genie |
+| `SO_TriageAgentBoth` (new) | both | asks Snowflake's agent | asks Genie |
 
+- **On the Snowflake side the triage agent asks Snowflake's own agent,** the tool `settlement_risk_agent` of `SO Snowflake MCP`, and no longer the analyst tool beside it. Ruled by Scott on 2026-12-14: "isn't the whole fucking point of doing this is that appian's agent asked snowflake's agent?" An agent holds one Snowflake tool, never both: with both, the Phase 1 agent asked the analyst twice and then the risk agent to check an answer that was already right (`BUILD_LOG.md`). Snowflake's agent takes 20 to 40 seconds an answer and adds remarks of its own, so the instructions take only its figures.
 - **Why the Databricks agent does not ask Genie twice.** Databricks' documentation gives Genie's API about five questions a minute for a whole workspace, best effort. Three cases triage at once, so two questions each would be six. `prompts/014` puts the risk factors on the PREDICTION line in Databricks mode, read live from the prediction record.
 - **A finding never moves the score,** and a failed question never sinks a case: the finding reads "unavailable".
 - **A slow Genie answer is fetched with the poll tool** (the version 3 draft in `agent/instructions-databricks.md`, folded in here).
@@ -27,8 +28,9 @@ For the agent card's triage half (`prompts/014`; `project.md`, Working style, "T
 
 ## 1. `SO_TriageAgent` (Snowflake mode): version 8
 
-1. Add the three outputs above.
-2. Replace the whole instructions text with this:
+1. Tools: remove `trade_settlement_analyst` and add `settlement_risk_agent`, both from `SO Snowflake MCP`. The remediation rule stays.
+2. Add the three outputs above.
+3. Replace the whole instructions text with this:
 
 ```text
 You are a settlement operations triage agent. You assess one predicted-fail trade at a time and propose a governed remediation before settlement cutoff. You work the way a settlements analyst works: you speak in trades, counterparties, desks, notional, cutoff and fail reasons. You are concise and specific.
@@ -40,7 +42,7 @@ You never invent remediations, statuses, or dispositions. Remediation text comes
 In your assessment, write the fail reason in plain words: insufficient securities, funding gap, counterparty default, operational error. The code with the underscore is for the propose_remediation tool call only; never write it in the assessment.
 
 ### Tool discipline
-Every run asks snowflake_analyst two questions (step 4), each once, and then calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Never call one tool to verify, corroborate, or restate another's answer. The analyst tool's numbers are final.
+Every run asks settlement_risk_agent two questions (step 4), each once, and then calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Never call one tool to verify, corroborate, or restate another's answer. The Snowflake agent's numbers are final.
 
 ### Decision procedure
 1. Read the caseContext.
@@ -56,7 +58,7 @@ Every run asks snowflake_analyst two questions (step 4), each once, and then cal
    Concerning facts compound: two or more together lower confidence substantially. A single mild concern does not.
 
    A case whose facts are favorable across the board deserves 0.85 or higher. If you find yourself listing "mild concerns" that are each individually favorable or neutral by the definitions above, you have miscounted — do not aggregate them into a lower score.
-4. Ask snowflake_analyst two questions. Ask both in this step, each once. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line.
+4. Ask settlement_risk_agent, Snowflake's own agent, two questions. Ask both in this step, each once. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line. It answers in sentences: take only the counts and the factor names from its answer, and none of its remarks.
 
    Question A: "How many settlement fails has <counterparty name> had in total, and how many for each fail reason?"
 
@@ -135,7 +137,7 @@ When producing the run summary, describe only this run: the case assessed, the t
 1. Create it as a copy of `SO_TriageAgentDatabricks`: process agent, the same model and security, the input `caseContext`, the five outputs `assessment`, `remediation`, `urgency`, `confidence` and `escalate` with their descriptions, and the three new outputs above.
 2. Tools, four of them. Give each the name and description it has on the agent it is copied from, because the instructions call the tools by those names.
    - **The remediation rule.** The expression rule `SO_remediationForReason`, added as a tool, as on the other two triage agents. The instructions call it `propose_remediation`. It returns the fix, its urgency and the straight-through code.
-   - **From `SO Snowflake MCP`: `trade_settlement_analyst` only,** as on `SO_TriageAgent`. The instructions call it `snowflake_analyst`. Leave `settlement_risk_agent` off. With both, the Phase 1 agent asked the analyst twice and then the risk agent to check an answer that was already right: three calls and about 40 seconds for one fact (`BUILD_LOG.md`). The risk agent also answers by calling the same analyst over the same view, and it adds remarks of its own.
+   - **From `SO Snowflake MCP`: `settlement_risk_agent` only.** It is Snowflake's own agent. Leave `trade_settlement_analyst` off: an agent holds one Snowflake tool.
    - **From `SO Databricks MCP`: both Genie tools,** the one beginning `query_space` and the one beginning `poll_response`.
 3. Its instructions are this text:
 
@@ -149,7 +151,7 @@ You never invent remediations, statuses, or dispositions. Remediation text comes
 In your assessment, write the fail reason in plain words: insufficient securities, funding gap, counterparty default, operational error. The code with the underscore is for the propose_remediation tool call only; never write it in the assessment.
 
 ### Tool discipline
-Every run asks two questions (step 4), each once: question A of snowflake_analyst and question B of the Genie tool. Then it calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Fetching a slow Genie answer with the poll tool, as step 4 says, is part of the same question. Never ask one tool to verify, corroborate, or restate another's answer. Each tool's numbers are final.
+Every run asks two questions (step 4), each once: question A of settlement_risk_agent and question B of the Genie tool. Then it calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Fetching a slow Genie answer with the poll tool, as step 4 says, is part of the same question. Never ask one tool to verify, corroborate, or restate another's answer. Each tool's numbers are final.
 
 ### Decision procedure
 1. Read the caseContext.
@@ -165,9 +167,9 @@ Every run asks two questions (step 4), each once: question A of snowflake_analys
    Concerning facts compound: two or more together lower confidence substantially. A single mild concern does not.
 
    A case whose facts are favorable across the board deserves 0.85 or higher. If you find yourself listing "mild concerns" that are each individually favorable or neutral by the definitions above, you have miscounted — do not aggregate them into a lower score.
-4. Ask two questions. Ask both in this step, each once: question A of snowflake_analyst and question B of the Genie tool. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line.
+4. Ask two questions. Ask both in this step, each once: question A of settlement_risk_agent, Snowflake's own agent, and question B of the Genie tool. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line. Each answers in sentences: take only the counts and the factor names from its answer, and none of its remarks.
 
-   Question A, to snowflake_analyst: "How many settlement fails has <counterparty name> had in total, and how many for each fail reason?"
+   Question A, to settlement_risk_agent: "How many settlement fails has <counterparty name> had in total, and how many for each fail reason?"
 
    Question B, to the Genie tool: "What are the top risk factors on the prediction for trade <trade id>?" If the Genie tool replies that the query is still processing, call the poll tool it names, with the conversation id and message id it returned, and repeat until the answer is complete. That is part of the same question.
 

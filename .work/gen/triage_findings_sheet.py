@@ -32,7 +32,7 @@ DRIVERS_SHAPE = ('in exactly this shape: "<First factor> is the top driver. <Nex
 EVIDENCE = ("The two findings are evidence for the analyst and never change confidence: step 3 alone decides the score.")
 
 STEP4 = {
-"snowflake": f'''4. Ask snowflake_analyst two questions. Ask both in this step, each once. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line.
+"snowflake": f'''4. Ask settlement_risk_agent, Snowflake's own agent, two questions. Ask both in this step, each once. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line. It answers in sentences: take only the counts and the factor names from its answer, and none of its remarks.
 
    Question A: {Q_A}
 
@@ -52,9 +52,9 @@ STEP4 = {
 
    {EVIDENCE} If the Genie tool returns an error or no data, write exactly "unavailable" as historyFinding and "Genie: lookup unavailable." as the assessment sentence, change nothing else, and go on to step 5.''',
 
-"both": f'''4. Ask two questions. Ask both in this step, each once: question A of snowflake_analyst and question B of the Genie tool. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line.
+"both": f'''4. Ask two questions. Ask both in this step, each once: question A of settlement_risk_agent, Snowflake's own agent, and question B of the Genie tool. Copy the counterparty's name from the COUNTERPARTY line and the trade id from the TRADE line. Each answers in sentences: take only the counts and the factor names from its answer, and none of its remarks.
 
-   Question A, to snowflake_analyst: {Q_A}
+   Question A, to settlement_risk_agent: {Q_A}
 
    Question B, to the Genie tool: {Q_B} {POLL}
 
@@ -66,9 +66,9 @@ STEP4 = {
 }
 
 DISCIPLINE = {
-"snowflake": "Every run asks snowflake_analyst two questions (step 4), each once, and then calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Never call one tool to verify, corroborate, or restate another's answer. The analyst tool's numbers are final.",
+"snowflake": "Every run asks settlement_risk_agent two questions (step 4), each once, and then calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Never call one tool to verify, corroborate, or restate another's answer. The Snowflake agent's numbers are final.",
 "databricks": "Every run asks Genie one question (step 4) and then calls propose_remediation once (step 5). Never ask Genie a second question and never call propose_remediation a second time. Fetching a slow Genie answer with the poll tool, as step 4 says, is part of the same question. Never call one tool to verify, corroborate, or restate the other's answer. The Genie tool's numbers are final.",
-"both": "Every run asks two questions (step 4), each once: question A of snowflake_analyst and question B of the Genie tool. Then it calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Fetching a slow Genie answer with the poll tool, as step 4 says, is part of the same question. Never ask one tool to verify, corroborate, or restate another's answer. Each tool's numbers are final.",
+"both": "Every run asks two questions (step 4), each once: question A of settlement_risk_agent and question B of the Genie tool. Then it calls propose_remediation once (step 5). Never ask a third question and never call propose_remediation a second time. Fetching a slow Genie answer with the poll tool, as step 4 says, is part of the same question. Never ask one tool to verify, corroborate, or restate another's answer. Each tool's numbers are final.",
 }
 
 STEP6 = ('6. Return the outputs specified. For scoreReason, write one sentence that names the concerning facts from step 3 '
@@ -116,7 +116,8 @@ def main(root):
 
     for name, t in (("sf", sf), ("db", db), ("bo", bo)):
         assert t.count("\n5. Call propose_remediation with three inputs") == 1 and t.count("\n4. ") == 1 and t.count("scoreReason") == 1, name
-    assert "Genie" not in sf and "snowflake_analyst" not in db and "Genie" in bo and "snowflake_analyst" in bo
+    assert "Genie" not in sf and "settlement_risk_agent" in sf and "Genie" in bo and "settlement_risk_agent" in bo
+    assert all("snowflake_analyst" not in t for t in (sf, db, bo)) and "settlement_risk_agent" not in db
 
     outputs = '''| Name | Type | Description |
 |---|---|---|
@@ -139,10 +140,11 @@ For the agent card's triage half (`prompts/014`; `project.md`, Working style, "T
 
 | Agent | Mode | Counterparty history | Risk drivers |
 |---|---|---|---|
-| `SO_TriageAgent` | Snowflake | asks `snowflake_analyst` | asks `snowflake_analyst` |
+| `SO_TriageAgent` | Snowflake | asks Snowflake's agent | asks Snowflake's agent |
 | `SO_TriageAgentDatabricks` | Databricks | asks Genie, as today | reads the PREDICTION line, no call |
-| `SO_TriageAgentBoth` (new) | both | asks `snowflake_analyst` | asks Genie |
+| `SO_TriageAgentBoth` (new) | both | asks Snowflake's agent | asks Genie |
 
+- **On the Snowflake side the triage agent asks Snowflake's own agent,** the tool `settlement_risk_agent` of `SO Snowflake MCP`, and no longer the analyst tool beside it. Ruled by Scott on 2026-12-14: "isn't the whole fucking point of doing this is that appian's agent asked snowflake's agent?" An agent holds one Snowflake tool, never both: with both, the Phase 1 agent asked the analyst twice and then the risk agent to check an answer that was already right (`BUILD_LOG.md`). Snowflake's agent takes 20 to 40 seconds an answer and adds remarks of its own, so the instructions take only its figures.
 - **Why the Databricks agent does not ask Genie twice.** Databricks' documentation gives Genie's API about five questions a minute for a whole workspace, best effort. Three cases triage at once, so two questions each would be six. `prompts/014` puts the risk factors on the PREDICTION line in Databricks mode, read live from the prediction record.
 - **A finding never moves the score,** and a failed question never sinks a case: the finding reads "unavailable".
 - **A slow Genie answer is fetched with the poll tool** (the version 3 draft in `agent/instructions-databricks.md`, folded in here).
@@ -150,8 +152,9 @@ For the agent card's triage half (`prompts/014`; `project.md`, Working style, "T
 
 ## 1. `SO_TriageAgent` (Snowflake mode): version 8
 
-1. Add the three outputs above.
-2. Replace the whole instructions text with this:
+1. Tools: remove `trade_settlement_analyst` and add `settlement_risk_agent`, both from `SO Snowflake MCP`. The remediation rule stays.
+2. Add the three outputs above.
+3. Replace the whole instructions text with this:
 
 {block(sf)}
 
@@ -168,7 +171,7 @@ For the agent card's triage half (`prompts/014`; `project.md`, Working style, "T
 1. Create it as a copy of `SO_TriageAgentDatabricks`: process agent, the same model and security, the input `caseContext`, the five outputs `assessment`, `remediation`, `urgency`, `confidence` and `escalate` with their descriptions, and the three new outputs above.
 2. Tools, four of them. Give each the name and description it has on the agent it is copied from, because the instructions call the tools by those names.
    - **The remediation rule.** The expression rule `SO_remediationForReason`, added as a tool, as on the other two triage agents. The instructions call it `propose_remediation`. It returns the fix, its urgency and the straight-through code.
-   - **From `SO Snowflake MCP`: `trade_settlement_analyst` only,** as on `SO_TriageAgent`. The instructions call it `snowflake_analyst`. Leave `settlement_risk_agent` off. With both, the Phase 1 agent asked the analyst twice and then the risk agent to check an answer that was already right: three calls and about 40 seconds for one fact (`BUILD_LOG.md`). The risk agent also answers by calling the same analyst over the same view, and it adds remarks of its own.
+   - **From `SO Snowflake MCP`: `settlement_risk_agent` only.** It is Snowflake's own agent. Leave `trade_settlement_analyst` off: an agent holds one Snowflake tool.
    - **From `SO Databricks MCP`: both Genie tools,** the one beginning `query_space` and the one beginning `poll_response`.
 3. Its instructions are this text:
 
