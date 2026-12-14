@@ -4,7 +4,9 @@ What Scott puts into the Genie space that Appian's two Databricks agents call (`
 
 The six queries below were checked by the planning chat on 2026-12-14 on a local engine against stand-in tables with these column names: each parses as Databricks SQL and returns the right figures there. None has run on Databricks. Press Run on each in the space before saving it.
 
-## 1. Data (Configure > Data)
+**Menu labels differ between workspaces.** The Databricks docs page of 2026-12-01 puts the general instructions under Configure > Text and the joins and example queries under Configure > Examples. Scott's workspace did not match those labels on 2026-12-14. Other write-ups show one Instructions tab holding Text, Joins, SQL Expressions and SQL Queries. Each heading below gives both; go by what the block is, not by the label.
+
+## 1. Data (Configure > Data, or Sources)
 
 The five tables of `capital_markets.trade_settlement`, and nothing else:
 `trades`, `trade_predictions`, `settlement_history`, `counterparties`, `instruments`.
@@ -37,7 +39,7 @@ The planning chat's one-line draft was not used: "Trade settlement fails for the
 
 One thing the description promises that the data makes hard: "top risk factors". In Databricks `TOP_RISK_FACTORS` is one line of text per trade ("Counterparty Risk=0.10425; Low Base Risk=0.02; …"), so Genie can show a trade's factors but would have to split text to count them across trades.
 
-## 3. Instructions (Configure > Text)
+## 3. General instructions (Configure > Instructions > Text, or Configure > Text)
 
 ```
 This space answers questions from a settlements desk about trade settlement fails.
@@ -51,7 +53,7 @@ This space answers questions from a settlements desk about trade settlement fail
 - Show fail reasons in plain words: insufficient securities, funding gap, counterparty default, operational error.
 ```
 
-## 4. Joins (Configure > Examples > Add > Joins)
+## 4. Joins (Configure > Instructions > Joins, or Configure > Examples > Add > Joins)
 
 | Left table | Right table | Join condition | Relationship type |
 |---|---|---|---|
@@ -60,7 +62,7 @@ This space answers questions from a settlements desk about trade settlement fail
 | trades | counterparties | `trades.COUNTERPARTY_ID = counterparties.COUNTERPARTY_ID` | Many to one |
 | trades | instruments | `trades.INSTRUMENT_ID = instruments.INSTRUMENT_ID` | Many to one |
 
-## 5. Example queries (Configure > Examples)
+## 5. Example queries (Configure > Instructions > SQL Queries, or Configure > Examples)
 
 The first five are the questions Snowflake's semantic model ships as verified queries, so Genie answers what Cortex answers. The sixth is the question a case screen's chip asks. For each: the question goes in the text field, the SQL under it.
 
