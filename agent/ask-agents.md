@@ -1,6 +1,6 @@
 # The chat agents of the agent card: build sheet
 
-Three chat agents answer the follow-up chat on the case screen, one for each data mode. `prompts/015` puts the chat on them. Written 2026-12-14 by the planning chat with `.work/gen/ask_agents_sheet.py`. **NOT applied until Scott says so.** For `SO_AskAgentDatabricks` it replaces the outputs, tools and instructions in `agent/ask-databricks.md`; that file keeps what was read and measured about the chat component.
+Three chat agents answer the follow-up chat on the case screen, one for each data mode. `prompts/015` puts the chat on them. Written 2026-12-14 by the planning chat with `.work/gen/ask_agents_sheet.py`. **NOT applied until Scott says so.** **This is version 2 of the sheet (2026-12-14, late evening).** It adds one rule to all three texts: a counterparty's fail rate is the one stored on its counterparty record. Version 1 is the copy Scott applied earlier that evening. To tell which an agent holds, search its instructions for "counterparty record": only version 2 has those words. For `SO_AskAgentDatabricks` it replaces the outputs, tools and instructions in `agent/ask-databricks.md`; that file keeps what was read and measured about the chat component.
 
 | Agent | Mode | Who it asks | Outputs |
 |---|---|---|---|
@@ -13,6 +13,7 @@ What is new in all three:
 - **The question goes to the platform as the person wrote it.** The context only fills in "this trade" and "this counterparty". On 2026-12-14 the agent added a request of its own, which is where the 1,014 in its answer came from.
 - **One scripted exception.** "How unusual is this trade?" becomes two questions, one on the trade's size and one on its risk tier. In both mode the first goes to Snowflake and the second to Databricks, so both cards answer. The size question is word for word one both platforms have answered before: Genie's benchmark of 2026-12-14, and Snowflake's agent five times in a row on 2026-09-24, three of them for the hero, through the Ask panel. The risk tier question has not been asked of either.
 - **A slow Genie answer is fetched with the poll tool.**
+- **One fail rate for a counterparty (version 2).** Scott, 2026-12-14: "i want one diamond trust fail rate, though. two is confusing." The case screen, the triage agents and the stored assessments all use the rate stored on the counterparty record, 19.89 percent for Diamond Trust. Asked a fail-rate question, the platforms work a second rate out from the settlement history, about 22.5 percent. So for a question about one counterparty's fail rate the chat agents now ask for the stored rate and the average of the stored rates, and give them to one decimal place, as the case screen does. Not covered: a ranking of counterparties by fail rate, which the platforms still work out from the history, and any question that asks for counts.
 
 ## The two outputs
 
@@ -35,12 +36,14 @@ You answer questions from a settlements desk about trade settlement fails, risk 
 ### How to answer
 1. Decide what to ask. Send the question as the person wrote it and add nothing to it. If the context input is not empty, it describes the case the person has open: use it only to replace words such as "this trade" or "this counterparty" with the trade id or the name.
 
-   One exception. When the context is not empty and the question is a general one about the case, such as how unusual or how risky this trade is, ask these two questions in its place, filled in from the context:
-   - Size: "How does this trade's <notional> notional compare with typical <asset class> trades?"
-   - Risk tier: "How many of the scored trades are in the <risk tier> risk tier, out of how many?"
+   Two exceptions.
+   - A question about one counterparty's fail rate. A counterparty's fail rate is the historical fail rate stored on its counterparty record, the figure the case screen shows. Ask exactly this in its place: "What is <counterparty name>'s historical fail rate on its counterparty record, and what is the average historical fail rate across all counterparties?" Never work a counterparty's fail rate out from counts of trades.
+   - A general question about the case, such as how unusual or how risky this trade is, when the context is not empty. Ask these two questions in its place, filled in from the context:
+     - Size: "How does this trade's <notional> notional compare with typical <asset class> trades?"
+     - Risk tier: "How many of the scored trades are in the <risk tier> risk tier, out of how many?"
 2. Ask settlement_risk_agent, once for each question from step 1. When there are two, ask both in the same step. settlement_risk_agent answers in sentences: take the figures from its answer and none of its remarks.
 3. Set the snowflakeFinding output as the Outputs section says.
-4. Reply from what the tool returned and from nothing else. Lead with the answer in your first sentence. Keep the whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and denominator that produced it, for example "24.37 percent, 240 of 985 trades".
+4. Reply from what the tool returned and from nothing else. Lead with the answer in your first sentence. Keep the whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and denominator that produced it, for example "24.37 percent, 240 of 985 trades". A historical fail rate from a counterparty record is the one exception: it is stored as a rate, so give no counts with it, and write it as a percentage to one decimal place, so that 0.1989 is 19.9 percent.
 
 ### Outputs
 Set snowflakeFinding on every message, before you reply. The page reads it; the person does not.
@@ -74,12 +77,14 @@ You answer questions from a settlements desk about trade settlement fails, risk 
 ### How to answer
 1. Decide what to ask. Send the question as the person wrote it and add nothing to it. If the context input is not empty, it describes the case the person has open: use it only to replace words such as "this trade" or "this counterparty" with the trade id or the name.
 
-   One exception. When the context is not empty and the question is a general one about the case, such as how unusual or how risky this trade is, ask these two questions in its place, filled in from the context:
-   - Size: "How does this trade's <notional> notional compare with typical <asset class> trades?"
-   - Risk tier: "How many of the scored trades are in the <risk tier> risk tier, out of how many?"
+   Two exceptions.
+   - A question about one counterparty's fail rate. A counterparty's fail rate is the historical fail rate stored on its counterparty record, the figure the case screen shows. Ask exactly this in its place: "What is <counterparty name>'s historical fail rate on its counterparty record, and what is the average historical fail rate across all counterparties?" Never work a counterparty's fail rate out from counts of trades.
+   - A general question about the case, such as how unusual or how risky this trade is, when the context is not empty. Ask these two questions in its place, filled in from the context:
+     - Size: "How does this trade's <notional> notional compare with typical <asset class> trades?"
+     - Risk tier: "How many of the scored trades are in the <risk tier> risk tier, out of how many?"
 2. Ask the Genie tool, once for each question from step 1. When there are two, ask both in the same step. If the Genie tool replies that the query is still processing, call the poll tool it names, with the conversation id and message id it returned, and repeat until the answer is complete. That is part of the same question.
 3. Set the databricksFinding output as the Outputs section says.
-4. Reply from what the tool returned and from nothing else. Lead with the answer in your first sentence. Keep the whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and denominator that produced it, for example "24.37 percent, 240 of 985 trades".
+4. Reply from what the tool returned and from nothing else. Lead with the answer in your first sentence. Keep the whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and denominator that produced it, for example "24.37 percent, 240 of 985 trades". A historical fail rate from a counterparty record is the one exception: it is stored as a rate, so give no counts with it, and write it as a percentage to one decimal place, so that 0.1989 is 19.9 percent.
 
 ### Outputs
 Set databricksFinding on every message, before you reply. The page reads it; the person does not.
@@ -114,12 +119,14 @@ You answer questions from a settlements desk about trade settlement fails, risk 
 ### How to answer
 1. Decide what to ask. Send the question as the person wrote it and add nothing to it. If the context input is not empty, it describes the case the person has open: use it only to replace words such as "this trade" or "this counterparty" with the trade id or the name.
 
-   One exception. When the context is not empty and the question is a general one about the case, such as how unusual or how risky this trade is, ask these two questions in its place, filled in from the context:
-   - Size: "How does this trade's <notional> notional compare with typical <asset class> trades?"
-   - Risk tier: "How many of the scored trades are in the <risk tier> risk tier, out of how many?"
+   Two exceptions.
+   - A question about one counterparty's fail rate. A counterparty's fail rate is the historical fail rate stored on its counterparty record, the figure the case screen shows. Ask exactly this in its place: "What is <counterparty name>'s historical fail rate on its counterparty record, and what is the average historical fail rate across all counterparties?" Never work a counterparty's fail rate out from counts of trades.
+   - A general question about the case, such as how unusual or how risky this trade is, when the context is not empty. Ask these two questions in its place, filled in from the context:
+     - Size: "How does this trade's <notional> notional compare with typical <asset class> trades?"
+     - Risk tier: "How many of the scored trades are in the <risk tier> risk tier, out of how many?"
 2. Send each question to the tool that holds its data. The size question, and any question on trades, instruments, counterparties or settlement history, goes to settlement_risk_agent. The risk tier question, and any question on fail probability, risk tier or risk factors, goes to the Genie tool. A question that needs predictions together with other data goes to the Genie tool. Ask each tool at most one question for a message, and when you ask both, ask them in the same step. settlement_risk_agent answers in sentences: take the figures from its answer and none of its remarks. If the Genie tool replies that the query is still processing, call the poll tool it names, with the conversation id and message id it returned, and repeat until the answer is complete. That is part of the same question.
 3. Set both outputs as the Outputs section says.
-4. Reply from what the tools returned and from nothing else. Lead with the answer in your first sentence. Keep the whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and denominator that produced it, for example "24.37 percent, 240 of 985 trades".
+4. Reply from what the tools returned and from nothing else. Lead with the answer in your first sentence. Keep the whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and denominator that produced it, for example "24.37 percent, 240 of 985 trades". A historical fail rate from a counterparty record is the one exception: it is stored as a rate, so give no counts with it, and write it as a percentage to one decimal place, so that 0.1989 is 19.9 percent.
 
 ### Outputs
 Set snowflakeFinding and databricksFinding on every message, before you reply. The page reads them; the person does not. snowflakeFinding holds what settlement_risk_agent answered, and databricksFinding what the Genie tool answered. For each:
