@@ -1,5 +1,7 @@
 # SO_AskAgentDatabricks: build sheet
 
+**From the agent card's chat half (`prompts/015`), `agent/ask-agents.md` replaces this agent's outputs, tools and instructions** (version 2, written 2026-12-14, not applied until Scott says so). What follows is version 1 as built, and what was read and measured about the chat component.
+
 The agent behind the two Ask panels in DATABRICKS mode. In SNOWFLAKE and BOTH mode the panels keep calling Snowflake's own agent in one SQL call (`SO_askSnowflake`). Databricks has no one-call route within reach: Genie's web API answers only after the caller polls for the result, and a page cannot wait on a process agent. So in DATABRICKS mode the panels are Appian's agent chat component (`a!agentChatField`), which needs a chat agent. The Dev MCP cannot create or read an agent, so Scott builds it in Agent Studio from this sheet, and this sheet is the record.
 
 ## What it is
