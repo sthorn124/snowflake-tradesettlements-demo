@@ -13,6 +13,14 @@
  * read SO_dataMode passes it; otherwise this rule reads it once itself. The text is the same
  * in every mode; only where it is read from changes.
  *
+ * RISK FACTORS (prompts/014, 2026-12-14): in DATABRICKS mode only, the PREDICTION line ends
+ * " | risk factors <topRiskFactors>", read from the Databricks prediction record through
+ * SO_dataRef's case.prediction.topRiskFactors. Genie's API takes about five questions a minute
+ * for the whole workspace and three cases triage at once, so in that mode the agent asks Genie
+ * one question (the counterparty's history) and reads the drivers from this line. Snowflake
+ * has no mapped twin field, and in BOTH mode the agent asks Genie for the drivers instead, so
+ * no other mode carries the segment.
+ *
  * Every field is null-safe (§4). A missing counterparty renders "not found" rather
  * than erroring; the agent's grounding rule handles the gap from there.
  * fields: is passed explicitly and completely (§4) — omit it and every related field
@@ -37,6 +45,11 @@ a!localVariables(
   local!dr_case_prediction_failProbability: rule!SO_dataRef(dataMode: local!dataMode, key: "case.prediction.failProbability"),
   local!dr_case_prediction_riskTier: rule!SO_dataRef(dataMode: local!dataMode, key: "case.prediction.riskTier"),
   local!dr_case_prediction_scoredAt: rule!SO_dataRef(dataMode: local!dataMode, key: "case.prediction.scoredAt"),
+  local!dr_case_prediction_topRiskFactors: rule!SO_dataRef(dataMode: local!dataMode, key: "case.prediction.topRiskFactors"),
+  local!withFactors: and(
+    upper(trim(tostring(a!defaultValue(local!dataMode, "")))) = "DATABRICKS",
+    a!isNotNullOrEmpty(local!dr_case_prediction_topRiskFactors)
+  ),
   local!dr_case_counterparty_name: rule!SO_dataRef(dataMode: local!dataMode, key: "case.counterparty.name"),
   local!dr_case_counterparty_type: rule!SO_dataRef(dataMode: local!dataMode, key: "case.counterparty.type"),
   local!dr_case_counterparty_region: rule!SO_dataRef(dataMode: local!dataMode, key: "case.counterparty.region"),
@@ -64,24 +77,26 @@ a!localVariables(
   local!fProb: local!dr_case_prediction_failProbability,
   local!fTier: local!dr_case_prediction_riskTier,
   local!fScored: local!dr_case_prediction_scoredAt,
+  local!fFactors: local!dr_case_prediction_topRiskFactors,
   local!fCpName: local!dr_case_counterparty_name,
   local!fCpType: local!dr_case_counterparty_type,
   local!fCpRegion: local!dr_case_counterparty_region,
   local!fCpTier: local!dr_case_counterparty_riskTier,
   local!fCpRate: local!dr_case_counterparty_historicalFailRate,
 
+  local!baseFields: {
+    local!fCaseId, local!fStatus, local!fDesk, local!fReason, local!fCutoff,
+    local!fTradeId, local!fInstr, local!fDir, local!fNotional, local!fCcy,
+    local!fEsd, local!fTdesk, local!fLag,
+    local!fTicker, local!fIName, local!fIsin, local!fCsd,
+    local!fMatched, local!fMatchedAt,
+    local!fProb, local!fTier, local!fScored,
+    local!fCpName, local!fCpType, local!fCpRegion, local!fCpTier, local!fCpRate
+  },
   local!c: a!queryRecordByIdentifier(
     recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
     identifier: ri!caseId,
-    fields: {
-      local!fCaseId, local!fStatus, local!fDesk, local!fReason, local!fCutoff,
-      local!fTradeId, local!fInstr, local!fDir, local!fNotional, local!fCcy,
-      local!fEsd, local!fTdesk, local!fLag,
-      local!fTicker, local!fIName, local!fIsin, local!fCsd,
-      local!fMatched, local!fMatchedAt,
-      local!fProb, local!fTier, local!fScored,
-      local!fCpName, local!fCpType, local!fCpRegion, local!fCpTier, local!fCpRate
-    }
+    fields: if(local!withFactors, append(local!baseFields, local!fFactors), local!baseFields)
   ),
 
   local!cutoff: local!c[local!fCutoff],
@@ -174,7 +189,12 @@ a!localVariables(
         "not available",
         text(a!defaultValue(local!c[local!fScored], now()), "yyyy-mm-dd hh:mm")
       )
-    & " | predicted reason " & a!defaultValue(local!c[local!fReason], "not available") & " (from the case record; TRADE_PREDICTIONS carries no reason field)",
+    & " | predicted reason " & a!defaultValue(local!c[local!fReason], "not available") & " (from the case record; TRADE_PREDICTIONS carries no reason field)"
+    & if(
+        local!withFactors,
+        " | risk factors " & a!defaultValue(local!c[local!fFactors], "not available"),
+        ""
+      ),
 
   local!cptyLine: if(
     a!isNullOrEmpty(local!cpName),

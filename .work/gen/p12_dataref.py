@@ -83,6 +83,11 @@ def keys():
         sf = lit(CASE, [CASE_TRADE["sf"], rel("trade", "prediction", "sf")], "prediction", "sf", f)
         db = lit(CASE, [CASE_PRED_DB], "prediction", "db", f)
         out.append((f"case.prediction.{f}", True, sf, db))
+    # Databricks-only prediction fields (prompts/014, 2026-12-14): no Snowflake twin field, so
+    # the Snowflake side is null. Read in DATABRICKS and BOTH, like every prediction key.
+    for f, fu in FM["prediction"].get("dbOnly", []):
+        db = "'recordType!{%s}%s" % CASE + ".relationships.{%s}%s" % (CASE_PRED_DB[1], CASE_PRED_DB[0]) + ".fields.{%s}%s'" % (fu, f)
+        out.append((f"case.prediction.{f}", True, "null", db))
     # from the trade type
     for kind, path in [("trade", []), ("instrument", ["instrument"]), ("counterparty", ["counterparty"])]:
         for f in names(kind):
@@ -118,6 +123,7 @@ HEADER = """/*
  *           is SNOWFLAKE.
  * key       <root>.<path>.<field>, or rt.<type> for a record type:
  *             case.trade.F, case.instrument.F, case.counterparty.F, case.prediction.F
+ *             (case.prediction.topRiskFactors is Databricks only: null in SNOWFLAKE mode)
  *             trade.F, trade.instrument.F, trade.counterparty.F, prediction.F,
  *             counterparty.F, instrument.F, history.F, history.trade.F,
  *             history.trade.instrument.F, history.counterparty.F, rt.<type>

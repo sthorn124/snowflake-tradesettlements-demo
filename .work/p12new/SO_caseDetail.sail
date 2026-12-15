@@ -43,6 +43,26 @@
  * the build log: the fixtures point at baseline trades whose settlement dates
  * are historic and sparse, so no onward sell falls in the two-day window. The
  * non-zero "may cascade" branch is written and unexercised by fixtures.
+ *
+ * THE AGENT CARD (prompts/014, 2026-12-14; approved from mockups/case_ask_area.html).
+ * One full-width card directly under the header row, and under the Resolution
+ * card on a resolved case. It replaced rail card 7a (AGENT ASSESSMENT):
+ *  1. who and when: "Appian agent", the AI chip, the agent and its run time,
+ *     and the lane as a tag, from the stored status through SO_autoReleaseDisplay;
+ *  2. the decision: the proposed remediation and the auto-release score (both
+ *     MEDIUM_PLUS, the exception the approval made for this card), the bar with
+ *     its mark at the gate, "Why this fix" (rule!SO_fixReason), the stored
+ *     decisionReason under "Why released / Why escalated / Why held" by the
+ *     stored status, and a link that opens the stored assessment in place;
+ *  3. evidence at triage: the two findings triage stored, in panes chosen by
+ *     the STORED triageDataMode, never the mode the page reads in: BOTH shows a
+ *     Snowflake pane (counterparty history) and a Databricks pane (risk
+ *     drivers); SNOWFLAKE or DATABRICKS shows one pane for that platform holding
+ *     both. A case with none of the four stored fields (every standing case)
+ *     shows parts 1 and 2 without the "Why" line, and no part 3.
+ * There is no Appian logo: no such document is in SO Artifacts (read
+ * 2026-12-14), so part 1 starts with the words. The header row's values carry
+ * no platform mark from this version; Activity moved into the rail under Timing.
  */
 a!localVariables(
   local!dataMode: rule!SO_dataMode(),
@@ -115,7 +135,9 @@ a!localVariables(
       local!dr_case_instrument_ticker, local!dr_case_instrument_name, local!dr_case_instrument_assetClass, local!dr_case_instrument_isin, local!dr_case_instrument_csd,
       local!dr_case_counterparty_name, local!dr_case_counterparty_type, local!dr_case_counterparty_region, local!dr_case_counterparty_riskTier,
       local!dr_case_counterparty_historicalFailRate, local!dr_case_counterparty_opsContactName, local!dr_case_counterparty_opsContactPhone,
-      local!dr_case_prediction_failProbability, local!dr_case_prediction_riskTier, local!dr_case_prediction_scoredAt
+      local!dr_case_prediction_failProbability, local!dr_case_prediction_riskTier, local!dr_case_prediction_scoredAt,
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{bd6d3dd4-2c0b-4aaf-936a-4a38da1ffa9a}decisionReason', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1b2c8724-7a1b-4516-8cec-716baa88fdbd}historyFinding',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{af1587cb-ef3e-40a6-a1fb-be105c97900f}driversFinding', 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode'
     },
     filters: a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', operator: "=", value: ri!caseId),
     pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1)
@@ -226,7 +248,7 @@ a!localVariables(
   local!laneColor: a!defaultValue(index(local!ar, "pillColor", "#6E7885"), "#6E7885"),
   local!arScore: tointeger(a!defaultValue(index(local!ar, "score", 0), 0)),
   local!arGate: tointeger(a!defaultValue(index(local!ar, "gate", 80), 80)),
-  local!arCells: 24,
+  local!arCells: 20,
   local!arFill: tointeger(max({ 0, min({ local!arCells, tointeger(round(local!arCells * local!arScore /_26r9 100, 0)) }) })),
   local!arGateCell: tointeger(max({ 1, min({ local!arCells, tointeger(round(local!arCells * local!arGate /_26r9 100, 0)) }) })),
 
@@ -433,6 +455,111 @@ a!localVariables(
   ),
   local!penOurs: a!defaultValue(local!failSide, "") = "ours",
 
+
+  /* ---- the agent card (prompts/014) ----
+     Everything here is read from the record: the stored status, score and
+     remediation, the decisionReason, the two findings and the mode triage ran
+     in. Nothing on the card is re-derived from the clock or the current mode. */
+  local!showAssessment: false,
+  local!tradeIdVal: a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID', ""), ""),
+  local!triMode: upper(trim(a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode', ""), ""))),
+  local!hasEvidence: contains({ "SNOWFLAKE", "DATABRICKS", "BOTH" }, local!triMode),
+  local!decisionReason: trim(a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{bd6d3dd4-2c0b-4aaf-936a-4a38da1ffa9a}decisionReason', ""), "")),
+  /* The label follows the stored status: a released case says why it was
+     released, an escalated one why it was escalated, every other case why it
+     was held, including one a person has since resolved. */
+  local!whyLabel: a!match(
+    value: local!status,
+    equals: "Resolved - Straight Through", then: "Why released",
+    equals: "Escalated", then: "Why escalated",
+    default: "Why held"
+  ),
+  /* "Why this fix": no line when the remediation rule no longer returns the
+     text the case stores (SO_fixReason checks it). */
+  local!fixReason: if(
+    not(local!found),
+    null,
+    rule!SO_fixReason(
+      failReason: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason', null),
+      direction: index(local!c, local!dr_case_trade_direction, null),
+      onwardDeliveries: local!onward,
+      proposedRemediation: local!storedRemediation
+    )
+  ),
+  /* WHICH PANE HOLDS WHICH FINDING, from the stored mode: in BOTH the history
+     finding is Snowflake's and the drivers finding Databricks'; otherwise the
+     one platform triage ran on holds both. The record links follow the same
+     mode through SO_dataRef, which splits BOTH the same way. */
+  local!hPlat: if(local!triMode = "DATABRICKS", "DATABRICKS", "SNOWFLAKE"),
+  local!dPlat: if(local!triMode = "SNOWFLAKE", "SNOWFLAKE", "DATABRICKS"),
+  local!hLineage: if(local!hPlat = "DATABRICKS", "asked of Genie", "asked of the Cortex agent"),
+  local!dLineage: a!match(
+    value: local!triMode,
+    equals: "SNOWFLAKE", then: "asked of the Cortex agent",
+    equals: "DATABRICKS", then: "read live",
+    default: "asked of Genie"
+  ),
+  local!hTable: if(local!hPlat = "DATABRICKS", "settlement_history", "SETTLEMENT_HISTORY"),
+  local!dTable: if(local!dPlat = "DATABRICKS", "trade_predictions", "TRADE_PREDICTIONS"),
+  local!hRt: if(local!hasEvidence, rule!SO_dataRef(dataMode: local!triMode, key: "rt.counterparty"), null),
+  local!dRt: if(local!hasEvidence, rule!SO_dataRef(dataMode: local!triMode, key: "rt.prediction"), null),
+  local!h_raw: trim(a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1b2c8724-7a1b-4516-8cec-716baa88fdbd}historyFinding', ""), "")),
+  local!h_none: or(
+    a!isNullOrEmpty(local!h_raw),
+    lower(trim(stripwith(local!h_raw, "."))) = "unavailable"
+  ),
+  local!h_cut: find(". ", local!h_raw),
+  local!h_head: if(
+    local!h_cut > 0,
+    left(local!h_raw, local!h_cut - 1),
+    if(right(local!h_raw, 1) = ".", left(local!h_raw, len(local!h_raw) - 1), local!h_raw)
+  ),
+  local!h_detail: if(local!h_cut > 0, trim(mid(local!h_raw, local!h_cut + 2, len(local!h_raw))), ""),
+  local!h_top: find(" is the top driver", local!h_head),
+  local!h_first: index(split(local!h_head, " "), 1, ""),
+  local!h_isNum: and(
+    len(local!h_first) > 0,
+    len(stripwith(local!h_first, "0123456789,.%")) = 0
+  ),
+  local!h_fig: if(
+    local!h_top > 0,
+    left(local!h_head, local!h_top - 1),
+    if(local!h_isNum, local!h_first, "")
+  ),
+  local!h_rest: if(
+    local!h_fig = "",
+    local!h_head,
+    right(local!h_head, len(local!h_head) - len(local!h_fig))
+  ),
+  local!d_raw: trim(a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{af1587cb-ef3e-40a6-a1fb-be105c97900f}driversFinding', ""), "")),
+  local!d_none: or(
+    a!isNullOrEmpty(local!d_raw),
+    lower(trim(stripwith(local!d_raw, "."))) = "unavailable"
+  ),
+  local!d_cut: find(". ", local!d_raw),
+  local!d_head: if(
+    local!d_cut > 0,
+    left(local!d_raw, local!d_cut - 1),
+    if(right(local!d_raw, 1) = ".", left(local!d_raw, len(local!d_raw) - 1), local!d_raw)
+  ),
+  local!d_detail: if(local!d_cut > 0, trim(mid(local!d_raw, local!d_cut + 2, len(local!d_raw))), ""),
+  local!d_top: find(" is the top driver", local!d_head),
+  local!d_first: index(split(local!d_head, " "), 1, ""),
+  local!d_isNum: and(
+    len(local!d_first) > 0,
+    len(stripwith(local!d_first, "0123456789,.%")) = 0
+  ),
+  local!d_fig: if(
+    local!d_top > 0,
+    left(local!d_head, local!d_top - 1),
+    if(local!d_isNum, local!d_first, "")
+  ),
+  local!d_rest: if(
+    local!d_fig = "",
+    local!d_head,
+    right(local!d_head, len(local!d_head) - len(local!d_fig))
+  ),
+
   a!formLayout(
     backgroundColor: "#F3F5F8",
     contentsWidth: "FULL",
@@ -548,9 +675,7 @@ a!localVariables(
               labelPosition: "COLLAPSED",
               tooltip: "Live from " & local!platPred & " — the model's fail probability for this trade.",
               value: {
-                a!richTextItem(text: "Fail probability ", color: "#6E7885", size: "SMALL"),
-                rule!SO_snowflakeMark(showWhen: local!snowPred),
-                rule!SO_databricksMark(showWhen: not(local!snowPred)),
+                a!richTextItem(text: "Fail probability", color: "#6E7885", size: "SMALL"),
                 char(10),
                 a!richTextItem(
                   text: if(a!isNullOrEmpty(local!prob), "—", tointeger(round(100 * local!prob, 0)) & "%"),
@@ -564,9 +689,7 @@ a!localVariables(
               labelPosition: "COLLAPSED",
               tooltip: "Live from " & local!platPred & " — the model's predicted fail reason.",
               value: {
-                a!richTextItem(text: "Predicted reason ", color: "#6E7885", size: "SMALL"),
-                rule!SO_snowflakeMark(showWhen: local!snowPred),
-                rule!SO_databricksMark(showWhen: not(local!snowPred)),
+                a!richTextItem(text: "Predicted reason", color: "#6E7885", size: "SMALL"),
                 char(10),
                 a!richTextItem(text: index(local!fr, "label", "—"), color: "#1B2330", style: "STRONG", size: "STANDARD"),
                 char(10),
@@ -760,6 +883,414 @@ a!localVariables(
               a!richTextItem(text: local!resolverName, color: "#1B2330", style: "STRONG", size: "STANDARD"),
               char(10),
               a!richTextItem(text: local!dispNoteText, color: "#1B2330", size: "STANDARD")
+            }
+          )
+        }
+      ),
+
+      /* ============ AGENT CARD — the triage agent's decision (prompts/014) ============
+         Under the header row; on a resolved case under the Resolution card,
+         because that card comes first in this list and shows only then.
+         THE LANE TAG, THE SCORE AND THE "WHY" LABEL COME FROM THE STORED
+         STATUS AND SCORE, never re-derived. The figures and the proposal are
+         MEDIUM_PLUS, the exception the approval made for this card. */
+      a!cardLayout(
+        showWhen: local!found,
+        padding: "STANDARD", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
+        decorativeBarPosition: "TOP", decorativeBarColor: "#2322F0",
+        contents: {
+          /* ---- 1 · who and when ----
+             No agent is named and no time stamped on an untriaged case: that
+             would claim provenance for reasoning that does not exist. */
+          a!richTextDisplayField(
+            showWhen: not(local!scored),
+            labelPosition: "COLLAPSED",
+            value: {
+              a!richTextItem(text: "Appian agent", color: "#1B2330", size: "STANDARD", style: "STRONG"),
+              a!richTextItem(text: "   Not yet scored", color: "#6E7885", size: "STANDARD", style: "STRONG"),
+              char(10),
+              a!richTextItem(text: "Triage has not run on this case yet.", color: "#6E7885", size: "SMALL")
+            }
+          ),
+          a!sideBySideLayout(
+            showWhen: local!scored,
+            alignVertical: "MIDDLE", marginBelow: "STANDARD",
+            items: {
+              a!sideBySideItem(width: "MINIMIZE", item: a!richTextDisplayField(
+                labelPosition: "COLLAPSED",
+                value: a!richTextItem(text: "Appian agent", color: "#1B2330", size: "STANDARD", style: "STRONG")
+              )),
+              a!sideBySideItem(width: "MINIMIZE", item: a!tagField(
+                labelPosition: "COLLAPSED", marginBelow: "NONE",
+                tags: a!tagItem(text: "AI", backgroundColor: "#E7F0F6", textColor: "#3E7396")
+              )),
+              a!sideBySideItem(item: a!richTextDisplayField(
+                labelPosition: "COLLAPSED",
+                value: a!richTextItem(
+                  text: "SO Triage Agent"
+                    & if(a!isNullOrEmpty(local!assessmentAt), "", " · " & text(local!assessmentAt, "d mmm hh:mm")),
+                  color: "#6E7885", size: "SMALL"
+                )
+              )),
+              a!sideBySideItem(width: "MINIMIZE", item: a!tagField(
+                labelPosition: "COLLAPSED", align: "END", marginBelow: "NONE",
+                tags: a!tagItem(text: index(local!ar, "pill", ""), backgroundColor: local!laneColor)
+              ))
+            }
+          ),
+
+          /* ---- 2 · the decision ---- */
+          a!columnsLayout(
+            showWhen: local!scored,
+            alignVertical: "TOP", marginBelow: "STANDARD",
+            columns: {
+              a!columnLayout(width: "3X", contents: a!richTextDisplayField(
+                labelPosition: "COLLAPSED",
+                value: {
+                  a!richTextItem(text: "Proposed remediation", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                  char(10),
+                  a!richTextItem(text: a!defaultValue(local!storedRemediation, "—"), color: "#1B2330", size: "MEDIUM_PLUS", style: "STRONG")
+                }
+              )),
+              a!columnLayout(width: "2X", contents: {
+                a!richTextDisplayField(
+                  labelPosition: "COLLAPSED",
+                  marginBelow: "NONE",
+                  value: {
+                    a!richTextItem(text: "Auto-release score", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                    char(10),
+                    a!richTextItem(text: local!arScore, color: local!laneColor, size: "MEDIUM_PLUS", style: "STRONG"),
+                    a!richTextItem(text: "  releases at " & local!arGate, color: "#454F5C", size: "STANDARD")
+                  }
+                ),
+                /* THE GLYPH BAR, with the gate drawn on the track: a native
+                   progress bar cannot mark the gate. 20 cells for this column;
+                   preventWrapping so it cannot break across lines. */
+                a!richTextDisplayField(
+                  labelPosition: "COLLAPSED",
+                  preventWrapping: true,
+                  value: a!forEach(
+                    items: enumerate(local!arCells) + 1,
+                    expression: a!richTextItem(
+                      text: if(fv!item = local!arGateCell, "┃", "▇"),
+                      color: if(fv!item = local!arGateCell, "#1B2330",
+                        if(fv!item <= local!arFill, local!laneColor, "#E9EDF2"))
+                    )
+                  )
+                ),
+                /* WHERE THE SCORE AND THE LANE DIVERGE, THE SCREEN SAYS SO: a
+                   fail reason escalated a case whose score cleared the gate.
+                   A case that stores its decisionReason says why in the "Why"
+                   line, so the note shows only on a case that does not. */
+                a!richTextDisplayField(
+                  showWhen: and(local!decisionReason = "", a!defaultValue(index(local!ar, "laneNote", ""), "") <> ""),
+                  labelPosition: "COLLAPSED",
+                  value: a!richTextItem(text: index(local!ar, "laneNote", ""), color: "#454F5C", size: "SMALL")
+                )
+              }),
+              a!columnLayout(width: "5X", contents: {
+                a!sideBySideLayout(
+                  showWhen: not(a!isNullOrEmpty(local!fixReason)),
+                  alignVertical: "TOP", marginBelow: "LESS",
+                  items: {
+                    a!sideBySideItem(width: "1X", item: a!richTextDisplayField(labelPosition: "COLLAPSED",
+                      value: a!richTextItem(text: "Why this fix", color: "#6E7885", size: "STANDARD"))),
+                    a!sideBySideItem(width: "4X", item: a!richTextDisplayField(labelPosition: "COLLAPSED",
+                      value: a!richTextItem(text: local!fixReason, color: "#1B2330", size: "STANDARD")))
+                  }
+                ),
+                a!sideBySideLayout(
+                  showWhen: local!decisionReason <> "",
+                  alignVertical: "TOP", marginBelow: "LESS",
+                  items: {
+                    a!sideBySideItem(width: "1X", item: a!richTextDisplayField(labelPosition: "COLLAPSED",
+                      value: a!richTextItem(text: local!whyLabel, color: "#6E7885", size: "STANDARD"))),
+                    a!sideBySideItem(width: "4X", item: a!richTextDisplayField(labelPosition: "COLLAPSED",
+                      value: a!richTextItem(text: local!decisionReason, color: "#1B2330", size: "STANDARD")))
+                  }
+                ),
+                /* THE STORED ASSESSMENT, opened in place: the whole record,
+                   identity opening included, exactly as triage wrote it. */
+                a!richTextDisplayField(
+                  labelPosition: "COLLAPSED",
+                  value: a!richTextItem(
+                    text: {
+                      if(local!showAssessment, "Hide the full assessment ", "Read the full assessment "),
+                      a!richTextIcon(icon: if(local!showAssessment, "angle-up", "angle-down"))
+                    },
+                    link: a!dynamicLink(saveInto: a!save(local!showAssessment, not(local!showAssessment))),
+                    linkStyle: "STANDALONE",
+                    size: "STANDARD", style: "STRONG"
+                  )
+                )
+              })
+            }
+          ),
+          a!cardLayout(
+            showWhen: and(local!scored, local!showAssessment),
+            style: "#F5F7FA", showBorder: false, padding: "STANDARD", shape: "SEMI_ROUNDED", marginBelow: "STANDARD",
+            contents: a!richTextDisplayField(
+              labelPosition: "COLLAPSED",
+              value: a!richTextItem(text: local!assessmentText, color: "#1B2330", size: "STANDARD")
+            )
+          ),
+
+          /* ---- 3 · evidence at triage ----
+             Stored with the decision; a later question never changes it. The
+             panes follow the STORED mode, so a case triaged on one platform
+             reads the same whatever the demo is set up with now. */
+          a!richTextDisplayField(
+            showWhen: and(local!scored, local!hasEvidence),
+            labelPosition: "COLLAPSED",
+            marginBelow: "LESS",
+            value: a!richTextItem(text: "Evidence at triage", color: "#6E7885", size: "SMALL", style: "STRONG")
+          ),
+          /* BOTH: two panes side by side, Snowflake then Databricks. */
+          a!columnsLayout(
+            showWhen: and(local!scored, local!triMode = "BOTH"),
+            alignVertical: "TOP", marginBelow: "NONE",
+            columns: {
+              a!columnLayout(contents: a!cardLayout(
+                style: "#F5F7FA", showBorder: false, padding: "STANDARD", shape: "SEMI_ROUNDED",
+                contents: {
+                  a!richTextDisplayField(
+                        labelPosition: "COLLAPSED",
+                        marginBelow: "STANDARD",
+                        value: {
+                          rule!SO_snowflakeMark(showWhen: local!hPlat = "SNOWFLAKE"),
+                          rule!SO_databricksMark(showWhen: local!hPlat = "DATABRICKS"),
+                          a!richTextItem(text: if(local!hPlat = "SNOWFLAKE", " Snowflake", " Databricks"), color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                          a!richTextItem(text: if(local!hPlat = "SNOWFLAKE", " · Cortex Agent", " · Genie"), color: "#6E7885", size: "STANDARD")
+                        }
+                      ),
+                  a!columnsLayout(
+                        alignVertical: "TOP",
+                        marginBelow: "NONE",
+                        columns: {
+                          a!columnLayout(width: "3X", contents: a!richTextDisplayField(
+                            labelPosition: "COLLAPSED",
+                            value: {
+                              a!richTextItem(text: "Counterparty history", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                              char(10),
+                              if(
+                                local!h_none,
+                                a!richTextItem(text: "No answer at triage.", color: "#6E7885", size: "STANDARD"),
+                                {
+                                  a!richTextItem(showWhen: local!h_fig <> "", text: local!h_fig, color: "#1B2330", size: "MEDIUM_PLUS", style: "STRONG"),
+                                  a!richTextItem(text: local!h_rest, color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                                  a!richTextItem(showWhen: local!h_detail <> "", text: char(10) & local!h_detail, color: "#454F5C", size: "STANDARD")
+                                }
+                              )
+                            }
+                          )),
+                          /* LINEAGE: the platform's table, an arrow, then the
+                             record link to the Appian record. */
+                          a!columnLayout(width: "2X", contents: a!cardLayout(
+                            style: "#FFFFFF", showBorder: false, padding: "LESS", shape: "SEMI_ROUNDED",
+                            contents: a!richTextDisplayField(
+                              labelPosition: "COLLAPSED",
+                              value: {
+                                a!richTextItem(text: "LINEAGE", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " · " & local!hLineage, color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                rule!SO_snowflakeMark(showWhen: local!hPlat = "SNOWFLAKE"),
+                                rule!SO_databricksMark(showWhen: local!hPlat = "DATABRICKS"),
+                                a!richTextItem(text: " " & local!hTable, color: "#1B2330", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " table", color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                a!richTextItem(text: "→ ", color: "#6E7885", size: "SMALL"),
+                                a!richTextItem(
+                                  text: a!defaultValue(index(local!c, local!dr_case_counterparty_name, ""), "Counterparty"),
+                                  link: if(a!isNullOrEmpty(local!cptyId), null, a!recordLink(recordType: local!hRt, identifier: local!cptyId)),
+                                  linkStyle: "STANDALONE",
+                                  size: "SMALL", style: "STRONG"
+                                )
+                              }
+                            )
+                          ))
+                        }
+                      )
+                }
+              )),
+              a!columnLayout(contents: a!cardLayout(
+                style: "#F5F7FA", showBorder: false, padding: "STANDARD", shape: "SEMI_ROUNDED",
+                contents: {
+                  a!richTextDisplayField(
+                        labelPosition: "COLLAPSED",
+                        marginBelow: "STANDARD",
+                        value: {
+                          rule!SO_snowflakeMark(showWhen: local!dPlat = "SNOWFLAKE"),
+                          rule!SO_databricksMark(showWhen: local!dPlat = "DATABRICKS"),
+                          a!richTextItem(text: if(local!dPlat = "SNOWFLAKE", " Snowflake", " Databricks"), color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                          a!richTextItem(text: if(local!dPlat = "SNOWFLAKE", " · Cortex Agent", " · Genie"), color: "#6E7885", size: "STANDARD")
+                        }
+                      ),
+                  a!columnsLayout(
+                        alignVertical: "TOP",
+                        marginBelow: "NONE",
+                        columns: {
+                          a!columnLayout(width: "3X", contents: a!richTextDisplayField(
+                            labelPosition: "COLLAPSED",
+                            value: {
+                              a!richTextItem(text: "Risk drivers", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                              char(10),
+                              if(
+                                local!d_none,
+                                a!richTextItem(text: "No answer at triage.", color: "#6E7885", size: "STANDARD"),
+                                {
+                                  a!richTextItem(showWhen: local!d_fig <> "", text: local!d_fig, color: "#1B2330", size: "MEDIUM_PLUS", style: "STRONG"),
+                                  a!richTextItem(text: local!d_rest, color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                                  a!richTextItem(showWhen: local!d_detail <> "", text: char(10) & local!d_detail, color: "#454F5C", size: "STANDARD")
+                                }
+                              )
+                            }
+                          )),
+                          /* LINEAGE: the platform's table, an arrow, then the
+                             record link to the Appian record. */
+                          a!columnLayout(width: "2X", contents: a!cardLayout(
+                            style: "#FFFFFF", showBorder: false, padding: "LESS", shape: "SEMI_ROUNDED",
+                            contents: a!richTextDisplayField(
+                              labelPosition: "COLLAPSED",
+                              value: {
+                                a!richTextItem(text: "LINEAGE", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " · " & local!dLineage, color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                rule!SO_snowflakeMark(showWhen: local!dPlat = "SNOWFLAKE"),
+                                rule!SO_databricksMark(showWhen: local!dPlat = "DATABRICKS"),
+                                a!richTextItem(text: " " & local!dTable, color: "#1B2330", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " table", color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                a!richTextItem(text: "→ ", color: "#6E7885", size: "SMALL"),
+                                a!richTextItem(
+                                  text: "Prediction " & local!tradeIdVal,
+                                  link: if(a!isNullOrEmpty(local!tradeIdVal), null, a!recordLink(recordType: local!dRt, identifier: local!tradeIdVal)),
+                                  linkStyle: "STANDALONE",
+                                  size: "SMALL", style: "STRONG"
+                                )
+                              }
+                            )
+                          ))
+                        }
+                      )
+                }
+              ))
+            }
+          ),
+          /* SNOWFLAKE or DATABRICKS: one full-width pane holding both
+             findings; the other platform is named nowhere. */
+          a!cardLayout(
+            showWhen: and(local!scored, or(local!triMode = "SNOWFLAKE", local!triMode = "DATABRICKS")),
+            style: "#F5F7FA", showBorder: false, padding: "STANDARD", shape: "SEMI_ROUNDED",
+            contents: {
+              a!richTextDisplayField(
+                        labelPosition: "COLLAPSED",
+                        marginBelow: "STANDARD",
+                        value: {
+                          rule!SO_snowflakeMark(showWhen: local!triMode = "SNOWFLAKE"),
+                          rule!SO_databricksMark(showWhen: local!triMode = "DATABRICKS"),
+                          a!richTextItem(text: if(local!triMode = "SNOWFLAKE", " Snowflake", " Databricks"), color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                          a!richTextItem(text: if(local!triMode = "SNOWFLAKE", " · Cortex Agent", " · Genie"), color: "#6E7885", size: "STANDARD")
+                        }
+                      ),
+              a!columnsLayout(
+                alignVertical: "TOP", marginBelow: "NONE",
+                columns: {
+                  a!columnLayout(contents: a!columnsLayout(
+                        alignVertical: "TOP",
+                        marginBelow: "NONE",
+                        columns: {
+                          a!columnLayout(width: "3X", contents: a!richTextDisplayField(
+                            labelPosition: "COLLAPSED",
+                            value: {
+                              a!richTextItem(text: "Counterparty history", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                              char(10),
+                              if(
+                                local!h_none,
+                                a!richTextItem(text: "No answer at triage.", color: "#6E7885", size: "STANDARD"),
+                                {
+                                  a!richTextItem(showWhen: local!h_fig <> "", text: local!h_fig, color: "#1B2330", size: "MEDIUM_PLUS", style: "STRONG"),
+                                  a!richTextItem(text: local!h_rest, color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                                  a!richTextItem(showWhen: local!h_detail <> "", text: char(10) & local!h_detail, color: "#454F5C", size: "STANDARD")
+                                }
+                              )
+                            }
+                          )),
+                          /* LINEAGE: the platform's table, an arrow, then the
+                             record link to the Appian record. */
+                          a!columnLayout(width: "2X", contents: a!cardLayout(
+                            style: "#FFFFFF", showBorder: false, padding: "LESS", shape: "SEMI_ROUNDED",
+                            contents: a!richTextDisplayField(
+                              labelPosition: "COLLAPSED",
+                              value: {
+                                a!richTextItem(text: "LINEAGE", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " · " & local!hLineage, color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                rule!SO_snowflakeMark(showWhen: local!hPlat = "SNOWFLAKE"),
+                                rule!SO_databricksMark(showWhen: local!hPlat = "DATABRICKS"),
+                                a!richTextItem(text: " " & local!hTable, color: "#1B2330", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " table", color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                a!richTextItem(text: "→ ", color: "#6E7885", size: "SMALL"),
+                                a!richTextItem(
+                                  text: a!defaultValue(index(local!c, local!dr_case_counterparty_name, ""), "Counterparty"),
+                                  link: if(a!isNullOrEmpty(local!cptyId), null, a!recordLink(recordType: local!hRt, identifier: local!cptyId)),
+                                  linkStyle: "STANDALONE",
+                                  size: "SMALL", style: "STRONG"
+                                )
+                              }
+                            )
+                          ))
+                        }
+                      )),
+                  a!columnLayout(contents: a!columnsLayout(
+                        alignVertical: "TOP",
+                        marginBelow: "NONE",
+                        columns: {
+                          a!columnLayout(width: "3X", contents: a!richTextDisplayField(
+                            labelPosition: "COLLAPSED",
+                            value: {
+                              a!richTextItem(text: "Risk drivers", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                              char(10),
+                              if(
+                                local!d_none,
+                                a!richTextItem(text: "No answer at triage.", color: "#6E7885", size: "STANDARD"),
+                                {
+                                  a!richTextItem(showWhen: local!d_fig <> "", text: local!d_fig, color: "#1B2330", size: "MEDIUM_PLUS", style: "STRONG"),
+                                  a!richTextItem(text: local!d_rest, color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                                  a!richTextItem(showWhen: local!d_detail <> "", text: char(10) & local!d_detail, color: "#454F5C", size: "STANDARD")
+                                }
+                              )
+                            }
+                          )),
+                          /* LINEAGE: the platform's table, an arrow, then the
+                             record link to the Appian record. */
+                          a!columnLayout(width: "2X", contents: a!cardLayout(
+                            style: "#FFFFFF", showBorder: false, padding: "LESS", shape: "SEMI_ROUNDED",
+                            contents: a!richTextDisplayField(
+                              labelPosition: "COLLAPSED",
+                              value: {
+                                a!richTextItem(text: "LINEAGE", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " · " & local!dLineage, color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                rule!SO_snowflakeMark(showWhen: local!dPlat = "SNOWFLAKE"),
+                                rule!SO_databricksMark(showWhen: local!dPlat = "DATABRICKS"),
+                                a!richTextItem(text: " " & local!dTable, color: "#1B2330", size: "SMALL", style: "STRONG"),
+                                a!richTextItem(text: " table", color: "#6E7885", size: "SMALL"),
+                                char(10),
+                                a!richTextItem(text: "→ ", color: "#6E7885", size: "SMALL"),
+                                a!richTextItem(
+                                  text: "Prediction " & local!tradeIdVal,
+                                  link: if(a!isNullOrEmpty(local!tradeIdVal), null, a!recordLink(recordType: local!dRt, identifier: local!tradeIdVal)),
+                                  linkStyle: "STANDALONE",
+                                  size: "SMALL", style: "STRONG"
+                                )
+                              }
+                            )
+                          ))
+                        }
+                      ))
+                }
+              )
             }
           )
         }
@@ -1211,9 +1742,74 @@ a!localVariables(
                   )
                 )
               }
+            )
+          }),
+          a!columnLayout(width: "MEDIUM_PLUS", contents: {
+            /* ---- 7b · TIMING — two native bars on one shared scale ----
+               Not shown on a resolved case: the RESOLUTION card carries the
+               timing there, from the stored times and not from the clock. */
+            a!cardLayout(
+              showWhen: not(local!isResolved),
+              padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
+              contents: {
+                a!richTextDisplayField(labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+                  value: a!richTextItem(text: "TIMING", color: "#454F5C", size: "SMALL", style: "STRONG")),
+                a!richTextDisplayField(
+                  showWhen: local!isPast,
+                  labelPosition: "COLLAPSED", marginBelow: "STANDARD",
+                  value: {
+                    a!richTextItem(text: "Past cutoff", color: "#B3261E", style: "STRONG", size: "STANDARD"),
+                    a!richTextItem(text: " — fail management, not remediation.", color: "#1B2330", size: "STANDARD")
+                  }
+                ),
+                rule!SO_railFact(showWhen: local!isPast, key: "Broker confirmation lag", val: local!lagText, warn: false, sub: ""),
+                a!progressBarField(
+                  showWhen: not(local!isPast),
+                  label: "Remaining to cutoff   " & index(local!co, "countdown", ""),
+                  labelPosition: "ABOVE",
+                  percentage: tointeger(max({ 0, min({ 100, tointeger(round(100 * local!hrsLeft /_26r9 local!scaleMax, 0)) }) })),
+                  color: index(local!co, "color", "#2E5A88"), style: "THIN", showPercentage: false, marginBelow: "STANDARD"
+                ),
+                a!progressBarField(
+                  showWhen: not(local!isPast),
+                  label: "Broker confirmation lag   " & local!lagText,
+                  labelPosition: "ABOVE",
+                  percentage: tointeger(max({ 0, min({ 100, tointeger(round(100 * local!lag /_26r9 local!scaleMax, 0)) }) })),
+                  color: "#96590A", style: "THIN", showPercentage: false, marginBelow: "STANDARD"
+                ),
+                a!richTextDisplayField(
+                  showWhen: not(local!isPast),
+                  labelPosition: "COLLAPSED",
+                  value: if(
+                    a!isNullOrEmpty(local!lagFits),
+                    a!richTextItem(text: "Timing cannot be assessed — the trade has no confirmation lag or no cutoff recorded.", color: "#6E7885", size: "STANDARD"),
+                    if(
+                      local!lagFits,
+                      {
+                        a!richTextItem(text: "Fits the window", color: "#17715B", style: "STRONG", size: "STANDARD"),
+                        a!richTextItem(
+                          text: " — confirmation takes " & text(round(local!lag, 1), "0.0") & "h against "
+                            & text(round(local!hrsLeft, 1), "0.0") & "h remaining, completing about "
+                            & text(round(local!hrsLeft - local!lag, 1), "0.0") & "h before cutoff.",
+                          color: "#1B2330", size: "STANDARD")
+                      },
+                      {
+                        a!richTextItem(text: "Does not fit the window", color: "#B3261E", style: "STRONG", size: "STANDARD"),
+                        a!richTextItem(
+                          text: " — confirmation takes " & text(round(local!lag, 1), "0.0") & "h against only "
+                            & text(round(local!hrsLeft, 1), "0.0") & "h remaining, so the remediation cannot complete before cutoff.",
+                          color: "#1B2330", size: "STANDARD")
+                      }
+                    )
+                  )
+                )
+              }
             ),
 
-            /* ---- 6 · ACTIVITY — the audit trail: events, and the notes people wrote ---- */
+            /* ---- 6 · ACTIVITY — the audit trail: events, and the notes people wrote ----
+               In the rail under Timing from prompts/014 (it was at the foot of the
+               main column); each entry is a chip beside wrapping text, so it
+               reflows in the narrower column. */
             a!cardLayout(
               padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
               contents: {
@@ -1280,208 +1876,6 @@ a!localVariables(
                   )
                 )
               }
-            )
-          }),
-          a!columnLayout(width: "MEDIUM_PLUS", contents: {
-            /* ---- 7a · AGENT ASSESSMENT — the standalone record ----
-               THE FULL PROSE, identity opening included. The watchlist rail
-               excerpts and skips that opening because its header just said the
-               identity; here the assessment IS the record and must identify its
-               own subject. Same text, different obligation — and the reason the
-               rail's excerpt logic lives in the rail and not in a shared rule.
-
-               AI ATTRIBUTION heads the card: chip + agent + run time. A screen
-               that renders machine-authored reasoning without saying so is
-               making an implicit claim about its provenance. */
-            a!cardLayout(
-              padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
-              contents: {
-                /* THE ATTRIBUTION ONLY APPEARS WHERE THERE IS AGENT CONTENT
-                   TO ATTRIBUTE. On an untriaged case the chip would name an
-                   agent that has not run and stamp a time that does not exist —
-                   claiming provenance for nothing, which is the same class of
-                   error as claiming none for something. */
-                a!sideBySideLayout(
-                  showWhen: local!scored,
-                  alignVertical: "MIDDLE", marginBelow: "STANDARD",
-                  items: {
-                    a!sideBySideItem(width: "MINIMIZE", item: a!tagField(
-                      labelPosition: "COLLAPSED",
-                      tags: a!tagItem(text: "AI", backgroundColor: "#E7F0F6", textColor: "#3E7396")
-                    )),
-                    a!sideBySideItem(item: a!richTextDisplayField(
-                      labelPosition: "COLLAPSED",
-                      value: a!richTextItem(
-                        text: "SO Triage Agent"
-                          & if(a!isNullOrEmpty(local!assessmentAt), "", "  ·  " & text(local!assessmentAt, "d mmm hh:mm")),
-                        color: "#6E7885", size: "SMALL"
-                      )
-                    ))
-                  }
-                ),
-
-                /* NOT YET SCORED collapses the card to one line — no lane, no
-                   bar, no empty prose frame. A case that has not been triaged
-                   has no assessment, and rendering the frame around an absent
-                   one reads as a broken screen. */
-                a!richTextDisplayField(
-                  showWhen: not(local!scored),
-                  labelPosition: "COLLAPSED",
-                  value: {
-                    a!richTextItem(text: "AGENT ASSESSMENT", color: "#454F5C", size: "SMALL", style: "STRONG"),
-                    char(10),
-                    a!richTextItem(text: "Not yet scored", color: "#6E7885", style: "STRONG", size: "STANDARD"),
-                    char(10),
-                    a!richTextItem(
-                      text: "Triage has not run on this case yet.",
-                      color: "#6E7885", size: "SMALL"
-                    )
-                  }
-                ),
-
-                a!richTextDisplayField(
-                  showWhen: local!scored,
-                  labelPosition: "COLLAPSED",
-                  marginBelow: "STANDARD",
-                  value: a!richTextItem(text: local!assessmentText, color: "#1B2330", size: "STANDARD")
-                ),
-                rule!SO_railFact(
-                  showWhen: local!scored,
-                  key: "Proposed remediation",
-                  val: a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation', ""), "—"),
-                  warn: false, sub: ""
-                ),
-                a!columnsLayout(
-                  showWhen: local!scored,
-                  columns: {
-                    a!columnLayout(contents: rule!SO_railFact(
-                      key: "Urgency",
-                      val: a!defaultValue(index(rule!SO_remediationForReason(failReason: index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason', "")), "urgency", ""), "—"),
-                      warn: true, sub: "", showWhen: true)),
-                    a!columnLayout(contents: rule!SO_railFact(
-                      key: "Escalation",
-                      val: if(local!lane = "ESCALATED", "Required", "Not required"),
-                      warn: local!lane = "ESCALATED", sub: "", showWhen: true))
-                  }
-                ),
-                /* THE LANE FROM THE STORED DECISION, four branches, never
-                   re-derived from the score — a reason override escalates a
-                   high-scoring case, and a score-derived lane once announced
-                   "Released without touch" beside an Escalated chip. */
-                a!richTextDisplayField(
-                  showWhen: local!scored,
-                  labelPosition: "COLLAPSED",
-                  marginBelow: "STANDARD",
-                  value: {
-                    a!richTextItem(text: index(local!ar, "pill", ""), color: local!laneColor, size: "STANDARD", style: "STRONG"),
-                    a!richTextItem(text: char(10), showWhen: index(local!ar, "hasScore", false)),
-                    a!richTextItem(text: "Auto-release score ", color: "#454F5C", size: "STANDARD", showWhen: index(local!ar, "hasScore", false)),
-                    a!richTextItem(text: local!arScore, color: "#1B2330", size: "STANDARD", style: "STRONG", showWhen: index(local!ar, "hasScore", false)),
-                    a!richTextItem(text: ", releases at " & local!arGate, color: "#454F5C", size: "STANDARD", showWhen: index(local!ar, "hasScore", false)),
-                    a!richTextItem(text: char(10), showWhen: not(a!isNullOrEmpty(index(local!ar, "laneNote", "")))),
-                    a!richTextItem(text: index(local!ar, "laneNote", ""), color: "#454F5C", size: "SMALL",
-                      showWhen: not(a!isNullOrEmpty(index(local!ar, "laneNote", ""))))
-                  }
-                ),
-                /* THE ONE GLYPH BAR ON THIS SCREEN, and the exception is
-                   earned: a native progress bar cannot draw the gate marker on
-                   the track, and the gate is the whole point of this bar. 24
-                   cells here rather than the rail's 16 — this column is wider —
-                   with preventWrapping so it can never break across lines. */
-                a!richTextDisplayField(
-                  showWhen: and(local!scored, index(local!ar, "hasScore", false)),
-                  labelPosition: "COLLAPSED",
-                  preventWrapping: true,
-                  marginBelow: "STANDARD",
-                  value: a!forEach(
-                    items: enumerate(local!arCells) + 1,
-                    expression: a!richTextItem(
-                      text: if(fv!item = local!arGateCell, "┃", "▇"),
-                      color: if(fv!item = local!arGateCell, "#1B2330",
-                        if(fv!item <= local!arFill, local!laneColor, "#E9EDF2"))
-                    )
-                  )
-                ),
-                /* GROUNDING FOOTER — what the reasoning was built on. */
-                a!richTextDisplayField(
-                  showWhen: local!scored,
-                  labelPosition: "COLLAPSED",
-                  value: {
-                    rule!SO_snowflakeMark(showWhen: local!snowTrade),
-                    rule!SO_databricksMark(showWhen: not(local!snowTrade)),
-                    a!richTextItem(
-                      text: a!match(
-                        value: local!dataMode,
-                        equals: "DATABRICKS", then: " Grounded in live Databricks reads — trade · prediction · counterparty history",
-                        equals: "BOTH", then: " Grounded in live reads — trade · counterparty history from Snowflake, prediction from Databricks",
-                        default: " Grounded in live Snowflake reads — trade · prediction · counterparty history"
-                      ),
-                      color: "#6E7885", size: "SMALL"
-                    )
-                  }
-                )
-              }
-            ),
-
-            /* ---- 7b · TIMING — two native bars on one shared scale ----
-               Not shown on a resolved case: the RESOLUTION card carries the
-               timing there, from the stored times and not from the clock. */
-            a!cardLayout(
-              showWhen: not(local!isResolved),
-              padding: "LESS", shape: "SEMI_ROUNDED", showBorder: true, marginBelow: "STANDARD",
-              contents: {
-                a!richTextDisplayField(labelPosition: "COLLAPSED", marginBelow: "STANDARD",
-                  value: a!richTextItem(text: "TIMING", color: "#454F5C", size: "SMALL", style: "STRONG")),
-                a!richTextDisplayField(
-                  showWhen: local!isPast,
-                  labelPosition: "COLLAPSED", marginBelow: "STANDARD",
-                  value: {
-                    a!richTextItem(text: "Past cutoff", color: "#B3261E", style: "STRONG", size: "STANDARD"),
-                    a!richTextItem(text: " — fail management, not remediation.", color: "#1B2330", size: "STANDARD")
-                  }
-                ),
-                rule!SO_railFact(showWhen: local!isPast, key: "Broker confirmation lag", val: local!lagText, warn: false, sub: ""),
-                a!progressBarField(
-                  showWhen: not(local!isPast),
-                  label: "Remaining to cutoff   " & index(local!co, "countdown", ""),
-                  labelPosition: "ABOVE",
-                  percentage: tointeger(max({ 0, min({ 100, tointeger(round(100 * local!hrsLeft /_26r9 local!scaleMax, 0)) }) })),
-                  color: index(local!co, "color", "#2E5A88"), style: "THIN", showPercentage: false, marginBelow: "STANDARD"
-                ),
-                a!progressBarField(
-                  showWhen: not(local!isPast),
-                  label: "Broker confirmation lag   " & local!lagText,
-                  labelPosition: "ABOVE",
-                  percentage: tointeger(max({ 0, min({ 100, tointeger(round(100 * local!lag /_26r9 local!scaleMax, 0)) }) })),
-                  color: "#96590A", style: "THIN", showPercentage: false, marginBelow: "STANDARD"
-                ),
-                a!richTextDisplayField(
-                  showWhen: not(local!isPast),
-                  labelPosition: "COLLAPSED",
-                  value: if(
-                    a!isNullOrEmpty(local!lagFits),
-                    a!richTextItem(text: "Timing cannot be assessed — the trade has no confirmation lag or no cutoff recorded.", color: "#6E7885", size: "STANDARD"),
-                    if(
-                      local!lagFits,
-                      {
-                        a!richTextItem(text: "Fits the window", color: "#17715B", style: "STRONG", size: "STANDARD"),
-                        a!richTextItem(
-                          text: " — confirmation takes " & text(round(local!lag, 1), "0.0") & "h against "
-                            & text(round(local!hrsLeft, 1), "0.0") & "h remaining, completing about "
-                            & text(round(local!hrsLeft - local!lag, 1), "0.0") & "h before cutoff.",
-                          color: "#1B2330", size: "STANDARD")
-                      },
-                      {
-                        a!richTextItem(text: "Does not fit the window", color: "#B3261E", style: "STRONG", size: "STANDARD"),
-                        a!richTextItem(
-                          text: " — confirmation takes " & text(round(local!lag, 1), "0.0") & "h against only "
-                            & text(round(local!hrsLeft, 1), "0.0") & "h remaining, so the remediation cannot complete before cutoff.",
-                          color: "#1B2330", size: "STANDARD")
-                      }
-                    )
-                  )
-                )
-              }
             ),
 
             /* ---- 7c · ASK ABOUT THIS CASE — LIVE, Phase 6 Part 1b ----
@@ -1498,7 +1892,9 @@ a!localVariables(
                it for the whole screen, there is nothing to select, and the scope
                cannot drift or empty. That is the whole reason for the move.
 
-               PLACEMENT: immediately after the agent's assessment (7a) and its
+               PLACEMENT (from prompts/014: last in the rail, after Timing and
+               Activity; the agent card above the columns replaced 7a). Before:
+               immediately after the agent's assessment (7a) and its
                timing (7b), which is where the analyst's decision flow actually
                sits — read what the machine concluded, check the window, then
                interrogate the book before disposing. The disposition itself is a
