@@ -6092,3 +6092,131 @@ Promotion candidates: 1 new, staged; none promoted. The skill's source of truth 
 TODO changes: closed "Apply `agent/triage-findings.md` in Agent Studio, then run `prompts/014`"; the trigger of "Write the chat half of the agent card" fired; added "Browser checks of `prompts/014`", "`SO_TriageAgentBoth` is told about a tool named `snowflake_analyst` that it does not hold", "An escalation assessment says \"this goes to an analyst\"" and "`SO_caseContext` reads the data mode, not the mode of the agent that runs".
 
 **Promotion checkpoint: current through this entry.**
+
+---
+
+## 2026-12-15 (second entry) — Phase 12 session 8: the agent card, chat half (`prompts/015`, Claude Code)
+
+**Scope.** Every read, write, render, Prepare and process-variable read went through the Dev MCP as `scott.thorn@appian.com`. That account is in `SO Supervisors` (full scope) and `SO Demo Admins`, not in `SO Analysts`. Persona reads went through sail. `~/.sail-alex.analyst` was live after Scott's login mid-session, and its pages (Watchlist, Cases) fit `alex.analyst`. `~/.sail-sam.supervisor` was live too, and its pages (Watchlist, Cases, Supervisor) fit `sam.supervisor`. Both sessions were only read and navigated: nothing was submitted, so no write confirms either account. The runtime server was not used. Snowflake and Databricks were reached only through Appian. The session ran in Claude Code; `credits.py` was not run.
+
+**Read:** appian-supplemental `SKILL.md` (version 2026-12-08; the `~/.claude/skills` copy equals the repo's) and `references/ai-agents.md`; Appian's `appian` skill (manifest `09f2e130…`, equal to the bundle). Docs search (26.10) on `a!agentChatField`'s parameters and on where it may sit (`a!columnLayout` in `a!columnsLayout`, `a!cardLayout`; not `a!sideBySideLayout`) before the layout work. The interface references of the pack and of the supplemental were not re-read in this session.
+
+**Preflight.**
+- The plan is real.
+- The `appian` entry runs `lcp_mcp_server`, with 232 tools. Plugin 26.9.35, build `20261207-185142`, App Market up to date.
+- Drift, flagged and not acted on: `reference/toolchain.md` §1 still pins `20260930-110421`; the sail pin differs; the `~/.kiro` skill copies are older (2026-11-20.2) than `~/.claude`'s.
+- The default `~/.sail` holds an expired session for `fraud.specialist`. It should be empty (core §6), and it was left alone.
+- Groups read back as recorded: `SO Analysts` holds `alex.analyst` only, `SO Supervisors` 12 users including `sam.supervisor` and `scott.thorn`, `SO Demo Admins` 10, and supervisors are not in analysts.
+- Mode at start: BOTH, `SO_USE_DATABRICKS_AGENT` true.
+- `listAgents` showed `SO_AskAgentSnowflake` (`45136da2-b5cc-4d46-9ca4-011899849ad9`) and `SO_AskAgentBoth` (`23fc8111-f54c-493b-9641-c112a0c945d6`), so the prompt ran whole. `SO_Scratch` (`b0f4172f-…`) is not this build's and was left alone.
+
+### Part 1, the triage fix
+
+Five Prepares in all (process `SO_prepareRun`, run name DEMO). The time is from the press to the last triage event.
+
+| Run | Mode | Status line | Time | `prompts/014` |
+|---|---|---|---|---|
+| 45 | Snowflake | "Ready to present on Snowflake. Loaded today at 11:28 PM by Scott Thorn." | **81 s** | 77 s |
+| 46 | Databricks | "Ready to present on Databricks. Loaded today at 11:30 PM by Scott Thorn." | **82 s** | 77 s |
+| 47 | Both | "Ready to present on Snowflake and Databricks. Loaded today at 11:34 PM by Scott Thorn." | **96 s** | 156 s |
+| 48 | Snowflake (for check 2 on version 23) | "Ready to present on Snowflake. Loaded today at 11:36 PM by Scott Thorn." | 68 s | |
+| 49 | Both (the end state) | "Ready to present on Snowflake and Databricks. Loaded today at 11:40 PM by Scott Thorn." | 96 s | |
+
+**Findings against the data, all thirty equal.** Read through a reader rule (`zz_p15caseRead`, the source of `.work/gen/p14_caseread.sailt` under another name). History counts are the counterparty's FAILED rows through the mode's settlement-history record type.
+
+| Run | Hero | Escalated | Straight-through |
+|---|---|---|---|
+| 45 SF | SO-280, Pending Analyst 0.68, 228 / 87 | SO-281, Escalated 0.20, 227 / 70 | SO-282, Resolved - Straight Through 0.92, 49 / 13 |
+| 46 DB | SO-283, 0.65 | SO-284, 0.25 | SO-285, 0.90 |
+| 47 Both | SO-286, 0.60 | SO-287, 0.30 | SO-288, 0.90 |
+| 48 SF | SO-289, 0.65 | SO-290, 0.30 | SO-291, 0.90 |
+| 49 Both | SO-292, 0.60 | SO-293, 0.20 | SO-294, 0.90 |
+
+Every history finding read "228 settlement fails. 87 for insufficient securities, Diamond Trust's most common reason.", "227 settlement fails. 70 for funding gap." or "49 settlement fails. 13 for operational error.", equal to the data. The drivers read "Counterparty risk is the top driver." with "Trade size is second. Scored Critical at 83%." (hero), "Slow confirmation is second. Scored Critical at 81%." (escalated) and "Low base risk is second. Scored High at 72%." (straight-through). `triageDataMode` equalled the run's mode on every case. **No finding read "unavailable".** Escalated cases' `decisionReason` read "Confirmation takes 26.0h and 2.4h were left to cutoff."; straight-through cases' read "Nothing in the case facts counted against this fix."
+
+**The nine run summaries of runs 45 to 47** (`pv!runSummary` of the nine `SO_triageCase` instances, processes 536924467, 536924468, 268491246, 52774, 268491252, 268491253, 536924477, 268491257, 268491258). A subagent read them, and two were read again here word for word (268491257; the rest by its report).
+- None contains `snowflake_analyst` or "the analyst tool".
+- **None contains `settlement_risk_agent`.** The Snowflake-mode and both-mode summaries say it in words: "I asked the Snowflake agent both questions once" (SO-280), "I made two Cortex lookups" (SO-281), "I queried the Snowflake agent twice" (SO-282), "I called the Cortex agent, the Genie tool (polled to completion) and the remediation rule once each" (SO-286), "I called the Cortex history lookup, the Genie risk-factor lookup and propose_remediation once each" (SO-288).
+- SO-287's summary names no tool: "SO-287 (TRD9DEMO02) is assessed and escalated to an analyst with confidence 0.3. The proposed remediation is a Treasury funding chase at HIGH urgency. The broker confirmation lag (26.07h) is longer than the 2 hours left to cutoff, so the fix can't finish in time. The counterparty, Horizon Securities, is also high risk with a materially elevated fail rate."
+- Databricks mode's three say "I called Genie once" or "I asked Genie once".
+- All nine are on model version 74.0, initiator `scott.thorn@appian.com`, `agentOutputs` null, the error flags false.
+
+**Ruling against the prompt's three conditions:**
+- Every Prepare Ready: met.
+- No finding "unavailable", every count equal to the data: met.
+- The run summaries: no `snowflake_analyst` and no "the analyst tool", met. "Each summary says it asked `settlement_risk_agent`": **not met as written**. Five of six say so in words, and one names no tool.
+
+Per the prompt, SO-287's four stored fields and its summary are quoted word for word in `TODO.md`. Nothing on the triage side was changed. `getAgent` on `SO_TriageAgent` answered HTTP 401 again, so the tool an agent holds is not readable here. Scott rules (TODO).
+
+### Part 2, the chat tray
+
+- **`SO_caseDetail`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564319`), version 21 → **22** → **23**, generated by `.work/gen/p15_tray_patch.py` from version 21. Version 22 carries the new description.
+  - **What the tray is.** It is the last part of the agent card's contents: a grey card (`#F5F7FA`, no border, SEMI_ROUNDED) holding a columns layout.
+  - **Left (3X):** three `a!agentChatField`s behind `showWhen` on `local!chatMode`, which is `SO_triageAgentMode()`: SNOWFLAKE `SO_AskAgentSnowflake`, DATABRICKS `SO_AskAgentDatabricks`, BOTH `SO_AskAgentBoth`, UUID-qualified. Each has `inputs: {context}`, title "Ask a follow-up", placeholder "Your question", the welcome message, `showSessionPicker: false`, height MEDIUM, SEMI_ROUNDED, a border.
+  - **`outputsSaveInto`** saves `snowflakeFinding` and/or `databricksFinding` with `index(save!value, …, null)`, and `now()`, into page variables.
+  - **Right (2X):** "Sources for the latest answer", then one card per platform (`a!forEach` over the mode's platforms, Snowflake first): a white card with a TOP bar `#29B5E8` / `#FF3621`, the mark and name, and a MINIMIZE tag. The tags are Live `#E9F5F1`/`#17715B`, No answer `#FCF3E3`/`#96590A`, Standing by `#EEF1F5`/`#4A5462`. Then the state's body, and the lineage line on Live.
+  - **Context:** the old Ask card's line plus ", risk tier <tier>, fail probability <whole percent>%."
+  - **Welcome:** "Ask your own question, or try one of these:", then "How unusual is this trade?" and the old Ask card's first two questions.
+  - **The rail.** Ask card 7c is removed, so the rail holds Timing and Activity.
+  - **Version 23 (the only change):** a line with no label (no ": " at positions 2 to 41) or no leading figure (no number and no " is the top driver") renders whole, as written, in STANDARD ink. Version 22 split the label off and dropped the full stop, which the prompt's "shows whole" rules out (found by check 3, case D).
+- **`SO_askPanel`** was not changed (version 9; the supervisor page is its only caller now).
+- **No Appian logo.** `listDocuments` "logo" found no "SO Appian logo" in SO Artifacts, so no constant was created.
+- **Chat MCP security.** `SO Snowflake MCP` (`_a-0000f04a-c437-8000-9c47-011c48011c48_559492`) and `SO Databricks MCP` (`…_641691`) both read back viewer `SO Users`, administrator `SO Administrators`. No change was needed.
+- **Throwaways, created and deleted this session, all on Scott's yes in the prompt:**
+  - `zz_p15caseRead` (expression rule `_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642141`);
+  - `zz_p15caseDetailProbe` (interface `…_642147`; versions 1 and 2, the version 22 and version 23 sources with `probeMode`, `probeSf`, `probeDb`, `probeAt` inputs);
+  - Scott's `zz_SO_chatProbe` (interface `_a-0000f0d8-4312-8000-9c6b-011c48011c48_642036`, read first to confirm the name).
+
+  Dependents were read before each delete: the application only. After each delete, get answered 404.
+- **Repo:** `.work/p12new/SO_caseDetail.sail` is version 23, byte-for-byte the saved expression and the generator's output. `.work/gen/p15_trayCheck.py` reads a saved render.
+
+### Checks
+- **Check 2, the hero after a Prepare** (design account, `diagnostics.error` null):
+  - Databricks SO-283 (v22): the chat bound to `SO_AskAgentDatabricks`; one card " Databricks · Genie", "Standing by", "Answers on trades, settlement history and fail predictions.". A search of the whole render for "snowflake", "cortex", `snowflake-o`, `#29b5e8` and the other agents' UUIDs found **nothing**.
+  - Both SO-286 (v22): `SO_AskAgentBoth`; two cards, Snowflake then Databricks, both "Standing by", with "Answers on trades and settlement history." and "Answers on fail predictions."; one `#29B5E8` and one `#FF3621` bar.
+  - Snowflake SO-289 (v23): `SO_AskAgentSnowflake`; one card " Snowflake · Cortex Agent", "Standing by". A search for "databricks", "genie", `cubes`, `#ff3621` and the other UUIDs found **nothing**.
+  - In all three, the context read "For context, the case in front of me is trade TRD9DEMO01 (SAP GY), asset class Equity, notional 18.7M EUR, counterparty Diamond Trust, desk EQ_FLOW, risk tier Critical, fail probability 83%.", the welcome as specified, and the rail headings TIMING and ACTIVITY only.
+- **Check 3, the probe** (case 36, `probeAt` 2026-12-15 20:05 UTC):
+  - A, both mode: "Fail rate: 22.5% of Diamond Trust's trades failed. That is 228 of 1,014 trades." (one line) and a two-line Databricks finding. Each line rendered its label SMALL muted, the figure ("22.5%", "Counterparty risk", "83%") at MEDIUM_PLUS, the rest bold, and the detail under it. Both cards read "Live · 15:05" and carried their lineage lines. 20:05 UTC is 15:05 in the design account's zone, so the clock is 24-hour.
+  - B, Snowflake mode, "unavailable": "No answer · 15:05" in amber, "Snowflake did not return an answer to this question.", and Databricks named nowhere.
+  - C, Databricks mode, "none": "Standing by", "Answers on trades, settlement history and fail predictions.". The probe forces the chat's mode only, so the header's Snowflake marks of the live mode (Snowflake then) were expected there.
+  - D, both mode, a line with no label and a labelled line with no figure: version 22 split and dropped the full stop. After the fix (probe version 2, then `SO_caseDetail` 23), both showed whole as written, beside a split line on the same card. Case A rendered the same as before the fix.
+  - Before version 23 the deployed source was read back and compared byte for byte with version 22: equal.
+- **Check 4, standing cases on version 23** (Snowflake mode): 36 ("Awaiting review"), 42 ("Resolved · analyst", RESOLUTION card; the rail holds Activity alone, as a resolved case has no Timing card) and 37 ("New", "Not yet scored") each show the tray, with `SO_AskAgentSnowflake` and one "Standing by" card.
+- **Check 5, Diamond Trust (CP0023), through the record types** (one `validateExpression` read):
+  - Snowflake: trades 1,014, of which 1 `TRD9` demo trade (run 48's hero), so 1,013 baseline; 1,013 history rows; 228 FAILED; stored historical fail rate 0.1989.
+  - Databricks: 1,013 trades and no demo trade; 1,013 history rows; 228 FAILED; 0.1989.
+  - So the chat's "1,014" of 2026-12-14 counted the demo hero, and over the whole history the rate is 228 / 1,013 = 22.5%, against the stored 19.89%.
+- **Persona checks through sail, on run 49 (both):**
+  - As `alex.analyst`, the hero SO-292 (from the Watchlist's record link):
+    - the agent card, the evidence panes, then "Sources for the latest answer" with "Snowflake · Cortex Agent" / "Answers on trades and settlement history." and "Databricks · Genie" / "Answers on fail predictions.";
+    - the stored YAML holds an `AgentChatWidget` with `agentUuid` `23fc8111-…`, placeholder "Your question", title "Ask a follow-up", height MEDIUM, and two "Standing by" tags;
+    - the rail lists TIMING then ACTIVITY and no Ask card;
+    - "Record Disposition" opened from the header (case SO-292, eight dispositions, the note field) and was left with `sail back`, not submitted.
+  - As `sam.supervisor`:
+    - the escalated SO-293 shows the tray (one `AgentChatWidget`, `23fc8111-…`, two "Standing by" tags), "Why escalated" with "Confirmation takes 26.0h and 2.4h were left to cutoff.", and TIMING then ACTIVITY;
+    - the Supervisor page's "ASK ACROSS THE BOOK" reads as before: the Snowflake blurb, three question chips, the text field and "Ask". That read was taken while run 49 was preparing.
+  - sail's concise listing printed no line for the chat widget or the tags; they are only in the stored YAML.
+
+**End state:** NY prepared on both (run 49): "Ready to present on Snowflake and Databricks. Loaded today at 11:40 PM by Scott Thorn."
+
+### Not verified, and why
+- **A real chat answer filling the source cards.** No conversation was held; the cards' states were forced in the probe. Whether a persona can run a chat agent at all, how long an answer takes, and the geometry are Scott's browser checks (`TODO.md`).
+- **Which Snowflake tool each triage agent holds** (`getAgent` HTTP 401).
+
+### Findings
+- **`a!agentChatField` renders `isChatAgent: false`** for all three chat agents (render and sail YAML). Not interpreted; noted in case a chat misbehaves in the browser.
+- **The source cards' departure from the mockup** (no table, no record link) is the planning chat's ruling, built as written.
+- **The time on a card is the viewer's 24-hour clock**, read from `now()` at the answer's save, as `text(…, "hh:mm")`.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 new, staged; 1 re-staged; none promoted. The skill's source of truth is the Kiro workspace.
+
+- **NEW, STAGED (gate 1): sail's listing prints nothing for an agent chat field or for a tag field's text; both are only in the stored YAML.** On one record view, the listing showed the source cards' headers and bodies, not the `AgentChatWidget` or the "Standing by" tags, while the concise YAML held both. The working form: for a chat field or a tag, search the stored YAML, not the listing (core §4's rule, with the case that bit). *Trigger: the next sail check of a page with tags or a chat field.*
+- **[RE-STAGED 2026-12-15] An agent whose instructions name a tool it does not hold substitutes or gives up, run to run.** After Scott's work in Agent Studio, nine runs neither substituted nor gave up. What he changed is not recorded here, so the cause is not confirmed. *New trigger: Scott says what he changed on `SO_TriageAgentBoth` (the TODO item on the tool name).*
+- **Limit re-check, for the workspace copy:** `getAgent` answered HTTP 401 on 26.9.35. The `[limit]` entry `getAiSkill/native-api-401` (m 26.9.20) holds, and its version goes to 26.9.35 in the workspace. The repo copy is not edited here.
+
+TODO changes: added "Browser checks of `prompts/015`, the chat tray" and "No triage run summary names `settlement_risk_agent` by its tool name"; closed "Build the chat agents … then run `prompts/015`", "`SO_TriageAgentBoth` is told about a tool named `snowflake_analyst`" and "Delete `zz_SO_chatProbe`"; amended "Browser checks of `prompts/014`" (5) and the 228 / 1,014 item with check 5's numbers.
+
+**Promotion checkpoint: current through this entry.**

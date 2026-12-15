@@ -61,8 +61,19 @@
  *     both. A case with none of the four stored fields (every standing case)
  *     shows parts 1 and 2 without the "Why" line, and no part 3.
  * There is no Appian logo: no such document is in SO Artifacts (read
- * 2026-12-14), so part 1 starts with the words. The header row's values carry
- * no platform mark from this version; Activity moved into the rail under Timing.
+ * 2026-12-14 and again 2026-12-15), so part 1 starts with the words. The header
+ * row's values carry no platform mark; Activity sits in the rail under Timing.
+ * PART 4 (prompts/015, version 22), at the foot of the card on every case: a
+ * tray with the follow-up chat on the left and "Sources for the latest answer"
+ * on the right. The chat agent follows SO_triageAgentMode: SO_AskAgentSnowflake,
+ * SO_AskAgentDatabricks or SO_AskAgentBoth. Each hands back one Text output per
+ * platform it asks (snowflakeFinding, databricksFinding): "none" when it did not
+ * ask that platform, "unavailable" when the platform did not answer, otherwise
+ * one line per question, "<Label>: <Headline>. <Detail>." The page saves them and
+ * the time into page variables; they are gone on reload and never touch the
+ * stored evidence of part 3. A source card carries no table and no record link:
+ * for a free question the table would be the agent's guess. The Ask card left
+ * the rail in this version; SO_askPanel stays for the Supervisor page.
  */
 a!localVariables(
   local!dataMode: rule!SO_dataMode(),
@@ -559,6 +570,40 @@ a!localVariables(
     local!d_head,
     right(local!d_head, len(local!d_head) - len(local!d_fig))
   ),
+
+  /* ---- the agent card, part 4: the follow-up chat (prompts/015) ----
+     The chat agent follows SO_triageAgentMode: the platform whose triage agent
+     runs now, so the chat and the next triage ask the same platforms. The
+     outputs and the time they arrived are page variables: a reload clears
+     them, and they never touch the evidence stored at triage. */
+  local!chatMode: upper(trim(a!defaultValue(rule!SO_triageAgentMode(), "SNOWFLAKE"))),
+  local!chatPlatforms: a!match(
+    value: local!chatMode,
+    equals: "BOTH", then: { "SNOWFLAKE", "DATABRICKS" },
+    equals: "DATABRICKS", then: { "DATABRICKS" },
+    default: { "SNOWFLAKE" }
+  ),
+  local!chatSf: null,
+  local!chatDb: null,
+  local!chatAt: null,
+  local!chatCpty: a!defaultValue(index(local!c, local!dr_case_counterparty_name, ""), ""),
+  /* The context is the line the Ask card composed, ending with the
+     prediction's risk tier and fail probability. */
+  local!chatContext: "For context, the case in front of me is trade "
+    & a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID', ""), "")
+    & " (" & a!defaultValue(index(local!c, local!dr_case_instrument_ticker, ""), "") & "), asset class "
+    & rule!SO_assetClassDisplay(assetClass: local!ac)
+    & ", notional " & rule!SO_fmtMoney(amount: local!notional, currency: local!ccy, compact: true)
+    & ", counterparty " & if(local!chatCpty = "", "unknown", local!chatCpty)
+    & ", desk " & a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{0653bdd6-0407-4cb1-a790-737cd07bef85}desk', ""), "")
+    & ", risk tier " & a!defaultValue(index(local!c, local!dr_case_prediction_riskTier, ""), "unknown")
+    & ", fail probability " & if(a!isNullOrEmpty(local!prob), "unknown", tointeger(round(100 * local!prob, 0)) & "%") & ".",
+  /* The welcome: the scripted question, then the Ask card's first two
+     questions as it composed them. */
+  local!chatWelcome: "Ask your own question, or try one of these:"
+    & char(10) & "How unusual is this trade?"
+    & char(10) & "How does " & if(local!chatCpty = "", "this counterparty", local!chatCpty) & "'s settlement fail rate compare with the rest of the book?"
+    & char(10) & "What are the most common fail reasons for " & rule!SO_assetClassDisplay(assetClass: local!ac) & " trades?",
 
   a!formLayout(
     backgroundColor: "#F3F5F8",
@@ -1292,6 +1337,222 @@ a!localVariables(
                 }
               )
             }
+          ),
+          /* ---- 4 · the follow-up chat and the sources of its latest answer ----
+             On every case, scored or not. The chat on the left (3X), the
+             source cards on the right (2X): the chat field is allowed in a
+             column, not in a side-by-side layout. ONE chat field shows, the
+             one for SO_triageAgentMode; the other two are hidden and so not
+             evaluated. Each saves only the outputs its agent has.
+             A CARD CANNOT SHOW "ASKING": the page hears nothing until the run
+             ends, so while the agent works the cards still show the last
+             answer, or "Standing by". */
+          a!cardLayout(
+            style: "#F5F7FA", showBorder: false, padding: "STANDARD", shape: "SEMI_ROUNDED",
+            marginAbove: "STANDARD",
+            contents: a!columnsLayout(
+              alignVertical: "TOP", marginBelow: "NONE",
+              columns: {
+                a!columnLayout(width: "3X", contents: {
+                  a!agentChatField(
+                    showWhen: local!chatMode = "SNOWFLAKE",
+                    agent: 'agent!{45136da2-b5cc-4d46-9ca4-011899849ad9}SO_AskAgentSnowflake',
+                    inputs: { context: local!chatContext },
+                    title: "Ask a follow-up",
+                    placeholder: "Your question",
+                    welcomeMessage: local!chatWelcome,
+                    showSessionPicker: false,
+                    height: "MEDIUM",
+                    shape: "SEMI_ROUNDED",
+                    showBorder: true,
+                    outputsSaveInto: {
+                      a!save(local!chatSf, index(save!value, "snowflakeFinding", null)),
+                      a!save(local!chatAt, now())
+                    }
+                  ),
+                  a!agentChatField(
+                    showWhen: local!chatMode = "DATABRICKS",
+                    agent: 'agent!{be5142b0-da31-4e46-a242-d707d320d0e3}SO_AskAgentDatabricks',
+                    inputs: { context: local!chatContext },
+                    title: "Ask a follow-up",
+                    placeholder: "Your question",
+                    welcomeMessage: local!chatWelcome,
+                    showSessionPicker: false,
+                    height: "MEDIUM",
+                    shape: "SEMI_ROUNDED",
+                    showBorder: true,
+                    outputsSaveInto: {
+                      a!save(local!chatDb, index(save!value, "databricksFinding", null)),
+                      a!save(local!chatAt, now())
+                    }
+                  ),
+                  a!agentChatField(
+                    showWhen: local!chatMode = "BOTH",
+                    agent: 'agent!{23fc8111-f54c-493b-9641-c112a0c945d6}SO_AskAgentBoth',
+                    inputs: { context: local!chatContext },
+                    title: "Ask a follow-up",
+                    placeholder: "Your question",
+                    welcomeMessage: local!chatWelcome,
+                    showSessionPicker: false,
+                    height: "MEDIUM",
+                    shape: "SEMI_ROUNDED",
+                    showBorder: true,
+                    outputsSaveInto: {
+                      a!save(local!chatSf, index(save!value, "snowflakeFinding", null)),
+                      a!save(local!chatDb, index(save!value, "databricksFinding", null)),
+                      a!save(local!chatAt, now())
+                    }
+                  )
+                }),
+                a!columnLayout(width: "2X", contents: {
+                  a!richTextDisplayField(
+                    labelPosition: "COLLAPSED",
+                    marginBelow: "LESS",
+                    value: a!richTextItem(text: "Sources for the latest answer", color: "#6E7885", size: "SMALL", style: "STRONG")
+                  ),
+                  /* One card per platform the mode uses, Snowflake first. The
+                     saved output decides the state: empty or "none" is Standing
+                     by, "unavailable" is No answer, anything else is Live, one
+                     finding per line, "<Label>: <Headline>. <Detail>." The
+                     finding is drawn as the evidence panes draw one: the label
+                     small, the headline with its leading figure large, the
+                     detail under it. A line with no label or no leading figure
+                     shows whole. No table and no record link: for a free
+                     question the table would be the agent's guess. */
+                  a!forEach(
+                    items: local!chatPlatforms,
+                    expression: a!localVariables(
+                      local!sc_isSf: fv!item = "SNOWFLAKE",
+                      local!sc_raw: trim(a!defaultValue(if(local!sc_isSf, local!chatSf, local!chatDb), "")),
+                      local!sc_norm: lower(trim(stripwith(local!sc_raw, "."))),
+                      local!sc_state: if(
+                        or(local!sc_raw = "", local!sc_norm = "none"), "STANDBY",
+                        if(local!sc_norm = "unavailable", "NOANSWER", "LIVE")
+                      ),
+                      local!sc_time: if(a!isNullOrEmpty(local!chatAt), "", " · " & text(local!chatAt, "hh:mm")),
+                      local!sc_split: if(
+                        local!sc_state <> "LIVE",
+                        {},
+                        a!forEach(
+                          items: split(substitute(local!sc_raw, char(13), ""), char(10)),
+                          expression: trim(fv!item)
+                        )
+                      ),
+                      local!sc_lines: if(
+                        a!isNullOrEmpty(local!sc_split),
+                        {},
+                        index(local!sc_split, where(len(local!sc_split) > 0), {})
+                      ),
+                      a!cardLayout(
+                        style: "#FFFFFF", showBorder: true, padding: "STANDARD", shape: "SEMI_ROUNDED",
+                        marginBelow: "STANDARD",
+                        decorativeBarPosition: "TOP",
+                        decorativeBarColor: if(local!sc_isSf, "#29B5E8", "#FF3621"),
+                        contents: {
+                          a!sideBySideLayout(
+                            alignVertical: "MIDDLE", marginBelow: "STANDARD",
+                            items: {
+                              a!sideBySideItem(item: a!richTextDisplayField(
+                                labelPosition: "COLLAPSED",
+                                value: {
+                                  rule!SO_snowflakeMark(showWhen: local!sc_isSf),
+                                  rule!SO_databricksMark(showWhen: not(local!sc_isSf)),
+                                  a!richTextItem(text: if(local!sc_isSf, " Snowflake", " Databricks"), color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                                  a!richTextItem(text: if(local!sc_isSf, " · Cortex Agent", " · Genie"), color: "#6E7885", size: "STANDARD")
+                                }
+                              )),
+                              a!sideBySideItem(width: "MINIMIZE", item: a!tagField(
+                                labelPosition: "COLLAPSED", align: "END", marginBelow: "NONE",
+                                tags: a!match(
+                                  value: local!sc_state,
+                                  equals: "LIVE", then: a!tagItem(text: "Live" & local!sc_time, backgroundColor: "#E9F5F1", textColor: "#17715B"),
+                                  equals: "NOANSWER", then: a!tagItem(text: "No answer" & local!sc_time, backgroundColor: "#FCF3E3", textColor: "#96590A"),
+                                  default: a!tagItem(text: "Standing by", backgroundColor: "#EEF1F5", textColor: "#4A5462")
+                                )
+                              ))
+                            }
+                          ),
+                          a!richTextDisplayField(
+                            showWhen: local!sc_state = "STANDBY",
+                            labelPosition: "COLLAPSED",
+                            value: a!richTextItem(
+                              text: if(
+                                local!chatMode = "BOTH",
+                                if(local!sc_isSf, "Answers on trades and settlement history.", "Answers on fail predictions."),
+                                "Answers on trades, settlement history and fail predictions."
+                              ),
+                              color: "#454F5C", size: "STANDARD"
+                            )
+                          ),
+                          a!richTextDisplayField(
+                            showWhen: local!sc_state = "NOANSWER",
+                            labelPosition: "COLLAPSED",
+                            value: a!richTextItem(
+                              text: if(local!sc_isSf, "Snowflake", "Databricks") & " did not return an answer to this question.",
+                              color: "#454F5C", size: "STANDARD"
+                            )
+                          ),
+                          a!forEach(
+                            items: local!sc_lines,
+                            expression: a!localVariables(
+                              local!f_line: fv!item,
+                              local!f_colon: find(": ", local!f_line),
+                              local!f_hasLabel: and(local!f_colon > 1, local!f_colon <= 41),
+                              local!f_label: if(local!f_hasLabel, left(local!f_line, local!f_colon - 1), ""),
+                              local!f_body: if(local!f_hasLabel, trim(mid(local!f_line, local!f_colon + 2, len(local!f_line))), local!f_line),
+                              local!f_cut: find(". ", local!f_body),
+                              local!f_head: if(
+                                local!f_cut > 0,
+                                left(local!f_body, local!f_cut - 1),
+                                if(right(local!f_body, 1) = ".", left(local!f_body, len(local!f_body) - 1), local!f_body)
+                              ),
+                              local!f_detail: if(local!f_cut > 0, trim(mid(local!f_body, local!f_cut + 2, len(local!f_body))), ""),
+                              local!f_top: find(" is the top driver", local!f_head),
+                              local!f_first: index(split(local!f_head, " "), 1, ""),
+                              local!f_isNum: and(
+                                len(local!f_first) > 0,
+                                len(stripwith(local!f_first, "0123456789,.%")) = 0
+                              ),
+                              local!f_fig: if(
+                                local!f_top > 0,
+                                left(local!f_head, local!f_top - 1),
+                                if(local!f_isNum, local!f_first, "")
+                              ),
+                              local!f_rest: if(
+                                local!f_fig = "",
+                                local!f_head,
+                                right(local!f_head, len(local!f_head) - len(local!f_fig))
+                              ),
+                              /* A line with no label or no figure shows whole, as written. */
+                              local!f_whole: or(not(local!f_hasLabel), local!f_fig = ""),
+                              a!richTextDisplayField(
+                                labelPosition: "COLLAPSED",
+                                marginBelow: "STANDARD",
+                                value: {
+                                  a!richTextItem(showWhen: local!f_whole, text: local!f_line, color: "#1B2330", size: "STANDARD"),
+                                  a!richTextItem(showWhen: not(local!f_whole), text: local!f_label & char(10), color: "#6E7885", size: "SMALL", style: "STRONG"),
+                                  a!richTextItem(showWhen: not(local!f_whole), text: local!f_fig, color: "#1B2330", size: "MEDIUM_PLUS", style: "STRONG"),
+                                  a!richTextItem(showWhen: not(local!f_whole), text: local!f_rest, color: "#1B2330", size: "STANDARD", style: "STRONG"),
+                                  a!richTextItem(showWhen: and(not(local!f_whole), local!f_detail <> ""), text: char(10) & local!f_detail, color: "#454F5C", size: "STANDARD")
+                                }
+                              )
+                            )
+                          ),
+                          a!richTextDisplayField(
+                            showWhen: local!sc_state = "LIVE",
+                            labelPosition: "COLLAPSED",
+                            value: {
+                              a!richTextItem(text: "LINEAGE", color: "#6E7885", size: "SMALL", style: "STRONG"),
+                              a!richTextItem(text: if(local!sc_isSf, " · asked of the Cortex agent", " · asked of Genie"), color: "#6E7885", size: "SMALL")
+                            }
+                          )
+                        }
+                      )
+                    )
+                  )
+                })
+              }
+            )
           )
         }
       ),
@@ -1876,92 +2137,6 @@ a!localVariables(
                   )
                 )
               }
-            ),
-
-            /* ---- 7c · ASK ABOUT THIS CASE — LIVE, Phase 6 Part 1b ----
-               Was an inert shell: a disabled text field and an example question,
-               deliberately dead so it could not pretend to work. It is now the
-               shared rule!SO_askPanel against Snowflake Cortex.
-
-               WHY HERE, AND NOT ON THE WATCHLIST. The trade-scoped Ask lived on
-               the watchlist for one session and was removed (ruled 2026-09-24).
-               There, scope came from a GRID SELECTION: the panel said "about this
-               case" while its context was whatever row happened to be selected,
-               and deselecting left it silently asking house-wide under a heading
-               that claimed otherwise. Here the case IS the page — rv!record fixes
-               it for the whole screen, there is nothing to select, and the scope
-               cannot drift or empty. That is the whole reason for the move.
-
-               PLACEMENT (from prompts/014: last in the rail, after Timing and
-               Activity; the agent card above the columns replaced 7a). Before:
-               immediately after the agent's assessment (7a) and its
-               timing (7b), which is where the analyst's decision flow actually
-               sits — read what the machine concluded, check the window, then
-               interrogate the book before disposing. The disposition itself is a
-               RECORD ACTION in the record header (ratified 2026-09-09), not a card
-               on this view, so "before the disposition" means last in the reading
-               order rather than above a button.
-
-               THE CHIPS ARE COMPOSED FROM THIS CASE'S OWN DATA, so they name the
-               real counterparty, the real asset class and the real notional. The
-               agent is never left to infer what "this" refers to — and the same
-               facts go in the context line, so a free-typed question inherits them
-               too. */
-            rule!SO_askPanel(
-              title: "ASK ABOUT THIS CASE",
-              /* THE MODE PICKS WHERE THE PANEL ASKS (prompts/012 Part 3): Genie
-                 through SO_AskAgentDatabricks in DATABRICKS, Cortex in SNOWFLAKE
-                 and BOTH. The blurb names the same platform. */
-              dataMode: local!dataMode,
-              blurb: if(local!dataMode = "DATABRICKS",
-                "Answers computed in Databricks over all 50,000 trades — nothing copied, nothing synced.",
-                "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced."),
-              /* SHORT LABELS, composed from the same case fields as the
-                 questions and paired to them by position. The chip stays legible
-                 at laptop width; the full question rides in the tooltip and is
-                 what actually reaches the agent. */
-              /* LABELS READ AS QUESTIONS, NOT REPORT TITLES — ruled 2026-09-24.
-                 Composed from the same case fields as the questions, so the chip
-                 names the real counterparty and asset class. Sentence case, for
-                 the site setting being unticked in Designer.
-                 LENGTH MEASURED against the data rather than guessed: the longest
-                 counterparty name is "Iron Gate Securities" (20) and the longest
-                 asset class label is "FX forward" (10), giving worst cases of 52,
-                 38 and 45 characters. That is longer than the 31 shipped in Part
-                 1d, and NOT shortened, because this panel is a full-width card in
-                 the main column - 31 was never near its limit, so exceeding it is
-                 not evidence of truncation. The narrow-rail supervisor labels are
-                 the ones to watch. */
-              labels: {
-                "How does " & a!defaultValue(index(local!c, local!dr_case_counterparty_name, ""), "this counterparty") & " compare with the book?",
-                "Why do " & rule!SO_assetClassDisplay(assetClass: local!ac) & " trades usually fail?",
-                "Is this trade unusually large for " & rule!SO_assetClassDisplay(assetClass: local!ac) & "?"
-              },
-              questions: {
-                "How does " & a!defaultValue(index(local!c, local!dr_case_counterparty_name, ""), "this counterparty") & "'s settlement fail rate compare with the rest of the book?",
-                /* REPLACED 2026-09-24 (Part 1c). Was "Which risk factors most often drive
-                   settlement fails for <class> trades?", and it failed the stability bar
-                   by narrating on 3 of 3 runs. Two reasons for this wording:
-                   1. MEASURED: the flatter, lookup-shaped phrasing narrated on 1 of 3
-                      runs instead of 3 of 3, with identical facts (912/780/537/382 of
-                      2,611). Phrasing modulates narration; it does not remove it.
-                   2. THE OLD WORDING ASKED THE WRONG QUESTION. "Risk factors" names
-                      TOP_RISK_FACTORS, which holds risk DRIVERS (Counterparty Risk,
-                      Large Notional...), not fail reasons - CLAUDE.md is explicit. The
-                      agent answered with FAIL REASONS every time, so the chip asked for
-                      one thing and was answered with another. */
-                "What are the most common fail reasons for " & rule!SO_assetClassDisplay(assetClass: local!ac) & " trades?",
-                "How does this trade's " & rule!SO_fmtMoney(amount: local!notional, currency: local!ccy, compact: true) & " notional compare with typical " & rule!SO_assetClassDisplay(assetClass: local!ac) & " trades?"
-              },
-              contextLine: "For context, the case in front of me is trade "
-                & a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID', ""), "")
-                & " (" & a!defaultValue(index(local!c, local!dr_case_instrument_ticker, ""), "") & "), asset class "
-                & rule!SO_assetClassDisplay(assetClass: local!ac)
-                & ", notional " & rule!SO_fmtMoney(amount: local!notional, currency: local!ccy, compact: true)
-                & ", counterparty " & a!defaultValue(index(local!c, local!dr_case_counterparty_name, ""), "unknown")
-                & ", desk " & a!defaultValue(index(local!c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{0653bdd6-0407-4cb1-a790-737cd07bef85}desk', ""), "") & ".",
-              idleText: "Pick a question above, or ask your own about this case.",
-              placeholder: "Ask about this counterparty, this instrument, or the book…"
             )
           })
         }
