@@ -11,8 +11,9 @@ time into the reserved `TRD9` id range. No baseline trade, prediction,
 instrument, counterparty or settlement record is modified.
 
 **Changed 2026-12-16 — ruled by Scott, for the short-delivery story (`BUILD_PLAN.md`,
-Phase 12). NOT DEPLOYED until that build's first prompt runs: until then Snowflake,
-Databricks and Appian still hold the rows as they were.**
+Phase 12). Deployed 2026-12-16: Scott ran the Snowflake and Databricks scripts, and
+`prompts/016` changed `SO_demoFeedRows`. Rows 01 and 13 were read equal to this file on
+both platforms after Prepares using Snowflake, Databricks and both (BUILD_LOG, 2026-12-16).**
 - **Row `01`, the main case, is Bayer:** `INS0057` (BAYN GY), 340,000 shares,
   18,700,000 EUR (340,000 × 55.00). It was SAP (`INS0147`), 210,000 shares,
   18,700,500 EUR. Scott: "let's use Bayer". Seller, desk, lag, prediction and

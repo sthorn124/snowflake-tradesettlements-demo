@@ -16,7 +16,7 @@ This file is consumed by the Phase 5 packet builder and is the reference for any
 mockup edit. If a number changes here, it changes in both mockups too.
 
 **Changed 2026-12-16 — ruled by Scott ("let's use Bayer"), for the short-delivery story
-(`BUILD_PLAN.md`, Phase 12). NOT DEPLOYED until that build's first prompt runs.** The
+(`BUILD_PLAN.md`, Phase 12). Deployed 2026-12-16 (`prompts/016`; BUILD_LOG, 2026-12-16).** The
 hero's stock is Bayer: `INS0057` (BAYN GY, Bayer AG), 340,000 shares, 18,700,000 EUR.
 It was SAP (`INS0147`), 210,000 shares, 18,700,500 EUR. `INS0057`'s ISIN becomes
 Bayer's real one, `DE000BAY0017`, on both platforms; `INS0147` stays SAP and is no

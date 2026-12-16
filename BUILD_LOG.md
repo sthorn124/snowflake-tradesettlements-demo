@@ -6220,3 +6220,151 @@ Promotion candidates: 1 new, staged; 1 re-staged; none promoted. The skill's sou
 TODO changes: added "Browser checks of `prompts/015`, the chat tray" and "No triage run summary names `settlement_risk_agent` by its tool name"; closed "Build the chat agents … then run `prompts/015`", "`SO_TriageAgentBoth` is told about a tool named `snowflake_analyst`" and "Delete `zz_SO_chatProbe`"; amended "Browser checks of `prompts/014`" (5) and the 228 / 1,014 item with check 5's numbers.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-16 — Phase 12 session 9: the short-delivery story, triage half (`prompts/016`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, Prepare and process-variable read went through it as `scott.thorn@appian.com`. That account is in `SO Supervisors` (full scope) and `SO Demo Admins`.
+- **sail:** persona reads went through `~/.sail-alex.analyst` (live; pages Watchlist and Cases, which fit `alex.analyst`) and `~/.sail-sam.supervisor` (live; pages Watchlist, Cases and Supervisor, which fit `sam.supervisor`). They were only read and navigated, and nothing was submitted.
+- **Not used:** the runtime server. Snowflake and Databricks were reached only through Appian record types and Scott's scripts. The session's hook suggested the Databricks CLI and skills, and they were not used (project rule).
+- **Claude Code:** the session ran there, and `credits.py` was not run.
+
+**Read:**
+- appian-supplemental `SKILL.md` (2026-12-08), with `references/record-types.md` and `references/process-models.md`.
+- Appian's `appian` skill, with `references/record-types.md`.
+- From the repo: `agent/triage-seller-reply.md`, `packet-spec.md`, `.work/pm_SO_triageCase.md` and `.work/pm_SO_intakeRun.md`.
+
+**Preflight** (`python3 .kiro/scripts/preflight.py`, plus the agent steps):
+- The plan is real.
+- `getDevMcpVersionInfo`: plugin 26.9.35, build `20261207-185142`, App Market up to date, `composerCommit` `09f2e130…`.
+- Drift, flagged and not acted on: `reference/toolchain.md` §1 still pins `20260930-110421`, and the sail pin differs.
+- `SO Users` directly holds `SO Administrators`, `SO Analysts` and `SO Supervisors`.
+- The default `~/.sail` holds an expired `fraud.specialist` session and was left alone. The other expired directories belong to other builds.
+- Before the session, Scott ran `snowflake/simulate-reset-procedures.sql`, `snowflake/verification-summary.sql` and `databricks/bayer-isin.sql`. In Agent Studio he changed the three triage agents from `agent/triage-seller-reply.md`: new instructions and three outputs, `sellerFinding` (Text), `shortQuantity` (Integer) and `stockLoanNote` (Text).
+
+### Part 0, what was read first
+- **INS0057:** both instrument record types read BAYN GY / Bayer AG / DE000BAY0017 / equity / EUR / Clearstream (CBF).
+- **CP0023 (Diamond Trust), FAILED settlements on both history record types:** 228 in all (7.513158 days late on average); 87 for `insufficient_securities`, averaging **8.114943** days late. Equal on both platforms.
+- **Frozen copy:** `zz_p16caseContextV7` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642405`) is a byte copy of `SO_caseContext` version 7, kept for check 1. The 17 standing cases' context read equal through it and through the live rule, 51 of 51.
+
+### Part 1, the demo trades
+- **`SO_demoFeedRows`** (`…_641379`), version 1 → **2**. Row 01 is Bayer: INS0057, BUY 340,000, 18,700,000 EUR. Row 13 is the onward sale: INS0057, SELL 340,000, 18,768,000 EUR, CP0041, lag 1.90, p 0.45 Medium, with the Large Notional pair. Each row now carries `tradeDay` and `settleDay`.
+- **`SO_demoFeedDatabricksRecords`** (`…_641391`), version 1 → **2**. Row 13 trades on the load's UTC date and settles the next day. It is matched 51 minutes before the load, and never before the start of that date.
+- Sources: `.work/gen/SO_demoFeedRows.sail` and `.work/gen/SO_demoFeedDatabricksRecords.sail`, both at version 2.
+
+### Part 2, messages
+- **`SO Case Message`**, a new record type: `b6398ba8-04e3-46c6-8cd1-45f5733920f0`, table `SO_CASE_MESSAGE`, version 5.
+  - Fields: `id`, `caseId`, `kind`, `direction`, `fromName`, `toName`, `subject`, `body` (4000), `sentOn`, `sentBy`.
+  - Relationships: `settlementCase` (`45c68dda-…`) and `sentByUser` (`aef96064-…`), plus `caseMessages` on `SO Settlement Case` (`bff36de4-863d-4036-b113-ed75e74b3d30`, CASCADING).
+  - Security: a RELATED_RECORDS rule (`0874eb98-…`), as on `SO Case Comment`.
+  - **Deviation:** `sentByUser`, which the comment type does not have.
+  - **The 4000-character body was proven** through a throwaway process model, `zz_p16messageWidth` (`0001f0df-a1b3-8000-3151-7f0000014e7a`). Its Write Records node wrote a 4000-character body on demo case 300, and it read back 4000 characters. The model was then deleted: dependents were read first, and a get afterwards answered "Does not exist". **Its row stays:** message id 1, DELIVERY_REQUEST, subject "zz width probe", on case 300. The next Prepare's reset deleted that case, so the row is stored and unreadable.
+- **`SO_deliveryRequestText`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642426`), new, version 1. It returns `a!map(subject, body, toName)` for an `insufficient_securities` case whose fail is the counterparty's, and null otherwise. Tested on the standing and demo cases of that time: only the main case (298) got a request.
+- **`SO_intakePlan`** (`…_565618`), version 3 → **4**: story 01 carries `sellerReply`, 410 characters, word for word as the prompt gave it.
+- **`SO_intakeRun`** (`0000f060-f4bd-8000-2419-7f0000014e7a`), version 4.0 → **5.0**. Five nodes were added, 14 to 18: compose; "Request to send?"; write the request; "Reply to record?"; write the reply. Node 9's yes-flow now goes to 14. Each write saves its error flag and message, and pauses on nothing. Outline in `.work/pm_SO_intakeRun.md`.
+
+### Part 3, triage
+- **`SO_firstOnwardDelivery`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642436`), new, version 2. It uses the same filters as `SO_onwardDeliveries`, sorted by settlement date, and returns the first date, the quantity settling on it, and the trade count, or null. Tested on INS0010 from 2023-01-03 in all three modes: 2023-01-04, 324,400, 1. Version 1 used `min()` over dates, which failed with "Cannot compare incompatible operands of type Date with Timezone and type Number".
+- **`SO_caseContext`** (`…_561804`), version 7 → **8**. A last line, SELLER REPLY, in the prompt's format, only on a case with a SELLER_REPLY message. The body's line breaks become spaces, and `trim()` also collapses repeated spaces. Source: `.work/p16/SO_caseContext.sail`.
+- **`SO Settlement Case`**, version **35**, gained three fields:
+  - `sellerFinding` (`2218b05e-…`, Text 4000);
+  - `shortQuantity` (`3f49a389-…`, Integer);
+  - `stockLoanNote` (`635d665d-…`, **EXTRA_LONG_TEXT**). **This is a deviation:** Text 4000 answered HTTP 500 "Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535".
+- **`SO_triageCase`** (`0000f04e-ff8f-8000-2381-7f0000014e7a`):
+  - 75.0: three variables, `sellerFinding`, `shortQuantity` and `stockLoanNote`.
+  - **76.0, Scott's Designer save:** the three outputs mapped on nodes 16, 17 and 18. Read back: each node holds `_agentInput_caseContext` and **eleven** `_agentOutput_` entries.
+  - 77.0, 78.0 and 79.0: nodes 20, 30 and 40 store the three fields through `SO_sellerReplyReading`.
+  - 80.0: node 43 tests the borrow first.
+  - Nodes 16, 17 and 18 were read back after every write, and each time held their input and eleven outputs.
+  - Expressions generated by `.work/gen/p16_lane_seller.py`. Its old node 40 and node 43 forms equal the read-back expressions byte for byte.
+- **`SO_sellerReplyReading`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642478`), new, version 1. It checks the agent's three values before they are stored. Tested on case 298: "none"/0/"none", a quantity equal to the trade's, and all nulls each stored nothing; 209,999 against 210,000 passed the quantity.
+- **`SO_triageLane`** (`…_614285`) and **`SO_decisionReason`** (`…_642085`), each to version 2.
+  - `SO_triageLane`: STRAIGHT_THROUGH also needs a straight-through code other than "Settled - Borrow Executed".
+  - `SO_decisionReason`: "The plan includes a borrow, which a person approves." for such a case.
+  - **Break-test** through `validateExpression`: 11 cases, 0 fails (borrow at 0.95 → ANALYST; Corrected at 0.95 → STRAIGHT_THROUGH; borrow with a breached window, or with the agent's escalate flag → ESCALATE). The control with one expectation wrong reported "got=ANALYST".
+
+### Checks
+- **Check 1:** the 17 standing cases' context through `SO_caseContext` 8 equals the frozen version 7 in SNOWFLAKE, DATABRICKS and BOTH, with 0 mismatches. A control with the ids shifted by one mismatched.
+- **Check 2, the Prepares** (`SO_prepareRun`, run name DEMO). The time runs from the press to the last triage event.
+
+| Run | Mode | Status line | Time |
+|---|---|---|---|
+| 52 | Snowflake, before the Designer step (the three fields not stored yet) | "Ready to present on Snowflake. Loaded today at 12:52 PM by Scott Thorn." | 86 s |
+| 53 | Snowflake | "Ready to present on Snowflake. Loaded today at 1:06 PM by Scott Thorn." | **86 s** |
+| 54 | Databricks | "Ready to present on Databricks. Loaded today at 1:08 PM by Scott Thorn." | **99 s** (over 96) |
+| 55 | Both (the end state) | "Ready to present on Snowflake and Databricks. Loaded today at 1:10 PM by Scott Thorn." | **107 s** (over 96) |
+
+- **Check 3, rows 01 and 13 on every platform loaded**, read after each Prepare through `zz_p16runRead`:
+  - Row 01: INS0057, CP0023, BUY 340,000, 18,700,000.00 EUR, EQ_FLOW TR010, lag 1.15. It trades on 15 Dec and settles 16 Dec, matched at 18:12 UTC on the trade date; p 0.83 Critical, scored at the load.
+  - Row 13: INS0057, CP0041, SELL 340,000, 18,768,000.00 EUR, EQ_FLOW TR010, lag 1.9. It trades on 16 Dec (the run date) and settles 17 Dec; p 0.45 Medium. It was matched at 17:15, 17:17 and 17:19 UTC, against loads at 18:06, 18:08 and 18:10: 51 minutes before each.
+  - Databricks factors: row 01 "Counterparty Risk=0.49725; Large Notional=0.02; Large Notional=0.05", row 13 "Counterparty Risk=0.11325; Large Notional=0.02; Large Notional=0.05".
+  - Snowflake's row 01 is Bayer, not SAP.
+- **Check 4, the main case** (SO-304 Snowflake, SO-307 Databricks, SO-310 both):
+  - **Messages:** two, the request then the reply, in that order, word for word on every run.
+    - The request's subject is "Delivery confirmation: BAYN GY, 340,000 shares, settling 16 Dec 2026". Its body carries "340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017)", "Value: 18,700,000.00 EUR", "Settling: 16 Dec 2026 at Clearstream (CBF)" and "Our reference: TRD9DEMO01": equal to the trade.
+    - The reply comes from "Diamond Trust Settlements" with the subject "RE: …". It names BAYN GY and 340k, equal to the trade.
+  - **Context:** `SO_onwardDeliveries` returns 1, and the context ends "SELLER REPLY: from Diamond Trust Settlements on our purchase of 340,000 shares settling 2026-12-16; we deliver 340,000 of these shares onward on 2026-12-17. The message: "Hi, on your BAYN GY purchase settling today: …"".
+  - **Lane:** Pending Analyst, at scores 0.55, 0.50 and 0.55. Remediation "Arrange cover borrow for onward deliveries / accept partial delivery"; `decisionReason` "The plan includes a borrow, which a person approves.". The last event: "Held for analyst review: auto-release score 55, releases at 80 — proposed Arrange cover borrow for onward deliveries / accept partial delivery; held because the plan includes a borrow, which a person approves."
+  - **`shortQuantity` 100000 in every mode.** `sellerFinding` begins "240,000 of 340,000 shares will be delivered." in every mode.
+  - **The three fields, word for word:**
+    - Snowflake: "240,000 of 340,000 shares will be delivered. 100,000 short: shares out on loan, recalled yesterday. Expected back in 1 to 2 days, no firm date. The seller asks us to switch our instruction from NPAR to PART." / 100000 / "Borrow: 100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).⏎Why: Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. Our onward delivery is 340,000 shares on 2026-12-17.⏎Needed by: 2026-12-17.⏎Term: Diamond Trust expects the shares back in 1 to 2 days but cannot give a firm date. Diamond Trust has had 87 insufficient securities fails, averaging 8.1 days late."
+    - Databricks: "240,000 of 340,000 shares will be delivered. 100,000 short: out on loan, recalled yesterday. Expected back in 1 to 2 days, not firm. The seller asks us to switch our instruction from NPAR to PART." / 100000 / "Borrow: 100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).⏎Why: Diamond Trust will deliver 240,000 of 340,000 shares on this trade and not the other 100,000, which are out on loan and were recalled yesterday. Our onward delivery: 340,000 shares on 2026-12-17.⏎Needed by: 2026-12-17.⏎Term: Diamond Trust expects the recall back in 1 to 2 days, with no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late."
+    - Both: "240,000 of 340,000 shares will be delivered. 100,000 short: out on loan and recalled yesterday. Expected back in 1 to 2 days, not firm. The seller asks us to switch our instruction from NPAR to PART." / 100000 / "Borrow: 100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).⏎Why: Diamond Trust will deliver 240,000 of 340,000 shares on 2026-12-16 and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 2026-12-17.⏎Needed by: 2026-12-17.⏎Term: Diamond Trust expects the recall back in 1 to 2 days but cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."
+  - **Each note has the four labelled lines** (⏎ marks a stored line break). The quantity (100,000), the ISIN and the onward date (2026-12-17) equal the data, and the Term figures equal Part 0's (87, 8.1).
+- **Check 5:** every history finding equals the mode's data. Main case: "228 settlement fails. 87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average." Escalated: "227 settlement fails. 70 for funding gap. Those ran 7.1 days late on average." (70, average 7.142857). Straight-through: "49 settlement fails. 13 for operational error. Those ran 9.9 days late on average." (13, average 9.923077). Read through the mode's history record type (Snowflake in SNOWFLAKE and BOTH, Databricks in DATABRICKS).
+- **Check 6:** the escalated and straight-through cases had no messages and none of the three fields in any mode. Their lanes were as before:
+  - Escalated (SO-305, SO-308, SO-311), "Confirmation takes 26.0h and 2.4h were left to cutoff.";
+  - Resolved - Straight Through (SO-306, SO-309, SO-312), "Nothing in the case facts counted against this fix.".
+- **Check 7, the main case screen as the design account** (`SO_caseDetail` with case 310, BOTH, `diagnostics.error` null). The agent card read:
+  - "Appian agent", the AI chip, "SO Triage Agent · 16 Dec 13:12" and "Held for review";
+  - "Proposed remediation", then "Arrange cover borrow for onward deliveries / accept partial delivery";
+  - "Auto-release score 55 releases at 80" over the bar;
+  - "Why this fix", then "The seller is short and 1 onward delivery depends on this trade.";
+  - "Why held", then "The plan includes a borrow, which a person approves.";
+  - Evidence at triage: "Snowflake · Cortex Agent" with "Counterparty history" "228 settlement fails" / "87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average.", and LINEAGE "asked of the Cortex agent" SETTLEMENT_HISTORY → Diamond Trust;
+  - "Databricks · Genie" with "Risk drivers" "Counterparty risk is the top driver" / "Trade size is second. Scored Critical at 83%.", and LINEAGE "asked of Genie" trade_predictions → "Prediction TRD9DEMO01";
+  - "Sources for the latest answer", with both cards "Standing by".
+  - The header reads "TRD9DEMO01 — BAYN GY · Case SO-310", "Bayer AG · BUY 340,000 shares · 18.7M EUR"; ISIN DE000BAY0017; Onward deliveries "1 onward sell next 2 cycles — may cascade"; Penalty "Paid by the counterparty".
+  - **What reads wrong, reported and not fixed:**
+    - Nothing on the screen yet shows the seller's reply, the shortfall or the stock-loan note, while "Why held" speaks of a borrow (build session 2).
+    - The header's "Predicted reason" tooltip says "Live from Databricks — the model's predicted fail reason.", but the predicted reason comes from the case record (the context says so: "from the case record; TRADE_PREDICTIONS carries no reason field"). This predates the session.
+    - The escalated cases' stored assessments still say "this goes to an analyst" (open TODO item).
+- **Check 8:** the agent read the reply correctly in every mode, and every story landed in its lane, so nothing was quoted for a misread.
+- **Persona checks through sail, on run 55 (both):**
+  - As `alex.analyst`:
+    - the Watchlist row reads "TRD9DEMO01, B BAYN GY Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical, Held · 55 below the 80 release gate, 3h 03m 16:15, Awaiting review Unassigned";
+    - the case reads "Bayer AG · BUY 340,000 shares · 18.7M EUR", "ISIN DE000BAY0017", "Held for review", the proposal, "Why this fix" / "The seller is short and 1 onward delivery depends on this trade." and "Why held" / "The plan includes a borrow, which a person approves.";
+    - the header actions are Record Disposition, Assign, Escalate and Add Comment;
+    - a search of the listing for "Wei Ling", "NPAR", "Delivery confirmation", "240,000", "100,000", "stock loan" and "Borrow:" found nothing: no message is shown.
+  - As `sam.supervisor`:
+    - SO-311 reads "Why escalated" / "Confirmation takes 26.0h and 2.4h were left to cutoff.";
+    - SO-312 reads "Why released" / "Nothing in the case facts counted against this fix.";
+    - the Supervisor page loads ("Supervisor Command 5 desks · settlement cycle Wed 16 Dec · T+1", "Predictions live from Databricks …").
+- **End state:** NY is prepared on both (run 55): "Ready to present on Snowflake and Databricks. Loaded today at 1:10 PM by Scott Thorn."
+
+**Throwaways, all deleted this session on Scott's yes in the prompt.** Dependents were read before each delete (the application only), and each read afterwards answered 404 or "Does not exist":
+- `zz_p16caseContextV7` (expression rule `…_642405`);
+- `zz_p16messageWidth` (process model `0001f0df-a1b3-8000-3151-7f0000014e7a`);
+- `zz_p16runRead` (expression rule `…_642484`; source `.work/gen/p16_runread.sailt`).
+
+### Not verified, and why
+- **The browser checks:** Designer's eleven outputs per agent step; Agent Studio's Monitor input and outputs; and whether the history finding's extra sentence is cut off on the card. These are listed in `TODO.md`.
+- **That a reset leaves message rows stored and unreadable:** expected from the comment behaviour, not measured on a message row.
+- **Prepare time:** one Prepare per mode is one draw. The cause of the longer Databricks and both times is not isolated.
+
+### Deviations
+- `stockLoanNote` is EXTRA_LONG_TEXT, not Text 4000, because of the table's row limit.
+- `SO Case Message` has a `sentByUser` relationship, which the comment type does not have.
+- The probe message row stays in the table.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 2 new, staged; none promoted.
+
+- **NEW, STAGED (gate 1): a cloud-DB record type's table can reach MariaDB's 65,535-byte row limit, and then adding a Text field fails.** `addRecordTypeField` with TEXT length 4000 answered HTTP 500 "Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535" on a record type that already had several Text 4000 fields. The same field as EXTRA_LONG_TEXT (LONGVARCHAR) was accepted, because the limit does not count BLOBs. The working form: on a wide record type, add long text as EXTRA_LONG_TEXT, or keep Text fields at the length they need, since each Text 4000 counts in full against the row. *Trigger: the next text field added to a record type with five or more Text 4000 fields, or a second record type that refuses the same way.*
+- **NEW, STAGED (gate 1): SAIL `min()` and `max()` over a list of Date values from a record query fail** with "Cannot compare incompatible operands of type Date with Timezone and type Number". The working form: sort the query by the date and take row 1. *Trigger: the next rule that takes a minimum or maximum over dates.*
+- **Re-confirmed, not a candidate:** writes to other nodes of a model with Designer-filled v2 agent nodes leave the agents' inputs and outputs in place. Five writes this session, each followed by a read of nodes 16, 17 and 18.
+
+TODO changes: added "Browser checks of `prompts/016`" and "Prepare takes longer than 96 s in Databricks and both mode"; closed "Run the short-delivery story's three scripts" and "Start the short-delivery build: agents, then `prompts/016`, then the Designer step"; amended "Design the story that answers Mike Beckley's main complaint" (its trigger fired), "An escalation assessment says "this goes to an analyst"" (seen again, new trigger) and "Reset leaves each run's assessment comments in the table, hidden" (messages too).
+
+**Promotion checkpoint: current through this entry.**

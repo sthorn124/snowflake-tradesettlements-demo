@@ -1,0 +1,176 @@
+/* prompts/016 checks 2 to 6: source of the throwaway reader rule zz_p16runRead (input
+   withAssessment, Boolean). Reads, in the current data mode:
+   - the run: the state line, the newest SO Demo Run row, the press and the last triage event;
+   - rows 01 and 13 (TRD9DEMO01, TRD9DEMO13) on every platform the mode loads, trade and
+     prediction fields, through SO_dataRef with the platform's own mode;
+   - each DEMO case: lane fields, the three seller-reply fields, the newest event, its messages,
+     the onward count, the last line of its context, and the counterparty's FAILED settlements
+     (total, for the case's reason, and the average days late of both) on the mode's history
+     record type (SO_dataRef "rt.history").
+   Built from p14_caseread.sailt. Deleted at the end of the session that made it. */
+a!localVariables(
+  local!mode: rule!SO_dataMode(),
+  local!C: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+  local!fId: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+  local!fTrade: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+  local!fStatus: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+  local!fConf: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore',
+  local!fReason: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
+  local!fRem: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation',
+  local!fMode: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode',
+  local!fDec: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{bd6d3dd4-2c0b-4aaf-936a-4a38da1ffa9a}decisionReason',
+  local!fHist: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1b2c8724-7a1b-4516-8cec-716baa88fdbd}historyFinding',
+  local!fDrv: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{af1587cb-ef3e-40a6-a1fb-be105c97900f}driversFinding',
+  local!fSel: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{2218b05e-02a9-4826-8b83-5c3ce3aed319}sellerFinding',
+  local!fShort: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{3f49a389-9a44-4240-8abd-c42447c59c3c}shortQuantity',
+  local!fLoan: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{635d665d-72ef-4f5b-9e67-35e6b188b7e4}stockLoanNote',
+  local!kCp: rule!SO_dataRef(dataMode: local!mode, key: "case.trade.counterpartyId"),
+  local!kCpName: rule!SO_dataRef(dataMode: local!mode, key: "case.counterparty.name"),
+  local!kInstr: rule!SO_dataRef(dataMode: local!mode, key: "case.trade.instrumentId"),
+  local!kEsd: rule!SO_dataRef(dataMode: local!mode, key: "case.trade.expectedSettlementDate"),
+  local!cases: a!queryRecordType(
+    recordType: local!C,
+    fields: {local!fId, local!fTrade, local!fStatus, local!fConf, local!fReason, local!fRem, local!fMode,
+      local!fDec, local!fHist, local!fDrv, local!fSel, local!fShort, local!fLoan,
+      local!kCp, local!kCpName, local!kInstr, local!kEsd},
+    filters: a!queryFilter(
+      field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1f2150e5-7908-447c-a9a7-0483983c6693}sessionID',
+      operator: "=", value: "DEMO"),
+    pagingInfo: a!pagingInfo(1, 20, a!sortInfo(local!fId, true))
+  ).data,
+  local!rtH: rule!SO_dataRef(dataMode: local!mode, key: "rt.history"),
+  local!hCp: rule!SO_dataRef(dataMode: local!mode, key: "history.counterpartyId"),
+  local!hSt: rule!SO_dataRef(dataMode: local!mode, key: "history.status"),
+  local!hFr: rule!SO_dataRef(dataMode: local!mode, key: "history.failReason"),
+  local!hDl: rule!SO_dataRef(dataMode: local!mode, key: "history.daysLate"),
+  /* Events */
+  local!E: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History',
+  local!eTs: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp',
+  local!eRec: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6c3a39d8-6dc6-425d-ab58-1d72fb487426}recordId',
+  local!eCom: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6862ba51-9181-470c-8798-9bfd1cabc8bb}comment',
+  /* Messages */
+  local!M: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message',
+  local!mId: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{3a6a6446-83cf-46f1-b0ba-a0171a3c9393}id',
+  local!mCase: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{86a3b683-5d9e-430b-993f-798716dbcbae}caseId',
+  local!mKind: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{228f2c0c-b661-4434-90b6-e336a2799012}kind',
+  local!mDir: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{0e49b6d4-9544-4570-bd0b-d6dafdf1bba9}direction',
+  local!mFrom: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{435119be-9af6-4966-908a-9472258fd8ce}fromName',
+  local!mTo: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{a54ffed1-ddaf-4902-9acd-b6a48bffddcc}toName',
+  local!mSubj: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{ca0e8d61-e3ce-4744-abd8-16c61522a6e9}subject',
+  local!mBody: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{de6c4c58-e67d-4f16-93ed-2ba73d5eee34}body',
+  local!mSent: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{32b22b05-6a06-405d-afff-fc1f708d568f}sentOn',
+  /* Run timing: the newest SO Demo Run row's press, and the newest event on the run's cases. */
+  local!run: index(a!queryRecordType(
+    recordType: 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run',
+    fields: {'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{477c5b8e-0603-48fc-831f-7a72c52081da}id', 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{d316b688-1b59-4b94-b1ca-bc8e117575c4}startedOn', 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{0e278cda-bebd-4ec9-b9b8-22eccb81982f}status', 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{ab89aaee-1b2a-44a0-b45e-0376c5fee805}dataMode'},
+    pagingInfo: a!pagingInfo(1, 1, a!sortInfo('recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{477c5b8e-0603-48fc-831f-7a72c52081da}id', false))
+  ).data, 1, null),
+  local!runStart: index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{d316b688-1b59-4b94-b1ca-bc8e117575c4}startedOn', null),
+  local!lastEv: a!forEach(items: local!cases, expression: index(index(a!queryRecordType(
+    recordType: local!E, fields: local!eTs,
+    filters: a!queryFilter(local!eRec, "=", fv!item[local!fId]),
+    pagingInfo: a!pagingInfo(1, 1, a!sortInfo(local!eTs, false))
+  ).data, 1, null), local!eTs, null)),
+  local!lastAll: if(a!isNullOrEmpty(local!lastEv), null, max(local!lastEv)),
+  /* Rows 01 and 13 on each platform the mode loads. */
+  local!platforms: if(local!mode = "BOTH", {"SNOWFLAKE", "DATABRICKS"}, {local!mode}),
+  local!rowText: a!forEach(items: local!platforms, expression: a!localVariables(
+    local!p: fv!item,
+    local!rt: rule!SO_dataRef(dataMode: local!p, key: "rt.trade"),
+    local!tf: a!forEach(items: {"trade.tradeId", "trade.instrumentId", "trade.counterpartyId", "trade.direction", "trade.quantity", "trade.notional", "trade.currency", "trade.desk", "trade.traderId", "trade.brokerConfirmationLagHrs", "trade.tradeDate", "trade.expectedSettlementDate", "trade.isMatched", "trade.matchedAt"},
+      expression: rule!SO_dataRef(dataMode: local!p, key: fv!item)),
+    local!rp: rule!SO_dataRef(dataMode: local!p, key: "rt.prediction"),
+    local!pf: a!forEach(items: {"prediction.tradeId", "prediction.failProbability", "prediction.riskTier", "prediction.scoredAt"},
+      expression: rule!SO_dataRef(dataMode: local!p, key: fv!item)),
+    local!pTop: 'recordType!{28621f4b-00ec-47c8-ae83-eabd37396cca}SO Databricks Trade Prediction.fields.{ea7fe561-cc6a-42d0-bcdd-6678c028762b}topRiskFactors',
+    joinarray(a!forEach(items: {"TRD9DEMO01", "TRD9DEMO13"}, expression: a!localVariables(
+      local!t: index(a!queryRecordType(recordType: local!rt, fields: local!tf,
+        filters: a!queryFilter(local!tf[1], "=", fv!item), pagingInfo: a!pagingInfo(1, 1)).data, 1, null),
+      local!pr: index(a!queryRecordType(recordType: local!rp,
+        fields: if(local!p = "DATABRICKS", append(local!pf, local!pTop), local!pf),
+        filters: a!queryFilter(local!pf[1], "=", fv!item), pagingInfo: a!pagingInfo(1, 1)).data, 1, null),
+      "ROW " & local!p & " " & fv!item & ": "
+        & if(a!isNullOrEmpty(local!t), "<no trade row>",
+          local!t[local!tf[2]] & " | cp " & local!t[local!tf[3]] & " | " & local!t[local!tf[4]]
+          & " | qty " & text(local!t[local!tf[5]], "#,###,###,##0") & " | notional " & text(local!t[local!tf[6]], "#,###,###,##0.00") & " " & local!t[local!tf[7]]
+          & " | " & local!t[local!tf[8]] & " " & local!t[local!tf[9]] & " | lag " & local!t[local!tf[10]]
+          & " | traded " & text(local!t[local!tf[11]], "yyyy-mm-dd") & " | settles " & text(local!t[local!tf[12]], "yyyy-mm-dd")
+          & " | matched " & local!t[local!tf[13]] & " " & if(a!isNullOrEmpty(local!t[local!tf[14]]), "-", text(gmt(local!t[local!tf[14]]), "yyyy-mm-dd hh:mm") & " UTC"))
+        & " || " & if(a!isNullOrEmpty(local!pr), "<no prediction row>",
+          "p " & local!pr[local!pf[2]] & " " & local!pr[local!pf[3]] & " | scored " & text(gmt(local!pr[local!pf[4]]), "yyyy-mm-dd hh:mm") & " UTC"
+          & if(local!p = "DATABRICKS", " | factors " & local!pr[local!pTop], ""))
+    )), char(10))
+  )),
+  /* Times: text() renders a Date and Time in the caller's zone, so gmt() is applied first
+     where the line says UTC. Event times are left in the caller's zone. */
+  "MODE " & local!mode & " | " & rule!SO_demoRunState(runName: "DEMO").line & char(10) &
+  "RUN " & index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{477c5b8e-0603-48fc-831f-7a72c52081da}id', "")
+    & " " & index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{0e278cda-bebd-4ec9-b9b8-22eccb81982f}status', "")
+    & " " & index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{ab89aaee-1b2a-44a0-b45e-0376c5fee805}dataMode', "")
+    & " pressed " & if(a!isNullOrEmpty(local!runStart), "-", text(gmt(local!runStart), "yyyy-mm-dd hh:mm:ss") & " UTC") & " | last triage event " & if(a!isNullOrEmpty(local!lastAll), "-", text(local!lastAll, "hh:mm:ss"))
+    & " | elapsed " & if(or(a!isNullOrEmpty(local!runStart), a!isNullOrEmpty(local!lastAll)), "?", tointeger(round(86400 * todecimal_26r9(local!lastAll - local!runStart), 0)) & " s") & char(10) &
+  joinarray(local!rowText, char(10)) & char(10) &
+  joinarray(a!forEach(items: local!cases, expression: a!localVariables(
+    local!c: fv!item,
+    local!id: local!c[local!fId],
+    local!cp: local!c[local!kCp],
+    local!fr: local!c[local!fReason],
+    local!nAll: a!queryRecordType(recordType: local!rtH, fields: local!hCp,
+      filters: {a!queryFilter(local!hCp, "=", local!cp), a!queryFilter(local!hSt, "=", "FAILED")},
+      pagingInfo: a!pagingInfo(1, 1), fetchTotalCount: true).totalCount,
+    local!nReason: a!queryRecordType(recordType: local!rtH, fields: local!hCp,
+      filters: {a!queryFilter(local!hCp, "=", local!cp), a!queryFilter(local!hSt, "=", "FAILED"), a!queryFilter(local!hFr, "=", local!fr)},
+      pagingInfo: a!pagingInfo(1, 1), fetchTotalCount: true).totalCount,
+    local!avgAll: index(index(a!queryRecordType(recordType: local!rtH,
+      fields: a!aggregationFields(groupings: a!grouping(field: local!hSt, alias: "st"), measures: a!measure(function: "AVG", field: local!hDl, alias: "avgLate")),
+      filters: {a!queryFilter(local!hCp, "=", local!cp), a!queryFilter(local!hSt, "=", "FAILED")},
+      pagingInfo: a!pagingInfo(1, 5)).data, 1, null), "avgLate", null),
+    local!avgReason: index(index(a!queryRecordType(recordType: local!rtH,
+      fields: a!aggregationFields(groupings: a!grouping(field: local!hSt, alias: "st"), measures: a!measure(function: "AVG", field: local!hDl, alias: "avgLate")),
+      filters: {a!queryFilter(local!hCp, "=", local!cp), a!queryFilter(local!hSt, "=", "FAILED"), a!queryFilter(local!hFr, "=", local!fr)},
+      pagingInfo: a!pagingInfo(1, 5)).data, 1, null), "avgLate", null),
+    local!ev: index(a!queryRecordType(recordType: local!E, fields: {local!eTs, local!eCom},
+      filters: a!queryFilter(local!eRec, "=", local!id),
+      pagingInfo: a!pagingInfo(1, 1, a!sortInfo(local!eTs, false))).data, 1, null),
+    local!msgs: a!queryRecordType(recordType: local!M, fields: {local!mId, local!mKind, local!mDir, local!mFrom, local!mTo, local!mSubj, local!mBody, local!mSent},
+      filters: a!queryFilter(local!mCase, "=", local!id),
+      pagingInfo: a!pagingInfo(1, 20, a!sortInfo(local!mId, true))).data,
+    local!onward: rule!SO_onwardDeliveries(instrumentId: local!c[local!kInstr], settlementDate: local!c[local!kEsd], dataMode: local!mode),
+    local!ctx: rule!SO_caseContext(caseId: local!id, dataMode: local!mode),
+    local!ctxLines: split(local!ctx, char(10)),
+    "SO-" & local!id & " " & local!c[local!fTrade]
+    & " | " & local!c[local!fStatus]
+    & " | score " & local!c[local!fConf]
+    & " | " & local!fr
+    & " | cp " & local!cp & " " & local!c[local!kCpName]
+    & " | FAILED " & local!nAll & " (avg " & local!avgAll & " days late), " & local!fr & " " & local!nReason & " (avg " & local!avgReason & " days late)"
+    & " | onward " & local!onward
+    & char(10) & "  remediation: " & a!defaultValue(local!c[local!fRem], "<null>")
+    & char(10) & "  triageDataMode: " & a!defaultValue(local!c[local!fMode], "<null>")
+    & char(10) & "  decisionReason: " & a!defaultValue(local!c[local!fDec], "<null>")
+    & char(10) & "  historyFinding: " & a!defaultValue(local!c[local!fHist], "<null>")
+    & char(10) & "  driversFinding: " & a!defaultValue(local!c[local!fDrv], "<null>")
+    & char(10) & "  sellerFinding: " & a!defaultValue(local!c[local!fSel], "<null>")
+    & char(10) & "  shortQuantity: " & a!defaultValue(local!c[local!fShort], "<null>")
+    & char(10) & "  stockLoanNote: " & if(a!isNullOrEmpty(local!c[local!fLoan]), "<null>", substitute(local!c[local!fLoan], char(10), "\n"))
+    & char(10) & "  last event " & if(a!isNullOrEmpty(local!ev), "<none>", text(local!ev[local!eTs], "hh:mm:ss") & ": " & local!ev[local!eCom])
+    & char(10) & "  messages " & length(local!msgs) & if(length(local!msgs) = 0, "", char(10) & joinarray(a!forEach(items: local!msgs, expression:
+        "   #" & fv!item[local!mId] & " " & fv!item[local!mKind] & " " & fv!item[local!mDir] & " " & text(fv!item[local!mSent], "hh:mm:ss")
+        & " FROM " & fv!item[local!mFrom] & " TO " & fv!item[local!mTo] & char(10)
+        & "    SUBJECT " & fv!item[local!mSubj] & char(10)
+        & "    BODY " & substitute(substitute(fv!item[local!mBody], char(13), ""), char(10), "\n")), char(10)))
+    & char(10) & "  context last line: " & index(local!ctxLines, length(local!ctxLines), "")
+    & char(10) & "  assessment: " & a!localVariables(
+      local!a: a!queryRecordType(
+        recordType: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment',
+        fields: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText',
+        filters: {
+          a!queryFilter('recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{387260a3-561d-4cd3-9df7-d65a5cc775b6}caseId', "=", local!id),
+          a!queryFilter('recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author', "is null")
+        },
+        pagingInfo: a!pagingInfo(1, 1, a!sortInfo('recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', false))
+      ).data,
+      if(a!isNullOrEmpty(local!a), "<none>", if(a!defaultValue(ri!withAssessment, false), tostring(index(local!a, 1, null)['recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText']), "<present>"))
+    )
+  )), char(10))
+)

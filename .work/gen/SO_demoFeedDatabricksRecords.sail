@@ -2,8 +2,13 @@
    values, built from SO_demoFeedRows for SO_simulateFeedDatabricks (Phase 12, prompts/010).
    Values as SIMULATE_FEED writes them in Snowflake:
      run date       the UTC date of loadedAt (todate() of a Date and Time is the UTC date);
-     trade date     the day before the run date, settling on the run date (T+1);
-     matched at     18:mm UTC on the trade date, mm from the row;
+     trade date     the run date plus the row's tradeDay, settling on the run date plus its
+                    settleDay: fourteen rows trade the day before and settle on the run date,
+                    row 13 trades on the run date and settles the day after (from 2026-12-16,
+                    prompts/016; SIMULATE_FEED's trade_day and settle_day);
+     matched at     18:mm UTC on the trade date, mm from the row; a row that trades on the run
+                    date (row 13) is matched mm minutes before loadedAt, never before the start
+                    of the run date (SIMULATE_FEED's GREATEST);
      scored at      loadedAt, the time of the load;
      top risk factors  one line in the shape of the Databricks baseline,
        "Counterparty Risk=<2.5 x historical fail rate>; <factor>=<n>; <factor>=<n>",
@@ -16,7 +21,7 @@ if(
 a!localVariables(
   local!rows: rule!SO_demoFeedRows(),
   local!runDate: todate(ri!loadedAt),
-  local!tradeDate: local!runDate - 1,
+  local!runStart: datetime(year(local!runDate), month(local!runDate), day(local!runDate), 0, 0, 0),
   local!rates: a!queryRecordType(
     recordType: 'recordType!{3880dd51-7c1f-4087-90fd-40624aa94bef}SO Databricks Counterparty',
     fields: {'recordType!{3880dd51-7c1f-4087-90fd-40624aa94bef}SO Databricks Counterparty.fields.{2a10f981-8074-4a60-bdd3-10da6a325352}counterpartyId', 'recordType!{3880dd51-7c1f-4087-90fd-40624aa94bef}SO Databricks Counterparty.fields.{fa9b21ef-a7af-4e27-a0b7-eff16bca1de8}historicalFailRate'},
@@ -33,10 +38,13 @@ a!localVariables(
   a!map(
     trades: a!forEach(
       items: local!rows,
-      expression: 'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade'(
+      expression: a!localVariables(
+        local!tradeDate: local!runDate + fv!item.tradeDay,
+        local!matchedEarly: ri!loadedAt - intervalds(0, fv!item.matchedMinute, 0),
+        'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade'(
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{a15c0e31-1e3b-4157-b1ae-eeaba6d12a3c}tradeId': "TRD9" & ri!runCode & fv!item.seq,
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{36366fdc-c62b-485f-b469-e507ad737964}tradeDate': local!tradeDate,
-        'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{ad4a29d9-5aeb-4717-a011-474c6c0cc0f3}expectedSettlementDate': local!runDate,
+        'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{ad4a29d9-5aeb-4717-a011-474c6c0cc0f3}expectedSettlementDate': local!runDate + fv!item.settleDay,
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{16ce1eea-78f5-4a61-ad97-bebba27c2736}instrumentId': fv!item.instrumentId,
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{bbce21c7-acf8-4cfe-a8ed-209426e766b8}counterpartyId': fv!item.counterpartyId,
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{33db16ca-30cf-4d61-9ab9-e1f001072d78}direction': fv!item.direction,
@@ -47,14 +55,19 @@ a!localVariables(
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{67e6203f-0c5e-4549-b857-8bd1a60f33c1}desk': fv!item.desk,
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{cd3210de-7faa-4f92-88b2-b724d9fbd40f}quantity': fv!item.quantity,
         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{0b08be9f-2f66-4545-93b6-5eed002908d2}isMatched': true(),
-        'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{0d4878e1-098b-4000-a4c8-38ebc25f2afb}matchedAt': datetime(
-          year(local!tradeDate),
-          month(local!tradeDate),
-          day(local!tradeDate),
-          18,
-          fv!item.matchedMinute,
-          0
+        'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{0d4878e1-098b-4000-a4c8-38ebc25f2afb}matchedAt': if(
+          fv!item.tradeDay = 0,
+          if(local!matchedEarly > local!runStart, local!matchedEarly, local!runStart),
+          datetime(
+            year(local!tradeDate),
+            month(local!tradeDate),
+            day(local!tradeDate),
+            18,
+            fv!item.matchedMinute,
+            0
+          )
         )
+      )
       )
     ),
     predictions: a!forEach(
