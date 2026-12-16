@@ -10,6 +10,25 @@ mockups and has been updated to agree with this file.
 time into the reserved `TRD9` id range. No baseline trade, prediction,
 instrument, counterparty or settlement record is modified.
 
+**Changed 2026-12-16 — ruled by Scott, for the short-delivery story (`BUILD_PLAN.md`,
+Phase 12). NOT DEPLOYED until that build's first prompt runs: until then Snowflake,
+Databricks and Appian still hold the rows as they were.**
+- **Row `01`, the main case, is Bayer:** `INS0057` (BAYN GY), 340,000 shares,
+  18,700,000 EUR (340,000 × 55.00). It was SAP (`INS0147`), 210,000 shares,
+  18,700,500 EUR. Scott: "let's use Bayer". Seller, desk, lag, prediction and
+  fail reason do not change.
+- **Row `13` is our onward sale of those shares:** SELL 340,000 `INS0057` to
+  CP0041 Vertex Holdings, 18,768,000 EUR (340,000 × 55.20), traded on the run date
+  and settling the day after. It is the one onward delivery `SO_onwardDeliveries`
+  counts for the main case. It opens no case (0.45, Medium). It was a Volkswagen
+  sale dated like the other rows.
+- **One baseline value changes, by Scott's ruling ("yes."):** `INS0057`'s ISIN
+  becomes Bayer's real one, `DE000BAY0017`, on both platforms. It was a generated
+  placeholder, and the case screen shows the ISIN. The sentence below ("No baseline …
+  instrument … is modified") has this one exception.
+- The same rows live in three places that change together: this file, `SIMULATE_FEED`
+  (`snowflake/simulate-reset-procedures.sql`) and Appian's `SO_demoFeedRows`.
+
 > **FINAL 2026-09-10.** Probe P9 supplied the last measured inputs: `SCORED_AT` is
 > `TIMESTAMP_NTZ`; FINSERVADMIN owns the schema and both tables, so no grants are
 > needed; and the Snowsight session clock is America/Los_Angeles, which is why the
@@ -68,6 +87,7 @@ both procedures, which refuse anything else with a plain reason.
 |---|---|---|
 | `TRADE_DATE` | `DATEADD(day, -1, run_date)`, `run_date = SYSDATE()::DATE` | The UTC run date — judgment call below |
 | `EXPECTED_SETTLEMENT_DATE` | `run_date` | Settles on the run date, T+1 |
+| row `13` only *(2026-12-16)* | `TRADE_DATE` = `run_date`, `EXPECTED_SETTLEMENT_DATE` = `run_date + 1`, `MATCHED_AT` = `matched_min` minutes before the call, never before the start of `run_date` | Our onward sale trades today and settles the day after the main case. Still T+1. A trade-date-evening stamp would lie in the future for a trade made today |
 | `MATCHED_AT` | `DATEADD(minute, m, DATEADD(hour, 18, TO_TIMESTAMP_NTZ(<trade date>)))`, `m` varied per trade | **Ruled 2026-09-10: trade-date evening**, the hero-insert precedent. Cast matches the column's DDL type. The `cutoff − 4h` formula is retired. |
 | `SCORED_AT` | `SYSDATE()::TIMESTAMP_NTZ` | **Ruled 2026-09-10: call time, scoring on arrival**, retiring the hero's 05:00 overnight stamp. The column is `TIMESTAMP_NTZ` (P9) |
 | case `cutoffTs` *(Appian)* | `now() + <story offset>` | Passed into `SO_createTriageCase`'s `cutoffTs` parameter, which is written as given (measured) |
@@ -252,10 +272,10 @@ Per `hero-trade-spec.md` §1.
 
 | Column | Value |
 |---|---|
-| `INSTRUMENT_ID` | `INS0147` — SAP GY / SAP SE / `equity` / EUR / DE0007164600 / Clearstream (CBF) |
+| `INSTRUMENT_ID` | `INS0057` — BAYN GY / Bayer AG / `equity` / EUR / DE000BAY0017 / Clearstream (CBF) *(from 2026-12-16; was `INS0147` SAP GY. That `INS0057` is an EUR equity is asserted by verification check 26, not yet read)* |
 | `COUNTERPARTY_ID` | `CP0023` — Diamond Trust / broker / APAC / `high` / 19.89% |
-| `DIRECTION` / `QUANTITY` | `BUY` / `210000` shares |
-| `NOTIONAL` / `CURRENCY` | `18700500` / `EUR` |
+| `DIRECTION` / `QUANTITY` | `BUY` / `340000` shares *(was 210000)* |
+| `NOTIONAL` / `CURRENCY` | `18700000` / `EUR` (340,000 × 55.00; was 18700500) |
 | `BROKER_CONFIRMATION_LAG_HRS` | `1.15` |
 | `TRADER_ID` / `DESK` | `TR010` / `EQ_FLOW` |
 | `IS_MATCHED` / `MATCHED_AT` | `TRUE` / trade date **18:12** |
@@ -335,14 +355,15 @@ case.** Every id was read live.
 | 10 | INS0164 GBPJPY 1M FWD | fx_forward GBP | FX_DESK | BUY | — | 31,900,000 | 4.00 | CP0022 Citadel Prime | 0.28 | Medium | 18:44 |
 | 11 | INS0167 MSFT US | equity USD | EQ_FLOW | BUY | 9,800 sh | 4,067,000 | 1.05 | CP0028 Ivory Tower | 0.19 | Low | 18:02 |
 | 12 | INS0170 TOYOTA 4.505 01/27 | bond JPY | CREDIT | BUY | 900,000,000 face | 918,000,000 | 2.60 | CP0019 Silver Creek | 0.33 | Medium | 18:29 |
-| 13 | INS0155 VOW3 GY | equity EUR | EQ_FLOW | SELL | 21,300 sh | 2,151,300 | 1.90 | CP0041 Vertex Holdings | 0.45 | Medium | 18:51 |
+| 13 | INS0057 BAYN GY *(from 2026-12-16: our onward sale of the main case's shares; was INS0155 VOW3 GY, 21,300 sh, 2,151,300)* | equity EUR | EQ_FLOW | SELL | 340,000 sh | 18,768,000 | 1.90 | CP0041 Vertex Holdings | 0.45 | Medium | 51 min before the load, on the run date |
 | 14 | INS0152 PWLB 3.855 01/27 | bond GBP | FI_TRADING | BUY | 4,200,000 face | 4,271,400 | 0.60 | CP0026 Gold Standard | 0.10 | Low | 18:14 |
 | 15 | INS0159 6758 JT | equity JPY | EQ_FLOW | BUY | 31,000 sh | 434,000,000 | 1.30 | CP0046 Alpine Partners | 0.26 | Medium | 18:40 |
 
 - **Factors** (§4): `[0]` Counterparty Risk at 2.5 × the counterparty's rate · `[1]` Low
   Base Risk 0.02 · `[2]` Normal Operations 0.01 — except seq `10` and `12` (the largest
   nominal notionals), which carry **Large Notional 0.02 + Large Notional 0.05**, the pair
-  measured on 1,402 baseline rows.
+  measured on 1,402 baseline rows. **Seq `13` carries the same pair from 2026-12-16:** it
+  is the size of the main case's trade, which has it.
 - **FX forwards carry `QUANTITY = NOTIONAL`**, the baseline convention read from
   `TRD000009` (an `INS0160` forward). `SO_quantityDisplay` never renders it.
 - **Traders** — `TR010` on the stories and five EQ_FLOW background rows; `TR002`,

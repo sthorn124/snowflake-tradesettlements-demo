@@ -15,6 +15,19 @@ mockup being rewritten to match whatever the data happened to contain.
 This file is consumed by the Phase 5 packet builder and is the reference for any
 mockup edit. If a number changes here, it changes in both mockups too.
 
+**Changed 2026-12-16 — ruled by Scott ("let's use Bayer"), for the short-delivery story
+(`BUILD_PLAN.md`, Phase 12). NOT DEPLOYED until that build's first prompt runs.** The
+hero's stock is Bayer: `INS0057` (BAYN GY, Bayer AG), 340,000 shares, 18,700,000 EUR.
+It was SAP (`INS0147`), 210,000 shares, 18,700,500 EUR. `INS0057`'s ISIN becomes
+Bayer's real one, `DE000BAY0017`, on both platforms; `INS0147` stays SAP and is no
+longer used by a demo case. Packet row `13` becomes our sale of the same 340,000
+shares, settling the day after, so the hero has one onward delivery and
+`SO_remediationForReason` returns "Arrange cover borrow for onward deliveries / accept
+partial delivery". The two mockups keep their SAP figures: they are historical
+(`project.md`, Working style). Where the sections below still say SAP, 210,000 or
+18,700,500 outside the table rows marked as changed, read them as the record of the
+hero before this change.
+
 ---
 
 ## 1. The authored hero trade
@@ -34,11 +47,11 @@ returns "Accept partial delivery / chase counterparty" for it.)
 | `TRADE_ID` | *(reserved scheme — see §2)* | Session-safe, never collides with baseline |
 | `TRADE_DATE` | `DATEADD(day, -1, SYSDATE()::DATE)` | The day before the UTC run date; makes settlement T+1 (`packet-spec.md` §2) |
 | `EXPECTED_SETTLEMENT_DATE` | `SYSDATE()::DATE` | Settles on the UTC run date — the reason there is a cutoff at all |
-| `INSTRUMENT_ID` | **`INS0147`** | Pinned to SAP GY / SAP SE / DE0007164600 / Clearstream (CBF). Genuine `equity`, `EUR` — so "shares", a German ISIN and a German CSD all cohere |
+| `INSTRUMENT_ID` | **`INS0057`** *(from 2026-12-16; was `INS0147`, SAP GY)* | BAYN GY / Bayer AG / DE000BAY0017 / Clearstream (CBF). An `equity` in `EUR` by the rename script's rule, asserted by verification check 26 — so "shares", a German ISIN and a German CSD all cohere |
 | `COUNTERPARTY_ID` | **`CP0023`** | Diamond Trust — broker, APAC, `high` tier, 19.89% historical fail rate. The mockup's named counterparty, used with its real profile |
 | `DIRECTION` | `BUY` | Matches the mockup's "B" badge |
-| `QUANTITY` | **`210000`** | The mockup's "210,000 shares" |
-| `NOTIONAL` | **`18700500`** | 210,000 × 89.05 EUR/share — a sane SAP-scale price, rendering as "18.7M" |
+| `QUANTITY` | **`340000`** *(from 2026-12-16; was 210000, the mockup's "210,000 shares")* | 340,000 Bayer shares |
+| `NOTIONAL` | **`18700000`** *(from 2026-12-16; was 18700500)* | 340,000 × 55.00 EUR/share. Bayer traded at 55.20 on 2026-12-16. Still renders as "18.7M" |
 | `CURRENCY` | **`EUR`** | See the currency note below |
 | `BROKER_CONFIRMATION_LAG_HRS` | **`1.15`** | 1h 09m, per the mockup. Must stay comfortably below the hours-to-cutoff (§3) or the agent escalates on timing |
 | `TRADER_ID` | `TR010` | An existing EQ_FLOW trader id (format `TR` + 3 digits) |

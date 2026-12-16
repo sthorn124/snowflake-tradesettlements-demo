@@ -3,6 +3,12 @@
    Settlement Operations demo - Phase 5 Part A evidence
    Written 2026-09-11.
 
+   CHANGED 2026-12-16 with simulate-reset-procedures.sql (the short-delivery
+   story): check 05 expects Bayer on the main case; checks 13 and 14 allow
+   for row 13, which trades on the run date and settles the day after;
+   checks 25 and 26 are new (row 13 as the main case's onward sale, and
+   Bayer's instrument row with its real ISIN).  They show last in the grid.
+
    ONE STATEMENT, ONE GRID (CLAUDE.md, Snowsight deliverables).
    Returns one row per check: check_name | result | detail, result PASS/FAIL.
 
@@ -118,9 +124,9 @@ BEGIN
 
     -- 05 story 01 ------------------------------------------------------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
-    SELECT 5, '05 story 01 hero - SAP GY, Diamond Trust, BUY 210000, 18700500 EUR, lag 1.15, 0.83 Critical, factors Large Notional x2',
-           CASE WHEN i.TICKER = 'SAP GY' AND c.NAME = 'Diamond Trust' AND t.DESK = 'EQ_FLOW'
-                 AND t.DIRECTION = 'BUY' AND t.QUANTITY = 210000 AND t.NOTIONAL = 18700500 AND t.CURRENCY = 'EUR'
+    SELECT 5, '05 story 01 hero - BAYN GY, Diamond Trust, BUY 340000, 18700000 EUR, lag 1.15, 0.83 Critical, factors Large Notional x2',
+           CASE WHEN i.TICKER = 'BAYN GY' AND c.NAME = 'Diamond Trust' AND t.DESK = 'EQ_FLOW'
+                 AND t.DIRECTION = 'BUY' AND t.QUANTITY = 340000 AND t.NOTIONAL = 18700000 AND t.CURRENCY = 'EUR'
                  AND t.BROKER_CONFIRMATION_LAG_HRS = 1.15 AND p.FAIL_PROBABILITY = 0.83 AND p.RISK_TIER = 'Critical'
                  AND p.TOP_RISK_FACTORS[1]['factor']::VARCHAR = 'Large Notional'
                  AND p.TOP_RISK_FACTORS[2]['factor']::VARCHAR = 'Large Notional'
@@ -266,24 +272,34 @@ BEGIN
 
     -- 13 dates ---------------------------------------------------------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
-    SELECT 13, '13 dates - traded the day before the UTC run date, settling on it (T+1)',
-           CASE WHEN n = 15 AND ty = 15 AND st = 15 THEN 'PASS' ELSE 'FAIL' END,
+    SELECT 13, '13 dates - 14 rows traded the day before the UTC run date and settle on it; row 13 trades on it and settles the day after (all T+1)',
+           CASE WHEN n = 15 AND ty = 14 AND st = 14 AND r13 = 1 THEN 'PASS' ELSE 'FAIL' END,
            'utc run date=' || TO_VARCHAR(SYSDATE()::DATE) || ' | session date=' || TO_VARCHAR(CURRENT_DATE)
              || ' | traded day before=' || ty || ' | settling on run date=' || st
+             || ' | row 13 traded on run date and settling the day after=' || r13
       FROM (SELECT COUNT(*) AS n,
                    COUNT_IF(TRADE_DATE = DATEADD(day, -1, SYSDATE()::DATE)) AS ty,
-                   COUNT_IF(EXPECTED_SETTLEMENT_DATE = SYSDATE()::DATE)     AS st
+                   COUNT_IF(EXPECTED_SETTLEMENT_DATE = SYSDATE()::DATE)     AS st,
+                   COUNT_IF(RIGHT(TRADE_ID, 2) = '13'
+                            AND TRADE_DATE = SYSDATE()::DATE
+                            AND EXPECTED_SETTLEMENT_DATE = DATEADD(day, 1, SYSDATE()::DATE)) AS r13
               FROM FINSERV.TRADE_SETTLEMENT.TRADES
              WHERE TRADE_ID LIKE 'TRD9SMOKE%' AND LENGTH(TRADE_ID) = 11);
 
     -- 14 matched stamps ------------------------------------------------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
-    SELECT 14, '14 matched stamps - on the trade-date evening (18:mm), minutes varied across all 15',
-           CASE WHEN n = 15 AND ev = 15 AND dm = 15 THEN 'PASS' ELSE 'FAIL' END,
-           'evening of trade date=' || ev || ' | distinct minutes=' || dm || ' | hero matched at=' || COALESCE(TO_VARCHAR(hm), 'null')
+    SELECT 14, '14 matched stamps - 14 rows on the trade-date evening (18:mm), minutes varied; row 13 on its trade date, at most 90 minutes before this check, not in the future',
+           CASE WHEN n = 15 AND ev = 14 AND dm = 14 AND r13 = 1 THEN 'PASS' ELSE 'FAIL' END,
+           'evening of trade date=' || ev || ' | distinct minutes among them=' || dm
+             || ' | row 13 stamp ok=' || r13 || ' | row 13 matched at=' || COALESCE(TO_VARCHAR(m13), 'null')
+             || ' | hero matched at=' || COALESCE(TO_VARCHAR(hm), 'null')
       FROM (SELECT COUNT(*) AS n,
-                   COUNT_IF(DATE(MATCHED_AT) = TRADE_DATE AND HOUR(MATCHED_AT) = 18) AS ev,
-                   COUNT(DISTINCT MINUTE(MATCHED_AT)) AS dm,
+                   COUNT_IF(RIGHT(TRADE_ID, 2) <> '13' AND DATE(MATCHED_AT) = TRADE_DATE AND HOUR(MATCHED_AT) = 18) AS ev,
+                   COUNT(DISTINCT CASE WHEN RIGHT(TRADE_ID, 2) <> '13' THEN MINUTE(MATCHED_AT) END) AS dm,
+                   COUNT_IF(RIGHT(TRADE_ID, 2) = '13'
+                            AND DATE(MATCHED_AT) = TRADE_DATE
+                            AND DATEDIFF(second, MATCHED_AT, SYSDATE()) BETWEEN 0 AND 5400) AS r13,
+                   MAX(CASE WHEN TRADE_ID = 'TRD9SMOKE13' THEN MATCHED_AT END) AS m13,
                    MAX(CASE WHEN TRADE_ID = 'TRD9SMOKE01' THEN MATCHED_AT END) AS hm
               FROM FINSERV.TRADE_SETTLEMENT.TRADES
              WHERE TRADE_ID LIKE 'TRD9SMOKE%' AND LENGTH(TRADE_ID) = 11);
@@ -299,6 +315,41 @@ BEGIN
                    MAX(SCORED_AT) AS s
               FROM FINSERV.TRADE_SETTLEMENT.TRADE_PREDICTIONS
              WHERE TRADE_ID LIKE 'TRD9SMOKE%' AND LENGTH(TRADE_ID) = 11);
+
+    -- 25 row 13 is the main case's onward sale (added 2026-12-16) -------------
+    INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
+    SELECT 25, '25 onward sale - row 13 sells the main case''s shares: BAYN GY, Vertex Holdings, SELL 340000, 18768000 EUR, 0.45 Medium, settling the day after row 01',
+           CASE WHEN i.TICKER = 'BAYN GY' AND c.NAME = 'Vertex Holdings' AND s.DESK = 'EQ_FLOW'
+                 AND s.DIRECTION = 'SELL' AND s.QUANTITY = 340000 AND s.NOTIONAL = 18768000 AND s.CURRENCY = 'EUR'
+                 AND s.INSTRUMENT_ID = h.INSTRUMENT_ID AND s.QUANTITY = h.QUANTITY AND h.DIRECTION = 'BUY'
+                 AND s.EXPECTED_SETTLEMENT_DATE = DATEADD(day, 1, h.EXPECTED_SETTLEMENT_DATE)
+                 AND p.FAIL_PROBABILITY = 0.45 AND p.RISK_TIER = 'Medium'
+                 AND p.TOP_RISK_FACTORS[1]['factor']::VARCHAR = 'Large Notional'
+                 AND p.TOP_RISK_FACTORS[2]['factor']::VARCHAR = 'Large Notional'
+                THEN 'PASS' ELSE 'FAIL' END,
+           COALESCE(i.TICKER || ' | ' || c.NAME || ' | ' || s.DIRECTION || ' ' || TO_VARCHAR(s.QUANTITY)
+             || ' | ' || TO_VARCHAR(s.NOTIONAL) || ' ' || s.CURRENCY
+             || ' | settles ' || TO_VARCHAR(s.EXPECTED_SETTLEMENT_DATE)
+             || ' | row 01 settles ' || TO_VARCHAR(h.EXPECTED_SETTLEMENT_DATE)
+             || ' | p ' || TO_VARCHAR(p.FAIL_PROBABILITY) || ' ' || p.RISK_TIER
+             || ' | factors ' || TO_VARCHAR(p.TOP_RISK_FACTORS), 'row missing')
+      FROM (SELECT 'TRD9SMOKE13' AS id, 'TRD9SMOKE01' AS hero_id) d
+      LEFT JOIN FINSERV.TRADE_SETTLEMENT.TRADES s            ON s.TRADE_ID = d.id
+      LEFT JOIN FINSERV.TRADE_SETTLEMENT.TRADES h            ON h.TRADE_ID = d.hero_id
+      LEFT JOIN FINSERV.TRADE_SETTLEMENT.TRADE_PREDICTIONS p ON p.TRADE_ID = d.id
+      LEFT JOIN FINSERV.TRADE_SETTLEMENT.INSTRUMENTS i       ON i.INSTRUMENT_ID = s.INSTRUMENT_ID
+      LEFT JOIN FINSERV.TRADE_SETTLEMENT.COUNTERPARTIES c    ON c.COUNTERPARTY_ID = s.COUNTERPARTY_ID;
+
+    -- 26 Bayer's instrument row (added 2026-12-16) -----------------------------
+    INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
+    SELECT 26, '26 Bayer instrument - INS0057 is BAYN GY, Bayer AG, ISIN DE000BAY0017, equity, EUR, Clearstream (CBF)',
+           CASE WHEN i.TICKER = 'BAYN GY' AND i.NAME = 'Bayer AG' AND i.ISIN = 'DE000BAY0017'
+                 AND i.ASSET_CLASS = 'equity' AND i.CURRENCY = 'EUR' AND i.CSD = 'Clearstream (CBF)'
+                THEN 'PASS' ELSE 'FAIL' END,
+           COALESCE(i.TICKER || ' | ' || i.NAME || ' | ISIN ' || COALESCE(i.ISIN, 'null')
+             || ' | ' || i.ASSET_CLASS || ' | ' || i.CURRENCY || ' | ' || COALESCE(i.CSD, 'null'), 'row missing')
+      FROM (SELECT 'INS0057' AS id) d
+      LEFT JOIN FINSERV.TRADE_SETTLEMENT.INSTRUMENTS i ON i.INSTRUMENT_ID = d.id;
 
     -- RELOAD -----------------------------------------------------------------
     CALL FINSERV.TRADE_SETTLEMENT.SIMULATE_FEED('SMOKE');

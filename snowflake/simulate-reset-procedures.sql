@@ -3,6 +3,22 @@
    Settlement Operations demo — SIMULATE_FEED / RESET_SESSION, Phase 5
    Run in Snowsight as FINSERVADMIN. Regenerated 2026-09-10.
 
+   CHANGED 2026-12-16 (ruled by Scott that day; BUILD_PLAN.md, Phase 12,
+   the short-delivery story). NOT RUN YET: run it with the first build
+   prompt of that story, not before, because it changes what the main
+   demo case shows.
+     Row 01, the main case: the stock is Bayer (INS0057, BAYN GY), 340,000
+       shares, 18,700,000 EUR. It was SAP (INS0147), 210,000 shares,
+       18,700,500 EUR. Seller, desk, lag and prediction are as before.
+     Row 13: our sale of the same 340,000 Bayer shares, traded on the run
+       date and settling the day after. It was a Volkswagen sale dated like
+       the other rows. It is what SO_onwardDeliveries counts as the main
+       case's one onward delivery. It opens no case (0.45, Medium).
+     INSTRUMENTS: INS0057's ISIN becomes Bayer's real one, DE000BAY0017.
+       It was a generated placeholder, and the case screen shows the ISIN.
+       This is the file's one change to a baseline table: one row, one
+       column, a column this demo added (snowflake-mockup-columns.sql).
+
    Contract: packet-spec.md.  Pattern: snowflake/hero-trade-insert.sql
    (the proven insert) — same TRADES column list, same date and NTZ forms.
    TRADE_PREDICTIONS adds TOP_RISK_FACTORS: packet predictions are
@@ -12,9 +28,10 @@
      SCORED_AT  TIMESTAMP_NTZ  -> written as SYSDATE()::TIMESTAMP_NTZ
      GRANTS     none required  -> see the GRANTS section for the P9 rows
      Run date   the UTC date   -> SYSDATE()::DATE (see SIMULATE_FEED)
-   Run the whole file as FINSERVADMIN.  It creates the two procedures and
-   nothing else.  Its evidence is snowflake/verification-summary.sql:
-   one statement, one grid (CLAUDE.md, Snowsight deliverables).
+   Run the whole file as FINSERVADMIN.  It sets one ISIN and creates the
+   two procedures, and nothing else.  Its evidence is
+   snowflake/verification-summary.sql: one statement, one grid
+   (CLAUDE.md, Snowsight deliverables).
 
    WHAT THESE PROCEDURES MAY TOUCH
      TRADES and TRADE_PREDICTIONS, and only the fifteen EXACT ids
@@ -31,6 +48,17 @@ USE ROLE FINSERVADMIN;
 USE WAREHOUSE COMPUTE_WH;
 USE DATABASE FINSERV;
 USE SCHEMA TRADE_SETTLEMENT;
+
+
+/* =====================================================================
+   INSTRUMENTS — Bayer's real ISIN (ruled 2026-12-16)
+   One row. The TICKER test makes it a no-op if INS0057 is not Bayer, and
+   verification-summary.sql check 26 then fails. Safe to run again.
+   ===================================================================== */
+UPDATE INSTRUMENTS
+   SET ISIN = 'DE000BAY0017'
+ WHERE INSTRUMENT_ID = 'INS0057'
+   AND TICKER = 'BAYN GY';
 
 
 /* =====================================================================
@@ -77,47 +105,58 @@ BEGIN
                           FROM TABLE(GENERATOR(ROWCOUNT => 15)));
 
     /* ---- TRADES — hero-insert forms ----------------------------------
-       TRADE_DATE the day before run_date, settling on run_date (T+1).
+       Every row is T+1.  Fourteen rows trade the day before run_date and
+       settle on run_date (trade_day -1, settle_day 0).  Row 13, our onward
+       sale, trades on run_date and settles the day after (0, 1), so that it
+       settles the day after the main case (2026-12-16).
        MATCHED_AT: trade-date evening, 18:mm with minutes varied per trade
-       (ruled 2026-09-10).  The column is TIMESTAMP_NTZ per its creating
-       DDL (snowflake-mockup-columns.sql), so the cast is explicit. */
+       (ruled 2026-09-10).  Row 13 trades today, so its stamp is matched_min
+       minutes before this call, never earlier than the start of run_date
+       and never in the future.  The column is TIMESTAMP_NTZ per its
+       creating DDL (snowflake-mockup-columns.sql), so the cast is explicit. */
     INSERT INTO TRADES
         (TRADE_ID, TRADE_DATE, EXPECTED_SETTLEMENT_DATE, INSTRUMENT_ID, COUNTERPARTY_ID,
          DIRECTION, NOTIONAL, CURRENCY, BROKER_CONFIRMATION_LAG_HRS, TRADER_ID, DESK,
          QUANTITY, IS_MATCHED, MATCHED_AT)
     SELECT
         'TRD9' || :code || seq,
-        DATEADD(day, -1, :run_date),
-        :run_date,
+        DATEADD(day, trade_day, :run_date),
+        DATEADD(day, settle_day, :run_date),
         instrument_id, counterparty_id, direction, notional, currency,
         lag_hrs, trader_id, desk, quantity,
         TRUE,
-        DATEADD(minute, matched_min,
-                DATEADD(hour, 18, TO_TIMESTAMP_NTZ(DATEADD(day, -1, :run_date))))
+        IFF(trade_day = 0,
+            GREATEST(DATEADD(minute, -matched_min, SYSDATE()::TIMESTAMP_NTZ),
+                     TO_TIMESTAMP_NTZ(:run_date)),
+            DATEADD(minute, matched_min,
+                    DATEADD(hour, 18, TO_TIMESTAMP_NTZ(DATEADD(day, trade_day, :run_date)))))
     FROM VALUES
         /* ---- the three seeded stories — High/Critical, open cases ---- */
         -- 01 HERO — held for review: timing fits; a 19.89% counterparty and a
-        --    large notional compound into a human decision.
-        ('01','INS0147','CP0023','BUY' , 18700500.00,'EUR', 1.15,'TR010','EQ_FLOW'   ,    210000.00,12),
+        --    large notional compound into a human decision.  Bayer from
+        --    2026-12-16: 340,000 x 55.00 EUR.
+        ('01','INS0057','CP0023','BUY' , 18700000.00,'EUR', 1.15,'TR010','EQ_FLOW'   ,    340000.00,12,-1, 0),
         -- 02 ESCALATION — 26.07h of lag against a ~2.5h window.
-        ('02','INS0153','CP0027','BUY' , 19584000.00,'GBP',26.07,'TR010','EQ_FLOW'   ,    640000.00,37),
+        ('02','INS0153','CP0027','BUY' , 19584000.00,'GBP',26.07,'TR010','EQ_FLOW'   ,    640000.00,37,-1, 0),
         -- 03 STRAIGHT-THROUGH — clean across the board (0.72, High).
-        ('03','INS0143','CP0037','SELL',   634800.00,'EUR', 0.75,'TR010','EQ_FLOW'   ,     18400.00, 5),
+        ('03','INS0143','CP0037','SELL',   634800.00,'EUR', 0.75,'TR010','EQ_FLOW'   ,     18400.00, 5,-1, 0),
         /* ---- twelve background trades — all below the High floor ---- */
-        ('04','INS0003','CP0012','SELL',   287700.00,'GBP', 1.40,'TR010','EQ_FLOW'   ,     42000.00,48),
-        ('05','INS0158','CP0010','BUY' ,  5118000.00,'EUR', 0.50,'TR005','FI_TRADING',   5000000.00,21),
-        ('06','INS0160','CP0002','SELL', 22400000.00,'AUD', 3.20,'TR003','FX_DESK'   ,  22400000.00,56),
-        ('07','INS0004','CP0015','BUY' ,  6912500.00,'USD', 0.90,'TR002','ETF_MM'    ,     12500.00, 9),
-        ('08','INS0150','CP0033','BUY' ,  1617000.00,'USD', 2.10,'TR010','EQ_FLOW'   ,     55000.00,33),
-        ('09','INS0162','CP0016','SELL',  8264000.00,'EUR', 0.75,'TR019','FI_TRADING',   8000000.00,17),
-        ('10','INS0164','CP0022','BUY' , 31900000.00,'GBP', 4.00,'TR015','FX_DESK'   ,  31900000.00,44),
-        ('11','INS0167','CP0028','BUY' ,  4067000.00,'USD', 1.05,'TR010','EQ_FLOW'   ,      9800.00, 2),
-        ('12','INS0170','CP0019','BUY' ,918000000.00,'JPY', 2.60,'TR012','CREDIT'    , 900000000.00,29),
-        ('13','INS0155','CP0041','SELL',  2151300.00,'EUR', 1.90,'TR010','EQ_FLOW'   ,     21300.00,51),
-        ('14','INS0152','CP0026','BUY' ,  4271400.00,'GBP', 0.60,'TR005','FI_TRADING',   4200000.00,14),
-        ('15','INS0159','CP0046','BUY' ,434000000.00,'JPY', 1.30,'TR010','EQ_FLOW'   ,     31000.00,40)
+        ('04','INS0003','CP0012','SELL',   287700.00,'GBP', 1.40,'TR010','EQ_FLOW'   ,     42000.00,48,-1, 0),
+        ('05','INS0158','CP0010','BUY' ,  5118000.00,'EUR', 0.50,'TR005','FI_TRADING',   5000000.00,21,-1, 0),
+        ('06','INS0160','CP0002','SELL', 22400000.00,'AUD', 3.20,'TR003','FX_DESK'   ,  22400000.00,56,-1, 0),
+        ('07','INS0004','CP0015','BUY' ,  6912500.00,'USD', 0.90,'TR002','ETF_MM'    ,     12500.00, 9,-1, 0),
+        ('08','INS0150','CP0033','BUY' ,  1617000.00,'USD', 2.10,'TR010','EQ_FLOW'   ,     55000.00,33,-1, 0),
+        ('09','INS0162','CP0016','SELL',  8264000.00,'EUR', 0.75,'TR019','FI_TRADING',   8000000.00,17,-1, 0),
+        ('10','INS0164','CP0022','BUY' , 31900000.00,'GBP', 4.00,'TR015','FX_DESK'   ,  31900000.00,44,-1, 0),
+        ('11','INS0167','CP0028','BUY' ,  4067000.00,'USD', 1.05,'TR010','EQ_FLOW'   ,      9800.00, 2,-1, 0),
+        ('12','INS0170','CP0019','BUY' ,918000000.00,'JPY', 2.60,'TR012','CREDIT'    , 900000000.00,29,-1, 0),
+        -- 13 OUR ONWARD SALE of the main case's shares (2026-12-16): the same
+        --    340,000 Bayer, x 55.20 EUR, traded today, settling tomorrow.
+        ('13','INS0057','CP0041','SELL', 18768000.00,'EUR', 1.90,'TR010','EQ_FLOW'   ,    340000.00,51, 0, 1),
+        ('14','INS0152','CP0026','BUY' ,  4271400.00,'GBP', 0.60,'TR005','FI_TRADING',   4200000.00,14,-1, 0),
+        ('15','INS0159','CP0046','BUY' ,434000000.00,'JPY', 1.30,'TR010','EQ_FLOW'   ,     31000.00,40,-1, 0)
     AS packet(seq, instrument_id, counterparty_id, direction, notional, currency,
-              lag_hrs, trader_id, desk, quantity, matched_min);
+              lag_hrs, trader_id, desk, quantity, matched_min, trade_day, settle_day);
 
     trades_in := SQLROWCOUNT;
 
@@ -132,7 +171,8 @@ BEGIN
          [1]  one of the fixed (factor, DECIMAL contribution) pairs observed
          [2]  at that position — authored per story (packet-spec §4).
        COHERENCE RULE (ruled): factors never contradict the story's fail
-       reason or lane.  No Extended Settlement (every packet trade is T+1),
+       reason or lane.  No Extended Settlement (every packet trade is T+1,
+       row 13 included),
        no Month-End Pressure (the run date is arbitrary), Slow Confirmation
        only where confirmation IS the story (seq 02).
        RISK_TIER is capitalised; COUNTERPARTIES uses lower-case tiers.
@@ -165,6 +205,7 @@ BEGIN
         -- background — generic low weight.  10 and 12 (largest nominal notionals) carry
         -- Large Notional 0.02 + Large Notional 0.05: the pair measured on 1,402 baseline
         -- rows.  (Low Base Risk 0.02 + Large Notional 0.05 occurs on 0 baseline rows.)
+        -- 13 carries the same pair from 2026-12-16: it is the size of row 01, which has it.
         ('04', 0.18, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('05', 0.12, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('06', 0.24, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
@@ -174,7 +215,7 @@ BEGIN
         ('10', 0.28, 'Medium'  , 'Large Notional'   , 0.02, 'Large Notional'   , 0.05),
         ('11', 0.19, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('12', 0.33, 'Medium'  , 'Large Notional'   , 0.02, 'Large Notional'   , 0.05),
-        ('13', 0.45, 'Medium'  , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
+        ('13', 0.45, 'Medium'  , 'Large Notional'   , 0.02, 'Large Notional'   , 0.05),
         ('14', 0.10, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('15', 0.26, 'Medium'  , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01)
     ) AS preds(seq, fail_probability, risk_tier, f1_factor, f1_contribution, f2_factor, f2_contribution)
