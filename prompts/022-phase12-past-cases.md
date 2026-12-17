@@ -53,6 +53,17 @@ The link opens the cases in place, newest first: closed, instrument, value, reso
 
 Where it sits: after the seller's reply pane, or first when there is none. A row holds at most three panes. With four, the two Appian panes take the first row and the two platform panes the second.
 
+## Part 5: the money after the trade sizes were scaled
+
+On 2026-12-17 Scott ruled the generated trades too small, and `snowflake/scale-trade-sizes.sql` and `databricks/scale-trade-sizes.sql` scale the 50,000 by asset class: equity and ETF ten times, bond five times, FX forward unchanged. The 17 standing cases' trades and the demo's own trades are untouched. No Appian object changes: the totals are read live. `TODO.md` holds both scripts' grids once Scott has run them.
+
+If `SO_failsCostPerYear` still returns about 549K, the scripts have not run: skip this part and say so. Otherwise:
+
+1. Read `SO_failsCostPerYear` and Diamond Trust's total for `insufficient_securities` in Snowflake mode and in Databricks mode. The two modes agree, and each equals the "after" figure in its script's grid.
+2. The 17 standing cases' daily and expected penalties are what the `prompts/020` close-out recorded.
+3. As `sam.supervisor`, the Supervisor tile's line reads "of ~<amount> a year lost to fails". Report it.
+4. In `project.md`, replace the measured figures under "What a fail costs" with the new ones, and record the scaling under the Snowflake and Databricks sections: the factors, the two `TRADES_SIZE_ORIG` tables and the restore.
+
 ## Rules
 
 - The finding is evidence. It changes no score, lane or remediation.
