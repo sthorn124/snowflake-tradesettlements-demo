@@ -4,7 +4,7 @@
 
 Each text is the one Scott applied before prompts/016, as agent/triage-seller-reply.md holds it
 (SO_TriageAgent version 9, SO_TriageAgentDatabricks version 4, SO_TriageAgentBoth version 2),
-changed by exact replacement in two places, so nothing else in it can drift. The Dev MCP cannot
+changed by exact replacement in three places, so nothing else in it can drift. The Dev MCP cannot
 read an agent, so "applied" here means the text the repo holds.
 """
 import re, sys
@@ -19,6 +19,10 @@ Some cases carry a PAST CASES line in the caseContext. It says how this desk's o
 
 '''
 GROUND = "### Grounding\n"
+
+ESC_OLD = "Counterparty credit decisions are not yours to make."
+ESC_NEW = (ESC_OLD + " For every other fail reason, return escalate as false. Facts that concern you lower your "
+           "confidence and never set escalate; the process escalates a breached window itself.")
 
 AGENTS = [("SO_TriageAgent", "Snowflake mode", 9, 10),
           ("SO_TriageAgentDatabricks", "Databricks mode", 4, 5),
@@ -37,6 +41,7 @@ For `prompts/022` (`BUILD_PLAN.md`, Phase 12). Written 2026-12-17 by the plannin
 
 - **A new section, "Past cases".** When the case carries a PAST CASES line, the agent puts one sentence in its assessment that begins "Past cases:" and repeats the line's figures. The line is counted by a rule from the desk's closed cases in Appian; the agent counts nothing. It never changes the score, the remediation or the escalate flag.
 - **Step 2 no longer says where the case goes.** It read "the case must go to an analyst", and the agent wrote "this goes to an analyst" on cases the process escalates (`TODO.md`). The step still caps the confidence at 0.5; the process alone routes the case.
+- **The escalate flag gets a rule.** The texts never said when to set it, and on 2026-12-17 the both-mode agent escalated the main case on its own (run 65, score 40; `TODO.md`). Now: true only for a counterparty default, false for every other fail reason. Concerning facts lower the score. The process still escalates a breached window itself.
 - **No agent asks a tool anything more or less.**
 '''
 
@@ -48,8 +53,9 @@ def main(root):
     for n, ((name, mode, old_v, new_v), text) in enumerate(zip(AGENTS, blocks), 1):
         assert ("`%s` (%s): version %d" % (name, mode, old_v)) in src, name
         assert text.count(STEP2_OLD) == 1 and text.count(GROUND) == 1 and "PAST CASES" not in text, name
-        new = text.replace(STEP2_OLD, STEP2_NEW).replace(GROUND, PAST + GROUND)
-        assert len(new) == len(text) + len(STEP2_NEW) - len(STEP2_OLD) + len(PAST)
+        assert text.count(ESC_OLD) == 1, name
+        new = text.replace(STEP2_OLD, STEP2_NEW).replace(GROUND, PAST + GROUND).replace(ESC_OLD, ESC_NEW)
+        assert len(new) == len(text) + len(STEP2_NEW) - len(STEP2_OLD) + len(PAST) + len(ESC_NEW) - len(ESC_OLD)
         assert new.find("### The seller's reply") < new.find("### Past cases") < new.find("### Grounding")
         out.append("\n## %d. `%s` (%s): version %d\n\n```text\n%s\n```\n" % (n, name, mode, new_v, new))
     open(root + "/agent/triage-past-cases.md", "w", encoding="utf-8").write("".join(out))

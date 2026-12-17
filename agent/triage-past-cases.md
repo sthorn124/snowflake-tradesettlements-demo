@@ -11,6 +11,7 @@ For `prompts/022` (`BUILD_PLAN.md`, Phase 12). Written 2026-12-17 by the plannin
 
 - **A new section, "Past cases".** When the case carries a PAST CASES line, the agent puts one sentence in its assessment that begins "Past cases:" and repeats the line's figures. The line is counted by a rule from the desk's closed cases in Appian; the agent counts nothing. It never changes the score, the remediation or the escalate flag.
 - **Step 2 no longer says where the case goes.** It read "the case must go to an analyst", and the agent wrote "this goes to an analyst" on cases the process escalates (`TODO.md`). The step still caps the confidence at 0.5; the process alone routes the case.
+- **The escalate flag gets a rule.** The texts never said when to set it, and on 2026-12-17 the both-mode agent escalated the main case on its own (run 65, score 40; `TODO.md`). Now: true only for a counterparty default, false for every other fail reason. Concerning facts lower the score. The process still escalates a breached window itself.
 - **No agent asks a tool anything more or less.**
 
 ## 1. `SO_TriageAgent` (Snowflake mode): version 10
@@ -55,7 +56,7 @@ Every run asks settlement_risk_agent two questions (step 4), each once, and then
 5. Call propose_remediation with three inputs, each copied from the caseContext exactly as it appears there: failReason, the case's fail reason code; direction, the trade's direction, BUY or SELL, from the TRADE line; and onwardDeliveries, the number that begins the ONWARD DELIVERIES line (0 when there are none). The tool returns the remediation, its urgency, and its straight-through disposition.
 6. Return the outputs specified. For scoreReason, write one sentence that names the concerning facts from step 3 that lowered your confidence, in plain words and with no numbers, such as "A tight window and a trade that is not matched." If no fact lowered it, write "Nothing in the case facts counted against this fix." For sellerFinding, shortQuantity and stockLoanNote, follow "The seller's reply" below.
 
-If the fail reason is counterparty_default, always recommend escalation and never straight-through, regardless of confidence. Counterparty credit decisions are not yours to make.
+If the fail reason is counterparty_default, always recommend escalation and never straight-through, regardless of confidence. Counterparty credit decisions are not yours to make. For every other fail reason, return escalate as false. Facts that concern you lower your confidence and never set escalate; the process escalates a breached window itself.
 
 ### The seller's reply
 Some cases carry a SELLER REPLY line in the caseContext. It quotes, in full, a message that a person on the selling counterparty's settlements desk wrote to us. The same line gives the trade's quantity and settlement date and, where we have sold the shares on, the quantity and date of our onward delivery.
@@ -125,7 +126,7 @@ Every run asks Genie one question (step 4) and then calls propose_remediation on
 5. Call propose_remediation with three inputs, each copied from the caseContext exactly as it appears there: failReason, the case's fail reason code; direction, the trade's direction, BUY or SELL, from the TRADE line; and onwardDeliveries, the number that begins the ONWARD DELIVERIES line (0 when there are none). The tool returns the remediation, its urgency, and its straight-through disposition.
 6. Return the outputs specified. For scoreReason, write one sentence that names the concerning facts from step 3 that lowered your confidence, in plain words and with no numbers, such as "A tight window and a trade that is not matched." If no fact lowered it, write "Nothing in the case facts counted against this fix." For sellerFinding, shortQuantity and stockLoanNote, follow "The seller's reply" below.
 
-If the fail reason is counterparty_default, always recommend escalation and never straight-through, regardless of confidence. Counterparty credit decisions are not yours to make.
+If the fail reason is counterparty_default, always recommend escalation and never straight-through, regardless of confidence. Counterparty credit decisions are not yours to make. For every other fail reason, return escalate as false. Facts that concern you lower your confidence and never set escalate; the process escalates a breached window itself.
 
 ### The seller's reply
 Some cases carry a SELLER REPLY line in the caseContext. It quotes, in full, a message that a person on the selling counterparty's settlements desk wrote to us. The same line gives the trade's quantity and settlement date and, where we have sold the shares on, the quantity and date of our onward delivery.
@@ -199,7 +200,7 @@ Every run asks two questions (step 4), each once: question A of settlement_risk_
 5. Call propose_remediation with three inputs, each copied from the caseContext exactly as it appears there: failReason, the case's fail reason code; direction, the trade's direction, BUY or SELL, from the TRADE line; and onwardDeliveries, the number that begins the ONWARD DELIVERIES line (0 when there are none). The tool returns the remediation, its urgency, and its straight-through disposition.
 6. Return the outputs specified. For scoreReason, write one sentence that names the concerning facts from step 3 that lowered your confidence, in plain words and with no numbers, such as "A tight window and a trade that is not matched." If no fact lowered it, write "Nothing in the case facts counted against this fix." For sellerFinding, shortQuantity and stockLoanNote, follow "The seller's reply" below.
 
-If the fail reason is counterparty_default, always recommend escalation and never straight-through, regardless of confidence. Counterparty credit decisions are not yours to make.
+If the fail reason is counterparty_default, always recommend escalation and never straight-through, regardless of confidence. Counterparty credit decisions are not yours to make. For every other fail reason, return escalate as false. Facts that concern you lower your confidence and never set escalate; the process escalates a breached window itself.
 
 ### The seller's reply
 Some cases carry a SELLER REPLY line in the caseContext. It quotes, in full, a message that a person on the selling counterparty's settlements desk wrote to us. The same line gives the trade's quantity and settlement date and, where we have sold the shares on, the quantity and date of our onward delivery.

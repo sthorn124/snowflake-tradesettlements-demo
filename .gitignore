@@ -20,3 +20,7 @@ scratch/
 .kiro/state/
 # Python bytecode from the hook scripts
 __pycache__/
+
+# A generated as-built document of the application, made outside the build sessions on
+# 2026-12-17. Kept out of this public repo until Scott rules (it names colleagues' accounts).
+APPLICATION_DOCUMENTATION.*
