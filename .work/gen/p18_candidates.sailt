@@ -1,0 +1,71 @@
+/* zz_p18candidates — THROWAWAY (prompts/018 Part 2). Baseline trades a standing case could move to:
+   desk EQ_FLOW, instrument asset class equity, the given direction and prediction risk tier, on no
+   case (any session), lag inside [lagMin, lagMax]. One line per trade, sorted by |p - targetP|.
+   Read through Snowflake record types as the design account. Source: .work/gen/p18_candidates.sailt */
+a!localVariables(
+  local!T: 'recordType!{8539c3b7-b402-4ba9-b5a0-e8c09a4980bd}SO Trade',
+  local!tId: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.tradeId"),
+  local!tDesk: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.desk"),
+  local!tDir: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.direction"),
+  local!tLag: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.brokerConfirmationLagHrs"),
+  local!tNot: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.notional"),
+  local!tCcy: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.currency"),
+  local!tQty: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.quantity"),
+  local!tInst: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrumentId"),
+  local!tCp: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterpartyId"),
+  local!tEsd: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.expectedSettlementDate"),
+  local!tMatched: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.isMatched"),
+  local!iAc: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrument.assetClass"),
+  local!iTick: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrument.ticker"),
+  local!iName: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrument.name"),
+  local!cName: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterparty.name"),
+  local!cTier: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterparty.riskTier"),
+  local!cFr: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterparty.historicalFailRate"),
+  local!pTier: 'recordType!{8539c3b7-b402-4ba9-b5a0-e8c09a4980bd}SO Trade.relationships.{7f009e9f-4b6e-4372-beb0-4b155aa300d5}tradePredictions.fields.{62c6c878-1193-4cdc-848a-b073854bb077}riskTier',
+  local!pP: 'recordType!{8539c3b7-b402-4ba9-b5a0-e8c09a4980bd}SO Trade.relationships.{7f009e9f-4b6e-4372-beb0-4b155aa300d5}tradePredictions.fields.{ae03e55e-3c7b-4d4c-9000-5ec053f552a6}failProbability',
+  local!caseTrades: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 5000)
+  ).data['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID'],
+  local!q: a!queryRecordType(
+    recordType: local!T,
+    fields: { local!tId, local!tDir, local!tLag, local!tNot, local!tCcy, local!tQty, local!tInst, local!tCp, local!tEsd, local!tMatched, local!iTick, local!iName, local!cName, local!cTier, local!cFr, local!pTier, local!pP },
+    filters: {
+      a!queryFilter(field: local!tDesk, operator: "=", value: "EQ_FLOW"),
+      a!queryFilter(field: local!tDir, operator: "=", value: ri!direction),
+      a!queryFilter(field: local!iAc, operator: "=", value: "equity"),
+      a!queryFilter(field: local!pTier, operator: "=", value: ri!riskTier),
+      a!queryFilter(field: local!tLag, operator: ">=", value: a!defaultValue(ri!lagMin, 0)),
+      a!queryFilter(field: local!tLag, operator: "<=", value: a!defaultValue(ri!lagMax, 1000))
+    },
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 2000),
+    fetchTotalCount: true
+  ),
+  local!rows: a!forEach(
+    items: local!q.data,
+    expression: if(
+      or(
+        contains(touniformstring(local!caseTrades), tostring(fv!item[local!tId])),
+        contains(touniformstring(a!defaultValue(ri!excludeInstruments, {""})), tostring(fv!item[local!tInst]))
+      ),
+      null,
+      a!map(
+        d: abs(fv!item[local!pP] - a!defaultValue(ri!targetP, 0)),
+        cpFirst: if(fv!item[local!tCp] = ri!counterpartyId, 0, if(lower(fv!item[local!cTier]) = lower(a!defaultValue(ri!cpTier, "")), 1, 2)),
+        line: fv!item[local!tId] & " | " & fv!item[local!tInst] & " " & fv!item[local!iTick] & " / " & fv!item[local!iName]
+          & " | " & fv!item[local!tCp] & " " & fv!item[local!cName] & " (" & fv!item[local!cTier] & ", " & fv!item[local!cFr] & ")"
+          & " | p " & fv!item[local!pP] & " " & fv!item[local!pTier] & " | lag " & fv!item[local!tLag]
+          & " | " & text(fv!item[local!tNot], "#,##0") & " " & fv!item[local!tCcy] & " | qty " & text(fv!item[local!tQty], "#,##0")
+          & " | esd " & text(fv!item[local!tEsd], "yyyy-mm-dd") & " | matched " & fv!item[local!tMatched]
+      )
+    )
+  ),
+  local!kept: reject(fn!isnull, local!rows),
+  local!sorted: todatasubset(
+    a!forEach(items: local!kept, expression: a!map(k: fv!item.cpFirst * 10 + fv!item.d, line: fv!item.line)),
+    a!pagingInfo(startIndex: 1, batchSize: a!defaultValue(ri!top, 15), sort: a!sortInfo(field: "k", ascending: true))
+  ).data,
+  "query total " & local!q.totalCount & " | returned " & length(local!q.data) & " | not on a case / instrument free " & length(local!kept) & " | cases read " & length(local!caseTrades) & char(10)
+  & joinarray(a!forEach(items: local!sorted, expression: "[" & if(fv!item.k < 10, "same cp", if(fv!item.k < 20, "same tier", "other tier")) & "] " & fv!item.line), char(10))
+)

@@ -6475,3 +6475,96 @@ Promotion candidates: 2 new, staged; none promoted.
 TODO changes: added "Browser checks of `prompts/017`", "`SO_demoRunState` can fail for a few seconds during a Prepare using both", "A resolved case's lag colour follows the live clock" and "The start-up report's persona check passes the whole site cell to sail"; closed "The case screen's "Predicted reason" tooltip names a platform the value does not come from"; amended "Design the story that answers Mike Beckley's main complaint" (`prompts/017` ran; next, the planning chat evaluates the close-out).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 11: the watchlist reads as a securities desk (`prompts/018`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com` (`SO Supervisors`, full scope; `SO Demo Admins`).
+- **sail:** persona checks through `~/.sail-alex.analyst` (`alex.analyst`) and `~/.sail-sam.supervisor` (`sam.supervisor`), reading only. Both live: `sail pages settlement-ops` listed 2 pages for `alex.analyst` and 3 for `sam.supervisor` (the start-up report's 500 is the open preflight item).
+- **Not used:** the runtime server. Snowflake and Databricks were read only through Appian record types; no script. The Databricks CLI and skills a hook suggested were not used (project rule).
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session; the work carried on from the summary.
+
+**Read:** appian-supplemental `SKILL.md` (2026-12-08) with `references/interfaces.md` and `references/expressions.md`; Appian's `appian` skill with the rich-text display and grid-field component instructions; from the repo `prompts/018-…`, `.work/SO_analystWatchlist.sail` (version 28, equal to NY), `.work/p16/SO_intakePlan.sail` (version 4, equal to NY), `.work/p17/SO_caseDetail.sail` (version 25, equal to NY). **Docs search (core §5)** before the cell: grid column widths (an `AUTO` column sizes to its longest unbroken value; do not mix `AUTO` with weighted widths) and the rich text display component (with `preventWrapping`, "each paragraph or list item will truncate to a single line").
+
+**Preflight** (`python3 .kiro/scripts/preflight.py`, plus the agent steps):
+- The plan is real. `getDevMcpVersionInfo`: plugin 26.9.35, build `20261207-185142`, up to date.
+- Drift, flagged and not acted on, as in session 10: `reference/toolchain.md` pins an older bundle and sail; the Appian skill manifest (`c9dd7748…`) differs from the plugin's `composerCommit` (`09f2e130…`). appian-supplemental: the `~/.claude` copy equals the repo copy (2026-12-08); the Kiro-installed copy is older. Not synced: the direction is Scott's.
+- Identity and groups read back: `scott.thorn@appian.com` in `SO Supervisors` and `SO Demo Admins`.
+
+### Part 0, read first
+- **Prepare using both** (`SO_prepareRun`, run name DEMO; process 536924703, run record 60): "Ready to present on Snowflake and Databricks. Loaded today at 12:10 AM by Scott Thorn." Cases 325 (hero, Pending Analyst, BAYN GY), 326 (Escalated), 327 (Resolved - Straight Through).
+- **The 17 standing cases**, read through the throwaway rule `zz_p18standing` in SNOWFLAKE mode: by asset class **equity 2, bond 8, ETF 2, FX forward 5** (cases 39, 43, 44, 45, 46; the planning chat had expected three). The FX forwards were on four desks: 39 EQ_FLOW, 43 CREDIT, 44 FI_TRADING, 45 FX_DESK, 46 ETF_MM. The full table, as it stands after Part 2, is `.work/standing-cases.md`.
+- **Renders saved before any change** (design account, `diagnostics.error` null): the watchlist, Supervisor Command, and the case screens of 39, 43, 44, 45 and 46. Watchlist top six: ULVR LN, GBPUSD 1M FWD, BAYN GY (the main case, 3rd), GBPSEK 1M FWD, ENGI FP, AUDJPY 1M FWD; escalations CHFJPY 1M FWD, BATS LN, EURHUF 1M FWD, XDWD GY. Supervisor: "5 desks", Value at risk 698.4M USD eq., "cutoff within 4h · 393.7M USD eq.".
+
+### Part 1, the Instrument cell
+- **`SO_instrumentCell`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642913`), new interface, version 1. Inputs `direction`, `ticker`, `assetClass`, `detail` and the colours `sideColor`, `sideStrong`, `tickerColor`, `detailColor`. One rich text field: "Buy" or "Sell" (SMALL, side colour), the ticker (bold), `char(10)`, then SMALL: `SO_assetClassDisplay(assetClass)` and " · " and the detail, an FX forward showing "FX forward" alone. No `preventWrapping`, which would truncate the two paragraphs to one line (docs, above). Source `.work/p18/SO_instrumentCell.sail`.
+- **`SO_analystWatchlist`** (`_a-0001f054-7a62-8000-9c49-011c48011c48_562262`), version 28 → **29**, written by `.work/gen/p18_cell_patch.py`; deployed source `.work/p18/SO_analystWatchlist.sail`. The three grids' Instrument columns call the rule with their own colours: Needs your action (side in the row's colour, ticker ink, detail `#454F5C`, the name), Escalated (muted: side `#6E7885` plain, ticker `#454F5C`, detail `#6E7885`, the name), cleared this batch (side in the row's colour, ticker `#454F5C`, detail `#6E7885`, the quantity from `SO_quantityDisplay`; the rows map gained `assetClass`). Widths stay `AUTO`; every column still sorts on `ticker`.
+- **The cleared-trades grid is hidden on the live page** (`showWhen: "false"`, ruled 2026-11-12), so it was rendered through a throwaway copy with it shown and expanded, `zz_p18watchProbe` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642923`): "Buy  KFW 3.062 08/31 / Bond · 5,000,000 face", "Sell  AUDJPY 1M FWD / FX forward", "Buy  SPY US / ETF · 12,500 shares", "Sell  IFX GY / Equity · 18,400 shares". Deleted, `getInterface` 404.
+
+### Part 2, the FX-forward standing cases
+- **Candidates** read through the throwaway rule `zz_p18candidates`: equity trades on EQ_FLOW, on no case, in an instrument no open standing case shows, same direction and prediction tier, a remediation from `SO_remediationForReason` equal to the stored one, and a lag that keeps the stored timing verdict at the case's cutoff offset (headroom rule). Picked by the prompt's order: the old counterparty, else the same counterparty tier, then the closest fail probability.
+- **Written by id, after a fresh read showed each id exists:** `SO Settlement Case` `tradeID` and `desk` only, on cases 39 → TRD022161 (NG LN), 43 → TRD002690 (9983 JT), 44 → TRD004654 (RWE GY), 45 → TRD037781 (SIE GY), 46 → TRD045847 (MBG GY), all `EQ_FLOW`; the assessment comments 43 (case 39), 47 (43), 48 (44) and 49 (45), rewritten from the new rows at the screen's rounding with the arithmetic as of the triage stamp; events 117 and 118 (case 39), which named the old trade and lag. Case 46 is unscored and has no assessment. Why each trade, and each sentence rewritten because it no longer held: `.work/standing-cases.md`.
+  - Cases 44 and 45 changed counterparty: no qualifying trade with Delta Securities (44) or Eagle Rock Capital (45). Both took a counterparty of the same tier (Beacon Finance, Vanguard Prime).
+- **Read back:** status, score, remediation, assignee, cutoff, disposition, every stamp and the comments' authors (null, the agent) unchanged on all five. `SO_remediationForCase` returns the stored remediation for each in SNOWFLAKE and in DATABRICKS mode. After: **equity 7, bond 8, ETF 2, FX forward 0**; every standing case on `EQ_FLOW`.
+- **`SO_standingCaseOffsets`** (`_a-0000f0af-7210-8000-9c5d-011c48011c48_613545`), version 5 → **6**: comments only (the lag note, and the notes on cases 43 and 44); the offsets are unchanged. Source `.work/p18/SO_standingCaseOffsets.sail`, copied over `.work/rule_SO_standingCaseOffsets.sail`. The order rule (`SO_casePriority`) was not touched.
+
+### Part 3, the setup-status fault
+- **Reproduced.** `zz_p18intakeOld` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642941`) is version 4 with two switches, written by `.work/gen/p18_intake_probe.py`: `forceTradesEmpty` points the desk query at an id no trade has, while the predictions query still finds the loaded run's three High and Critical rows; `ignoreCased` skips the run's existing cases so `toCreate` carries the join. With the trades forced empty, BOTH mode: "Error in a!forEach() expression during iteration 1: Expression evaluation error at function 'wherecontains' [line 137]: Invalid types, can only act on data of the same type (Text, 8539c3b7-b402-4ba9-b5a0-e8c09a4980bd)": run 59's error (line 136 in the rule; the copy has one header line more). The type id is `SO Trade`'s. Unforced, the same copy answered normally.
+- **Fixed.** `SO_intakePlan` (`_a-0000f060-57b9-8000-9c4d-011c48011c48_565618`), version 4 → **5**: `local!dp` is `{}` when `local!deskIds` is empty, so `wherecontains` is not called on it, and such a row has no desk. Source `.work/p18/SO_intakePlan.sail`.
+- **Forced on the fixed copy** `zz_p18intakeNew` (`…_642947`): no error; the three stories and at-risk ids; with `ignoreCased` as well, `toCreate` holds the three rows with `desk` null.
+- **Same output on the loaded run:** with `ignoreCased`, old and fixed copies returned identical maps in SNOWFLAKE, DATABRICKS and BOTH mode (three rows, desk EQ_FLOW, story fail reasons, cutoff minutes, the seller's reply on row 01). The deployed version 5 returned version 4's map for run DEMO in BOTH mode. Both copies deleted, `getExpressionRule` 404.
+
+### Checks
+- **Check 1, the cell:** as above, one row of each class on the live grids (Equity "Sell SIE GY / Equity · Siemens AG", Bond "Buy HSBC 2.962 01/29 / Bond · HSBC Holdings PLC 2.962% 2029", ETF "Buy XDWD GY / ETF · Xtrackers MSCI World UCITS ETF") and bonds and FX forwards on the cleared-trades grid through the probe.
+- **Check 2, the watchlist after Part 2 against Part 0's render** (`render_leafdiff.py`, design account): the changed leaves are the Instrument cells, the five re-pointed rows (trade id, counterparty, value, case 43's probability 87% → 85%, case 39's "confirm lag 3.0h" → "3.2h"), the clock (last read, countdowns, "2.4h → 2.2h to cutoff") and the two money totals that add the moved rows (Value at risk 698.4M → 238.1M; "cutoff within 4h · 393.7M" → "69.0M USD eq."). Nothing else.
+- **Check 3, each moved case's screen,** rendered through the throwaway `zz_p18caseProbe` (`…_642934`), version 25 of `SO_caseDetail` with the full assessment shown (`SO_caseDetail` itself unchanged); every render `diagnostics.error` null:
+
+| Case | Header | Assessment's figures | Timing card |
+|---|---|---|---|
+| 39 | "National Grid PLC · BUY 700 shares · 146.9K GBP", 83% Critical, lag 3h 13m, Liberty Trust 21.6% | 700 shares, 146.9K GBP, 83%, lag 3.2h against 1.0h, 21.6% | "Past cutoff — fail management, not remediation", as the assessment says no remediation fits |
+| 43 | "Fast Retailing Co Ltd · SELL 100 shares · 7.1K JPY", 85%, lag 2h 38m, Delta 20.5% | 100 shares, 7.1K JPY, 85%, 2.6h against 9.5h, 20.5% | "Fits the window — 2.6h against 8.6h remaining", as the assessment says the window is comfortable |
+| 44 | "RWE AG · BUY 1,100 shares · 388.5K EUR", 85%, lag 3h 28m, Beacon Finance 20.5% | 1,100 shares, 388.5K EUR, 85%, 3.5h against 3.5h, 20.5% | "Does not fit the window — 3.5h against only 2.6h remaining", as the assessment says the chase cannot be relied on |
+| 45 | "Siemens AG · SELL 100 shares · 8.8K EUR", 81%, lag 0h 30m, Vanguard Prime 18.9% | 100 shares, 8.8K EUR, 81%, 0.5h against 3.0h, 18.9% | "Fits the window — 0.5h against 2.1h remaining", as the assessment says it has time |
+| 46 | "Mercedes-Benz Group AG · SELL 400 shares · 128.6K EUR", 92%, lag 1h 22m, Delta 20.5% | no assessment (New) | "Fits the window — 1.4h against 21.1h remaining" |
+
+  Desk EQ_FLOW and asset class Equity on all five. The probe was deleted, `getInterface` 404.
+- **Check 4, Databricks mode:** the five cases' trade, instrument, counterparty and prediction values read through `SO_dataRef` in DATABRICKS mode equal SNOWFLAKE mode, character for character (24 keys each).
+- **Check 5, a Prepare using both** (process 536924711, run record 61), `SO_demoRunState` read once before the press and 16 times from the press (05:29:40 UTC) to Ready (about 05:31:47): **no read failed.** The second read after the press found the Snowflake packet trades gone (`packetTrades` 0) while the Databricks predictions were still there (`loadStamp` 05:10:47), the state that failed run 59, and answered RUNNING. Ready: "Ready to present on Snowflake and Databricks. Loaded today at 12:29 AM by Scott Thorn." Cases **328** Pending Analyst, **329** Escalated, **330** Resolved - Straight Through, each `inPlace`. The reads were 2 to 5 seconds apart for the first 30 seconds, then 20 to 30 seconds apart while triage ran.
+- **Check 6, before and after:**
+  - Standing cases by asset class: equity 2 → 7, bond 8 → 8, ETF 2 → 2, FX forward 5 → 0.
+  - Supervisor Command's desk count: "5 desks" → "1 desk" (header, "house view across 1 desk", Exposure by desk one row, every analyst queue EQ_FLOW).
+  - The main case in Needs your action, design account: 3rd on run 60 (load 05:10 UTC), before and after Part 2; 4th on run 61 (load 05:29:57 UTC), below SIE GY (case 45), ULVR LN (37) and RWE GY (44). That follows the minute-of-load rule in `project.md`.
+
+**Persona checks through sail, on run 61.**
+- **As `alex.analyst`:** the Watchlist reads "NEEDS YOUR ACTION (12)" and "ESCALATED — WITH SUPERVISOR (4)"; before this session this account saw 9 of the 12. After "➤ View all 12", the stored YAML's 16 Instrument cells each read "Buy" or "Sell", the ticker, the asset class and the name; no cell names an FX forward (0 matches for "FWD" or "FX forward"). The main case is **4th**, below TRD037781, TRD030639 and TRD004654. Each moved case opens from its row to its new instrument: "TRD022161 — NG LN · Case SO-39" with "B National Grid PLC · BUY 700 shares · 146.9K GBP"; "TRD002690 — 9983 JT · Case SO-43", "S Fast Retailing Co Ltd · SELL 100 shares · 7.1K JPY"; "TRD004654 — RWE GY · Case SO-44", "B RWE AG · BUY 1,100 shares · 388.5K EUR"; "TRD037781 — SIE GY · Case SO-45", "S Siemens AG · SELL 100 shares · 8.8K EUR"; "TRD045847 — MBG GY · Case SO-46", "S Mercedes-Benz Group AG · SELL 400 shares · 128.6K EUR".
+- **As `sam.supervisor`:** the Watchlist reads the same 12 and 4, the same 16 cells. Supervisor Command loads with no error: "Supervisor Command 1 desk · settlement cycle Thu 17 Dec · T+1", Value at risk 238.1M USD eq.; Analyst Queues "Unassigned EQ_FLOW 11 open", "Sam Supervisor EQ_FLOW 1 open", "Alex Analyst EQ_FLOW 4 open". **Case 45 is held by Sam Supervisor** (its watchlist row "In remediation · Sam Supervisor").
+
+**Throwaway objects, all deleted on the prompt's yes and read back 404:** `zz_p18standing` (`…_642901`), `zz_p18candidates` (`…_642907`), `zz_p18watchProbe` (`…_642923`), `zz_p18caseProbe` (`…_642934`), `zz_p18intakeOld` (`…_642941`), `zz_p18intakeNew` (`…_642947`).
+
+**End state:** NY prepared on both, run 61, Ready.
+
+### Not verified, and why
+- **Geometry:** whether either line of the cell wraps or is cut off at the presenter's width, and how the top six read on screen. Browser-only (`TODO.md`, "Browser checks of `prompts/018`").
+- **The console page in a browser** during the first seconds of a Prepare: the rule it reads was read through the Dev MCP instead.
+
+### Deviations
+- Five standing cases were on FX forwards, not three; all five moved.
+- The Supervisor page shows one desk, not "one desk fewer": the four FX cases off EQ_FLOW were on four different desks, and the prompt put every new trade on EQ_FLOW.
+- Cases 44 and 45 changed counterparty (no qualifying trade with the old one); same counterparty tier.
+- The moved trades are small (7.1K JPY to 388.5K EUR, where the forwards ran 36.5M EUR to 154.7M GBP): the prompt's order does not consider size. Two of case 44's and 45's sentences about a large notional were rewritten (`.work/standing-cases.md`). Ruling owed (`TODO.md`).
+- Check 3 rendered a throwaway copy with the assessment open, because the live screen hides it until clicked; `SO_caseDetail` was not changed.
+
+### Findings
+- **`a!forEach` over an empty list returns an empty list of the items' own type, not of what the expression returns** (measured below). That is the cause of the setup-status fault.
+- **The record header title** renders "TRD022161 — NG LN  ·  Case SO-39" as read through sail; an open TODO item expected it unverified.
+- **The prompt's order picks small trades.** Above, and `TODO.md`.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 found; listed, not promoted.
+
+- **NEW, MEETS THE GATE, NOT PROMOTED: `a!forEach` over an empty list returns an empty list of the ITEMS' type, whatever its expression returns; `wherecontains(<text>, that)` then fails with "Invalid types … (Text, <type>)".** Measured through `validateExpression` (the index-error read): over an empty `a!queryRecordType(…).data`, with the expression `tostring(fv!item[…])`, the result's type is the record type's list (`8539c3b7-…?list`, `SO Trade`), the same as the query's; over one row it is `List of Text String`. Over `{}` it is `List of Variant`; over `tointeger({})` it is `List of Number (Integer)`. Reproduced as a live fault (Part 3), with a control. **It corrects appian-supplemental `sail/wherecontains-empty-throws`**, which says the empty result is Any Type, and sharpens the pack's "an untyped `{}` is a List of Variant" (`array-patterns.md`): typing the expression does not type an empty result. Working form: guard the empty list before `wherecontains`, or type the result outside the loop (`tostring(a!forEach(…))`, not measured). Session 10 recorded it as "re-confirmed, not a candidate" from one error; this session measured it. **Not promoted:** the skill's source is the Kiro workspace (`project.md`, Files in this repo), which this session does not edit. *Trigger: the next session that edits appian-supplemental in the workspace.*
+
+TODO changes: closed "`SO_demoRunState` can fail for a few seconds during a Prepare using both"; rewrote "Run `prompts/018`, then its browser checks" as "Browser checks of `prompts/018`"; added "The five moved standing cases sit on small equity trades, and every standing case is on one desk" (ruling owed); amended "The watchlist's Instrument cell …" and "Two of the four standing cases … are FX forwards" (built; they close when the close-out is accepted) and "Record header TITLE renders outside every interface a session can reach" (read through sail).
+
+**Promotion checkpoint: current through this entry.**

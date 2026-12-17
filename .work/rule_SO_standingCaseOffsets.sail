@@ -19,7 +19,9 @@
  * the remediation FITS needs cutoff >= broker confirmation lag + about 3 hours,
  * or the live rail and the assessment disagree within the hour. A case whose
  * assessment says it does NOT fit is safe at any offset below the lag.
- * Lags: 36=10.24 38=5.19 39=3.0 40=7.29 43=6.32 44=2.87 45=0.5 47=2.73 49=4.98.
+ * Lags: 36=10.24 38=5.19 39=3.23 40=7.29 43=2.64 44=3.48 45=0.5 47=2.73 49=4.98.
+ * On 2026-12-17 (prompts/018) cases 39, 43, 44, 45 and 46 moved off FX forwards
+ * onto EQ_FLOW equity trades, keeping their offsets; the lags above are the new trades'.
  *
  * Changing the standing cases means changing this table and nothing else.
  */
@@ -38,8 +40,8 @@ a!map(
     a!map(caseId: 40, cutoffMin: 660,  resolvedMin: null), /* lag 7.29 + headroom */
     a!map(caseId: 41, cutoffMin: 870,  resolvedMin: -15),
     a!map(caseId: 42, cutoffMin: 990,  resolvedMin: -15),
-    a!map(caseId: 43, cutoffMin: 540,  resolvedMin: null), /* lag 6.32 + headroom */
-    a!map(caseId: 44, cutoffMin: 180,  resolvedMin: null), /* lag 2.87: too tight on purpose */
+    a!map(caseId: 43, cutoffMin: 540,  resolvedMin: null), /* lag 2.64 + headroom */
+    a!map(caseId: 44, cutoffMin: 180,  resolvedMin: null), /* lag 3.48: too tight on purpose, under the 3.5h left at triage */
     a!map(caseId: 45, cutoffMin: 150,  resolvedMin: null), /* lag 0.5: fits easily inside the window */
     a!map(caseId: 46, cutoffMin: 1290, resolvedMin: null),
     a!map(caseId: 47, cutoffMin: 690,  resolvedMin: null),

@@ -1,0 +1,91 @@
+/* zz_p18standing — THROWAWAY (prompts/018). One line per standing case in the given mode:
+   the case, its trade, instrument, counterparty and prediction through SO_dataRef, whether it has
+   an assessment (a comment with no author) and how many events; with textLimit > 0 also the
+   comment and event texts. Source kept at .work/gen/p18_standing.sailt. */
+a!localVariables(
+  local!mode: a!defaultValue(ri!mode, "SNOWFLAKE"),
+  local!rtCase: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+  local!fId: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+  local!fTrade: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+  local!fStatus: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+  local!fReason: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
+  local!fRem: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation',
+  local!fScore: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore',
+  local!fDisp: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{c01cfb58-c4ed-4c25-82b2-d819b8bc8952}disposition',
+  local!fAssignee: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{9b25abd4-5dde-4c5b-805d-b9968401cf9c}assignee',
+  local!fDesk: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{0653bdd6-0407-4cb1-a790-737cd07bef85}desk',
+  local!fCut: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{8fad5b1f-c63c-44e6-a4de-5b87bf59f0ad}cutoffTs',
+  local!fRes: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{a0a31026-e28d-4526-9c51-19b314a2fb33}resolvedOn',
+  local!fMod: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4ac3036c-ab51-4940-a5d5-363e4f2a8a09}modifiedOn',
+  local!keys: {
+    "case.trade.tradeId", "case.instrument.ticker", "case.instrument.name", "case.instrument.assetClass",
+    "case.trade.desk", "case.trade.direction", "case.counterparty.name", "case.counterparty.riskTier",
+    "case.counterparty.historicalFailRate", "case.trade.notional", "case.trade.currency", "case.trade.quantity",
+    "case.prediction.failProbability", "case.prediction.riskTier", "case.trade.brokerConfirmationLagHrs",
+    "case.trade.instrumentId", "case.trade.counterpartyId", "case.trade.expectedSettlementDate",
+    "case.counterparty.type", "case.counterparty.region", "case.instrument.isin", "case.instrument.csd",
+    "case.trade.isMatched", "case.prediction.scoredAt"
+  },
+  local!refs: a!forEach(items: local!keys, expression: rule!SO_dataRef(dataMode: local!mode, key: fv!item)),
+  local!cId: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{fe1abf25-394d-44ad-a3d6-3903b1f3012c}id',
+  local!cCase: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{387260a3-561d-4cd3-9df7-d65a5cc775b6}caseId',
+  local!cText: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText',
+  local!cAuthor: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author',
+  local!cAt: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn',
+  local!eId: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6a72c7d1-2c74-4a71-a21d-7c58c0b2e1f8}id',
+  local!eRec: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6c3a39d8-6dc6-425d-ab58-1d72fb487426}recordId',
+  local!eText: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6862ba51-9181-470c-8798-9bfd1cabc8bb}comment',
+  local!eName: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.relationships.{b87d38c6-5839-454c-aafa-32fb0b88c887}eventType.fields.{fd5aa5de-b897-46db-97ba-1cb2e37370a3}eventName',
+  local!eAt: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp',
+  local!max: a!defaultValue(ri!textLimit, 0),
+  "AS " & loggedInUser() & " | mode " & local!mode & " | now(gmt) " & text(gmt(now()), "yyyy-mm-dd hh:mm") & char(10) &
+  joinarray(
+    a!forEach(
+      items: ri!caseIds,
+      expression: a!localVariables(
+        local!id: fv!item,
+        local!c: index(a!queryRecordType(
+          recordType: local!rtCase,
+          fields: a!flatten({ local!fId, local!fTrade, local!fStatus, local!fReason, local!fRem, local!fScore, local!fDisp, local!fAssignee, local!fDesk, local!fCut, local!fRes, local!fMod, local!refs }),
+          filters: a!queryFilter(field: local!fId, operator: "=", value: local!id),
+          pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1)
+        ).data, 1, null),
+        local!comments: a!queryRecordType(
+          recordType: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment',
+          fields: { local!cId, local!cText, local!cAuthor, local!cAt },
+          filters: a!queryFilter(field: local!cCase, operator: "=", value: local!id),
+          pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50, sort: a!sortInfo(field: local!cId, ascending: true))
+        ).data,
+        local!events: a!queryRecordType(
+          recordType: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History',
+          fields: { local!eId, local!eText, local!eName, local!eAt },
+          filters: a!queryFilter(field: local!eRec, operator: "=", value: local!id),
+          pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50, sort: a!sortInfo(field: local!eId, ascending: true))
+        ).data,
+        local!agentComments: if(a!isNullOrEmpty(local!comments), 0, length(a!forEach(items: local!comments, expression: if(a!isNullOrEmpty(fv!item[local!cAuthor]), fv!index, null)))),
+        if(
+          a!isNullOrEmpty(local!c),
+          "CASE " & local!id & ": NOT FOUND",
+          "CASE " & local!id & " | " & local!c[local!fStatus] & " | case.trade " & local!c[local!fTrade] & " | case.desk " & local!c[local!fDesk] & " | "
+            & joinarray(a!forEach(items: local!keys, expression: substitute(substitute(fv!item, "case.", ""), "counterparty.", "cp.") & "=" & a!defaultValue(tostring(index(local!c, local!refs[fv!index], null)), "-")), " | ")
+            & " | reason " & local!c[local!fReason]
+            & " | rem " & a!defaultValue(local!c[local!fRem], "(none)")
+            & " | score " & a!defaultValue(tostring(local!c[local!fScore]), "(none)")
+            & " | disp " & a!defaultValue(local!c[local!fDisp], "(none)")
+            & " | assignee " & a!defaultValue(tostring(local!c[local!fAssignee]), "(none)")
+            & " | cutoff(gmt) " & if(a!isNullOrEmpty(local!c[local!fCut]), "(none)", text(gmt(local!c[local!fCut]), "yyyy-mm-dd hh:mm"))
+            & " | resolved(gmt) " & if(a!isNullOrEmpty(local!c[local!fRes]), "(none)", text(gmt(local!c[local!fRes]), "yyyy-mm-dd hh:mm"))
+            & " | comments " & length(local!comments) & " (agent " & local!agentComments & ") | events " & length(local!events)
+        )
+        & if(local!max = 0, "",
+          joinarray(a!forEach(items: local!comments, expression:
+            char(10) & "  comment " & fv!item[local!cId] & " @" & if(a!isNullOrEmpty(fv!item[local!cAt]), "(none)", text(gmt(fv!item[local!cAt]), "yyyy-mm-dd hh:mm")) & " [" & a!defaultValue(tostring(fv!item[local!cAuthor]), "agent") & "] " & left(a!defaultValue(fv!item[local!cText], ""), local!max)
+          ), "")
+          & joinarray(a!forEach(items: local!events, expression:
+            char(10) & "  event " & fv!item[local!eId] & " @" & if(a!isNullOrEmpty(fv!item[local!eAt]), "(none)", text(gmt(fv!item[local!eAt]), "yyyy-mm-dd hh:mm")) & " [" & a!defaultValue(fv!item[local!eName], "?") & "] " & left(a!defaultValue(fv!item[local!eText], ""), local!max)
+          ), ""))
+      )
+    ),
+    char(10)
+  )
+)
