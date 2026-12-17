@@ -6670,3 +6670,88 @@ Promotion candidates: 1 found; discarded.
 TODO changes: closed "The five moved standing cases sit on small equity trades, and every standing case is on one desk" (ruled and built by `prompts/019`) and "Two of the four standing cases that top the watchlist are FX forwards" (left open by the planning chat for this re-pick); amended "Browser checks of `prompts/018`" (run 62, SO-331, item 2 now also asks for sizes a desk would recognise, and lists the new top six); added "The case screen shows a broker confirmation lag of 1.2 hours as "1h 11m"".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 13: one or two platform logos a screen, where the AI output is (`prompts/021`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com` (`SO Supervisors` and `SO Users`, full scope; not `SO Analysts`).
+- **sail:** persona checks through `~/.sail-alex.analyst` (`alex.analyst`) and `~/.sail-sam.supervisor` (`sam.supervisor`), reading only. Both live: `sail pages settlement-ops` listed 2 pages for `alex.analyst` and 3 for `sam.supervisor` (the start-up report's 500 is the open preflight item).
+- **Not used:** the runtime server. Snowflake and Databricks were read only through Appian record types and the Ask panel's own integration; no script, no agent change, no Designer step. The Databricks CLI and skills a hook suggested were not used (project rule).
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session; the work carried on from the summary.
+- **The prompt** is the planning chat's banked copy, `prompts/021-phase12-logos-at-ai-output.md` (on `origin/main` before the session started); no second copy was banked.
+
+**Read:** appian-supplemental `SKILL.md` (2026-12-08; the installed `~/.claude` copy equals the repo's) with its `references/interfaces.md` and `references/integrations.md`; Appian's `appian` skill `SKILL.md` (manifest `09f2e130…`, equal to the plugin's `composerCommit`) and the pack's `references/layouts/sidebyside-layout-instructions.md` (its first 60 lines). Docs-search (core §5) on `a!richTextDisplayField`: `tooltip` shows on mouseover whatever the label position, where `helpTooltip` is hidden when the label is collapsed; that is why the Exposure tag's tooltip could move to the heading, a collapsed-label rich text field. Deployed equals repo (byte compare) before any change: `SO_analystWatchlist` 29 = `.work/p18/`, `SO_supervisorCommand` 16 = `.work/p12new/`, `SO_askPanel` 9 = `.work/`, `SO_caseDetail` 25 = `.work/p17/`, `SO_kpiCard` 5 = `.work/`, `SO_watchlistPreviewRail` 19 = `.work/p12new/`.
+
+**Preflight** (`python3 .kiro/scripts/preflight.py`, plus the agent steps):
+- The plan is real. Design surface present; `listRecordTypes` on the application returned its 19 record types. `getDevMcpVersionInfo`: plugin 26.9.35, build `20261207-185142`, up to date.
+- Drift, flagged and not acted on, as in sessions 10 to 12: `reference/toolchain.md` pins an older bundle and sail; the Kiro-installed Appian skill manifest (`c9dd7748…`) differs from the plugin's `composerCommit` (`09f2e130…`); the repo's appian-supplemental is newer than the Kiro-installed copy.
+- Groups read back: `SO Analysts` holds `alex.analyst`; `SO Supervisors` holds `sam.supervisor`, `scott.thorn@appian.com` and others; `SO Users` holds the three groups.
+- Per-session ritual: Prepare had run that day (run 62, 05:59 UTC). NY read BOTH mode, run 62, state HERO_PAST_CUTOFF.
+
+### Part 3 first, the question test
+- **Prepare using Snowflake** (run 63, pressed 21:51:16 UTC, loaded 21:51:38): "Ready to present on Snowflake. Loaded today at 4:51 PM by Scott Thorn."
+- **`SO_askSnowflake`** (`3abbedbd-f93b-4ae6-923e-c3a08d7eba66`) through `testRule`, input `question` "Which counterparties' settlement fails run the most days late on average?": HTTP 200, 12.5 s. The answer, word for word: "Atlas Securities has the longest average delay on failed settlements, at 8.97 days late across its 65 fails. Summit Finance comes next at 8.95 days over 79 fails, then Sapphire Bank at 8.94 days over 53 fails, Rosewood Trust at 8.39 days over 49 fails, and Eclipse Trading at 8.10 days over 79 fails. Most of the slowest names are counterparties rated low risk, so a low risk rating doesn't mean their fails clear quickly. Northstar Securities, which is rated high risk, has by far the most fails among the slowest ten, with 190, but averages a bit less at 7.94 days late."
+- **The record type** (`SO Settlement History`, status FAILED, average `daysLate` by counterparty, through `validateExpression`): CP0002 Atlas Securities 8.9692 over 65; CP0012 Summit Finance 8.9493 over 79; CP0015 Sapphire Bank 8.9433 over 53; CP0037 Rosewood Trust 8.3877 over 49; CP0017 Eclipse Trading 8.1012 over 79; CP0010 Falcon Capital 8.0689 over 58. **Passed:** the first five names, their order, their figures to two places and their counts equal the record type. Northstar's 7.94 over 190 was not checked.
+
+### Parts 1 and 2, what changed
+Generated by `.work/gen/p21_logo_patch.py` (exact replacements, each matching once) from the six sources above; deployed with `updateInterface`, each guarded by its version; readback byte-equal to the file sent; sources in `.work/p21/`.
+- **`SO_analystWatchlist`** (`_a-0001f054-7a62-8000-9c49-011c48011c48_562262`) 29 → **30.** No logo on: the top line (text "Predictions live from <platform> · last read …", the leading space dropped with the logo); the Value at risk tile (`snowMarked: false`, and the tooltip passed in, reading as `SO_kpiCard` composed it: "Live from <platform> — computed in <platform> over the trade and prediction data, not copied here." then the FX basis note); the Latest scoring batch band; the cleared-trades rows (hidden queue). Kept: the legend line above the first grid. Header comment added.
+- **`SO_supervisorCommand`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564509`) 16 → **17.** No logo on the top line and the Value at risk tile (as the watchlist). Exposure by desk: the tag item (logo and " value at risk") removed; its tooltip "Value at risk is <platform>-sourced notional, converted at indicative static rates." moved onto the EXPOSURE BY DESK heading. Ask panel's second chip: label "Whose fails run the longest?", question "Which counterparties' settlement fails run the most days late on average?". Kept: the "predicted reasons" tag.
+- **`SO_askPanel`** (`_a-0000f060-57b9-8000-9c4d-011c48011c48_572308`) 9 → **10.** No logo on "Answered by Genie in Databricks …" and "Computed in Snowflake by Cortex …"; the title keeps its logo. Description updated. Its save warns "local!ok is written but never read": version 9 has the same `local!ok` saves and no read, so the warning is not this change's.
+- **Not changed:** `SO_caseDetail`, `SO_watchlistPreviewRail`, `SO_snowflakeMark`, `SO_databricksMark`, `SO_kpiCard`. `getObjectDependents`: `SO_askPanel`'s only consumer is `SO_supervisorCommand`; the watchlist and the Supervisor page are used only by the site `SO_SettlementOperations`. The case screen calls none of the three.
+
+### Checks
+Throwaway copies, rendered beside the live screens on the same load of each mode: `zz_p21wlOld` (`…_645452`, watchlist 29 with an input `selCaseId` seeding the selection), `zz_p21wlNew` (`…_645458`, the same on version 30), `zz_p21supOld` (`…_645446`, Supervisor 16 calling `zz_p21askOld`), `zz_p21askOld` (`…_645434`) and `zz_p21askNew` (`…_645440`), the Ask panel 9 and 10 with an input `probeAnswered` that opens the answered state. **Control:** live old and `zz` old rendered identical leaf for leaf in SNOWFLAKE mode (watchlist 3,814 leaves, Supervisor 5,170; only `durationMs` differed). Logos counted by caption ("Live from Snowflake" / "Live from Databricks") with `.work/gen/p21_marks.py`; every render `diagnostics.error` null.
+
+**Check 1, logos per screen, old → new:**
+
+| Screen | SNOWFLAKE (run 63) | DATABRICKS (run 64) | BOTH (run 66) |
+|---|---|---|---|
+| Watchlist, no row selected | 4 → 1 | 4 → 1 | 4 → 1 (Databricks, the legend) |
+| Watchlist, the main case selected | 5 → 2 | 5 → 2 | 5 → 2 (both Databricks: legend, Risk profile) |
+| Supervisor, before an answer | 5 → 2 | 6 → 2 | 5 → 2 (Snowflake on the Ask title, Databricks on the reasons) |
+| Ask panel answered (the panel alone) | 2 → 1 | Genie chat: footer always shown, 2 → 1 in the page count above | 2 → 1 |
+| Supervisor, after an answer | 6 → 2 | 6 → 2 | 6 → 2 |
+| Case screen, demo cases / standing 36 and 39 | 7 / 4, before and after | 7 / 4 | 9 / 5 |
+
+The SNOWFLAKE case screens (334, 335, 336, 36, 39) were rendered before and after the deploy: same leaves, same logos, differing only in the countdowns. In DATABRICKS and BOTH the case screen was rendered after only; it calls none of the changed objects.
+
+**Check 2, one platform only:** SNOWFLAKE renders 0 Databricks logos, DATABRICKS renders 0 Snowflake logos, on every screen above.
+
+**Check 3, nothing else changed:** leaf-by-leaf diffs, old against new on the same load. Watchlist: the three logos and the spaces beside them, and the top line's and band's leading spaces. Supervisor: the same on the top line and tile; the Exposure tag item gone and its tooltip on the heading; the second chip's label and tooltip (in DATABRICKS mode the Genie chat's `welcomeMessage`, whose second line is now the new question); the answered line's logo. Everything else that differed was clock-driven ("last read", countdowns, "oldest waiting", hours to cutoff) or an opaque save token. **The hidden cleared-trades queue** was shown in both watchlist copies (`showWhen: "false"` → `"true"`), rendered in SNOWFLAKE mode, then restored and read back byte-identical: old 16 logos, 12 of them on the queue's rows ("Cleared by Snowflake scoring"); new 1; no error.
+
+**Check 4, the question:** Part 3, passed.
+
+**Persona checks through sail, NY prepared on both (run 66):**
+- **As `alex.analyst`:** the watchlist loads with no error. The top line reads "Predictions live from Databricks · last read 17:07:50 · refreshes every 30s" and the line above the first grid "Fail reason and Fail risk are model output — computed in Databricks, read live, never copied here.", as before. The stored page holds one logo (Databricks, the legend); the Value at risk tile's tooltip still begins "Live from Snowflake — computed in Snowflake …". The main case is 2nd in Needs your action.
+- **As `sam.supervisor`:** the Supervisor page loads with no error. The Ask panel's chips read "Who has the highest fail rates?", "Whose fails run the longest?", "How much notional is at risk, by currency?". Two logos (Snowflake on the Ask title, Databricks on "predicted reasons"); the EXPOSURE BY DESK heading carries "Value at risk is Snowflake-sourced notional, converted at indicative static rates."
+
+**Prepares:** run 63 SNOWFLAKE, Ready (cases 334 to 336); run 64 DATABRICKS (pressed 21:57:46 UTC), Ready about two minutes later (337 to 339); run 65 BOTH (22:01:06), **Not ready: the main case, 340, came back Escalated** (Findings); run 66 BOTH (22:04:06), "Ready to present on Snowflake and Databricks. Loaded today at 5:04 PM by Scott Thorn." (343 Pending Analyst, 344 Escalated, 345 Resolved - Straight Through; the main case's cutoff 01:09:39 UTC on 18 Dec, so Ready lasts until about 23:09 UTC).
+
+**Throwaway objects, all five deleted on the prompt's yes:** `zz_p21supOld`, `zz_p21wlOld`, `zz_p21wlNew`, `zz_p21askNew`, `zz_p21askOld`. Read back absent: `listInterfaces` with query "zz" on the application returned none, and `getObjectDependents` on each UUID answered "No design object … with that identifier".
+
+**End state:** NY prepared on both, run 66, Ready.
+
+### Not verified, and why
+- **How the screens read without the logos** (the top line, the Value at risk tiles, "Exposure by desk" without its tag): geometry and look, browser-only (`TODO.md`, "Browser checks of `prompts/021`").
+- **What Genie answers to the new question** in DATABRICKS mode: a chat cannot be driven under `testInterface` and sail does not drive the agent chat; Scott's browser check.
+- **Northstar's figure** in the Cortex answer (7.94 over 190) was not read from the record type.
+- **DATABRICKS and BOTH case screens before the deploy:** not rendered; the case screen depends on none of the changed objects.
+
+### Deviations
+- **Three pack files were not read:** the pack's `references/interfaces.md` in full, `references/interface-generation-checklist.md`, and `references/components/rich-text-instructions.md`. The edits only removed calls and moved one tooltip within patterns already on the screens.
+- **The Supervisor page's "before an answer" in DATABRICKS mode counts the Genie footer**, which shows with or without an answer; so that mode's count is 6 → 2 both before and after.
+- **The close-out commit adds this session's files by name, not with `git add -A`:** `APPLICATION_DOCUMENTATION.html` and `.md`, untracked in the repo root, are not this session's and were left out.
+
+### Findings
+- **The main case escalated on the agent's own flag in one Prepare using both (run 65, case 340):** `SO_TriageAgentBoth` scored it 40 and the case went to Escalated with "Why escalated: A high-risk counterparty with a historical fail rate materially above average, and an onward delivery of the instrument in the next two cycles." Its window was not breached (lag 1.2h against about 3h) and its reason is `insufficient_securities`, so the escalate lane came from the agent's flag (`SO_triageLane` tests escalate first). The next Prepare (run 66) put it in Pending Analyst. One observation; nothing this session changed touches triage. `TODO.md`.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 found; discarded.
+
+- **DISCARDED at gate 2 (noun test) and gate 3: a screen-level logo count is the way to verify a provenance-mark change.** It is this build's method, stated with this build's marks; the general form ("render old and new on the same load and diff the leaves") is already core §4 and §11.
+
+TODO changes: added "Browser checks of `prompts/021`" and "The main case can escalate on the agent's flag in a Prepare using both"; amended "Run `prompts/021`, then `prompts/020`, then `prompts/022`" (021 ran) and "What is still open from Mike Beckley's notes" (points 2 and 3 done for the watchlist and the Supervisor page).
+
+**Promotion checkpoint: current through this entry.**

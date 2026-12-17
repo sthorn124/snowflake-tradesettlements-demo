@@ -1,182 +1,156 @@
-# Closeout — 2026-12-17 — Phase 12 session 12: the five moved standing cases get full-size trades on their own desks (`prompts/019`)
+# Closeout — 2026-12-17 — Phase 12 session 13: one or two platform logos a screen, where the AI output is (`prompts/021`)
 
-**Where each of the five landed:**
+**Logos each screen shows, in each mode, after the change** (before → after, counted as the design account on the same load):
 
-| Case | Desk | Trade | Value |
+| Screen | Snowflake mode | Databricks mode | Both mode |
 |---|---|---|---|
-| 39 | EQ_FLOW | TRD030318 HOLN SW (Holcim AG), BUY 71,000 shares | 4.9M CHF (5.5M USD eq.) |
-| 43 | CREDIT | TRD028734 LGEN LN (Legal & General Group PLC), SELL 22,400 shares | 7.6M GBP (9.7M USD eq.) |
-| 44 | FX_DESK | TRD000774 SSE LN (SSE PLC), BUY 20,100 shares | 1.6M GBP (2.0M USD eq.) |
-| 45 | FX_DESK | TRD030857 AAPL US (Apple Inc), SELL 7,800 shares | 1.3M USD |
-| 46 | ETF_MM | TRD022363 BP LN (BP PLC), SELL 111,200 shares | 5.1M GBP (6.5M USD eq.) |
+| Watchlist, no row selected | 4 → **1** | 4 → **1** | 4 → **1** (Databricks) |
+| Watchlist, a row selected | 5 → **2** | 5 → **2** | 5 → **2** (both Databricks) |
+| Supervisor, before an answer | 5 → **2** | 6 → **2** | 5 → **2** (Snowflake on the Ask title, Databricks on "predicted reasons") |
+| Supervisor, after an answer | 6 → **2** | 6 → **2** | 6 → **2** |
+| Case screen, a demo case / a standing case | 7 / 4, **unchanged** | 7 / 4 | 9 / 5 |
 
-Four of the five are back on the desk they had before `prompts/018`. **Case 44 is on FX_DESK, not FI_TRADING:** FI_TRADING had no qualifying trade, and only three trades qualified on any desk.
+**Where the logos stay.** On the watchlist, on the line above the first grid ("Fail reason and Fail risk are model output …"), and with a row selected, on the preview panel's "Risk profile" heading. On the Supervisor page, on the "predicted reasons" tag and on the Ask panel's title.
 
-**Supervisor Command now reads "4 desks", where it read "1 desk".** Value at risk is 262.4M USD eq., where it read 238.1M. It is not back near the 698.4M of the FX forwards: the new trades are worth 1.3M to 9.7M USD eq., against 36.5M to 154.7M for the forwards.
+**No mode showed the other platform's logo.** In Databricks mode the Genie line under the chat is always on the page, so that mode reads 6 before an answer as well as after.
 
-**`alex.analyst` sees 9 rows and 3 escalations again, and the main case is 2nd for him.** For an account that sees every desk, the main case is 4th on this load.
+**The new question passed its test.** "Whose fails run the longest?" replaced "How do fail rates differ by asset class?" on the Supervisor page, after one test through the panel's own integration in Snowflake mode. Cortex named Atlas Securities at 8.97 days late over 65 fails, then Summit Finance 8.95 over 79, Sapphire Bank 8.94 over 53, Rosewood Trust 8.39 over 49 and Eclipse Trading 8.10 over 79. `SO Settlement History` read 8.9692 over 65, 8.9493 over 79, 8.9433 over 53, 8.3877 over 49 and 8.1012 over 79.
 
-NY is left prepared on both: "Ready to present on Snowflake and Databricks. Loaded today at 12:59 AM by Scott Thorn." This is run 62. The main case is SO-331 (Pending Analyst); SO-332 is Escalated and SO-333 Resolved - Straight Through.
+**NY is left prepared on both:** "Ready to present on Snowflake and Databricks. Loaded today at 5:04 PM by Scott Thorn." This is run 66. The main case is SO-343 (Pending Analyst); SO-344 is Escalated and SO-345 Resolved - Straight Through. Ready lasts until about 23:09 UTC, two hours before the main case's cutoff.
+
+**The first Prepare using both was not ready.** The main case (SO-340) came back Escalated on the agent's own flag, at score 40. Nothing this session changed touches triage. The second press put it in place. Logged as a finding.
 
 ## Scope and identity
-- **Dev MCP:** every read, write, render, process run and Prepare ran as `scott.thorn@appian.com`. That account is in `SO Supervisors` and `SO Users`, so reads are full scope.
-- **sail:** `alex.analyst` (`~/.sail-alex.analyst`) and `sam.supervisor` (`~/.sail-sam.supervisor`), reading only.
-  - Both were live (`sail pages settlement-ops`).
-  - The start-up report's 500 for them is the open preflight item.
-- **Not used:**
-  - The runtime server.
-  - Any script or agent change.
-  - Any write to a baseline trade: Snowflake and Databricks were read only through Appian record types.
-- **Not changed, as the prompt ruled:** `SO_casePriority`, any offset, any screen, the agents and the demo's 15 trades.
-- **Claude Code:** the session ran there, so `credits.py` was not run and no credit figure is given. The session's context was summarized once partway through.
+- **Dev MCP:** everything went through it as `scott.thorn@appian.com` (`SO Supervisors` and `SO Users`, full scope; not `SO Analysts`). That covers every read, write, render, process run and Prepare.
+- **sail:** persona checks as `alex.analyst` (`~/.sail-alex.analyst`) and `sam.supervisor` (`~/.sail-sam.supervisor`), reading only. Both sessions are live: 2 pages and 3 pages.
+- **Not used:** the runtime server. Snowflake and Databricks were read only through Appian, through record types and the Ask panel's integration. No script, no agent change, no Designer step. The Databricks CLI and skills a hook suggested were not used.
+- **Claude Code:** the session ran in Claude Code. Its context was summarized once mid-session.
+- **The prompt** is the planning chat's banked copy, `prompts/021-phase12-logos-at-ai-output.md`. It was on `origin/main` before the session, so no second copy was banked.
+- **Read:**
+  - appian-supplemental `SKILL.md` (2026-12-08; the installed copy equals the repo's), with `references/interfaces.md` and `references/integrations.md`;
+  - Appian's `appian` skill `SKILL.md` (manifest `09f2e130…`, equal to the plugin's), and the first 60 lines of the pack's side-by-side layout reference;
+  - docs-search on `a!richTextDisplayField`: `tooltip` shows on hover whatever the label position. That is why the Exposure tag's tooltip could move to the heading.
 - **Preflight:**
   - The plan is real.
-  - The design surface is present.
+  - Design surface present: 19 record types.
   - Plugin 26.9.35, build `20261207-185142`, up to date.
-  - Groups read back as `project.md` records them.
-  - Prepare had already run that day (run 61), so the standing cases were re-dated.
-- **Drift, flagged only, none acted on (unchanged from sessions 10 and 11):**
-  - The bundle and sail are ahead of the pins in `reference/toolchain.md`.
-  - The Appian skill manifest (`c9dd7748…`) differs from the plugin's commit (`09f2e130…`).
-  - The Kiro-installed appian-supplemental is older than the repo copy. Which way to sync is Scott's call.
-
-## How the five were picked
-Each new trade is all of the following:
-- an equity, on no case, in an instrument that no other standing case and none of the demo's 15 trades shows;
-- worth 1M to 50M USD eq. through `SO_fxToUsd`;
-- the case's direction and prediction tier (all Critical), with a counterparty of the same tier (all high);
-- a trade for which `SO_remediationForReason` returns the stored remediation;
-- a lag that keeps the stored timing verdict.
-
-The order of choice was:
-1. the desk the case had before `prompts/018`;
-2. then 5M USD eq. or more;
-3. then the closest fail probability.
-
-Qualifying trades by desk (qualifying / of those, 5M USD eq. or more):
-
-| Case | EQ_FLOW | CREDIT | FI_TRADING | FX_DESK | ETF_MM |
-|---|---|---|---|---|---|
-| 39 | 12 / 1 | 12 / 3 | 15 / 2 | 12 / 1 | 13 / 0 |
-| 43 | 6 / 1 | 9 / 2 | 14 / 0 | 9 / 1 | 14 / 2 |
-| 44 | 0 | 2 / 0 | 0 | 1 / 0 | 0 |
-| 45 | 1 / 0 | 1 / 1 | 1 / 0 | 1 / 0 | 3 / 0 |
-| 46 | 11 / 2 | 12 / 3 | 18 / 0 | 11 / 1 | 15 / 2 |
-
-Every case had a qualifying trade, so none was left as it was. The reader is `.work/gen/p19_candidates.sailt`. Why each trade was taken is in `.work/standing-cases.md`.
+  - Drift flagged and not acted on, as in sessions 10 to 12.
+  - Groups read back as before.
+  - Prepare had already run that day (run 62).
 
 ## What changed on NY, by object
-- **`SO Settlement Case`**, cases 39, 43, 44, 45 and 46: `tradeID` and `desk` only, each written by id after a read showed the id exists.
-- **`SO Case Comment`**, the four assessments, comments 43 (case 39), 47 (43), 48 (44) and 49 (45):
-  - The stored text is kept.
-  - What came from the old trade is replaced, read from the record at the screen's rounding: trade id, instrument, quantity, notional, probability, lag, counterparty, tier and fail rate.
-  - Case 46 is New and has no assessment.
-- **Event History**, events 117 and 118 on case 39:
-  - 117: "Overnight scoring flagged TRD030318 at 76% fail probability on desk EQ_FLOW — case opened from the prediction feed."
-  - 118: "Escalated by agent: funding gap — broker confirmation lag is 1.2h against 1.0h remaining to cutoff, so a treasury chase cannot complete before the window closes."
-- **One sentence was rewritten because it no longer held.** Case 39's ", the worst rate on this book" now reads ", more than twice the 9.2% book average". Diamond Trust's 19.9% is not the worst on the book: Liberty Trust, on case 42, is at 21.6%. No sentence about size was added.
-- **`SO_standingCaseOffsets`**, version 6 → **7**, comments only:
-  - the lag line;
-  - a note on this re-pick;
-  - the notes on cases 39, 43 and 44.
-  The code outside the comments is unchanged. Source: `.work/p19/SO_standingCaseOffsets.sail`.
-- **Read back:**
-  - Status, score, remediation, assignee, cutoff, disposition, every stamp and the comments' authors are unchanged on all five.
-  - `SO_remediationForCase` returns the stored remediation for each case in SNOWFLAKE, DATABRICKS and BOTH mode.
+All three were generated by `.work/gen/p21_logo_patch.py` from the deployed sources, which were byte-equal to the repo's copies. Each was deployed guarded by its version and read back byte-equal to the file sent. The sources are in `.work/p21/`, and the generator reproduces all three byte for byte from the repo's copies.
+- **`SO_analystWatchlist` 29 → 30.** The logo is gone from four places, and their words stay:
+  - the top line, which now reads "Predictions live from <platform> · last read …";
+  - the Value at risk tile, whose tooltip is now passed in and reads as `SO_kpiCard` composed it before;
+  - the Latest scoring batch band;
+  - the rows of the cleared-trades queue, which is hidden.
+  
+  The legend line above the first grid keeps its logo.
+- **`SO_supervisorCommand` 16 → 17.**
+  - The logo is gone from the top line and the Value at risk tile, as on the watchlist.
+  - **Exposure by desk:** the "value at risk" tag is gone, logo and words. Its tooltip, "Value at risk is <platform>-sourced notional, converted at indicative static rates.", is now on the EXPOSURE BY DESK heading.
+  - **The Ask panel's second chip** is now "Whose fails run the longest?" and sends "Which counterparties' settlement fails run the most days late on average?".
+  - The "predicted reasons" tag keeps its logo.
+- **`SO_askPanel` 9 → 10.** The lines under an answer, "Computed in Snowflake by Cortex …" and "Answered by Genie in Databricks …", keep their words and lose the logo. The title keeps its logo.
+- **Not changed:** `SO_caseDetail`, `SO_watchlistPreviewRail`, `SO_snowflakeMark`, `SO_databricksMark` and `SO_kpiCard`.
+  - `getObjectDependents` shows the Ask panel's only consumer is the Supervisor page, and both pages are used only by the site.
+  - The case screen calls none of the three changed objects.
+- **Throwaway objects:** five `zz` interfaces copied the old and new screens so they could be rendered side by side. All five were deleted on the prompt's yes, and each read back absent.
 
 ## Checks
-- **Check 1, the five case screens** (rendered as the design account through a throwaway copy of `SO_caseDetail` 25 with the assessment open; every render had no error):
-  - Every header shows the new instrument with "shares".
-  - Every figure in the assessment equals the header's.
-  - The Timing card and the assessment agree on whether the fix fits:
-    - 39: Past cutoff.
-    - 43: Fits, 1.3h against 8.1h.
-    - 44: Does not fit, 3.5h against 2.1h.
-    - 45: Fits, 0.5h against 1.6h.
-    - 46: unscored; Fits, 5.9h against 20.6h.
-  - **Case 39's header reads its 1.2h lag as "1h 11m":** the screen floors the minutes of a floating-point fraction. This is older than this session and is now a `TODO.md` item.
-- **Check 2, Databricks mode:** the five cases read 37 of 37 fields equal in Snowflake and Databricks mode. A control with the rows shifted matched only 10 to 14 of 37, so the comparison can fail.
-- **Check 3, the watchlist against the render taken before any change:** 34 of 3,809 leaves changed, all of them one of:
-  - the moved rows;
-  - the two money totals: Value at risk 238.1M → 262.4M, and "cutoff within 4h" 69.0M → 71.9M USD eq.;
-  - the clock.
-  Nothing else changed.
-- **Check 4, before and after:**
+- **Control:** the live old screens and their `zz` copies rendered identical, leaf for leaf.
+- **Check 1, the counts:** the table at the top. Every render had `diagnostics.error` null.
+- **Check 2, one platform only:** Snowflake mode showed no Databricks logo and Databricks mode no Snowflake logo, on every screen.
+- **Check 3, nothing else changed.** Leaf-by-leaf diffs of old against new on the same load showed only:
+  - the removed logos and the spaces beside them;
+  - the Exposure tag, gone, and its tooltip on the heading;
+  - the second Ask question, which in Databricks mode is also the Genie chat's welcome text;
+  - clock-driven text, plus one opaque save token.
+  
+  The Snowflake-mode case screens were rendered before and after the deploy: same leaves, same logos, only the countdowns moved.
+  
+  The hidden cleared-trades queue was shown in a probe copy, rendered, then restored and read back byte-identical. Old: 16 logos, 12 of them on its rows. New: 1. No error.
+- **Check 4, the question:** passed (above).
 
-| | Before | After |
-|---|---|---|
-| Case 39 | EQ_FLOW, 146.9K GBP | EQ_FLOW, 4.9M CHF |
-| Case 43 | EQ_FLOW, 7.1K JPY | CREDIT, 7.6M GBP |
-| Case 44 | EQ_FLOW, 388.5K EUR | FX_DESK, 1.6M GBP |
-| Case 45 | EQ_FLOW, 8.8K EUR | FX_DESK, 1.3M USD |
-| Case 46 | EQ_FLOW, 128.6K EUR | ETF_MM, 5.1M GBP |
-| Supervisor desk count | 1 desk | 4 desks |
-| Value at risk | 238.1M USD eq. | 262.4M USD eq. |
-| Main case, design account | 4th (run 61, load 05:29:57 UTC) | 4th (run 62, load 05:59:56 UTC), under SSE LN, AAPL US and ULVR LN |
+## Persona checks through sail (run 66, prepared on both)
+- **As `alex.analyst`:** the watchlist loads with no error.
+  - The top line reads "Predictions live from Databricks · last read 17:07:50 · refreshes every 30s".
+  - The line above the grid reads "Fail reason and Fail risk are model output — computed in Databricks, read live, never copied here.", as before.
+  - One logo, on the legend.
+  - The Value at risk tooltip still begins "Live from Snowflake — computed in Snowflake …".
+  - The main case is 2nd.
+- **As `sam.supervisor`:** the Supervisor page loads with no error.
+  - The chips read "Who has the highest fail rates?", "Whose fails run the longest?" and "How much notional is at risk, by currency?".
+  - Two logos.
+  - The Exposure heading carries "Value at risk is Snowflake-sourced notional, converted at indicative static rates."
 
-- **Prepare using both** (run 62, pressed at 05:59:34 UTC):
-  - Read Ready 114 s after the load.
-  - The three demo cases are in their lanes.
-  - Both platforms report "OK … trades=15 predictions=15 high_or_critical=3".
-
-## Persona checks through sail (run 62, prepared on both)
-- **As `alex.analyst`:**
-  - The watchlist reads "9 need action · 3 escalated", Value at risk 242.9M USD eq.
-  - The main case (TRD9DEMO01) is **2nd**, under ULVR LN.
-  - Of the five moved cases he sees only SO-39, which is on EQ_FLOW. It opens to "HOLN SW · Case SO-39" and "BUY 71,000 shares · 4.9M CHF".
-  - LGEN LN, SSE LN, AAPL US and BP LN do not appear on his page.
-  - No moved row shows a value under 1M USD eq.
-- **As `sam.supervisor`:**
-  - Supervisor Command loads with no error: "4 desks", Value at risk 262.4M USD eq.
-  - Exposure by desk: EQ_FLOW 12 open (242.9M), FX_DESK 2 (3.3M), CREDIT 1 (9.7M), ETF_MM 1 (6.5M).
-  - **Case 45 is held by Sam Supervisor:** "Sam Supervisor FX_DESK 1 open".
+## Prepares
+| Run | Mode | Pressed (UTC) | Result | Cases |
+|---|---|---|---|---|
+| 63 | Snowflake | 21:51:16 | Ready | 334 to 336 |
+| 64 | Databricks | 21:57:46 | Ready | 337 to 339 |
+| 65 | Both | 22:01:06 | Not ready: the main case was Escalated | 340 to 342 |
+| 66 | Both | 22:04:06 | Ready | 343 to 345 |
 
 ## Departures from the prompt
-- **Case 44 is on FX_DESK:** FI_TRADING had no qualifying trade. FX_DESK and CREDIT tied on desk and size (no trade there is worth 5M), so the trade closest in probability was taken.
-- **Case 45's lag window (0.5h or less) is inferred.** `prompts/018` took 0.5 and recorded that 0.8 would not do. Every trade that qualified has a lag of 0.5.
-- **Case 46's probability moved 92% → 83%, and all five changed counterparty (same tier).** The order puts desk and size before probability, and the prompt asks only for the same counterparty tier.
-- **Two of the five are under 5M USD eq.:** case 44 (2.0M) and case 45 (1.3M). Their desks had no trade of 5M or more.
-- **Grounding gap:** only the two skills' `SKILL.md` files were read. No family reference was read before the writes, which were record rows by id and one rule's comments, as `prompts/018` made them.
-- **The first push was refused:** the prompt is the planning chat's banked copy, `prompts/019-phase12-standing-cases-size-and-desk.md`, pushed to `origin/main` (6aeac74, with its evaluation of the `prompts/018` close-out) while this session ran. The session's own copy of the paste was dropped when it rebased onto that commit; the conflicts in `BUILD_PLAN.md` and `TODO.md` were resolved keeping both sides' notes.
+- **Three pack files were not read:** the pack's `interfaces.md` in full, the interface checklist and the rich-text reference. The edits only removed calls and moved one tooltip, within patterns already on these screens.
+- **Databricks mode counts the Genie footer before an answer too.** The footer is static, so "before" and "after an answer" read the same there.
+- **The commit adds this session's files by name, not with `git add -A`.** Two untracked files in the repo root, `APPLICATION_DOCUMENTATION.html` and `APPLICATION_DOCUMENTATION.md`, are not this session's, and they were left out.
 
 ## Not verified
-- **Geometry:** how the top rows and their sizes read at the presenter's width. This is a browser check (below).
-- **The main case's rank for a load in minutes 00 to 29 of the hour** with these cases: one Prepare was run, at minute 59.
+- **How the screens read without the logos.** That is geometry and look, which only a browser shows.
+- **What Genie answers to the new question.** A chat cannot be driven under `testInterface`, and sail does not drive the agent chat.
+- **Northstar's figure in the Cortex answer** (7.94 over 190) was not read from the record type.
+- **The case screens in Databricks and both mode before the deploy.** They were not rendered; the case screen depends on none of the changed objects.
+- **The Ask panel's `local!ok` warning on save is older than this change.** Version 9 writes the variable and never reads it too.
 
-## Scott's browser checklist (`TODO.md`, "Browser checks of `prompts/018`", amended)
-NY is prepared on both (run 62); the main case is SO-331.
-1. **The watchlist at your usual width:** each Instrument cell is two lines, and nothing wraps or is cut off. Press "View all 12" (your own account) or "View all 9" (`alex.analyst`).
-2. **The top six rows read as a securities desk, with sizes a desk would recognise.**
-   - Your own account: SSE LN 1.6M GBP, AAPL US 1.3M USD, ULVR LN 8.3M GBP, BAYN GY 18.7M EUR, ENGI FP 11.8M EUR, HSBC 2.962 01/29 11.7M GBP.
-   - `alex.analyst`: ULVR LN, BAYN GY, ENGI FP, HSBC, NESNCH, BPLN.
-3. **The admin console:** press "Prepare the demo using both" and refresh within five seconds. It shows "Preparing the demo." and no error.
+## Scott's browser checklist (`TODO.md`, "Browser checks of `prompts/021`")
+1. **The watchlist** (as `alex.analyst` or your own account):
+   - Two logos with a row selected, one without.
+   - The top line and the Value at risk tile read well with no logo.
+   - The tile's tooltip still names its source.
+2. **The Supervisor page** (as `sam.supervisor` or your own account):
+   - Two logos.
+   - "Exposure by desk" reads well without its tag.
+   - Hovering the heading shows the value-at-risk tooltip.
+3. **The new question in Databricks mode.** Prepare the demo using Databricks, then ask "Which counterparties' settlement fails run the most days late on average?" in the Supervisor page's chat. Say whether Genie answers, and with what. Afterwards, press "Prepare the demo using both".
+
+## Findings
+- **The main case escalated on the agent's flag once (run 65).**
+  - `SO_TriageAgentBoth` scored SO-340 at 40, and its "Why escalated" read: "A high-risk counterparty with a historical fail rate materially above average, and an onward delivery of the instrument in the next two cycles."
+  - The window was not breached and the reason was not `counterparty_default`. So the lane came from the agent's own escalate flag.
+  - The console said Not ready, and pressing again fixed it.
+  - One observation. It is in `TODO.md` with a trigger.
 
 ## Promotion candidates
-Promotion candidates: 1 found; discarded.
-- **Discarded:** minutes floored from a floating-point fraction (1.2 → 11). It is general floating-point behaviour and fails gate 3: it contradicts no Appian doc or pack file. The fix is a `TODO.md` item.
-
-Promotion checkpoint: current through this session's entry.
+Promotion candidates: 1 found; discarded at gates 2 and 3. Counting logos per screen is this build's method, stated with this build's marks. Its general form is already core §4 and §11. The supplemental was not changed.
 
 ## TODO changes
-- **Closed:** "The five moved standing cases sit on small equity trades, and every standing case is on one desk" (ruled and built by `prompts/019`), and "Two of the four standing cases that top the watchlist are FX forwards", which the planning chat had left open for this re-pick.
-- **Amended:** "Browser checks of `prompts/018`":
-  - run 62 and SO-331;
-  - item 1 gives the View-all count per account;
-  - item 2 also asks for sizes a desk would recognise, and lists the new top six.
-- **Added:** "The case screen shows a broker confirmation lag of 1.2 hours as "1h 11m"". Trigger: the next session that opens `SO_caseDetail`.
+- **Added:**
+  - "Browser checks of `prompts/021`";
+  - "The main case can escalate on the agent's flag in a Prepare using both".
+- **Amended:**
+  - "Run `prompts/021`, then `prompts/020`, then `prompts/022`": 021 ran, 020 is next;
+  - "What is still open from Mike Beckley's notes": point 2 is done for the watchlist and the Supervisor page, and point 3 is partly done.
 
 ## `BUILD_PLAN.md` changes
-- **Phase 12:** this prompt is ✅ 2026-12-17, and the ruling item under `prompts/018` is closed. The browser-check item now asks for sizes too.
-- **Persona section:**
-  - a `prompts/019` block (what each persona sees);
-  - the two `prompts/018` lines it supersedes are struck;
-  - the `prompts/005` and `prompts/006` lines are corrected for the 9-row view and case 45's instrument.
+- **Marked done (✅ 2026-12-17):**
+  - "The watchlist and the supervisor page in the agent card's language";
+  - the `prompts/021` item under "What is still open from the CTO's notes".
+- **Added:** the open sub-item "Scott's browser checks of `prompts/021`".
 
 ## `project.md` changes
-- **Known data artifacts:** case 45 is AAPL US on FX_DESK.
-- **Needs your action is ordered by priority:** the standing cases are on four desks; `alex.analyst` sees 9 and 3 with the main case 2nd; the main case is 4th for the presenter on a minute-59 load; the history of `prompts/018`.
-- **Files in this repo:** `.work/p19/` and `.work/gen/p19_candidates.sailt`.
-- **Also rewritten:** `.work/standing-cases.md`.
+- **New bullet under The data mode, "Where the marks go: one or two logos a screen, where the AI output is".** It carries:
+  - Scott's ruling, in his words;
+  - the places that keep a logo;
+  - the places that lost one and keep their words;
+  - the count table;
+  - "A new logo on either screen is a ruling, not a session's choice."
+- **The two-marks bullet** now says which platform's logo each remaining place shows. Its counts of 2026-12-14 are marked as from before.
+- **The Ask panel bullet** has the footer without a logo, and the three Supervisor questions with the test that admitted the second.
+- **The provenance principle** points to the new bullet.
+- **The files list** has `.work/p21/`, `p21_logo_patch.py` and `p21_marks.py`.
 
 ## Credits and elapsed time
-The session ran in Claude Code, so `credits.py` was not run and `CREDITS.md` is unchanged (it is built from Kiro's records).
+The session ran in Claude Code, so `credits.py` was not run. `CREDITS.md` is built from Kiro's records and does not cover this session.
