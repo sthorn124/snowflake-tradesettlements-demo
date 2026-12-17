@@ -19,9 +19,13 @@
  * the remediation FITS needs cutoff >= broker confirmation lag + about 3 hours,
  * or the live rail and the assessment disagree within the hour. A case whose
  * assessment says it does NOT fit is safe at any offset below the lag.
- * Lags: 36=10.24 38=5.19 39=3.23 40=7.29 43=2.64 44=3.48 45=0.5 47=2.73 49=4.98.
+ * Lags: 36=10.24 38=5.19 39=1.2 40=7.29 43=1.26 44=3.49 45=0.5 47=2.73 49=4.98.
  * On 2026-12-17 (prompts/018) cases 39, 43, 44, 45 and 46 moved off FX forwards
- * onto EQ_FLOW equity trades, keeping their offsets; the lags above are the new trades'.
+ * onto EQ_FLOW equity trades, keeping their offsets. Later that day (prompts/019)
+ * the five were picked again, worth 1M to 50M USD eq. and on the desk each held
+ * before prompts/018 where a trade qualified: 39 EQ_FLOW, 43 CREDIT, 45 FX_DESK,
+ * 46 ETF_MM; 44 FX_DESK (FI_TRADING had none). Offsets unchanged; the lags above
+ * are these trades'.
  *
  * Changing the standing cases means changing this table and nothing else.
  */
@@ -36,12 +40,12 @@ a!map(
     a!map(caseId: 36, cutoffMin: 210,  resolvedMin: null), /* lag 10.24: does NOT fit; inside window */
     a!map(caseId: 37, cutoffMin: 120,  resolvedMin: null), /* New, unscored; inside window */
     a!map(caseId: 38, cutoffMin: 510,  resolvedMin: null), /* lag 5.19 + headroom */
-    a!map(caseId: 39, cutoffMin: -300, resolvedMin: null), /* PAST CUTOFF, permanently */
+    a!map(caseId: 39, cutoffMin: -300, resolvedMin: null), /* PAST CUTOFF, permanently; lag 1.2 over the 1.0h left at triage */
     a!map(caseId: 40, cutoffMin: 660,  resolvedMin: null), /* lag 7.29 + headroom */
     a!map(caseId: 41, cutoffMin: 870,  resolvedMin: -15),
     a!map(caseId: 42, cutoffMin: 990,  resolvedMin: -15),
-    a!map(caseId: 43, cutoffMin: 540,  resolvedMin: null), /* lag 2.64 + headroom */
-    a!map(caseId: 44, cutoffMin: 180,  resolvedMin: null), /* lag 3.48: too tight on purpose, under the 3.5h left at triage */
+    a!map(caseId: 43, cutoffMin: 540,  resolvedMin: null), /* lag 1.26 + headroom */
+    a!map(caseId: 44, cutoffMin: 180,  resolvedMin: null), /* lag 3.49: too tight on purpose, under the 3.5h left at triage */
     a!map(caseId: 45, cutoffMin: 150,  resolvedMin: null), /* lag 0.5: fits easily inside the window */
     a!map(caseId: 46, cutoffMin: 1290, resolvedMin: null),
     a!map(caseId: 47, cutoffMin: 690,  resolvedMin: null),

@@ -6568,3 +6568,105 @@ Promotion candidates: 1 found; listed, not promoted.
 TODO changes: closed "`SO_demoRunState` can fail for a few seconds during a Prepare using both"; rewrote "Run `prompts/018`, then its browser checks" as "Browser checks of `prompts/018`"; added "The five moved standing cases sit on small equity trades, and every standing case is on one desk" (ruling owed); amended "The watchlist's Instrument cell …" and "Two of the four standing cases … are FX forwards" (built; they close when the close-out is accepted) and "Record header TITLE renders outside every interface a session can reach" (read through sail).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 12: the five moved standing cases get full-size trades on their own desks (`prompts/019`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com` (`SO Supervisors` and `SO Users`, full scope; not `SO Analysts`).
+- **sail:** persona checks through `~/.sail-alex.analyst` (`alex.analyst`) and `~/.sail-sam.supervisor` (`sam.supervisor`), reading only. Both live: `sail pages settlement-ops` listed 2 pages for `alex.analyst` and 3 for `sam.supervisor` (the start-up report's 500 is the open preflight item).
+- **Not used:** the runtime server. Snowflake and Databricks were read only through Appian record types; the baseline trades were read, never written; no script, no agent change. The Databricks CLI and skills a hook suggested were not used (project rule).
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session; the work carried on from the summary.
+
+**Read:** appian-supplemental `SKILL.md` (2026-12-08) and Appian's `appian` skill `SKILL.md`, both invoked. No family reference file of either was read (see Deviations). From the repo: `prompts/018-…`, `prompts/019-…` (as pasted), `.work/standing-cases.md`, `.work/gen/p18_candidates.sailt` and `p18_standing.sailt`, `.work/p18/SO_standingCaseOffsets.sail`, `.work/gen/SO_demoFeedRows.sail`, `.work/rule_SO_fxToUsd.sail`. Deployed equals repo (byte compare): `SO_caseDetail` 25 = `.work/p17/SO_caseDetail.sail`, `SO_analystWatchlist` 29 = `.work/p18/SO_analystWatchlist.sail`, `SO_supervisorCommand` 16 = `.work/p12new/SO_supervisorCommand.sail`.
+
+**Preflight** (`python3 .kiro/scripts/preflight.py`, plus the agent steps):
+- The plan is real. Design surface present; `listRecordTypes` on the application returned its 19 record types. `getDevMcpVersionInfo`: plugin 26.9.35, build `20261207-185142`, up to date.
+- Drift, flagged and not acted on, as in sessions 10 and 11: `reference/toolchain.md` pins an older bundle and sail; the Appian skill manifest (`c9dd7748…`) differs from the plugin's `composerCommit` (`09f2e130…`); the repo's appian-supplemental is newer than the Kiro-installed copy. Not synced: the direction is Scott's.
+- Groups read back: `SO Analysts` holds `alex.analyst`; `SO Supervisors` holds `sam.supervisor`, `scott.thorn@appian.com` and others; supervisors are not members of `SO Analysts`.
+- Per-session ritual: Prepare had run that day (run 61, 05:29 UTC), so the standing cases were re-dated.
+
+### Part 1, pick again
+- **Read first, saved for the checks** (design account, `diagnostics.error` null): the watchlist, Supervisor Command, and the case screens of 39, 43, 44, 45 and 46 (the last through a throwaway copy of `SO_caseDetail` 25 with the assessment shown, `zz_p19caseProbe`). Watchlist: "12 need action · 4 escalated", Value at risk 238.1M USD eq., "cutoff within 4h · 69.0M USD eq.", the main case 4th (run 61). Supervisor: "1 desk", 238.1M.
+- **Candidates** through the throwaway rule `zz_p19candidates` (source `.work/gen/p19_candidates.sailt`): equities, by the case's direction, prediction tier, counterparty tier and lag window; then not on any case, not in an instrument another standing case or the demo's 15 trades shows (25 instruments excluded), worth 1M to 50M USD eq. through `SO_fxToUsd`, and with `SO_remediationForReason` returning the stored remediation. Ordered: the case's desk before `prompts/018`, then 5M USD eq. or more, then the closest fail probability. Lag windows (by `prompts/018`'s rule and `.work/standing-cases.md`): 39 over 1.0h; 43 up to 6.0h; 44 from 3.0h to under 3.5h; 45 up to 0.5h (inferred, Deviations); 46 any.
+- **Qualifying trades by desk** (qualifying / of those 5M USD eq. or more), reported before picking:
+
+| Case | EQ_FLOW | CREDIT | FI_TRADING | FX_DESK | ETF_MM |
+|---|---|---|---|---|---|
+| 39 | 12 / 1 | 12 / 3 | 15 / 2 | 12 / 1 | 13 / 0 |
+| 43 | 6 / 1 | 9 / 2 | 14 / 0 | 9 / 1 | 14 / 2 |
+| 44 | 0 | 2 / 0 | 0 | 1 / 0 | 0 |
+| 45 | 1 / 0 | 1 / 1 | 1 / 0 | 1 / 0 | 3 / 0 |
+| 46 | 11 / 2 | 12 / 3 | 18 / 0 | 11 / 1 | 15 / 2 |
+
+  Every case had a qualifying trade; none was left.
+- **Picked:**
+
+| Case | Before | After | Desk | Value (USD eq.) |
+|---|---|---|---|---|
+| 39 | TRD022161 NG LN, EQ_FLOW, 146.9K GBP | TRD030318 HOLN SW (Holcim AG), BUY 71,000, Diamond Trust, 76%, lag 1.2 | EQ_FLOW | 4.9M CHF (5.5M) |
+| 43 | TRD002690 9983 JT, EQ_FLOW, 7.1K JPY | TRD028734 LGEN LN (Legal & General Group PLC), SELL 22,400, Liberty Trust, 85%, lag 1.26 | CREDIT | 7.6M GBP (9.7M) |
+| 44 | TRD004654 RWE GY, EQ_FLOW, 388.5K EUR | TRD000774 SSE LN (SSE PLC), BUY 20,100, Delta Securities, 87%, lag 3.49 | FX_DESK | 1.6M GBP (2.0M) |
+| 45 | TRD037781 SIE GY, EQ_FLOW, 8.8K EUR | TRD030857 AAPL US (Apple Inc), SELL 7,800, Quartz Bank, 80%, lag 0.5 | FX_DESK | 1.3M USD (1.3M) |
+| 46 | TRD045847 MBG GY, EQ_FLOW, 128.6K EUR | TRD022363 BP LN (BP PLC), SELL 111,200, Beacon Finance, 83%, lag 5.85 | ETF_MM | 5.1M GBP (6.5M) |
+
+  Why each: `.work/standing-cases.md`. Every counterparty is in the high tier, as before; every prediction is Critical, as before.
+
+### Part 2, write as `prompts/018` did
+- **Written by id, after a fresh read showed each id exists:** `SO Settlement Case` (`09405a10-06c7-4368-9d5e-41a148dffd15`) `tradeID` and `desk` only, on cases 39, 43, 44, 45 and 46; `SO Case Comment` (`c8cdbb02-1f27-4a90-933b-752f65b0f617`) `commentText` on comments 43 (case 39), 47 (43), 48 (44) and 49 (45); Event History (`eede988b-5576-4daa-a49c-fa962d90b16b`) `comment` on events 117 and 118 (case 39). Nothing else.
+- **The texts** keep the stored wording and replace what came from the old trade (trade id, instrument, quantity, notional, probability, lag, counterparty, its tier and fail rate), read from the record at the screen's rounding, with the arithmetic as of the triage stamp. **One sentence rewritten because it no longer held:** case 39's ", the worst rate on this book" became ", more than twice the 9.2% book average" (Diamond Trust's 19.9% is not the worst: Liberty Trust, case 42, is 21.6%). No sentence about size was added. Events: 117 "Overnight scoring flagged TRD030318 at 76% fail probability on desk EQ_FLOW — case opened from the prediction feed."; 118 "Escalated by agent: funding gap — broker confirmation lag is 1.2h against 1.0h remaining to cutoff, so a treasury chase cannot complete before the window closes."
+- **Read back:** status, score, remediation, assignee, cutoff, disposition, every stamp and the comments' authors (null, the agent) unchanged on all five. `SO_remediationForCase` (`…_614429`) returns the stored remediation for each in SNOWFLAKE, DATABRICKS and BOTH mode (39 and 44 Treasury funding chase; 43 Credit-risk escalation; 45 and 46 Chase counterparty for funding).
+- **`SO_standingCaseOffsets`** (`_a-0000f0af-7210-8000-9c5d-011c48011c48_613545`), version 6 → **7**: comments only (the lag line "36=10.24 38=5.19 39=1.2 40=7.29 43=1.26 44=3.49 45=0.5 47=2.73 49=4.98", a note on this re-pick, and the notes on cases 39, 43 and 44); the code outside the comments is identical to version 6, and the readback equals the file sent. Source `.work/p19/SO_standingCaseOffsets.sail`, copied over `.work/rule_SO_standingCaseOffsets.sail`.
+- **Updated:** `.work/standing-cases.md` (the table, the counts by desk, the re-pick section), `project.md` (case 45's line under Known data artifacts; who sees which rows under Needs your action; the files list), `BUILD_PLAN.md` (the persona section and Phase 12).
+
+### Checks
+- **Check 1, each case screen** through `zz_p19caseProbe`, every render `diagnostics.error` null and the same leaf count as before:
+
+| Case | Header | Assessment | Timing card |
+|---|---|---|---|
+| 39 | "BUY 71,000 shares · 4.9M CHF", 76% Critical, Diamond Trust 19.9%, EQ_FLOW, Equity, lag 1h 11m | 71,000 shares, 4.9M CHF, 76%, 1.2h against 1.0h, 19.9% | "Past cutoff", as the assessment says no remediation fits |
+| 43 | "SELL 22,400 shares · 7.6M GBP", 85%, Liberty Trust 21.6%, CREDIT, lag 1h 15m | 22,400, 7.6M GBP, 85%, 1.3h against 9.5h, 21.6% | "Fits the window — 1.3h against 8.1h remaining", as it says the window is comfortable |
+| 44 | "BUY 20,100 shares · 1.6M GBP", 87%, Delta Securities 20.5%, FX_DESK, lag 3h 29m | 20,100, 1.6M GBP, 87%, 3.5h against 3.5h, 20.5% | "Does not fit the window — 3.5h against only 2.1h remaining", as it says the chase cannot be relied on |
+| 45 | "SELL 7,800 shares · 1.3M USD", 80%, Quartz Bank 19.0%, FX_DESK, lag 0h 30m | 7,800, 1.3M USD, 80%, 0.5h against 3.0h, 19.0% | "Fits — 0.5h against 1.6h remaining", as it says it has time |
+| 46 | "SELL 111,200 shares · 5.1M GBP", 83%, Beacon Finance 20.5%, ETF_MM | no assessment (New) | "Fits the window — 5.9h against 20.6h remaining" |
+
+  Case 39's header reads the lag 1.2 as "1h 11m": `SO_caseDetail` line 205 floors the minutes of a floating-point fraction. Older than this session; `TODO.md`.
+- **Check 2, Databricks mode:** through `zz_p19standing`, the five cases read 37 of 37 fields equal in SNOWFLAKE and DATABRICKS mode. Negative control (rows shifted by one): 10 to 14 of 37 equal, so the comparison can fail.
+- **Check 3, the watchlist against Part 1's render** (`render_leafdiff.py`, design account): 3,809 leaves before and after, 34 changed: the moved rows (45 and 44 in Needs your action, 39 and 43 in Escalated: trade id, ticker, name, counterparty, value, probability 81% → 80%, 85% → 87%, 83% → 76%, "confirm lag 3.2h" → "1.2h"), the two money totals (Value at risk 238.1M → 262.4M; "cutoff within 4h · 69.0M" → "71.9M USD eq.") and the clock (last read, countdowns, TRD9DEMO02 "2.1h" → "2.0h to cutoff"). Nothing else.
+- **Check 4, before and after:**
+  - The five: 39 EQ_FLOW 146.9K GBP → EQ_FLOW 4.9M CHF; 43 EQ_FLOW 7.1K JPY → CREDIT 7.6M GBP; 44 EQ_FLOW 388.5K EUR → FX_DESK 1.6M GBP; 45 EQ_FLOW 8.8K EUR → FX_DESK 1.3M USD; 46 EQ_FLOW 128.6K EUR → ETF_MM 5.1M GBP.
+  - Supervisor Command: "1 desk" → "4 desks"; Value at risk 238.1M → 262.4M USD eq. Exposure by desk: EQ_FLOW 12 open 242.9M, FX_DESK 2 open 3.3M, CREDIT 1 open 9.7M, ETF_MM 1 open 6.5M.
+  - The main case, design account: 4th before (run 61, load 05:29:57 UTC), 4th after Part 2 on the same run, 4th on run 62 (load 05:59:56 UTC), under SSE LN (44), AAPL US (45) and ULVR LN (37).
+- **Prepare using both** (`SO_prepareRun` `0000f0b2-3422-8000-2c92-7f0000014e7a`, run name DEMO; process 268491492, run record 62; pressed 05:59:34 UTC, loaded 05:59:56): RUNNING at 46, 54 and 65 s after the load; READY at 114 s: "Ready to present on Snowflake and Databricks. Loaded today at 12:59 AM by Scott Thorn." Cases **331** Pending Analyst (main), **332** Escalated, **333** Resolved - Straight Through, each `inPlace`. "Snowflake: OK run=DEMO trades=15 predictions=15 high_or_critical=3 | Databricks: OK run=DEMO trades=15 predictions=15 high_or_critical=3".
+
+**Persona checks through sail, on run 62.**
+- **As `alex.analyst`:** "Predicted fails — open 12 / 9 need action · 3 escalated", Value at risk 242.9M USD eq. across 12 open items, "NEEDS YOUR ACTION (9)". After "➤ View all 9": TRD030639, **TRD9DEMO01 (2nd)**, TRD026800, TRD021300, TRD006739, TRD032042, TRD046440, TRD023894, TRD045027. Escalated: TRD030318 (HOLN SW, 4.9M CHF), TRD9DEMO02, TRD010391. Of the five moved cases only SO-39 is on his desk; LGEN LN, SSE LN, AAPL US and BP LN do not appear in the stored YAML. SO-39 opens to "TRD030318 — HOLN SW · Case SO-39", "B Holcim AG · BUY 71,000 shares · 4.9M CHF", 76% Critical, Desk EQ_FLOW, and its two events in their new words. No moved row under 1M USD eq.
+- **As `sam.supervisor`:** Supervisor Command loads with no error: "Supervisor Command 4 desks · settlement cycle Thu 17 Dec · T+1", Value at risk 262.4M USD eq. across 16 open items; Exposure by desk four rows, as above (stored YAML). Analyst Queues: "Unassigned EQ_FLOW · FX_DESK · CREDIT · ETF_MM 11 open", "**Sam Supervisor FX_DESK 1 open**" (case 45), "Alex Analyst EQ_FLOW 4 open".
+
+**Throwaway objects, all deleted on the prompt's yes and read back 404:** `zz_p19standing` (`…_642961`), `zz_p19caseProbe` (`…_642967`), `zz_p19candidates` (`…_642973`).
+
+**End state:** NY prepared on both, run 62, Ready.
+
+### Not verified, and why
+- **Geometry:** how the top rows and the larger values read at the presenter's width. Browser-only (`TODO.md`, "Browser checks of `prompts/018`", item 2 amended).
+- **The main case's rank for a load in minutes 00 to 29 of the hour** with these cases: one Prepare was run, at minute 59.
+
+### Deviations
+- **Case 44 is on FX_DESK, not FI_TRADING:** FI_TRADING had no qualifying trade; three qualified on any desk (CREDIT 2, FX_DESK 1), none worth 5M USD eq., and the closest in probability was taken.
+- **Case 45's lag window (0.5h or less) is inferred:** `prompts/018` took 0.5 and recorded that 0.8 would not do; every trade that qualified has a lag of 0.5.
+- **Value at risk rose to 262.4M USD eq., not back toward 698.4M:** the five are worth 1.3M to 9.7M USD eq., against 36.5M to 154.7M for the FX forwards; the prompt's order puts desk before size, and two of the five (44, 45) had no trade of 5M or more on their desk.
+- **Case 46's probability moved 92% → 83%,** and the counterparties of all five changed: the order puts desk and size before probability, and the prompt asks only for the same counterparty tier.
+- **No family reference file was read** before the writes (record rows by id; one rule's comments), only the two skills' `SKILL.md`. The writes repeated `prompts/018`'s patterns.
+- **The first push was refused** (non-fast-forward): the prompt is the planning chat's banked copy, `prompts/019-phase12-standing-cases-size-and-desk.md`, pushed to `origin/main` (6aeac74, with its evaluation of the `prompts/018` close-out) while this session ran. The session's own copy of the paste was dropped when it rebased onto that commit; the conflicts in `BUILD_PLAN.md` and `TODO.md` were resolved keeping both sides' notes.
+
+### Findings
+- **Case screen lag minutes:** "1h 11m" for 1.2h (Check 1). `TODO.md`.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 found; discarded.
+
+- **DISCARDED at gate 3 (earns its context cost): `floor((x - floor(x)) * 60)` under-counts minutes when the fraction is not exact in binary (1.2 → 11).** General floating-point behaviour, contradicting no Appian doc or pack file. The fix is a `TODO.md` item on `SO_caseDetail`.
+
+TODO changes: closed "The five moved standing cases sit on small equity trades, and every standing case is on one desk" (ruled and built by `prompts/019`) and "Two of the four standing cases that top the watchlist are FX forwards" (left open by the planning chat for this re-pick); amended "Browser checks of `prompts/018`" (run 62, SO-331, item 2 now also asks for sizes a desk would recognise, and lists the new top six); added "The case screen shows a broker confirmation lag of 1.2 hours as "1h 11m"".
+
+**Promotion checkpoint: current through this entry.**

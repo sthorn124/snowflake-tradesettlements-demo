@@ -1,0 +1,105 @@
+/* zz_p19candidates — THROWAWAY (prompts/019 Part 1). Baseline trades a moved standing case could take:
+   instrument asset class equity, the given direction and prediction risk tier, a counterparty of the
+   given risk tier, lag inside [lagMin, lagMax], on no case (any session), in no excluded instrument,
+   worth minUsd to maxUsd through SO_fxToUsd, and a remediation from SO_remediationForReason equal to
+   storedRem. Any desk. Reports the count by desk (and how many of those are worth 5M USD eq. or
+   more), then the best lines in the prompt's order: prefDesk first, then 5M USD eq. or more, then
+   the closest fail probability to targetP. Read through Snowflake record types as the design account.
+   Source: .work/gen/p19_candidates.sailt (from p18_candidates.sailt). */
+a!localVariables(
+  local!T: 'recordType!{8539c3b7-b402-4ba9-b5a0-e8c09a4980bd}SO Trade',
+  local!tId: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.tradeId"),
+  local!tDesk: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.desk"),
+  local!tDir: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.direction"),
+  local!tLag: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.brokerConfirmationLagHrs"),
+  local!tNot: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.notional"),
+  local!tCcy: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.currency"),
+  local!tQty: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.quantity"),
+  local!tInst: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrumentId"),
+  local!tCp: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterpartyId"),
+  local!tEsd: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.expectedSettlementDate"),
+  local!tMatched: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.isMatched"),
+  local!iAc: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrument.assetClass"),
+  local!iTick: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrument.ticker"),
+  local!iName: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.instrument.name"),
+  local!cName: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterparty.name"),
+  local!cTier: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterparty.riskTier"),
+  local!cFr: rule!SO_dataRef(dataMode: "SNOWFLAKE", key: "trade.counterparty.historicalFailRate"),
+  local!pTier: 'recordType!{8539c3b7-b402-4ba9-b5a0-e8c09a4980bd}SO Trade.relationships.{7f009e9f-4b6e-4372-beb0-4b155aa300d5}tradePredictions.fields.{62c6c878-1193-4cdc-848a-b073854bb077}riskTier',
+  local!pP: 'recordType!{8539c3b7-b402-4ba9-b5a0-e8c09a4980bd}SO Trade.relationships.{7f009e9f-4b6e-4372-beb0-4b155aa300d5}tradePredictions.fields.{ae03e55e-3c7b-4d4c-9000-5ec053f552a6}failProbability',
+  local!minUsd: a!defaultValue(ri!minUsd, 1000000),
+  local!maxUsd: a!defaultValue(ri!maxUsd, 50000000),
+  local!bigUsd: 5000000,
+  local!caseTrades: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 5000)
+  ).data['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID'],
+  local!q: a!queryRecordType(
+    recordType: local!T,
+    fields: { local!tId, local!tDesk, local!tDir, local!tLag, local!tNot, local!tCcy, local!tQty, local!tInst, local!tCp, local!tEsd, local!tMatched, local!iTick, local!iName, local!cName, local!cTier, local!cFr, local!pTier, local!pP },
+    filters: {
+      a!queryFilter(field: local!tDir, operator: "=", value: ri!direction),
+      a!queryFilter(field: local!iAc, operator: "=", value: "equity"),
+      a!queryFilter(field: local!pTier, operator: "=", value: ri!riskTier),
+      a!queryFilter(field: local!cTier, operator: "=", value: ri!cpTier),
+      a!queryFilter(field: local!tLag, operator: ">=", value: a!defaultValue(ri!lagMin, 0)),
+      a!queryFilter(field: local!tLag, operator: "<=", value: a!defaultValue(ri!lagMax, 1000))
+    },
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 3000),
+    fetchTotalCount: true
+  ),
+  local!rows: a!forEach(
+    items: local!q.data,
+    expression: a!localVariables(
+      local!usd: rule!SO_fxToUsd(amount: fv!item[local!tNot], currency: fv!item[local!tCcy]),
+      local!onward: if(
+        and(ri!failReason = "insufficient_securities", fv!item[local!tDir] = "BUY"),
+        rule!SO_onwardDeliveries(instrumentId: fv!item[local!tInst], settlementDate: fv!item[local!tEsd], dataMode: "SNOWFLAKE"),
+        null
+      ),
+      local!rem: rule!SO_remediationForReason(failReason: ri!failReason, direction: fv!item[local!tDir], onwardDeliveries: local!onward).remediation,
+      if(
+        or(
+          contains(touniformstring(local!caseTrades), tostring(fv!item[local!tId])),
+          contains(touniformstring(a!defaultValue(ri!excludeInstruments, {""})), tostring(fv!item[local!tInst])),
+          local!usd < local!minUsd,
+          local!usd > local!maxUsd,
+          tostring(local!rem) <> tostring(ri!storedRem)
+        ),
+        null,
+        a!map(
+          desk: tostring(fv!item[local!tDesk]),
+          big: local!usd >= local!bigUsd,
+          k: if(tostring(fv!item[local!tDesk]) = ri!prefDesk, 0, 100) + if(local!usd >= local!bigUsd, 0, 10) + abs(fv!item[local!pP] - a!defaultValue(ri!targetP, 0)),
+          line: fv!item[local!tId] & " | " & fv!item[local!tDesk] & " | " & fv!item[local!tInst] & " " & fv!item[local!iTick] & " / " & fv!item[local!iName]
+            & " | " & fv!item[local!tCp] & " " & fv!item[local!cName] & " (" & fv!item[local!cTier] & ", " & fv!item[local!cFr] & ")"
+            & " | p " & fv!item[local!pP] & " " & fv!item[local!pTier] & " | lag " & fv!item[local!tLag]
+            & " | " & text(fv!item[local!tNot], "#,##0.00") & " " & fv!item[local!tCcy] & " = " & text(local!usd, "#,##0") & " USD eq."
+            & " | qty " & text(fv!item[local!tQty], "#,##0")
+            & " | esd " & text(fv!item[local!tEsd], "yyyy-mm-dd") & " | matched " & fv!item[local!tMatched]
+            & " | rem " & local!rem
+        )
+      )
+    )
+  ),
+  local!kept: reject(fn!isnull, local!rows),
+  local!desks: if(a!isNullOrEmpty(local!kept), {}, union(touniformstring(local!kept.desk), touniformstring(local!kept.desk))),
+  local!sorted: if(
+    a!isNullOrEmpty(local!kept),
+    {},
+    todatasubset(
+      a!forEach(items: local!kept, expression: a!map(k: fv!item.k, line: fv!item.line)),
+      a!pagingInfo(startIndex: 1, batchSize: a!defaultValue(ri!top, 10), sort: a!sortInfo(field: "k", ascending: true))
+    ).data
+  ),
+  "AS " & loggedInUser() & " | query total " & local!q.totalCount & " | returned " & length(local!q.data) & " | qualifying " & length(local!kept) & " | cases read " & length(local!caseTrades) & char(10)
+  & "by desk (qualifying / 5M+): " & if(
+    a!isNullOrEmpty(local!desks), "none",
+    joinarray(a!forEach(items: local!desks, expression: a!localVariables(
+      local!on: wherecontains(fv!item, touniformstring(local!kept.desk)),
+      fv!item & " " & length(local!on) & " / " & sum(a!forEach(items: local!on, expression: if(local!kept[fv!item].big, 1, 0)))
+    )), ", ")
+  ) & char(10)
+  & joinarray(a!forEach(items: local!sorted, expression: "[" & text(fv!item.k, "0.0000") & "] " & fv!item.line), char(10))
+)
