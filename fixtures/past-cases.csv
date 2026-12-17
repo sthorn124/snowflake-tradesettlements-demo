@@ -1,0 +1,36 @@
+id,counterpartyId,counterpartyName,failReason,direction,ticker,instrumentName,notional,currency,openedOn,closedOn,resolution,daysLate,closedBy,note
+1,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,9400000,EUR,2026-01-14,2026-01-15,Settled - Borrow Executed,0,Alex Analyst,"Seller 40,000 short. Borrowed the short from stock loan and delivered to the client on time. Seller's balance arrived 7 days later."
+2,CP0023,Diamond Trust,insufficient_securities,BUY,SIE GY,Siemens AG,12650000,EUR,2026-02-03,2026-02-04,Settled - Borrow Executed,0,Priya Nair,"Seller short on a recall. Covered by a borrow, client delivered in full. Balance came in after 9 days."
+3,CP0023,Diamond Trust,insufficient_securities,BUY,BAYN GY,Bayer AG,6200000,EUR,2026-02-19,2026-02-27,Settled - Partial Release,7,Tom Becker,Took the partial and waited for the balance. Onward delivery 7 days late.
+4,CP0023,Diamond Trust,insufficient_securities,BUY,RWE GY,RWE AG,4850000,EUR,2026-03-05,2026-03-06,Settled - Borrow Executed,0,Alex Analyst,"Borrowed 60,000 to cover the onward delivery. Returned the loan when the seller delivered, 6 days on."
+5,CP0023,Diamond Trust,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,15300000,EUR,2026-03-24,2026-04-06,Failed - Penalty Accrued,11,Tom Becker,No cover arranged; seller said two days. Client delivery 11 days late and the client claimed.
+6,CP0023,Diamond Trust,insufficient_securities,BUY,ENGI FP,Engie SA,7750000,EUR,2026-04-09,2026-04-10,Settled - Borrow Executed,0,Priya Nair,Covered by a borrow. Client delivered on time.
+7,CP0023,Diamond Trust,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,3900000,EUR,2026-04-28,2026-05-05,Settled - Partial Release,6,Alex Analyst,Accepted the partial. Balance and our onward delivery 6 days late.
+8,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,11200000,EUR,2026-05-13,2026-05-14,Settled - Borrow Executed,0,Alex Analyst,Borrowed the short. Delivered to the client on the intended date.
+9,CP0023,Diamond Trust,insufficient_securities,BUY,BAYN GY,Bayer AG,8600000,EUR,2026-06-02,2026-06-03,Settled - Borrow Executed,0,Tom Becker,Covered by a borrow after the seller's reply. Seller's balance arrived 10 days later.
+10,CP0023,Diamond Trust,insufficient_securities,BUY,SIE GY,Siemens AG,5400000,EUR,2026-06-25,2026-07-06,Settled - Partial Release,9,Priya Nair,Took the partial and chased the balance. Onward delivery 9 days late.
+11,CP0023,Diamond Trust,insufficient_securities,BUY,RWE GY,RWE AG,9900000,EUR,2026-07-16,2026-07-17,Settled - Borrow Executed,0,Alex Analyst,"Borrowed 85,000. Client delivered in full and on time."
+12,CP0023,Diamond Trust,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,7100000,EUR,2026-08-20,2026-08-31,Settled - Partial Release,10,Tom Becker,Partial accepted. Balance and our onward delivery 10 days late.
+13,CP0023,Diamond Trust,insufficient_securities,BUY,ENGI FP,Engie SA,13800000,EUR,2026-09-29,2026-09-30,Settled - Borrow Executed,0,Priya Nair,Covered by a borrow. Returned 8 days later when the seller delivered.
+14,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,10500000,EUR,2026-11-05,2026-11-06,Settled - Borrow Executed,0,Alex Analyst,Borrowed the short from stock loan. Client delivered on time.
+15,CP0023,Diamond Trust,funding_gap,SELL,IFX GY,Infineon Technologies AG,4300000,EUR,2026-03-11,2026-03-13,Settled - Funding Received,1,Priya Nair,Chased the buyer's cash. Funded a day late.
+16,CP0023,Diamond Trust,funding_gap,SELL,BAYN GY,Bayer AG,6900000,EUR,2026-07-02,2026-07-03,Settled - Funding Received,0,Tom Becker,Cash arrived before cutoff after a chase.
+17,CP0023,Diamond Trust,operational_error,BUY,SIE GY,Siemens AG,2800000,EUR,2026-05-27,2026-05-28,Settled - Corrected,0,Alex Analyst,Wrong place of settlement on our instruction. Corrected and resubmitted.
+18,CP0023,Diamond Trust,operational_error,SELL,RWE GY,RWE AG,3500000,EUR,2026-10-08,2026-10-09,Settled - Corrected,0,Priya Nair,"Instruction amended, settled on the intended date."
+19,CP0027,Horizon Securities,funding_gap,BUY,BATS LN,British American Tobacco PLC,8200000,GBP,2026-01-22,2026-01-23,Settled - Funding Received,0,Tom Becker,Treasury funded before cutoff.
+20,CP0027,Horizon Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,5600000,GBP,2026-02-26,2026-02-27,Settled - Funding Received,0,Alex Analyst,"Funding chase, cash in place the same day."
+21,CP0027,Horizon Securities,funding_gap,BUY,SSE LN,SSE PLC,9700000,GBP,2026-04-02,2026-04-06,Failed - Penalty Accrued,2,Priya Nair,Confirmation came too late for the cutoff. Settled 2 days late.
+22,CP0027,Horizon Securities,funding_gap,BUY,BP LN,BP PLC,4100000,GBP,2026-05-07,2026-05-08,Settled - Funding Received,0,Tom Becker,Treasury funded before cutoff.
+23,CP0027,Horizon Securities,funding_gap,BUY,NG LN,National Grid PLC,6300000,GBP,2026-06-18,2026-06-19,Settled - Funding Received,0,Alex Analyst,"Slow confirmation, funded with an hour to cutoff."
+24,CP0027,Horizon Securities,funding_gap,BUY,BATS LN,British American Tobacco PLC,12400000,GBP,2026-08-06,2026-08-10,Failed - Penalty Accrued,3,Priya Nair,Window gone before the confirmation arrived. Settled 3 days late.
+25,CP0027,Horizon Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,3700000,GBP,2026-09-17,2026-09-18,Settled - Funding Received,0,Tom Becker,"Funding chase, settled on the intended date."
+26,CP0027,Horizon Securities,funding_gap,BUY,SSE LN,SSE PLC,7800000,GBP,2026-11-12,2026-11-13,Settled - Funding Received,0,Alex Analyst,Treasury funded before cutoff.
+27,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,720000,EUR,2026-01-08,2026-01-09,Settled - Corrected,0,Priya Nair,Corrected and resubmitted.
+28,CP0037,Rosewood Trust,operational_error,SELL,SAP GY,SAP SE,1150000,EUR,2026-02-12,2026-02-13,Settled - Corrected,0,Tom Becker,Settlement date fixed on the instruction.
+29,CP0037,Rosewood Trust,operational_error,SELL,RWE GY,RWE AG,540000,EUR,2026-03-19,2026-03-20,Settled - Corrected,0,Alex Analyst,Corrected and resubmitted.
+30,CP0037,Rosewood Trust,operational_error,SELL,SIE GY,Siemens AG,980000,EUR,2026-04-23,2026-04-24,Settled - Corrected,0,Priya Nair,Quantity amended before cutoff.
+31,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,610000,EUR,2026-06-04,2026-06-05,Settled - Corrected,0,Tom Becker,Corrected and resubmitted.
+32,CP0037,Rosewood Trust,operational_error,SELL,ENGI FP,Engie SA,830000,EUR,2026-07-09,2026-07-10,Settled - Corrected,0,Alex Analyst,Account number fixed on the instruction.
+33,CP0037,Rosewood Trust,operational_error,SELL,BAYN GY,Bayer AG,1340000,EUR,2026-08-27,2026-08-28,Settled - Corrected,0,Priya Nair,Corrected and resubmitted.
+34,CP0037,Rosewood Trust,operational_error,SELL,MBG GY,Mercedes-Benz Group AG,470000,EUR,2026-10-01,2026-10-02,Settled - Corrected,0,Tom Becker,Counterparty account amended before cutoff.
+35,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,690000,EUR,2026-11-19,2026-11-20,Settled - Corrected,0,Alex Analyst,Corrected and resubmitted.
