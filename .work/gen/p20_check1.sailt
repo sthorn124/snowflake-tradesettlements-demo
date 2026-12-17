@@ -1,0 +1,61 @@
+a!localVariables(
+  local!wrong: ri!expectCount,
+  local!modes: {"SNOWFLAKE", "DATABRICKS"},
+  local!res: a!forEach(items: local!modes, expression: a!localVariables(
+    local!m: fv!item,
+    local!u: rule!SO_usualDaysLate(counterpartyId: "CP0023", failReason: "insufficient_securities", dataMode: local!m),
+    local!fD: rule!SO_dataRef(dataMode: local!m, key: "history.daysLate"),
+    local!fV: rule!SO_dataRef(dataMode: local!m, key: "history.trade.notional"),
+    local!fC: rule!SO_dataRef(dataMode: local!m, key: "history.trade.currency"),
+    local!fA: rule!SO_dataRef(dataMode: local!m, key: "history.trade.instrument.assetClass"),
+    local!rows: a!queryRecordType(
+      recordType: rule!SO_dataRef(dataMode: local!m, key: "rt.history"),
+      fields: {local!fD, local!fV, local!fC, local!fA},
+      filters: {
+        a!queryFilter(field: rule!SO_dataRef(dataMode: local!m, key: "history.status"), operator: "=", value: "FAILED"),
+        a!queryFilter(field: rule!SO_dataRef(dataMode: local!m, key: "history.counterpartyId"), operator: "=", value: "CP0023"),
+        a!queryFilter(field: rule!SO_dataRef(dataMode: local!m, key: "history.failReason"), operator: "=", value: "insufficient_securities")
+      },
+      pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 500)
+    ).data,
+    local!rowTotal: sum(a!forEach(local!rows, rule!SO_fxToUsd(
+      amount: index(fv!item, local!fV, 0) * index(fv!item, local!fD, 0) * rule!SO_penaltyRateBp(assetClass: index(fv!item, local!fA, null)) / 10000,
+      currency: index(fv!item, local!fC, null)))),
+    local!stats: rule!SO_failHistoryStats(dataMode: local!m),
+    local!book: index(local!stats, wherecontains(true, a!forEach(local!stats, fv!item.failReason = "insufficient_securities")), {}),
+    local!bookDays: sum(a!forEach(local!book, fv!item.daysSum)) / sum(a!forEach(local!book, fv!item.count)),
+    local!unk: rule!SO_usualDaysLate(counterpartyId: "CP9999", failReason: "insufficient_securities", dataMode: local!m),
+    local!viaStats: rule!SO_usualDaysLate(counterpartyId: "CP0023", failReason: "insufficient_securities", dataMode: local!m, stats: local!stats),
+    local!doctored: a!forEach(local!stats, if(and(fv!item.counterpartyId = "CP0023", fv!item.failReason = "insufficient_securities"), a!map(counterpartyId: "CP0023", failReason: "insufficient_securities", count: 3, daysSum: 30), fv!item)),
+    local!viaDoc: rule!SO_usualDaysLate(counterpartyId: "CP0023", failReason: "insufficient_securities", dataMode: local!m, stats: local!doctored),
+    local!y: rule!SO_failsCostPerYear(dataMode: local!m),
+    local!fine: a!queryRecordType(
+      recordType: rule!SO_dataRef(dataMode: local!m, key: "rt.history"),
+      fields: a!aggregationFields(
+        groupings: {
+          a!grouping(field: rule!SO_dataRef(dataMode: local!m, key: "history.counterpartyId"), alias: "cp"),
+          a!grouping(field: rule!SO_dataRef(dataMode: local!m, key: "history.failReason"), alias: "r"),
+          a!grouping(field: local!fD, alias: "d"),
+          a!grouping(field: local!fC, alias: "c"),
+          a!grouping(field: local!fA, alias: "a")
+        },
+        measures: {a!measure(function: "SUM", field: local!fV, alias: "v")}
+      ),
+      filters: a!queryFilter(field: rule!SO_dataRef(dataMode: local!m, key: "history.status"), operator: "=", value: "FAILED"),
+      pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 5000)
+    ).data,
+    local!fineTotal: sum(a!forEach(local!fine, rule!SO_fxToUsd(amount: fv!item.v * fv!item.d * rule!SO_penaltyRateBp(assetClass: fv!item.a) / 10000, currency: fv!item.c))),
+    local!checks: {
+      a!map(n: "A count 87", ok: local!u.count = local!wrong),
+      a!map(n: "A days 8.114943", ok: round(local!u.days, 6) = 8.114943),
+      a!map(n: "A basis COUNTERPARTY", ok: local!u.basis = "COUNTERPARTY"),
+      a!map(n: "B total = sum of 87 rows", ok: and(length(local!rows) = 87, abs(local!rowTotal - local!u.totalUsd) < 0.01)),
+      a!map(n: "C unknown cp -> BOOK days", ok: and(local!unk.basis = "BOOK", abs(local!unk.days - local!bookDays) < 0.000001, a!isNullOrEmpty(local!unk.totalUsd))),
+      a!map(n: "D stats = query, no total", ok: and(local!viaStats.basis = "COUNTERPARTY", local!viaStats.count = 87, abs(local!viaStats.days - local!u.days) < 0.000001, a!isNullOrEmpty(local!viaStats.totalUsd))),
+      a!map(n: "D doctored 3 -> BOOK", ok: and(local!viaDoc.basis = "BOOK", local!viaDoc.count = 3, abs(local!viaDoc.days - local!bookDays) > 0)),
+      a!map(n: "E yearly = fine sum / years", ok: and(abs(local!fineTotal - local!y.totalUsd) < 0.01, abs(local!fineTotal / local!y.years - local!y.perYearUsd) < 0.01))
+    },
+    local!m & " [" & joinarray(a!forEach(local!checks, fv!item.n & "=" & if(fv!item.ok, "PASS", "FAIL")), "; ") & "] u.days=" & local!u.days & " total=" & local!u.totalUsd & " rowTotal=" & local!rowTotal & " bookDays=" & local!bookDays & " doc.days=" & local!viaDoc.days & " fineGroups=" & length(local!fine) & " fineTotal=" & local!fineTotal & " y.total=" & local!y.totalUsd & " perYear=" & local!y.perYearUsd & " years=" & local!y.years
+  )),
+  joinarray(local!res, " || ")
+)

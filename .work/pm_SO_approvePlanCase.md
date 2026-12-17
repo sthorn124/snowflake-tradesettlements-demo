@@ -1,4 +1,6 @@
-# SO_approvePlanCase — outline (as deployed 2026-12-16, version 1.0)
+# SO_approvePlanCase — outline (as deployed 2026-12-17, version 6.0)
+
+Version 1.0 was built 2026-12-16 (`prompts/017`). 2026-12-17 (`prompts/020` Part 3): nodes 10, 11 and 12 after node 9, the wait for Stock Loan Desk's reply.
 
 Process model `0001f0df-c244-8000-3159-7f0000014e7a` (Designer id 8865), built for `prompts/017` as `SO_recordDispositionCase` is: the same folder (`5f7c8683-5e88-4782-b217-7978c6321f0e`), alert group (`SO Administrators`) and security. Start form `SO_approvePlanCaseForm` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642510`). Started by the record action "Approve Plan" (`eaa1f446-5db9-4d24-9199-a0bb713629f2`, key `approvePlanCase`) on `SO Settlement Case`.
 
@@ -10,7 +12,7 @@ Security, read back: administrator `SO Administrators`; viewer `SO Users`, `SO S
 - `caseStatus` (Text): the case's stored status, read in node 3
 - `errMsgs`, `errMsgsMsg`, `errCase`, `errCaseMsg`: each write's error flag and message
 
-## Nodes (every connection activity-chained, through to End)
+## Nodes (every connection activity-chained through node 9; from node 9 on, deliberately not chained)
 | # | Type | Name | What it does |
 |---|---|---|---|
 | 1 | Start | Start | |
@@ -20,10 +22,15 @@ Security, read back: administrator `SO Administrators`; viewer `SO Users`, `SO S
 | 6 | XOR | Sent, and case still there? | The write succeeded and the case still exists → 7; otherwise → End |
 | 7 | Write Records (`SO Settlement Case`) | Set status In Remediation | The case id and `status` only; nothing else on the case changes |
 | 8 | XOR | Writes succeeded? | → 9, otherwise → End |
-| 9 | Write Records (event) | Write Plan Approved Event | Event type 8 "Plan Approved", user pp!initiator, comment = the plan's `eventText` |
+| 9 | Write Records (event) | Write Plan Approved Event | Event type 8 "Plan Approved", user pp!initiator, comment = the plan's `eventText`. Its flow to node 10 is **not** chained (label "then wait for the desk's reply"), so the page returns once the event is written |
+| 10 | Timer (`event.timer`, reads back "Intermediate Consuming Event") | Wait for Stock Loan Desk | Delay for 1 minute. Measured 60.81, 60.79 and 60.05 s from its start to its completion (2026-12-17) |
+| 11 | XOR | Case still there? | A query of the case by `pv!caseId` finds it → 12; otherwise → End. A Prepare during the wait deletes the demo case, and Write Records would re-create a blank row under the id |
+| 12 | Write Records (`SO Case Message`) | Write Stock Loan Desk's reply | `STOCK_LOAN_REPLY`, `RECEIVED`, from / to / subject / body from `pv!plan.stockLoanReply` ("Stock Loan Desk" to "Settlement Operations", "Re: " and the note's subject, the body from `SO_planForCase`, fee from `SO_BORROW_FEE_BPS`), `sentOn` now(), no `sentBy`. Runs as the initiator |
 | 2 | End | End | Terminate event (`createProcessModel` refuses a model whose end node does not terminate) |
 
 ## Measured
+- 2026-12-17, as `alex.analyst` through sail on SO-343 (process 53223): the page came back reading "Awaiting Stock Loan Desk."; at 42 s no reply was stored; the timer ran 22:59:21.240 to 23:00:22.050 UTC (60.81 s) and message 38 (STOCK_LOAN_REPLY) was written at 23:00:23; the page then read "Stock Loan Desk confirmed the borrow · 17 Dec 18:00". Second, SO-346 (53231): 23:06:58.78 to 23:07:59.57 (60.79 s). Guard, SO-349 (268491785): a Prepare started 3 s after the approval deleted the case; node 11 went to End at 23:19:16 and node 12 never started.
+- `getProcessInstance` read ACTIVE 86 s after the start, when the history already showed the process complete; and a history read about 14 s after the reply showed nothing yet. Read the history, and read it again.
 - Guard: on escalated case SO-311 (process 536924598) and standing case 36 (268491360) `pv!plan` was null and nothing was written (messages, events and status read before and after).
 - Design account on SO-310 (268491361): two messages, status In Remediation, event 8 with the rule's text.
 - As `alex.analyst` through sail on SO-319 (536924671): initiator `alex.analyst`, 879 ms, four tasks completed; the case read In remediation with "Approved by Alex Analyst".
