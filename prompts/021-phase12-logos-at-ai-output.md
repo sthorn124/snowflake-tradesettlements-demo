@@ -4,7 +4,7 @@ From the CTO's notes of 2026-12-14: "instead of Snowflake all over the screen, i
 
 Scott's ruling, 2026-12-17: "we do not need a mockup for watchlist and supervisor. We should have one or two logos for snowflake/databricks where appropriate...likely where their AI output is."
 
-Run this after `prompts/020`. Scott does nothing before it. No agent change, no script, no Designer step.
+It does not depend on `prompts/020` and can run before it. Scott does nothing before it. No agent change, no script, no Designer step.
 
 ## Part 1: the watchlist (`SO_analystWatchlist`, `SO_watchlistPreviewRail`)
 
