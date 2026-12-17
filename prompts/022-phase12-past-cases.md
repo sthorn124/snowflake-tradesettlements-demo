@@ -76,6 +76,7 @@ State each expected value before the run.
    - each of the three cases' assessments holds one sentence that begins "Past cases:" and gives its line's figures;
    - the main case is Pending Analyst, held for the borrow; the second is Escalated; the third is Resolved - Straight Through;
    - the escalated case's assessment does not say where the case goes or who gets it.
+   - in the Snowflake run and in the Databricks run, the main case's screen holds the other platform's name nowhere, tooltips included (`prompts/020` rendered its new lines in both mode only).
 
    Report each score beside the last close-out's.
 5. **The screen, prepared on both.** The main case shows four panes on two rows, the new pane reads as check 2 gives, and the link lists 14 cases. The escalated case's pane reads "6 of 8 …" and the released case's "9 of 9 …". A standing case shows no such pane.
