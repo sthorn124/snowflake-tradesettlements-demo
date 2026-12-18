@@ -1,0 +1,101 @@
+<!-- PROPOSED 2026-12-17 by the planning chat, after Scott's click-through of the main case.
+     NOT APPROVED. Do not build from this file until a prompt says so.
+     The case screen gets one strip that says where the case is and what the analyst
+     has to do now. Shown in the main case's three states. Built from a!milestoneField
+     (stepStyle CHEVRON), one rich text line and, in the first state, the Approve Plan
+     action that already exists. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case screen: the next-step strip (proposed)</title>
+<style>
+  :root { --ink:#1B2330; --slate:#454F5C; --muted:#6E7885; --line:#D9DEE5; --pane:#F5F7FA;
+          --appian:#2322F0; --btn:#2F669B; --green:#17715B; --amber:#96590A; --red:#B3261E; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:26px 24px 40px; background:#E9EDF2; color:var(--ink);
+         font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .note { color:var(--slate); font-size:13px; margin-bottom:8px; } .note b { color:var(--ink); }
+  .ft { margin:26px 0 8px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .cap { margin:8px 0 0; font-size:12.5px; color:var(--slate); }
+
+  .hdr { background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 16px;
+         display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .hdr .t { font-weight:700; font-size:15px; }
+  .chip { display:inline-block; padding:2px 9px; border-radius:4px; font-size:12.5px; font-weight:700; color:#fff; }
+  .chip.urgent { background:#B3261E; } .chip.await { background:#454F5C; } .chip.rem { background:#96590A; } .chip.done { background:#17715B; }
+  .hdr .r { margin-left:auto; color:var(--muted); font-size:13px; }
+
+  .strip { margin-top:8px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:14px 16px 14px; }
+  .chev { display:flex; gap:3px; }
+  .chev div { flex:1; padding:9px 8px 9px 22px; font-size:12.5px; font-weight:700; line-height:1.25; color:#fff; background:var(--appian);
+              clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); min-height:38px; display:flex; align-items:center; }
+  .chev div:first-child { clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-left:14px; border-radius:4px 0 0 4px; }
+  .chev div.now { background:#0F1B6B; box-shadow:inset 0 -4px 0 #FFC857; }
+  .chev div.todo { background:#E4E8EE; color:#6E7885; }
+  .next { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:15px; }
+  .tag { flex:none; padding:3px 10px; border-radius:4px; font-size:12.5px; font-weight:700; }
+  .tag.you { background:#FBE7E5; color:#8E1F18; } .tag.wait { background:#EEF1F5; color:#454F5C; } .tag.ok { background:#E3F3EE; color:#115C49; }
+  .next .txt b { font-weight:700; }
+  .btn { margin-left:auto; flex:none; background:var(--btn); color:#fff; font-weight:700; font-size:14px; padding:8px 16px; border-radius:4px; }
+  .small { font-size:12.5px; color:var(--muted); }
+
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:13.5px; }
+  th, td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); background:var(--pane); }
+  tr:last-child td { border-bottom:none; }
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="note"><b>Proposed, not approved.</b> One strip under the case's header row. It says where the case is and what you have to do now. The main case goes through these three states, and the last step needs no click.</div>
+
+<!-- 1 -->
+<div class="ft">1 · When the analyst opens the case</div>
+<div class="hdr"><span class="t">Bayer AG · BUY 340,000 shares · 18.7M EUR</span><span class="chip urgent">Urgent</span><span class="chip await">Awaiting review</span><span class="r">Cutoff 2h 38m</span></div>
+<div class="strip">
+  <div class="chev">
+    <div>Flagged · 83%</div><div>Seller asked</div><div>Seller replied</div><div>Plan proposed</div>
+    <div class="now">Your approval</div><div class="todo">Stock loan confirms</div><div class="todo">Closed</div>
+  </div>
+  <div class="next"><span class="tag you">Needs you</span>
+    <span class="txt"><b>Approve the plan.</b> It accepts the 240,000 shares and borrows the other 100,000.</span>
+    <span class="btn">Review and approve</span></div>
+</div>
+
+<!-- 2 -->
+<div class="ft">2 · After "Approve and send both"</div>
+<div class="hdr"><span class="t">Bayer AG · BUY 340,000 shares · 18.7M EUR</span><span class="chip urgent">Urgent</span><span class="chip rem">In remediation</span><span class="r">Cutoff 2h 20m</span></div>
+<div class="strip">
+  <div class="chev">
+    <div>Flagged · 83%</div><div>Seller asked</div><div>Seller replied</div><div>Plan proposed</div>
+    <div>Approved · 22:48</div><div class="now">Stock loan confirms</div><div class="todo">Closed</div>
+  </div>
+  <div class="next"><span class="tag wait">Nothing needed from you</span>
+    <span class="txt"><b>Waiting for Stock Loan Desk to confirm the borrow.</b> <span class="small">This page updates itself.</span></span></div>
+</div>
+
+<!-- 3 -->
+<div class="ft">3 · When Stock Loan Desk confirms (about a minute later, no click)</div>
+<div class="hdr"><span class="t">Bayer AG · BUY 340,000 shares · 18.7M EUR</span><span class="chip done">Resolved · analyst</span><span class="r">Resolved 2h 19m before cutoff</span></div>
+<div class="strip">
+  <div class="chev">
+    <div>Flagged · 83%</div><div>Seller asked</div><div>Seller replied</div><div>Plan proposed</div>
+    <div>Approved · 22:48</div><div>Confirmed · 22:49</div><div>Closed · 22:49</div>
+  </div>
+  <div class="next"><span class="tag ok">Closed</span>
+    <span class="txt"><b>Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.</b> <span class="small">Under Alex Analyst's approval. Penalty avoided: about 15.2K EUR.</span></span></div>
+</div>
+<div class="cap">Today the analyst approves, refreshes the page by hand, then has to open Record Disposition and pick "Settled - Borrow Executed" from an empty form. The amber "Held for review" tag also stays loud after the approval; it goes muted once a person has acted, as it already does on a resolved case.</div>
+
+<div class="ft">The same line on other cases</div>
+<table>
+  <tr><th style="width:26%">Case</th><th style="width:20%">Tag</th><th>What it says</th></tr>
+  <tr><td>Held for review, no plan</td><td><span class="tag you">Needs you</span></td><td><b>Record how this was settled.</b> The form opens with the agent's proposed outcome and a note filled in.</td></tr>
+  <tr><td>Escalated</td><td><span class="tag wait">Nothing needed from you</span></td><td><b>With the supervisor.</b></td></tr>
+  <tr><td>Released by the agent</td><td><span class="tag ok">Closed</span></td><td><b>The agent released it at 22:06.</b> No analyst touched it.</td></tr>
+</table>
+
+</div></body></html>

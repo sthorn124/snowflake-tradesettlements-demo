@@ -1,0 +1,218 @@
+<!-- PROPOSED 2026-12-17 by the planning chat, after Scott's click-through.
+     NOT APPROVED. Do not build from this file until a prompt says so.
+     The Supervisor page with the same figures and a louder top: two outcome cards, four
+     tiles, the cutoff runway as a strip of hour blocks, and Analyst queues moved under
+     Exposure by desk. The trend card's four points move into the straight-through card.
+     Figures are from Scott's screenshots of 17 Dec 22:52; the runway's hourly values are
+     read off the chart by eye. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervisor Command: a louder top (proposed)</title>
+<style>
+  :root { --ink:#1B2330; --slate:#454F5C; --muted:#6E7885; --line:#D9DEE5; --pane:#F5F7FA;
+          --link:#2A5F99; --green:#17715B; --amber:#96590A; --red:#A8322A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#F2F4F7; color:var(--ink);
+         font:14px/1.45 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .nav { background:#14213D; color:#fff; padding:14px 22px; display:flex; gap:26px; align-items:center; font-size:13px; letter-spacing:.03em; }
+  .nav b { font-size:20px; letter-spacing:0; } .nav .on { font-weight:700; border-bottom:2px solid #5AA9E6; padding-bottom:3px; }
+  .page { max-width:1320px; margin:0 auto; padding:16px 22px 36px; }
+  .banner { background:#FFF7DB; border:1px solid #E6D28A; border-radius:6px; padding:8px 12px; font-size:12.5px; color:#5B4A12; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0; display:inline; } .h1sub { color:var(--muted); font-size:13.5px; margin-left:10px; }
+  .src { margin:4px 0 12px; font-size:13px; color:var(--muted); } .src b { color:var(--link); }
+  .lab { font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+
+  /* band A: outcomes */
+  .heroes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .hero { border-radius:8px; padding:18px 22px; min-height:172px; }
+  .hero.money { background:#0F5E4B; color:#fff; }
+  .hero.money .lab { color:#BFE5DA; }
+  .hero .big { font-size:54px; font-weight:800; line-height:1.05; letter-spacing:-.01em; margin-top:4px; }
+  .hero .big small { font-size:18px; font-weight:700; margin-left:6px; }
+  .track { height:14px; border-radius:7px; background:rgba(255,255,255,.22); margin:12px 0 6px; overflow:hidden; }
+  .track i { display:block; height:100%; width:57%; background:#fff; border-radius:7px; }
+  .hero.money .sub { font-size:13.5px; color:#E4F4EF; } .hero.money .sub b { color:#fff; }
+  .hero.stp { background:#fff; border:1px solid var(--line); display:flex; gap:22px; align-items:center; }
+  .ring { flex:none; width:136px; height:136px; position:relative; }
+  .ring svg { transform:rotate(-90deg); }
+  .ring .in { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring .in b { font-size:34px; font-weight:800; color:var(--green); line-height:1; } .ring .in span { font-size:12px; color:var(--muted); margin-top:3px; }
+  .hero.stp .lab { color:var(--muted); }
+  .hero.stp .line1 { font-size:20px; font-weight:700; margin:4px 0 10px; }
+  .steps { display:flex; align-items:flex-end; gap:8px; }
+  .steps .s { text-align:center; font-size:11.5px; color:var(--muted); }
+  .steps .s b { display:block; width:46px; padding:6px 0; border-radius:6px; background:#E3F3EE; color:#115C49; font-size:15px; font-weight:800; margin-bottom:3px; }
+  .steps .s.last b { background:var(--green); color:#fff; }
+  .steps .arrow { color:#9AA3AF; padding-bottom:22px; }
+  .hero.stp .sub { font-size:13px; color:var(--slate); margin-top:8px; } .hero.stp .sub b { color:var(--green); }
+
+  /* band B: now */
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px; }
+  .tile { border-radius:8px; padding:14px 18px; border-left:6px solid transparent; }
+  .tile .n { font-size:38px; font-weight:800; line-height:1.05; } .tile .n small { font-size:15px; font-weight:700; margin-left:5px; }
+  .tile .w { font-size:14.5px; font-weight:700; margin-top:2px; } .tile .s { font-size:12.5px; margin-top:2px; }
+  .tile.a { background:#fff; border:1px solid var(--line); border-left:6px solid #8793A3; } .tile.a .s { color:var(--muted); }
+  .tile.b { background:#E9F0F8; border-left-color:#3E6FA8; } .tile.b .s { color:#3D5876; }
+  .tile.c { background:#FBF0DC; border-left-color:#C07A12; } .tile.c .n { color:#8A5200; } .tile.c .s { color:#7A5A1E; }
+  .tile.d { background:var(--red); color:#fff; border-left-color:#7C211B; } .tile.d .s { color:#FBDAD7; }
+  .pill { display:inline-block; margin-left:8px; padding:1px 8px; border:1px solid rgba(255,255,255,.7); border-radius:10px; font-size:11px; font-weight:700; vertical-align:4px; }
+
+  /* body */
+  .body { display:grid; grid-template-columns:1.62fr 1fr; gap:14px; margin-top:14px; align-items:start; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+  .card + .card { margin-top:14px; }
+  .card h3 { margin:0; font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--slate); }
+  .hd { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; } .hd span { font-size:12.5px; color:var(--muted); }
+  .hd .tot { font-size:15px; font-weight:800; color:var(--ink); }
+
+  .runway { display:grid; grid-template-columns:repeat(12,1fr); gap:5px; }
+  .hr { text-align:center; }
+  .hr .t { font-size:11.5px; color:var(--muted); margin-bottom:4px; } .hr.now .t { color:var(--ink); font-weight:700; }
+  .hr .blk { height:58px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; background:#EEF1F5; color:#B4BCC8; }
+  .l1 { background:#F3C9C4 !important; color:#6E1A14 !important; } .l2 { background:#DE7D74 !important; color:#fff !important; } .l3 { background:#A8322A !important; color:#fff !important; }
+  .rm { background:#D9A441 !important; color:#3D2A00 !important; }
+  .hr .u { height:2px; }
+  .leg { margin-top:10px; font-size:12.5px; color:var(--slate); display:flex; gap:16px; flex-wrap:wrap; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:right; font-size:12.5px; color:var(--slate); padding:6px 8px; border-bottom:1px solid var(--line); } th:first-child, td:first-child { text-align:left; }
+  td { text-align:right; padding:8px 8px; border-bottom:1px solid #EEF1F5; font-weight:700; }
+  td:first-child { color:var(--link); }
+  .bar { display:inline-block; height:12px; background:#E9EDF2; width:150px; margin-right:8px; vertical-align:-1px; position:relative; } .bar i { position:absolute; left:0; top:0; bottom:0; background:#7F9CC4; }
+  .g { color:var(--green); } .am { color:var(--amber); } .rd { color:#B3261E; } .z { color:#9AA3AF; font-weight:400; }
+  .house { margin-top:10px; font-size:13px; font-weight:700; } .house span { color:var(--slate); margin-right:8px; }
+
+  .q { margin-bottom:12px; } .q:last-child { margin-bottom:0; }
+  .q .who { font-weight:700; } .q .who span { font-weight:400; color:var(--muted); font-size:12.5px; margin-left:6px; } .q .who.un { color:var(--amber); }
+  .qb { display:flex; align-items:center; gap:10px; margin-top:3px; font-size:13px; color:var(--amber); }
+  .qb .t2 { width:260px; height:12px; background:#E9EDF2; position:relative; flex:none; } .qb .t2 i { position:absolute; left:0; top:0; bottom:0; background:#A9574E; } .qb .t2 u { position:absolute; top:0; bottom:0; background:#8FA9CC; }
+  .qb b { color:var(--ink); }
+
+  .ask p { margin:0 0 10px; font-size:13px; color:var(--slate); } .ask a { display:block; color:var(--link); font-weight:700; text-decoration:none; margin:8px 0; }
+  .inp { border:1px solid var(--line); border-radius:4px; padding:9px 10px; color:#9AA3AF; font-style:italic; font-size:13.5px; margin-top:10px; }
+  .askb { display:inline-block; margin-top:8px; border:1px solid var(--link); color:var(--link); font-weight:700; padding:5px 12px; border-radius:3px; font-size:13.5px; }
+  .rs { margin-bottom:10px; } .rs b { display:block; font-size:14px; } .rs .rb { display:flex; align-items:center; gap:10px; font-size:13px; }
+  .rs .t3 { width:200px; height:12px; background:#E9EDF2; position:relative; flex:none; } .rs .t3 i { position:absolute; left:0; top:0; bottom:0; background:#5B79A6; } .rs .t3 i.r { background:#A9574E; }
+  .foot { font-size:12.5px; color:var(--slate); margin-top:8px; }
+  .notes { margin-top:18px; font-size:12.5px; color:var(--slate); } .notes b { color:var(--ink); } .notes li { margin-bottom:3px; }
+</style>
+</head>
+<body>
+<div class="nav"><b>appian</b><span>WATCHLIST</span><span>CASES</span><span class="on">SUPERVISOR</span></div>
+<div class="page">
+  <div class="banner"><b>Proposed, not approved.</b> Same figures as the page today. New: the two outcome cards, bolder tiles, the runway as hour blocks, and Analyst queues under Exposure by desk. Every piece is a stock Appian component.</div>
+
+  <h1>Supervisor Command</h1><span class="h1sub">4 desks · settlement cycle Fri 18 Dec · T+1</span>
+  <div class="src"><b>Predictions live from Databricks</b> · house view across 4 desks · 22 cases in scope · read 22:52:31</div>
+
+  <!-- A: outcomes -->
+  <div class="heroes">
+    <div class="hero money">
+      <div class="lab">Penalties avoided · last 30 days</div>
+      <div class="big">230.7K<small>USD eq.</small></div>
+      <div class="track"><i></i></div>
+      <div class="sub"><b>57%</b> of the ~403.8K this book loses to fails in a month · 190 cases closed on time</div>
+    </div>
+    <div class="hero stp">
+      <div class="ring">
+        <svg width="136" height="136" viewBox="0 0 136 136"><circle cx="68" cy="68" r="56" fill="none" stroke="#E3E8EE" stroke-width="14"/><circle cx="68" cy="68" r="56" fill="none" stroke="#17715B" stroke-width="14" stroke-linecap="round" stroke-dasharray="221.7 351.9"/></svg>
+        <div class="in"><b>63%</b><span>target 60</span></div>
+      </div>
+      <div>
+        <div class="lab">Straight-through · last 30 days</div>
+        <div class="line1">136 of 215 cases closed with no analyst</div>
+        <div class="steps">
+          <div class="s"><b>58</b>4 wks</div><div class="arrow">→</div>
+          <div class="s"><b>61</b>3 wks</div><div class="arrow">→</div>
+          <div class="s"><b>65</b>2 wks</div><div class="arrow">→</div>
+          <div class="s last"><b>68</b>last 7 days</div>
+        </div>
+        <div class="sub"><b>▲ 10 points in four weeks</b> · gate held at 80 throughout</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: now -->
+  <div class="tiles">
+    <div class="tile a"><div class="n">15</div><div class="w">Predicted fails open</div><div class="s">1 carried over · avg 7.9d late</div></div>
+    <div class="tile b"><div class="n">242.2M<small>USD eq.</small></div><div class="w">Value at risk</div><div class="s">across 15 open items</div></div>
+    <div class="tile c"><div class="n">6</div><div class="w">Inside critical window</div><div class="s">cutoff within 4h · 51.7M USD eq.</div></div>
+    <div class="tile d"><div class="n">4<span class="pill">PAST SLA</span></div><div class="w">Escalations awaiting action</div><div class="s">oldest waiting 6h 52m · SLA 1h</div></div>
+  </div>
+
+  <div class="body">
+    <div>
+      <div class="card">
+        <div class="hd"><h3>Cutoff runway · next 12 hours</h3><span><span class="tot">192.7M USD eq.</span> at risk, settling by hour</span></div>
+        <div class="runway">
+          <div class="hr now"><div class="t">22:00</div><div class="blk">·</div><div class="u"></div></div>
+          <div class="hr"><div class="t">23:00</div><div class="blk l2">36.4M</div><div class="u"></div></div>
+          <div class="hr"><div class="t">00:00</div><div class="blk l1">15.0M</div><div class="u"></div></div>
+          <div class="hr"><div class="t">01:00</div><div class="blk">·</div><div class="u"></div></div>
+          <div class="hr"><div class="t">02:00</div><div class="blk">·</div><div class="u"></div></div>
+          <div class="hr"><div class="t">03:00</div><div class="blk">·</div><div class="u"></div></div>
+          <div class="hr"><div class="t">04:00</div><div class="blk">·</div><div class="u"></div></div>
+          <div class="hr"><div class="t">05:00</div><div class="blk rm">67.6M</div><div class="u"></div></div>
+          <div class="hr"><div class="t">06:00</div><div class="blk l1">9.6M</div><div class="u"></div></div>
+          <div class="hr"><div class="t">07:00</div><div class="blk l2">25.0M</div><div class="u"></div></div>
+          <div class="hr"><div class="t">08:00</div><div class="blk l3">39.1M</div><div class="u"></div></div>
+          <div class="hr"><div class="t">09:00</div><div class="blk">·</div><div class="u"></div></div>
+        </div>
+        <div class="leg"><span><i class="sw" style="background:#A8322A"></i>Predicted fail, unresolved (darker = more)</span><span><i class="sw" style="background:#D9A441"></i>In remediation</span><span>49.6M outside the window: 1 past cutoff, 2 settling later</span></div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Exposure by desk</h3></div>
+        <table>
+          <tr><th>Desk</th><th>Open</th><th>Value at risk</th><th>Inside 4h</th><th>Esc.</th><th>STP · 30 days</th></tr>
+          <tr><td>EQ_FLOW</td><td>11</td><td><span class="bar"><i style="width:100%"></i></span>222.7M</td><td class="rd">4</td><td class="am">3</td><td class="am">52%</td></tr>
+          <tr><td>FX_DESK</td><td>2</td><td><span class="bar"><i style="width:2%"></i></span>3.3M</td><td class="rd">2</td><td class="z">0</td><td class="g">72%</td></tr>
+          <tr><td>CREDIT</td><td>1</td><td><span class="bar"><i style="width:5%"></i></span>9.7M</td><td class="z">0</td><td class="am">1</td><td class="g">66%</td></tr>
+          <tr><td>ETF_MM</td><td>1</td><td><span class="bar"><i style="width:3%"></i></span>6.5M</td><td class="z">0</td><td class="z">0</td><td class="g">70%</td></tr>
+        </table>
+        <div class="house"><span>House</span>15 open · 242.2M USD eq. · 6 inside 4h · 4 escalated · 63% straight-through</div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Analyst queues</h3><span>open work, by who holds it · 15 in queue across 3 holders</span></div>
+        <div class="q"><div class="who un">Unassigned <span>EQ_FLOW · FX_DESK · CREDIT · ETF_MM</span></div>
+          <div class="qb"><span class="t2"><i style="width:43%"></i><u style="left:43%; width:57%"></u></span><span><b>10 open</b> · oldest 7.1h · 4 inside 4h</span></div></div>
+        <div class="q"><div class="who">Sam Supervisor <span>FX_DESK</span></div>
+          <div class="qb"><span class="t2"><i style="width:7%"></i></span><span><b>1 open</b> · oldest 1.6h · 1 inside 4h</span></div></div>
+        <div class="q"><div class="who">Alex Analyst <span>EQ_FLOW</span></div>
+          <div class="qb"><span class="t2"><i style="width:7%"></i><u style="left:7%; width:35%"></u></span><span><b>4 open</b> · oldest 1.6h · 1 inside 4h</span></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card ask">
+        <div class="hd"><h3>❄ Ask across the book</h3></div>
+        <p>Answers computed in Snowflake over all 50,000 trades. Nothing copied, nothing synced.</p>
+        <a>Who has the highest fail rates?</a><a>Whose fails run the longest?</a><a>How much notional is at risk, by currency?</a>
+        <div class="inp">Ask about the book: fails, exposure, counterparties, trends…</div>
+        <span class="askb">Ask</span>
+      </div>
+      <div class="card">
+        <div class="hd"><h3>Open fails by predicted reason</h3><span style="color:#C2410C; font-weight:700">◈ predicted reasons</span></div>
+        <div class="rs"><b>Insufficient securities</b><div class="rb"><span class="t3"><i style="width:33%"></i></span><span><b style="display:inline">3</b> · 103.0M</span></div></div>
+        <div class="rs"><b>Funding gap</b><div class="rb"><span class="t3"><i class="r" style="width:100%"></i></span><span><b style="display:inline">9</b> · 108.0M</span></div></div>
+        <div class="rs"><b>Operational error</b><div class="rb"><span class="t3"><i style="width:11%"></i></span><span><b style="display:inline">1</b> · 10.5M</span></div></div>
+        <div class="rs"><b>Counterparty default</b><div class="rb"><span class="t3"><i style="width:22%"></i></span><span><b style="display:inline">2</b> · 20.7M</span></div></div>
+        <div class="foot"><b>Funding gap</b> leads the open book at 9 of 15. Treasury timing is the constraint.</div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="notes">
+    <li><b>Outcome cards:</b> a card with a solid colour and large text; the ring is Appian's gauge component. The separate trend card goes away because its four points are in the straight-through card.</li>
+    <li><b>Tiles:</b> the same four figures on filled cards. The escalations tile goes solid red only while the oldest is past its SLA.</li>
+    <li><b>Runway:</b> twelve small cards in a row, coloured by amount, in place of the column chart. It is about a fifth of the chart's height, so Exposure and the queues come up the page.</li>
+    <li><b>Analyst queues</b> move from the right rail to under Exposure by desk.</li>
+  </ul>
+</div>
+</body>
+</html>
