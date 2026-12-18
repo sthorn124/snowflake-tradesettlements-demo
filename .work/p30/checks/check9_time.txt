@@ -1,0 +1,10 @@
+wl_v31_a [2240,null] last read 09:07:03
+wl_v31_b [1973,null] last read 09:07:07
+wl_v31_c [2537,null] last read 09:07:10
+wl_v32_t1 [1994,null] last read 12:06:24
+wl_v32_t2 [2407,null] last read 12:06:28
+wl_v32_t3 [2228,null] last read 12:06:32
+
+prompts/030 check 9, SO_analystWatchlist server time (testInterface diagnostics.durationMs), design account, sequential renders.
+version 31: 2,240 / 1,973 / 2,537 ms (09:07, run DEMO of 08:48, BOTH)
+version 32: 1,994 / 2,407 / 2,228 ms (12:06, the same run, three hours on)

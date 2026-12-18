@@ -1,0 +1,65 @@
+/* prompts/030 check 5: SO_cutoffDisplay version 4 with no asOf against version 3's body, inline, on eight cutoffs; run through validateExpression (the result comes back in the index error). Generated from .work/p30/live_SO_cutoffDisplay.sail. */
+index({"ok"}, joinarray(a!forEach(
+  items: {null, now() - intervalds(1,0,0), now() + intervalds(0,30,0), now() + intervalds(1,59,0), now() + intervalds(3,0,0), now() + intervalds(5,0,0), now() + intervalds(30,0,0), now() + intervalds(53,0,0)},
+  expression: a!localVariables(
+    local!o: a!localVariables(
+  local!cutoff: fv!item,
+  local!hasCutoff: not(a!isNullOrEmpty(local!cutoff)),
+  local!safeCutoff: a!defaultValue(local!cutoff, now()),
+  local!hoursRaw: todecimal_26r9(local!safeCutoff - now()) * 24,
+  local!isPast: local!hoursRaw <= 0,
+  local!absMinutes: floor(abs(local!hoursRaw) * 60),
+  local!h: floor(local!absMinutes /_26r9 60),
+  local!m: local!absMinutes - (local!h * 60),
+  local!cutoffLocalDate: date(
+    tointeger(text(local!safeCutoff, "yyyy")),
+    tointeger(text(local!safeCutoff, "mm")),
+    tointeger(text(local!safeCutoff, "dd"))
+  ),
+  local!nowLocalDate: date(
+    tointeger(text(now(), "yyyy")),
+    tointeger(text(now(), "mm")),
+    tointeger(text(now(), "dd"))
+  ),
+  local!dayOffset: tointeger(local!cutoffLocalDate - local!nowLocalDate),
+  local!countdown: if(
+    local!isPast,
+    "past cutoff",
+    local!h & "h " & text(local!m, "00") & "m"
+  ),
+  local!severity: if(
+    or(local!isPast, local!hoursRaw < 2),
+    "BREACH",
+    if(local!hoursRaw < 4, "SOON", "NORMAL")
+  ),
+  a!map(
+    hasCutoff: local!hasCutoff,
+    countdown: if(local!hasCutoff, local!countdown, "—"),
+    atText: if(
+      local!hasCutoff,
+      text(local!safeCutoff, "hh:mm") & if(local!dayOffset > 0, " +" & local!dayOffset, ""),
+      ""
+    ),
+    severity: if(local!hasCutoff, local!severity, "NONE"),
+    color: if(
+      not(local!hasCutoff),
+      "#6E7885",
+      a!match(
+        value: local!severity,
+        equals: "BREACH", then: "#B3261E",
+        equals: "SOON", then: "#96590A",
+        default: "#1B2330"
+      )
+    ),
+    hoursRemaining: if(local!hasCutoff, local!hoursRaw, null),
+    isPast: and(local!hasCutoff, local!isPast),
+    insideCriticalWindow: and(local!hasCutoff, local!hoursRaw > 0, local!hoursRaw < 4),
+    displayHour: if(local!hasCutoff, tointeger(text(local!safeCutoff, "HH")), null),
+    dayOffset: if(local!hasCutoff, local!dayOffset, null)
+  )
+),
+    local!n: rule!SO_cutoffDisplay(cutoffTs: fv!item),
+    local!d: a!forEach(items: {"hasCutoff","countdown","atText","severity","color","hoursRemaining","isPast","insideCriticalWindow","displayHour","dayOffset"}, expression: if(tostring(index(local!o, fv!item, "")) = tostring(index(local!n, fv!item, "")), "", fv!item)),
+    fv!index & ":" & index(local!n, "countdown", "") & " " & index(local!n, "severity", "") & if(joinarray(local!d, "") = "", " same", " DIFF " & joinarray(local!d, ","))
+  )
+), " | "))

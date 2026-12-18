@@ -1,0 +1,731 @@
+# sail as sam.supervisor (~/.sail-sam.supervisor), run record 93 (BOTH), Watchlist page hDGI5A, 2026-12-18 ~17:15Z
+## load
+✓ Loaded settlement-ops page hDGI5A
+
+On screen there are 21 actions you can take and 60 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Fri 18 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 12:15:34  ·  refreshes every 30s" <display>
+    "16" <display>
+    "Predicted fails — open\n12 need action · 4 escalated" <display>
+    "262.4M USD eq." <display>
+    "Value at risk\nacross 16 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "13" <display>
+    "Straight-through today\n13 of 15 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  12:12 today  ·  15 trades on your desk" <display>
+    "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades" <display>
+    "➤ Show the 13 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "2\n11.8M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "15:00" <display>
+    "4\n35.3M" <display>
+    "➤ 4" <click>
+    "16:00" <display>
+    "·" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 2 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (12)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output — computed in Databricks, read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 44m 14:00, Agent assessing Unassigned | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☑ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD000774"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD030857"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD022363"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD000774" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD030857" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD022363" <navigate> — opens a record view
+    "showing top 6 by priority     View all 12" <display>
+    "➤ View all 12" <click>
+    "ESCALATED — WITH SUPERVISOR (4)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 07:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 14:42 | +2 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  ULVR LN" <display>
+    "1h 44m\nto cutoff · 14:00" <display>
+    "Unilever PLC" <display>
+    "Position\nBUY 28,400 shares" <display>
+    "Counterparty\nBeacon Finance" <display>
+    "Value\n8.3M GBP" <display>
+    "Settles\nFri 18 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 44m <display> = "87%"
+    Broker confirmation lag   1h 59m <display> = "100%"
+    "Does not fit the window — confirmation takes 2.0h against only 1.7h remaining, so the remediation cannot complete before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n75%  ·  Critical tier" <display>
+    "Predicted reason\nOperational error" <display>
+    "Counterparty fail history  \n20.5%  ·  12 mo  ·  High tier" <display>
+    "Not yet scored" <display>
+    "⤴ Assign" <navigate> — opens a related action form
+    "Open case →" <display>
+    "⤴ Open case →" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)
+
+## interact "➤ 4" (the 15:00 block)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "⤴ TRD030639"  (removed)
+  - "⤴ TRD030857"  (removed)
+  - "⤴ TRD022363"  (removed)
+  - "61765b07907419e6f5e36527fe6b7643" = "showing top 6 by priority     View all 12"  (removed)
+  - "➤ View all 12"  (removed)
+  + "➤ Clear"  (added)
+  + "⤴ TRD023894"  (added)
+  - "☑ NEEDS YOUR ACTION / TRD030639" on "23d941ff15b7caef831fc1d21c8c3ba4"  (removed)
+  - "☐ NEEDS YOUR ACTION / TRD030857" on "23d941ff15b7caef831fc1d21c8c3ba4"  (removed)
+  - "☐ NEEDS YOUR ACTION / TRD022363" on "23d941ff15b7caef831fc1d21c8c3ba4"  (removed)
+  - "☐ NEEDS YOUR ACTION / Clear selection" on "23d941ff15b7caef831fc1d21c8c3ba4"  (removed)
+  + "☐ NEEDS YOUR ACTION / TRD023894" on "23d941ff15b7caef831fc1d21c8c3ba4"  (added)
+  values (62 component(s), 79 propert(ies)):
+    RichTextItem [f1222631aca2f0ccb552c18d43b04ffb]
+      color: #6E7885 -> #2322F0
+      styles: [PLAIN] -> [STRONG]
+    RichTextItem [b1dbe165284fe74d911300057d7ec09d]
+      text: (12) -> (4 of 12)
+    RichTextItem [8129bfa2f6e30110db80e84a7fe1c14b]
+      text: ·  sorted by priority -> ·  cutoff in the 15:00 hour
+    GridField [23d941ff15b7caef831fc1d21c8c3ba4]
+      selection: selected: TRD030639 -> selected: none
+      hasNoValue: false -> true
+      rows: showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 44m 14:00, Agent assessing Unassigned | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | +4 more on this page -> showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | TRD9DEMO01, Buy BAYN GY Equity · Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 3h 02m 15:17, Approve the plan Unassigned | +2 more on this page
+      numRowsToDisplay: 6 -> 4
+      totalCount: 6 -> 4
+    RichTextItem [480a7d59bc8708518948ecf22be8a6a2]
+      text: TRD030639 -> TRD000774
+    RecordLink [c5b760c10b3ac7268afe3b43dfd83b81]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKWWqcPE1KX6KGWepiholVScs5BH9fJ780 -> onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRWacPNYLxQ7iCXljfovF0OY0xWR-hfIc
+      recordIdentifier: 37 -> 44
+    RichTextItem [b700345bd5aef903575d3463abcc07fd]
+      text: TRD000774 -> TRD9DEMO01
+    RecordLink [52500a5e5c5048a08977f8486560c08d]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRWacPNYLxQ7iCXljfovF0OY0xWR-hfIc -> onaeb83OPoCwDPTQgTsfHXSVgGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRW0TI_A7fYB89fvm0Nq3IRYxBYg0wSz3u
+      recordIdentifier: 44 -> 460
+    RichTextItem [7eb3b9a3ad6d65359538e8c2a6559a4a]
+      text: TRD9DEMO01 -> TRD026800
+    RecordLink [dcf499c577597b030bd776a1ecb14735]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVgGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRW0TI_A7fYB89fvm0Nq3IRYxBYg0wSz3u -> onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKWW6cPeUljMJYdrYGknmScfN4PBfIEOIg
+      recordIdentifier: 460 -> 36
+    RichTextItem [aac8bcd74eaed30d937aef0eec43ae81]
+      text: TRD030857 -> TRD023894
+    RecordLink [91814386a457d374e7f37cb1e1577615]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRWKcPeDWoaYY7_Hzh25PowgcOacDJ6Jo -> onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKQXKcPeevLETXumliJxUMhsAsNB3hxwZM
+      recordIdentifier: 45 -> 51
+    RichTextItem [dad987c98606453247e30a3a1c0d0f1d]
+      text: ULVR LN -> SSE LN
+    RichTextItem [93a7be19421b2e26b5a22022cab7b26d]
+      text: Equity · Unilever PLC -> Equity · SSE PLC
+    RichTextItem [a4aebec30c5be4090d09e022f494ec68]
+      text: SSE LN -> BAYN GY
+    RichTextItem [c4d465f1ff8b0c1392c021f401309e51]
+      text: Equity · SSE PLC -> Equity · Bayer AG
+    RichTextItem [d9908f7dd79f3892cc1f52b744d94147]
+      color: #17715B -> #4A5462
+      text: Buy -> Sell
+    RichTextItem [7eeeab6a36bc606a96ac7c5c8199aa4d]
+      text: BAYN GY -> ENGI FP
+    RichTextItem [25fc748fa469c6d5249943e17a12db8d]
+      text: Equity · Bayer AG -> Equity · Engie SA
+    RichTextItem [276fbe40ad2342bfc7398d8a5dc05897]
+      color: #4A5462 -> #17715B
+      text: Sell -> Buy
+    RichTextItem [c84df3f4a837f7ee128fb507ddd1d135]
+      text: AAPL US -> PHILIP 4.412 06/29
+    RichTextItem [a478fbca1c2099b04ec09192a3bd2624]
+      text: Equity · Apple Inc -> Bond · Republic of the Philippines 4.412% 2029
+    Counterparty [2e3ea8df19837da3d35707f8c940a7e8]
+      data: [Beacon Finance, Delta Securities, Diamond Trust, Quartz Bank, Vanguard Prime, Beacon Finance] -> [Delta Securities, Diamond Trust, Vanguard Prime, Summit Finance]
+    Value [f580274948262ff0a8042108f18637fb]
+      data: [8.3M GBP, 1.6M GBP, 18.7M EUR, 1.3M USD, 11.8M EUR, 5.1M GBP] -> [1.6M GBP, 18.7M EUR, 11.8M EUR, 40.2M JPY]
+    RichTextItem [f80900bee09f2029108c07dc7b69388d]
+      text: 75% -> 87%
+    RichTextItem [15f10f3c344aa73b015fb924d98c8e72]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [08c3a14f61c69518431ad8c3f228d204]
+      text: 87% -> 83%
+    RichTextItem [7a209aea769bac37a750757bd4029899]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [052f3869d8ea84a9de29650fe60e9b9b]
+      text: 83% -> 79%
+    RichTextItem [45063d578c1d84267745add85418c1d0]
+      color: #B3261E -> #4A5462
+      text: 80% -> 21%
+    RichTextItem [e525cfe7af998c5b5fc0c1bd6c001406]
+      color: #B3261E -> #4A5462
+      text: Critical -> Low
+    RichTextItem [d8978b9d525332862857bf42efeabdd3]
+      color: #B3261E -> #4A5462
+    RichTextItem [96d64ca97968dbe7b6933e0946262757]
+      color: #B3261E -> #4A5462
+    RichTextItem [8b10e15ddd069f9cb58bdf7bd3705518]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [f3aaa003f9ee34c7658d7740e5d1f1e0]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [900b052cd2ba8866d25ebe5a14d555af]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [42d0b3e75fa0a760b8e2849495dd03eb]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [af3d1496e56c8b0a77160fd8640fb26f]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [0c562af9eb811e070402814c8fcece94]
+      color: #B3261E -> #E9EDF2
+    RichTextDisplayField [2f69040d3dd697ad063f46c9d6ae3306]
+      preventWrapping: false -> true
+      tooltip: (empty) -> below the 80 release gate
+    RichTextItem [2e3f0d1181a89cbff473dea8c67d40dc]
+      color: #6E7885 -> #96590A
+      text: Not yet scored -> Held · 55
+    RichTextItem [2978d6dcd38954e9b965f289c0dce08b]
+      text: Held · 55 -> Held · 68
+    RichTextItem [fc16c630ebdeaff411a8f9d7e0ba0d3a]
+      color: #E9EDF2 -> #96590A
+    RichTextItem [171cda724e4fe52ef57bf263ccc98d8d]
+      color: #1B2330 -> #6E7885
+      text: Proposed -> Not yet scored
+    RichTextItem [2db751da905e82c37e4b58db01aa6922]
+      text: Chase counterparty for funding -> awaiting triage
+    Cutoff [2e61add6377057ccdcafe79eb51e60a2]
+      backgroundColor: [#FBF0DC (x5), NONE] -> [#FBF0DC (x4)]
+    RichTextItem [89e9666408abb134e151196f457607d4]
+      color: #B3261E -> #96590A
+      text: 1h 44m -> 2h 44m
+    RichTextItem [74e3b4066114c19d68a86cec9d73de2d]
+      text: 14:00 -> 15:00
+    RichTextItem [f16f61445bc55bf2b02743b5cead0fbb]
+      text: 2h 44m -> 3h 02m
+    RichTextItem [fbaabc7e24a12ca6135d90fd6563edc8]
+      text: 15:00 -> 15:17
+    RichTextItem [842391cf4c0720674f7b2d790b4d5a30]
+      text: 3h 02m -> 3h 14m
+    RichTextItem [12617e3944ab705b9ff5698f7b913db5]
+      text: 15:17 -> 15:30
+    RichTextItem [b7f683217de0cca16b85708a355f50c3]
+      text: 2h 14m -> 2h 59m
+    RichTextItem [32cf2a045d9f54ba09b9c631715c5b10]
+      text: 14:30 -> 15:15
+    IconWidget [0e3bd7b7076b3245368e48750fb6afaf]
+      color: #B4BCC8 -> #A8322A
+    RichTextItem [103d1ee2495f15eea498f9780fe679da]
+      text: Agent assessing -> Record how it settled
+    RichTextItem [fc752ed04d779fef22091c288eaf95c4]
+      text: Record how it settled -> Approve the plan
+    RichTextItem [8ff2796f38317243dd496f7dae14f3bd]
+      text: Approve the plan -> Record how it settled
+    RichTextItem [d9a7012019ff428ff0849b7e85a41b95]
+      text: Unassigned -> Alex Analyst
+    IconWidget [92f99a58f8009c5d7523b4503af00131]
+      color: #A8322A -> #B4BCC8
+    RichTextItem [a80638572cdda5092ea2ab37135939c4]
+      text: Record the disposition -> Agent assessing
+    RichTextItem [9ef333a1b779328fbf1809746e49a683]
+      text: Sam Supervisor -> Unassigned
+  Everything currently on screen is listed below.
+
+On screen there are 19 actions you can take and 59 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Fri 18 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 12:15:34  ·  refreshes every 30s" <display>
+    "16" <display>
+    "Predicted fails — open\n12 need action · 4 escalated" <display>
+    "262.4M USD eq." <display>
+    "Value at risk\nacross 16 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "13" <display>
+    "Straight-through today\n13 of 15 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  12:12 today  ·  15 trades on your desk" <display>
+    "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades" <display>
+    "➤ Show the 13 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "2\n11.8M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "15:00" <display>
+    "4\n35.3M" <display>
+    "➤ 4" <click>
+    "16:00" <display>
+    "·" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 2 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (4 of 12)  ·  cutoff in the 15:00 hour     Clear" <display>
+    "➤ Clear" <click>
+    "Fail reason and Fail risk are model output — computed in Databricks, read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | TRD9DEMO01, Buy BAYN GY Equity · Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 3h 02m 15:17, Approve the plan Unassigned | +2 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☐ NEEDS YOUR ACTION / TRD000774"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD023894"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+    "⤴ TRD000774" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD023894" <navigate> — opens a record view
+    "ESCALATED — WITH SUPERVISOR (4)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 07:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 14:42 | +2 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  ULVR LN" <display>
+    "1h 44m\nto cutoff · 14:00" <display>
+    "Unilever PLC" <display>
+    "Position\nBUY 28,400 shares" <display>
+    "Counterparty\nBeacon Finance" <display>
+    "Value\n8.3M GBP" <display>
+    "Settles\nFri 18 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 44m <display> = "87%"
+    Broker confirmation lag   1h 59m <display> = "100%"
+    "Does not fit the window — confirmation takes 2.0h against only 1.7h remaining, so the remediation cannot complete before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n75%  ·  Critical tier" <display>
+    "Predicted reason\nOperational error" <display>
+    "Counterparty fail history  \n20.5%  ·  12 mo  ·  High tier" <display>
+    "Not yet scored" <display>
+    "⤴ Assign" <navigate> — opens a related action form
+    "Open case →" <display>
+    "⤴ Open case →" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)
+
+## interact "➤ Clear"
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Clear"  (removed)
+  - "⤴ TRD023894"  (removed)
+  + "⤴ TRD030639"  (added)
+  + "⤴ TRD030857"  (added)
+  + "⤴ TRD022363"  (added)
+  + "61765b07907419e6f5e36527fe6b7643" = "showing top 6 by priority     View all 12"  (added)
+  + "➤ View all 12"  (added)
+  - "☐ NEEDS YOUR ACTION / TRD023894" on "23d941ff15b7caef831fc1d21c8c3ba4"  (removed)
+  + "☑ NEEDS YOUR ACTION / TRD030639" on "23d941ff15b7caef831fc1d21c8c3ba4"  (added)
+  + "☐ NEEDS YOUR ACTION / TRD030857" on "23d941ff15b7caef831fc1d21c8c3ba4"  (added)
+  + "☐ NEEDS YOUR ACTION / TRD022363" on "23d941ff15b7caef831fc1d21c8c3ba4"  (added)
+  + "☐ NEEDS YOUR ACTION / Clear selection" on "23d941ff15b7caef831fc1d21c8c3ba4"  (added)
+  values (62 component(s), 79 propert(ies)):
+    RichTextItem [f1222631aca2f0ccb552c18d43b04ffb]
+      color: #2322F0 -> #6E7885
+      styles: [STRONG] -> [PLAIN]
+    RichTextItem [b1dbe165284fe74d911300057d7ec09d]
+      text: (4 of 12) -> (12)
+    RichTextItem [8129bfa2f6e30110db80e84a7fe1c14b]
+      text: ·  cutoff in the 15:00 hour -> ·  sorted by priority
+    GridField [23d941ff15b7caef831fc1d21c8c3ba4]
+      selection: selected: none -> selected: TRD030639
+      hasNoValue: true -> false
+      rows: showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | TRD9DEMO01, Buy BAYN GY Equity · Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 3h 02m 15:17, Approve the plan Unassigned | +2 more on this page -> showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 44m 14:00, Agent assessing Unassigned | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | +4 more on this page
+      numRowsToDisplay: 4 -> 6
+      totalCount: 4 -> 6
+    RichTextItem [480a7d59bc8708518948ecf22be8a6a2]
+      text: TRD000774 -> TRD030639
+    RecordLink [c5b760c10b3ac7268afe3b43dfd83b81]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRWacPNYLxQ7iCXljfovF0OY0xWR-hfIc -> onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKWWqcPE1KX6KGWepiholVScs5BH9fJ780
+      recordIdentifier: 44 -> 37
+    RichTextItem [b700345bd5aef903575d3463abcc07fd]
+      text: TRD9DEMO01 -> TRD000774
+    RecordLink [52500a5e5c5048a08977f8486560c08d]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVgGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRW0TI_A7fYB89fvm0Nq3IRYxBYg0wSz3u -> onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRWacPNYLxQ7iCXljfovF0OY0xWR-hfIc
+      recordIdentifier: 460 -> 44
+    RichTextItem [7eb3b9a3ad6d65359538e8c2a6559a4a]
+      text: TRD026800 -> TRD9DEMO01
+    RecordLink [dcf499c577597b030bd776a1ecb14735]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKWW6cPeUljMJYdrYGknmScfN4PBfIEOIg -> onaeb83OPoCwDPTQgTsfHXSVgGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRW0TI_A7fYB89fvm0Nq3IRYxBYg0wSz3u
+      recordIdentifier: 36 -> 460
+    RichTextItem [aac8bcd74eaed30d937aef0eec43ae81]
+      text: TRD023894 -> TRD030857
+    RecordLink [91814386a457d374e7f37cb1e1577615]
+      _recordRef: onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKQXKcPeevLETXumliJxUMhsAsNB3hxwZM -> onaeb83OPoCwDPTQgTsfHXSVQGkqsGTOmo8oWOGkaWad03dm0hc76t7wnAAeCrjz9_-brShKmbTOXFXUy1iw9OPID4vc-7NkLOylhlbPsKRWKcPeDWoaYY7_Hzh25PowgcOacDJ6Jo
+      recordIdentifier: 51 -> 45
+    RichTextItem [dad987c98606453247e30a3a1c0d0f1d]
+      text: SSE LN -> ULVR LN
+    RichTextItem [93a7be19421b2e26b5a22022cab7b26d]
+      text: Equity · SSE PLC -> Equity · Unilever PLC
+    RichTextItem [a4aebec30c5be4090d09e022f494ec68]
+      text: BAYN GY -> SSE LN
+    RichTextItem [c4d465f1ff8b0c1392c021f401309e51]
+      text: Equity · Bayer AG -> Equity · SSE PLC
+    RichTextItem [d9908f7dd79f3892cc1f52b744d94147]
+      color: #4A5462 -> #17715B
+      text: Sell -> Buy
+    RichTextItem [7eeeab6a36bc606a96ac7c5c8199aa4d]
+      text: ENGI FP -> BAYN GY
+    RichTextItem [25fc748fa469c6d5249943e17a12db8d]
+      text: Equity · Engie SA -> Equity · Bayer AG
+    RichTextItem [276fbe40ad2342bfc7398d8a5dc05897]
+      color: #17715B -> #4A5462
+      text: Buy -> Sell
+    RichTextItem [c84df3f4a837f7ee128fb507ddd1d135]
+      text: PHILIP 4.412 06/29 -> AAPL US
+    RichTextItem [a478fbca1c2099b04ec09192a3bd2624]
+      text: Bond · Republic of the Philippines 4.412% 2029 -> Equity · Apple Inc
+    Counterparty [2e3ea8df19837da3d35707f8c940a7e8]
+      data: [Delta Securities, Diamond Trust, Vanguard Prime, Summit Finance] -> [Beacon Finance, Delta Securities, Diamond Trust, Quartz Bank, Vanguard Prime, Beacon Finance]
+    Value [f580274948262ff0a8042108f18637fb]
+      data: [1.6M GBP, 18.7M EUR, 11.8M EUR, 40.2M JPY] -> [8.3M GBP, 1.6M GBP, 18.7M EUR, 1.3M USD, 11.8M EUR, 5.1M GBP]
+    RichTextItem [f80900bee09f2029108c07dc7b69388d]
+      text: 87% -> 75%
+    RichTextItem [15f10f3c344aa73b015fb924d98c8e72]
+      color: #B3261E -> #E9EDF2
+    RichTextItem [08c3a14f61c69518431ad8c3f228d204]
+      text: 83% -> 87%
+    RichTextItem [7a209aea769bac37a750757bd4029899]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [052f3869d8ea84a9de29650fe60e9b9b]
+      text: 79% -> 83%
+    RichTextItem [45063d578c1d84267745add85418c1d0]
+      color: #4A5462 -> #B3261E
+      text: 21% -> 80%
+    RichTextItem [e525cfe7af998c5b5fc0c1bd6c001406]
+      color: #4A5462 -> #B3261E
+      text: Low -> Critical
+    RichTextItem [d8978b9d525332862857bf42efeabdd3]
+      color: #4A5462 -> #B3261E
+    RichTextItem [96d64ca97968dbe7b6933e0946262757]
+      color: #4A5462 -> #B3261E
+    RichTextItem [8b10e15ddd069f9cb58bdf7bd3705518]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [f3aaa003f9ee34c7658d7740e5d1f1e0]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [900b052cd2ba8866d25ebe5a14d555af]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [42d0b3e75fa0a760b8e2849495dd03eb]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [af3d1496e56c8b0a77160fd8640fb26f]
+      color: #E9EDF2 -> #B3261E
+    RichTextItem [0c562af9eb811e070402814c8fcece94]
+      color: #E9EDF2 -> #B3261E
+    RichTextDisplayField [2f69040d3dd697ad063f46c9d6ae3306]
+      preventWrapping: true -> false
+      tooltip: below the 80 release gate -> (empty)
+    RichTextItem [2e3f0d1181a89cbff473dea8c67d40dc]
+      color: #96590A -> #6E7885
+      text: Held · 55 -> Not yet scored
+    RichTextItem [2978d6dcd38954e9b965f289c0dce08b]
+      text: Held · 68 -> Held · 55
+    RichTextItem [fc16c630ebdeaff411a8f9d7e0ba0d3a]
+      color: #96590A -> #E9EDF2
+    RichTextItem [171cda724e4fe52ef57bf263ccc98d8d]
+      color: #6E7885 -> #1B2330
+      text: Not yet scored -> Proposed
+    RichTextItem [2db751da905e82c37e4b58db01aa6922]
+      text: awaiting triage -> Chase counterparty for funding
+    Cutoff [2e61add6377057ccdcafe79eb51e60a2]
+      backgroundColor: [#FBF0DC (x4)] -> [#FBF0DC (x5), NONE]
+    RichTextItem [89e9666408abb134e151196f457607d4]
+      color: #96590A -> #B3261E
+      text: 2h 44m -> 1h 44m
+    RichTextItem [74e3b4066114c19d68a86cec9d73de2d]
+      text: 15:00 -> 14:00
+    RichTextItem [f16f61445bc55bf2b02743b5cead0fbb]
+      text: 3h 02m -> 2h 44m
+    RichTextItem [fbaabc7e24a12ca6135d90fd6563edc8]
+      text: 15:17 -> 15:00
+    RichTextItem [842391cf4c0720674f7b2d790b4d5a30]
+      text: 3h 14m -> 3h 02m
+    RichTextItem [12617e3944ab705b9ff5698f7b913db5]
+      text: 15:30 -> 15:17
+    RichTextItem [b7f683217de0cca16b85708a355f50c3]
+      text: 2h 59m -> 2h 14m
+    RichTextItem [32cf2a045d9f54ba09b9c631715c5b10]
+      text: 15:15 -> 14:30
+    IconWidget [0e3bd7b7076b3245368e48750fb6afaf]
+      color: #A8322A -> #B4BCC8
+    RichTextItem [103d1ee2495f15eea498f9780fe679da]
+      text: Record how it settled -> Agent assessing
+    RichTextItem [fc752ed04d779fef22091c288eaf95c4]
+      text: Approve the plan -> Record how it settled
+    RichTextItem [8ff2796f38317243dd496f7dae14f3bd]
+      text: Record how it settled -> Approve the plan
+    RichTextItem [d9a7012019ff428ff0849b7e85a41b95]
+      text: Alex Analyst -> Unassigned
+    IconWidget [92f99a58f8009c5d7523b4503af00131]
+      color: #B4BCC8 -> #A8322A
+    RichTextItem [a80638572cdda5092ea2ab37135939c4]
+      text: Agent assessing -> Record the disposition
+    RichTextItem [9ef333a1b779328fbf1809746e49a683]
+      text: Unassigned -> Sam Supervisor
+  Everything currently on screen is listed below.
+
+On screen there are 21 actions you can take and 60 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Fri 18 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 12:15:34  ·  refreshes every 30s" <display>
+    "16" <display>
+    "Predicted fails — open\n12 need action · 4 escalated" <display>
+    "262.4M USD eq." <display>
+    "Value at risk\nacross 16 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "13" <display>
+    "Straight-through today\n13 of 15 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  12:12 today  ·  15 trades on your desk" <display>
+    "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades" <display>
+    "➤ Show the 13 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "2\n11.8M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "15:00" <display>
+    "4\n35.3M" <display>
+    "➤ 4" <click>
+    "16:00" <display>
+    "·" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 2 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (12)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output — computed in Databricks, read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 44m 14:00, Agent assessing Unassigned | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 44m 15:00, Record how it settled Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☑ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD000774"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD030857"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD022363"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD000774" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD030857" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD022363" <navigate> — opens a record view
+    "showing top 6 by priority     View all 12" <display>
+    "➤ View all 12" <click>
+    "ESCALATED — WITH SUPERVISOR (4)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 07:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 14:42 | +2 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  ULVR LN" <display>
+    "1h 44m\nto cutoff · 14:00" <display>
+    "Unilever PLC" <display>
+    "Position\nBUY 28,400 shares" <display>
+    "Counterparty\nBeacon Finance" <display>
+    "Value\n8.3M GBP" <display>
+    "Settles\nFri 18 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 44m <display> = "87%"
+    Broker confirmation lag   1h 59m <display> = "100%"
+    "Does not fit the window — confirmation takes 2.0h against only 1.7h remaining, so the remediation cannot complete before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n75%  ·  Critical tier" <display>
+    "Predicted reason\nOperational error" <display>
+    "Counterparty fail history  \n20.5%  ·  12 mo  ·  High tier" <display>
+    "Not yet scored" <display>
+    "⤴ Assign" <navigate> — opens a related action form
+    "Open case →" <display>
+    "⤴ Open case →" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)
+
+# sail as sam.supervisor, Supervisor page KcBgbw, loaded --fresh ~17:17Z (run record 93, BOTH)
+✓ Loaded settlement-ops page KcBgbw
+
+On screen there are 11 actions you can take and 75 read-only values:
+    "Supervisor Command    4 desks  ·  settlement cycle Fri 18 Dec  ·  T+1" <display>
+    "Predictions live from Databricks  ·  house view across 4 desks  ·  22 cases in scope  ·  read 12:17:41" <display>
+    "PENALTIES AVOIDED · LAST 30 DAYS · USD EQ.\n$214.3K" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇" <display>
+    "53% of the ~$403.8K this book loses to fails in a month" <display>
+    "PREDICTED FAILS PREVENTED · LAST 30 DAYS\n189" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇" <display>
+    "of 214 cases closed · 25 settled late" <display>
+  [Straight-through, last 30 days]
+    "64%" <display>
+    "target 60" <display>
+    "STRAIGHT-THROUGH · LAST 30 DAYS" <display>
+    "136 of 214 cases closed with no analyst" <display>
+    "4 wks" <display>
+    "→" <display>
+    "3 wks" <display>
+    "→" <display>
+    "2 wks" <display>
+    "→" <display>
+    "last 7 days" <display>
+    "▲ 11 points in four weeks · gate held at 80 throughout" <display>
+    "16" <display>
+    "Predicted fails — open\n1 carried over · avg 7.9d late" <display>
+    "262.4M USD eq." <display>
+    "Value at risk\nacross 16 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "4" <display>
+    "Escalations awaiting action\noldest waiting 6h 17m · SLA 1h" <display>
+    "CUTOFF RUNWAY — NEXT 12 HOURS" <display>
+    "212.9M USD eq. at risk, settling by hour" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "10.5M" <display>
+    "14:00" <display>
+    "28.5M" <display>
+    "15:00" <display>
+    "33.0M" <display>
+    "16:00" <display>
+    "·" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "52.7M" <display>
+    "20:00" <display>
+    "24.5M" <display>
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "35.9M" <display>
+    "23:00" <display>
+    "27.8M" <display>
+    "■ Predicted fail, unresolved (darker = more)     ■ In remediation     ·     49.6M outside the window: 1 past cutoff, 2 settling later" <display>
+    "EXPOSURE BY DESK" <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Desk, Open, Value at risk, Inside 4h, Esc., STP | EQ_FLOW, 12, ▇▇▇▇▇▇▇▇▇▇▇▇  242.9M, 5, 3, 53% | FX_DESK, 2, ▇▇▇▇▇▇▇▇▇▇▇▇  3.3M, 2, 0, 72% | +2 more on this page" [READONLY]
+    "House   16 open  ·  262.4M USD eq.  ·  7 inside 4h  ·  4 escalated  ·  64% straight-through" <display>
+    "ANALYST QUEUES" <display>
+    "open work, by who holds it · 16 in queue across 3 holders" <display>
+    "Unassigned   EQ_FLOW · FX_DESK · CREDIT · ETF_MM\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   11 open  ·  oldest 6.5h  ·  5 inside 4h" <display>
+    "Sam Supervisor   FX_DESK\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   1 open  ·  oldest 1.0h  ·  1 inside 4h" <display>
+    "Alex Analyst   EQ_FLOW\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   4 open  ·  oldest 1.0h  ·  1 inside 4h" <display>
+    "ASK ACROSS THE BOOK" <display>
+    "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced." <display>
+    "Who has the highest fail rates?" <click>
+    "Whose fails run the longest?" <click>
+    "How much notional is at risk, by currency?" <click>
+    "Answers are computed live in Snowflake and take 20–40 seconds." <display>
+    "Pick a question above, or ask your own." <display>
+    "⌗ TextField" <text> — TextField, unnamed by the app
+    "Ask" <click>
+    "OPEN FAILS BY PREDICTED REASON" <display>
+    "predicted reasons" <display>
+    "Insufficient securities\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   4  ·  123.2M" <display>
+    "Funding gap\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   9  ·  108.0M" <display>
+    "Operational error\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   1  ·  10.5M" <display>
+    "Counterparty default\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   2  ·  20.7M" <display>
+    "Funding gap leads the open book at 9 of 16 — treasury timing is the constraint." <display>
+    "ESCALATIONS AWAITING SUPERVISOR   held by the agent or referred by an analyst · oldest first" <display>
+    "4 open" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Case, Instrument, Desk, Fail reason, Value, Why escalated, Waiting | SO-39, HOLN SW   Holcim AG, EQ_FLOW, Funding gap, 4.9M CHF, Confirmation lag exceeds window 1.2h lag · cutoff passed at 07:00 — fail management, not remediation, 6h 17m | SO-43, LGEN LN   Legal & General Group PLC, CREDIT, Counterparty default, 7.6M GBP, Credit decision required counterparty-default cases route to a human regardless of score, 0h 47m | +2 more on this page" [READONLY]
+    "⤴ SO-39" <navigate> — opens a record view
+    "⤴ SO-43" <navigate> — opens a record view
+    "⤴ SO-40" <navigate> — opens a record view
+    "⤴ SO-461" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

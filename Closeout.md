@@ -1,103 +1,194 @@
-# Closeout — 2026-12-18 — prompts/029: a "Predicted fails prevented" card under Penalties avoided, and a "$" on the green card
+# Closeout — 2026-12-18 — prompts/030: the watchlist's sharper queue, and "cases closed" on the fails prevented card
 
-**No other figure moved.** The old page (version 23, through a throwaway copy) and the new one (version 24) were rendered one after the other on the same load twice: on run 89 and on run 90, both prepared on both. Each time the whole page was compared leaf by leaf, 7,047 leaves before and 7,402 after. Five things differ, all of them the prompt's:
-- the green card's label;
-- its number;
-- the " USD eq." that sat beside the number;
-- its line;
-- the new card.
+**No figure moved.** Version 31 and version 32 of the watchlist were rendered one after the other on the same load, twice, as the design account. Each figure was compared: the tiles, the batch band, the queue's order, each row's figures and holder, and every cell of the Escalated queue.
+- With the top six rows shown: 53 comparisons, none different.
+- With the whole queue shown: 95 comparisons, none different.
+- A control with two figures edited found both.
 
-No other text, colour or size differs, and both pages show the same two logos.
+On the case screen and the Supervisor page, the only change in words is Part 6's line: "of 214 flagged trades · 25 settled late" now reads "of 214 cases closed · 25 settled late".
 
-**NY is prepared on both (run 90, Ready).** As `sam.supervisor` through sail, the Supervisor page opens with no error. It reads, top left:
-- "PENALTIES AVOIDED · LAST 30 DAYS · USD EQ.", then "$214.3K", the bar, and "53% of the ~$403.8K this book loses to fails in a month".
-- Under it, "PREDICTED FAILS PREVENTED · LAST 30 DAYS", then "189", a bar of 28 green and 4 red cells, and "of 214 flagged trades · 25 settled late".
-- Beside them, the straight-through card, unchanged.
+What is new on the watchlist:
+- the tiles' look;
+- the strip of cutoff hours;
+- the bars;
+- the Cutoff tints;
+- the Next step column;
+- the panel opening on the top row;
+- the countdowns moving on the refresh;
+- in BOTH mode, one Snowflake logo in the panel.
+
+**NY is prepared on both (run 93, Ready).** As `alex.analyst` through sail, the watchlist opens with the top row selected and the panel on ULVR LN. It reads, from the top:
+- **Tiles:** 12 open, 242.9M, 5 inside the critical window, 6 of 8 straight-through.
+- **Strip:** 14:00 1, 15:00 3, 20:00 2, 22:00 1, 23:00 1, and "0 past cutoff · 1 beyond twelve hours".
+- **Main case's row:** "Held · 55 ▇▇▇▇▇▇▇▇┃▇▇" and "Approve the plan".
+
+Picking the 15:00 block showed "NEEDS YOUR ACTION (3 of 9) · cutoff in the 15:00 hour Clear", and picking it again restored the queue.
 
 ## Scope and identity
 - **Dev MCP:** everything ran as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope. The runtime server was not used.
 - **sail:**
-  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): loaded the Supervisor page on run 90.
-  - `~/.sail-alex.analyst`: liveness only.
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, EQ_FLOW): drove the watchlist on run 93.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): drove the watchlist and read the Supervisor page on run 93.
   - Both were live. The default `~/.sail` holds an expired `fraud.specialist` session; it was reported and not touched.
 - **Claude Code:** the session ran there. `credits.py` was not run, so this file has no credits line. The context was summarized once mid-session.
-- **Start:** `git pull origin main` brought `HEAD` from `76012bb` to `7cf047f`, which banked the prompt.
+- **Start:** `git pull origin main` brought `HEAD` from `424d55f` to `3c4f02c`, which banked the prompt and the approved mockup.
 - **Preflight:**
-  - The plan is real and the design surface is present (20 record types).
-  - Identity read back as `scott.thorn@appian.com`. `sam.supervisor` is in `SO Supervisors` only, and `alex.analyst` in `SO Analysts` only.
+  - The plan is real and the design surface is present.
+  - Identity read back as `scott.thorn@appian.com`. `sam.supervisor` is in `SO Supervisors` (12 members), and `alex.analyst` is the only member of `SO Analysts`.
   - Plugin 26.9.35 (build `20261207-185142`). **The version tool reports 26.9.40 on the App Market**: the site admin updates the plugin before a bundle download is worthwhile.
+  - sail 26.9.35.
   - appian-supplemental: the repo copy and the copy under `~/.claude/skills` are equal (2026-12-08). The copy under `~/.kiro/skills` is older; reported, not synced.
-  - The script's sail check failed as before (TODO item on the site cell), so liveness was checked by hand.
-  - NY was in BOTH mode on run 89, loaded that morning, so the per-session re-date had run inside that Prepare.
+  - NY was in BOTH mode on run 90, loaded that morning, so the per-session re-date had run inside that Prepare.
 
 ## What changed, by object
-- **`SO_penaltiesAvoidedRecent`** 2 → **3** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_645643`). It returns three more values, from the rows it already reads, with no new query:
-  - `lateCount`, the rows whose `daysLate` is above 0;
-  - `lateDaysAvg`, their average days late;
-  - `lateAccruedUsd`, each late row's value in USD eq. at the rule's rate times its own days late, added up.
-  The other outputs are computed as before. Source `.work/p29/SO_penaltiesAvoidedRecent.sail`.
-- **`SO_supervisorCommand`** 23 → **24** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564509`), generated by `.work/gen/p29_sup_patch.py` from `.work/p28/SO_supervisorCommand.sail`, which equals version 23 byte for byte.
-  - Part 2: the new card, under the green card in the left column.
-  - Part 3: the "$" on the green card's number, the label's " · USD EQ.", and the line without "· 189 cases closed on time".
-- **Throwaway** `zz_p29supOld` (version 23 under a new name): created for the same-load comparisons and deleted under the prompt's yes. It now answers HTTP 404, and the application lists no `zz` interface or rule.
-- **Read back:** both objects' stored sources equal the repo's copies byte for byte (version 24 and version 3).
-- **Prepare:** run 90 (both), Ready.
+All six objects were generated by `.work/gen/p30_patch.py` from the sources read from NY at the start (`.work/p30/live_*.sail`). Their stored sources were read back into `.work/p30/` at the end.
 
-## How it works
-- **The new card:** a white card with a border, `SEMI_ROUNDED`, padding `STANDARD`, a `STANDARD` margin above, no height set. Under the green card, in the same column.
-  - Label: "PREDICTED FAILS PREVENTED · LAST 30 DAYS" (SMALL, bold, `#6E7885`).
-  - Number: the green card's tooltip N, 189 (EXTRA_LARGE, bold, `#17715B`).
-  - Bar: 32 "▇" glyphs, `#17715B` up to round(32 × 189 ÷ 214) = 28, then `#A8322A`.
-  - Line: "of 214 flagged trades · 25 settled late" (`#454F5C`). The 214 is the straight-through card's B.
-  - Tooltip: "Cases closed in the last 30 days. Prevented means the trade settled on its intended date. The 25 that settled late took 3.4 days on average, against the book's usual 7.9, and accrued about $23.4K in penalties."
-  - The card is hidden when no case closed in the 30 days.
-- **The tooltip's branches:** "against the book's usual …" goes when the Predicted fails tile has no average. The second sentence goes when nothing settled late.
-- **The green card:** "$214.3K" with no unit beside it. "USD EQ." moved into the label. The tooltip and the withheld state are unchanged. No other figure on the page took a "$".
+| Object | Versions | Change |
+|---|---|---|
+| `SO_cutoffDisplay` | 3 → **4** | An optional `asOf`. Empty means `now()`; every `now()` in the rule reads it. |
+| `SO_caseNextStep` | 3 → **4** | A new output, `short`: the Next step label per state. The other outputs are unchanged. |
+| `SO_railFact` | 5 → **6** | An optional `mark` that puts a platform logo after the label. Empty gives the old look. |
+| `SO_watchlistPreviewRail` | 19 → **20** | Counterparty fail history passes `mark` when its platform is not the Risk profile heading's, which happens only in BOTH mode, with Snowflake. |
+| `SO_supervisorCommand` | 24 → **25** | "flagged trades" becomes "cases closed". Nothing else. |
+| `SO_analystWatchlist` | 31 → **32**, then **33** (description only) | The page; see below. |
+
+**The short labels in `SO_caseNextStep`:**
+- "Agent assessing"
+- "Approve the plan"
+- "Waiting on Stock Loan"
+- "Closing"
+- "Record the disposition" (two states)
+- "Record how it settled"
+- "With the supervisor"
+- "Closed" (three states)
+
+**Throwaways:** seven `zz_p30*` copies were created for the same-load comparisons and the fixed-clock probe. All were deleted under the prompt's yes, and each answers HTTP 404.
+
+**Prepares:** run 91 (Snowflake), 92 (Databricks) and 93 (both), each Ready.
+
+## How the watchlist works now
+- **Tiles:** `SO_kpiCard`'s headline tile, with the prompt's fills, bars and sub-line colours. The figures, sub-lines and tooltips are as before. The Inside critical window number is always `#8A5200`, where it used to turn red.
+- **YOUR CUTOFFS — NEXT 12 HOURS:**
+  - **Position:** under the batch band's list of cleared trades, which still opens directly under the band, and above the two queues.
+  - **Blocks:** twelve clock hours from the current one, each showing the rows of NEEDS YOUR ACTION whose cutoff falls in that hour, and their USD eq. value. Every row counts, not only the six shown.
+  - **Colour:** set by the hour's most urgent row.
+  - **Picking:** picking a block filters the queue to that hour, and picking it again, or Clear, restores the queue.
+  - **Under the blocks:** "<n> past cutoff · <m> beyond twelve hours".
+- **Cells:**
+  - **Fail risk:** a bar of ten "▇" under the percentage.
+  - **Agent:** on a held row, the panel's score bar, with "below the 80 release gate" as the tooltip.
+  - **Cutoff:** pink past cutoff or inside an hour, amber inside four.
+  - **NEXT STEP** replaces Status: a red or grey dot, the rule's short label, then the holder. The Escalated queue keeps Status.
+- **The panel** opens on the top row; picking another row moves it.
+- **The countdowns** take the page's 30-second clock through `asOf`.
+- **The plan rows' facts** (approval, Stock Loan Desk's reply) are read in one query each, for all such rows together.
 
 ## Verified
-- **Check 1, the rule:** on NY, in all four modes, `lateCount` 25, `lateDaysAvg` 3.36 and `lateAccruedUsd` 23,401.55. These equal the planning chat's figures and a recomputation here from `fixtures/past-cases.csv`, so there is no difference to report. Every other output equals version 2's: 205,161.27, 183 on time, 208 closed, 132 by the agent, and the same weeks and desks. An assertion passed, and its control with one expectation wrong failed.
-- **Check 2, the card by hand:** 189 equals the green tooltip's N; 214 equals "136 of 214 cases closed with no analyst"; 28 green cells and 4 red ones are in the render.
-- **Check 3, the 50% sentence:** **left out, because of SO-50.** SO-50 (TRD049072), resolved straight through, was scored **Medium, 0.3628**, on both platforms. The other resolved cases the page counts are High or Critical: SO-41 and SO-42 Critical, and the run's three released cases High. The 208 past-case rows the page also counts carry no fail risk.
-- **Check 4, nothing else moved:** the two same-load pairs above (`.work/p29/checks/diff_pair1.txt`, `diff_pair2.txt`). `p28_figures.py` cannot read version 23 as its old page, so the whole page was compared instead.
-- **Check 4, logos:** two on each render, Snowflake on the Ask title and Databricks on "predicted reasons".
-- **Check 5, the one read:** of the history's trades scored High or Critical, **2,964 of 12,461 failed, 23.8%**, against 12.83% for the whole book. By tier: Critical 30.0%, High 22.7%, Medium 12.5%, Low 6.5%. It was read on the first try, through `SO Settlement History` grouped by its trade's prediction tier and its status, as the design account. Nothing was built from it.
-- **Persona:** `sam.supervisor` through sail on run 90. The page loaded and the cards read as above. From the saved page: the bars' colours, the new tooltip as above, and the green tooltip unchanged.
-- **Server time:** 3,754 ms old and 4,832 ms new on run 89; 4,671 ms old and 4,646 ms new on run 90.
+- **Check 1, nothing else moved:** above.
+- **Check 2, Next step:**
+  - The rule's table, `prompts/027`'s twelve rows each also checked for its state and short label, passed 12 of 12. A control with one expectation wrong failed.
+  - On NY the main case reads "Approve the plan" (red), a held standing case "Record how it settled" (red), In Remediation "Record the disposition" (red), and New "Agent assessing" (grey).
+  - The main case's screen strip names the same state, APPROVE_PLAN.
+- **Check 3, the strip:** each block's count and value was worked out another way and matched:
+  | Hour | Cases | Value |
+  |---|---|---|
+  | 10:00 | 2 | 11.8M |
+  | 11:00 | 4 | 35.3M |
+  | 16:00 | 2 | 67.5M |
+  | 18:00 | 1 | 24.9M |
+  | 19:00 | 1 | 27.8M |
+  - 0 past cutoff and 2 beyond twelve hours.
+  - 10 + 0 + 2 = 12, the queue's count.
+  - Each colour follows its hour's most urgent row.
+- **Check 4, tints and countdowns:** read on a fixed clock 30 seconds either side of the one-hour and four-hour marks.
+  | Countdown | Tint |
+  |---|---|
+  | "0h 59m" | pink |
+  | "1h 00m" | amber |
+  | "3h 59m" | amber |
+  | "4h 00m" | none |
+  - The countdowns follow the clock.
+- **Check 5, `SO_cutoffDisplay`:**
+  - Two clocks a minute apart read a minute apart.
+  - With no `asOf`, version 4 equals version 3 on eight cutoffs, all ten outputs.
+  - Found a pre-existing defect (Findings).
+- **Check 6, the panel:** it opens on the top row with no pick.
+- **Check 7, logos with the panel open:**
+  | Mode | Snowflake | Databricks |
+  |---|---|---|
+  | BOTH | 1 (Counterparty fail history) | 2 |
+  | SNOWFLAKE | 2 | 0 |
+  | DATABRICKS | 0 | 2 |
+  - Neither one-platform mode names the other platform anywhere on the page.
+- **Check 8, the case screen and the Supervisor page:** compared leaf by leaf against copies calling the old rules.
+  | Screen | Leaves | Changed | Logos |
+  |---|---|---|---|
+  | Supervisor | 7,397 | 1, Part 6's line | the same 2 |
+  | Case 445 | 5,918 | none but the record action's encrypted submit token | the same 9 |
+  | Case 44 | 3,831 | none but the same token | the same 5 |
+  | Case 446 | 4,990 | none | the same 9 |
+  | Case 447 | 5,249 | none | the same 9 |
+- **Check 9, server time:**
+  - version 31: 2,240 / 1,973 / 2,537 ms;
+  - version 32: 1,994 / 2,407 / 2,228 ms;
+  - version 33 on run 93: 2,096 ms.
+- **Persona, `alex.analyst` (run 93):**
+  - Tiles, strip, rows and panel as at the top.
+  - Strip colours: 14:00 and 15:00 amber, 20:00, 22:00 and 23:00 pale blue.
+  - Cutoff tints: amber on three rows.
+  - Picked 15:00 (3 of 9), then 20:00 (2 of 9), then Clear.
+  - The main case's screen strip reads "Approve the plan. It accepts the 240,000 shares and borrows the other 100,000."
+- **Persona, `sam.supervisor` (run 93):**
+  - Watchlist: queue 12; strip 14:00 2, 15:00 4, 20:00 2, 22:00 1, 23:00 1; 2 beyond.
+  - Picked 15:00 (4 of 12), then Clear.
+  - Escalated keeps its Status.
+  - Supervisor page: "189" over "of 214 cases closed · 25 settled late".
 
 ## Not verified
-- **Geometry** (the render carries no sizes): whether the left column's two cards end level with the straight-through card, and whether the new bar stays on one line with nothing cut off.
-  - **Estimate, not a measurement:** Scott saw the straight-through card at about twice the green card's height. The new card has the green card's four rows, so with the margin the two should end about level.
-- **The hidden card and the tooltip's other branches:** NY has none of these states. The branches were evaluated with literal inputs; the hidden state was read in the source only.
+- **Geometry** (the render carries no sizes): row heights, the twelve blocks on one row, how readable the tints are (also on a selected row), and whether the tiles are even.
+- **Behaviour over time:** whether the countdowns visibly move, and whether a pick or a selected row survives the 30-second refresh. sail does not wait on a refresh.
+- **A block with one case:** sail calls its link "DynamicLink N". Clicking it is a browser check.
+- **Empty states**, read in the source only: no case in twelve hours, an empty queue, no batch.
 
-## Scott's browser checklist (as `sam.supervisor`, page Supervisor; Prepare on both first, because run 90 stops being Ready about an hour after 8:48 AM)
-1. The left column's two cards, "$214.3K" and "189" under it, end about level with the straight-through card.
-2. The new card's bar of 32 "▇" (28 green, 4 red) sits on one line. Nothing in either card is cut off: "$214.3K", "53% of the ~$403.8K this book loses to fails in a month", "189", "of 214 flagged trades · 25 settled late".
-- Also hover the new card: its tooltip ends "… against the book's usual 7.9, and accrued about $23.4K in penalties."
+## Scott's browser checklist (as `alex.analyst`, page Watchlist; Prepare on both first, because run 93 stops being Ready about an hour after 12:12 PM)
+1. Every row of both queues is two lines tall. The Fail risk bar and the held row's Agent bar each sit on their second line, with nothing cut off.
+2. The twelve hour blocks of YOUR CUTOFFS sit on one row at your width, and each count and value fits its block.
+3. The pink and amber Cutoff cells are readable, also on the selected row.
+4. Leave the page open for a minute or two. The countdowns go down on the 30-second refresh, and a row you selected stays selected.
+5. The page opens with the top row selected and the panel filled. In BOTH mode the Snowflake logo follows "Counterparty fail history".
+- Also pick an hour with one case, then pick it again.
 
-## Deviations
-- **The tooltip's last sentence is left out**, as check 3 directs (SO-50).
-- **Check 4 compared every leaf** in place of `p28_figures.py`'s 35 figures, which that script cannot read off version 23.
-- **The renders were not kept in the repo.** The checks' printed results are in `.work/p29/checks/`.
+When these pass, `mockups/analyst_watchlist_v2.html` gets its superseded header.
+
+## Decisions taken in the build
+- **The strip counts by clock hour:** a 14:00 cutoff is in the "14:00" block. The Supervisor runway counts whole hours from now, and the prompt left it alone. So one case can sit an hour apart on the two pages: ULVR LN, cutoff 14:00, is in the watchlist's 14:00 block and the runway's 13:00 block. **A ruling for Scott (TODO).**
+- **The strip sits under the list of cleared trades**, so that list still opens directly under the band.
+- **A pick is held as an hour,** not a block position, so it means the same hour after the clock moves. The "showing top 6" footer hides while an hour is picked, because all of that hour's rows show.
+- **Column widths:** Fail risk widened from NARROW to NARROW_PLUS to seat "87%  Critical" on one line; NEXT STEP is NARROW_PLUS.
 
 ## Findings
-- **"flagged trades" claims what the dropped sentence claimed.** SO-50 is Medium, and the past-case rows carry no fail risk. The line keeps the prompt's words; it is a ruling for Scott (below).
+- **`SO_cutoffDisplay` floors an exact whole-minute gap one minute short.** This is version 3's arithmetic, not new: 2h 59m exactly reads "2h 58m", and 301 of the gaps from 1 to 600 minutes do it. A live page clock carries milliseconds, so it almost never shows. It was not fixed, under the prompt's rule. It is a TODO with the fix, which is to round before the floor.
+- **The strip and the runway can disagree by an hour,** as above.
 
-## Rulings needed
-- **The words "of 214 flagged trades":** keep them, or use words that claim less (for example "of 214 closed cases"). TODO item "Ruling: "flagged trades" on the fails prevented card".
-- **Still open from before:** the plugin update to 26.9.40 (the site admin), and which way to sync the older appian-supplemental copy under `~/.kiro/skills`.
+## Deviations
+- **None from the prompt's parts.** The two choices it left open are under Decisions.
+- **The renders were not kept in the repo.** The checks' printed results are in `.work/p30/checks/`.
+- **No family reference file of either skill was read this session.** Both skills were invoked, and the earlier sessions' readings were relied on.
 
 ## Promotion candidates
-Promotion candidates: 0 new; 1 staged carried (a Sub-Process node over the Dev MCP as `internal.38`; its trigger did not fire); none promoted. Checkpoint current through the 2026-12-18 session 22 entry.
+Promotion candidates: 1 new, staged at gate 1. The trap: an Appian interval taken to decimal days and floored to minutes comes out one minute short on an exact minute. Its trigger is the next session that changes `SO_cutoffDisplay` or floors an interval to minutes. 1 staged carried: the Sub-Process node as `internal.38`, whose trigger did not fire. None promoted. Promotion checkpoint: current through the 2026-12-18 session 23 entry.
 
 ## TODO changes
-- Added "Browser checks of `prompts/029`".
-- Added "Ruling: "flagged trades" on the fails prevented card".
-- Closed "The Supervisor page's first browser check: the two top cards are not level". This prompt built the card it asked for; whether the cards are now level is in the new browser-check item.
+- **Added:** "Browser checks of `prompts/030`"; "Ruling: the cutoff strip and the Supervisor runway put one case in different hours"; "`SO_cutoffDisplay` floors an exact whole-minute gap one minute short".
+- **Closed:** "The watchlist reads plain beside the Supervisor page"; "Ruling: "flagged trades" on the fails prevented card", built by Part 6.
+- **Note added** to the closed 2026-11-13 countdown item: fixed by `prompts/030`.
 
 ## BUILD_PLAN.md changes
-`prompts/029` is marked ✅ 2026-12-18, with a sub-item for Scott's browser checks.
+- **Marked done:** `prompts/030` (✅ 2026-12-18).
+- **Added under it:** Scott's browser checks, the strip-versus-runway ruling, and the `SO_cutoffDisplay` minute floor.
 
-## Files
-- `.work/p29/`: `SO_penaltiesAvoidedRecent` (version 3) and `SO_supervisorCommand` (version 24) as deployed, the versions they replaced (`live_*`), the throwaway source `zz_p29supOld.sail`, and `checks/`. `checks/` holds the two leaf diffs and logo counts, checks 1, 3 and 5, the rule's version 2 output, and the sail read.
-- `.work/gen/p29_sup_patch.py`: the generator.
-- `.kiro/steering/project.md`: records the card (Working style, the Supervisor page's top), the "$" (Business rules, Penalties avoided), the rule's three outputs, check 5's figures beside the baseline numbers, and the files.
+## project.md changes
+- **Working style:** the page, as "The watchlist's sharper queue". The countdowns entry is rewritten: they move on the refresh from today, and the 2026-11-13 acceptance is kept as history.
+- **Where the marks go:** the top row selected on load, and the BOTH-mode Snowflake logo with its counts.
+- **The rules:** `SO_caseNextStep`'s `short`; the Supervisor line's new words.
+- **Files:** `.work/p30/` and `.work/gen/p30_*`.

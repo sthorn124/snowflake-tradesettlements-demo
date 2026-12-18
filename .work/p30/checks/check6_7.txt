@@ -1,0 +1,18 @@
+prompts/030 checks 6 and 7, design account.
+Check 6 (BOTH, run DEMO, SO_analystWatchlist version 32, render pair1_new.json at 09:12:33): the grid's value is selected [1],
+the top row TRD000774 (case 44); the panel shows "SSE LN", "1h 47m to cutoff · 11:00", Position, Counterparty Delta Securities,
+Value 1.6M GBP, Timing, Risk profile, Recommended action and "Open case →". No pick was made.
+Check 7, logos with the panel open (p21_marks.py count; captions):
+  BOTH      (pair1_new.json):  Databricks 2 (the fail-reason line above the grid; RISK PROFILE "live read") + Snowflake 1 (Counterparty fail history)
+            version 31 on the same load (no row selected, panel closed): Databricks 1.
+  SNOWFLAKE and DATABRICKS: below.
+  SNOWFLAKE (run record 91, SO-450..454, wl_v32_snowflake.json, 12:08:55): Snowflake 2 (the fail-reason line; RISK PROFILE "live read"),
+            Databricks 0; the word "Databricks" nowhere on the page. Panel open on the top row, ULVR LN.
+  DATABRICKS (run record 92, SO-455..459, wl_v32_databricks.json, 12:11:59): Databricks 2 (the fail-reason line; RISK PROFILE "live read"),
+            Snowflake 0; the word "Snowflake" in no leaf. Panel open on the top row, ULVR LN.
+  Counterparty fail history carries no logo in either one-platform mode (its platform is the heading's).
+  BOTH again on the final run (record 93, version 33, wl_v33_both.json): see below.
+wl_v33_both.json                                             Snowflake 1  Databricks 2  total 3  error=None
+    Databricks Fail reason | and
+    Databricks live read | Fail probability
+    Snowflake  20.5% | ·  12 mo  ·  High tier

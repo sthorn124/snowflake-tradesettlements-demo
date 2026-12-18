@@ -1,0 +1,9 @@
+prompts/030 check 1, nothing else moved. Design account (scott.thorn@appian.com, SO Supervisors). Mode BOTH, run DEMO (prepared 08:48).
+Compared by .work/gen/p30_figures.py: the four tiles' texts and tooltips (sorted: the number now comes first in a tile),
+the batch band, NEEDS YOUR ACTION's order and count and per row trade, instrument, counterparty, value, fail risk
+(percentage and tier; glyphs left out), agent words (on a held row the new tooltip stands for the line it replaced),
+countdown and cutoff time, holder; and every cell of the Escalated queue.
+
+Pair 1 (09:12:33, top 6 shown): zz_p30wlOld (version 31) beside SO_analystWatchlist version 32 -> figures_pair1.txt: 53 comparisons, 0 different.
+Pair 2 (whole queue, 12 rows): zz_p30wlOld (version 31, all shown) beside zz_p30wlNew (version 32, all shown) -> figures_pair2.txt: 95 comparisons, 0 different.
+Control: pair 1's new render with "1h 17m" -> "1h 18m" and "across 16 open items" -> "15": 2 different, both found.

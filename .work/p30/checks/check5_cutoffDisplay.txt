@@ -1,0 +1,18 @@
+prompts/030 check 5, SO_cutoffDisplay version 4 (optional asOf). Design account.
+
+1. Two asOf values a minute apart (testRule, inputs in UTC; cutoff 2026-12-18 20:00:00 UTC = 15:00 local):
+   asOf 17:00:00 -> "3h 00m"  hoursRemaining 3
+   asOf 17:01:00 -> "2h 58m"  hoursRemaining 2.983333333279006   <- ONE MINUTE SHORT (see 3)
+   through validateExpression, the same cutoff:
+   asOf 17:00:30 -> "2h 59m"
+   asOf 17:01:30 -> "2h 58m"                                        a minute apart
+2. No asOf: version 4 against version 3's body inline (.work/gen/p30_cutoffSame.sailt), eight cutoffs on one evaluation,
+   all ten outputs compared as text:
+   1:— NONE same | 2:past cutoff BREACH same | 3:0h 30m BREACH same | 4:1h 59m BREACH same | 5:3h 00m SOON same |
+   6:5h 00m NORMAL same | 7:30h 00m NORMAL same | 8:53h 00m NORMAL same
+   Control (version 4 given asOf now()+1 min): countdown and hoursRemaining differ on all seven dated cutoffs,
+   hoursRemaining alone on the past one, nothing on the null one.
+3. FOUND, PRE-EXISTING (version 3's arithmetic, unchanged here): an exact whole-minute gap floors one minute short.
+   floor(abs(todecimal(cutoff - clock) * 24) * 60) for 2h 59m exactly = 178. Over gaps of 1..600 whole minutes, 301 floor short.
+   A page clock carries milliseconds, so a live page lands on an exact minute almost never; a probe clock on :00 does.
+   Not fixed: the prompt rules out working a figure out a new way. TODO item with the fix.

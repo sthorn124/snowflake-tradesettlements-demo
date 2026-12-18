@@ -1,0 +1,35 @@
+prompts/030 check 2, NEEDS YOUR ACTION's Next step cell, whole queue (zz_p30wlNew), design account, run DEMO (BOTH)
+TRD000774    [('circle', '#A8322A')]  ['Record how it settled', 'Unassigned']
+TRD030857    [('circle', '#A8322A')]  ['Record the disposition', 'Sam Supervisor']
+TRD030639    [('circle', '#B4BCC8')]  ['Agent assessing', 'Unassigned']
+TRD9DEMO01   [('circle', '#A8322A')]  ['Approve the plan', 'Unassigned']
+TRD026800    [('circle', '#A8322A')]  ['Record how it settled', 'Alex Analyst']
+TRD021300    [('circle', '#A8322A')]  ['Record the disposition', 'Alex Analyst']
+TRD022363    [('circle', '#B4BCC8')]  ['Agent assessing', 'Unassigned']
+TRD006739    [('circle', '#A8322A')]  ['Record how it settled', 'Alex Analyst']
+TRD032042    [('circle', '#B4BCC8')]  ['Agent assessing', 'Unassigned']
+TRD046440    [('circle', '#A8322A')]  ['Record the disposition', 'Alex Analyst']
+TRD023894    [('circle', '#B4BCC8')]  ['Agent assessing', 'Unassigned']
+TRD045027    [('circle', '#B4BCC8')]  ['Agent assessing', 'Unassigned']
+
+the same rows' Status cell in version 31 (zz_p30wlOld, same load):
+TRD000774    ['Awaiting review', 'Unassigned']  agent: ['Held · 55', 'below the 80 release gate']
+TRD030857    ['In remediation', 'Sam Supervisor']  agent: ['Proposed', 'Chase counterparty for funding']
+TRD030639    ['New', 'Unassigned']  agent: ['Not yet scored', 'awaiting triage']
+TRD9DEMO01   ['Awaiting review', 'Unassigned']  agent: ['Held · 60', 'below the 80 release gate']
+TRD026800    ['Awaiting review', 'Alex Analyst']  agent: ['Held · 68', 'below the 80 release gate']
+TRD021300    ['In remediation', 'Alex Analyst']  agent: ['Proposed', 'Treasury funding chase']
+TRD022363    ['New', 'Unassigned']  agent: ['Not yet scored', 'awaiting triage']
+TRD006739    ['Awaiting review', 'Alex Analyst']  agent: ['Held · 71', 'below the 80 release gate']
+TRD032042    ['New', 'Unassigned']  agent: ['Not yet scored', 'awaiting triage']
+TRD046440    ['In remediation', 'Alex Analyst']  agent: ['Proposed', 'Arrange cover borrow / partial release']
+TRD023894    ['New', 'Unassigned']  agent: ['Not yet scored', 'awaiting triage']
+TRD045027    ['New', 'Unassigned']  agent: ['Not yet scored', 'awaiting triage']
+
+Check 2 summary.
+Truth table .work/gen/p30_nextStepTable.sailt (prompts/027's twelve rows, each also expecting its state and short label),
+through validateExpression: "ALL 12 ROWS PASS". Control (row 2 expects active 4): "FAILED 1: 2 held, with a plan ...".
+The four NY rows the prompt names (render above): TRD9DEMO01 main case "Approve the plan" (red dot); TRD000774 held standing
+"Record how it settled" (red); TRD030857 In Remediation "Record the disposition" (red); TRD030639 New "Agent assessing" (grey).
+Main row and its case screen: SO-445's strip reads APPROVE_PLAN "Approve the plan." (check8_screens.txt) = the row's "Approve the plan".
+Case 44's strip reads DECIDE "Record how this was settled." = the row's "Record how it settled".

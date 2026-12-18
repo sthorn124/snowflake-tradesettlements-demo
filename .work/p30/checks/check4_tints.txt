@@ -1,0 +1,12 @@
+prompts/030 check 4, the Cutoff cell's tint either side of the 1h and 4h marks.
+Throwaway zz_p30wlNew (SO_analystWatchlist version 32, whole queue shown, optional probeClock replacing the page clock),
+design account, BOTH mode, run DEMO. Raw rows for all twelve in check4_tints_raw.txt.
+
+clock (local)  row          countdown     expected   rendered
+09:00:30       TRD030639    0h 59m 10:00  #FBE7E5    #FBE7E5   inside 1h by 30 s
+08:59:30       TRD030639    1h 00m 10:00  #FBF0DC    #FBF0DC   outside 1h by 30 s, inside 4h
+12:00:30       TRD046440    3h 59m 16:00  #FBF0DC    #FBF0DC   inside 4h by 30 s
+11:59:30       TRD046440    4h 00m 16:00  NONE       NONE      outside 4h by 30 s
+12:00:30       TRD030639    past cutoff   #FBE7E5    #FBE7E5   past
+The countdowns follow the probe clock, so the page's clock reaches SO_cutoffDisplay through asOf.
+Readability of the tints, also on the selected row: Scott's browser check.

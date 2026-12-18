@@ -1,0 +1,75 @@
+/* prompts/030 check 2: SO_caseNextStep version 4, prompts/027's twelve rows with
+   each row's state and its new short label added to the expectation (the
+   prompt's table: ASSESSING "Agent assessing", APPROVE_PLAN "Approve the plan",
+   WAITING_STOCK_LOAN "Waiting on Stock Loan", CLOSING "Closing", CONFIRMED_OPEN
+   and IN_REMEDIATION "Record the disposition", DECIDE "Record how it settled",
+   ESCALATED "With the supervisor", the three closed states "Closed").
+   From .work/gen/p27_nextStepTable.sailt: SO_caseNextStep version 3. Rows 1 to 9 are prompts/026
+   check 3's, unchanged (.work/gen/p26_nextStepTable.sailt); rows 10 to 12 are
+   prompts/027's, expectations written from the prompt before the run:
+   10 the reply 30 s old and the case still In Remediation (closing),
+   11 Resolved - Analyst with resolvedOn 3 s after the reply and no
+      Disposition Recorded event yet (closed by stock loan, no name needed),
+   12 the reply 2 min 30 s old and still In Remediation (record it).
+   Run through validateExpression; the report comes back as the error text.
+   Times are formatted with text(..., "hh:mm") on both sides: the table fixes
+   where a time goes, not the time zone. Run as the design account, a member
+   of SO Supervisors, so the escalated row expects the supervisor's words.
+   CONTROL: set local!control to true() and row 2 expects active 4. */
+a!localVariables(
+  local!control: false(),
+  local!t1: datetime(2026, 12, 19, 3, 48, 0),
+  local!t2: datetime(2026, 12, 19, 3, 49, 2),
+  local!t3: datetime(2026, 12, 19, 3, 49, 3),
+  local!t4: datetime(2026, 12, 19, 3, 49, 5),
+  local!h: a!forEach(items: { local!t1, local!t2, local!t3, local!t4 }, expression: text(fv!item, "hh:mm")),
+  local!plan: "Flagged · 83%|Seller asked|Seller replied|Plan proposed",
+  local!rows: {
+    a!map(name: "1 not yet scored",
+      facts: a!map(status: "New", failProbability: 0.83, scored: false()),
+      expect: "Flagged · 83%|Agent assessing|Decision|Closed#2#In progress#The agent is assessing this case.##" & "#ASSESSING#Agent assessing"),
+    a!map(name: "2 held, with a plan",
+      facts: a!map(status: "Pending Analyst", failProbability: 0.83, scored: true(), hasPlan: true(), deliverable: "240,000 shares", shortQuantity: 100000),
+      expect: local!plan & "|Your approval|Stock loan confirms|Closed#" & if(local!control, 4, 5) & "#Needs you#Approve the plan.#It accepts the 240,000 shares and borrows the other 100,000.#APPROVE_PLAN" & "#APPROVE_PLAN#Approve the plan"),
+    a!map(name: "3 plan approved, no reply yet",
+      facts: a!map(status: "In Remediation", failProbability: 0.83, scored: true(), hasPlan: true(), deliverable: "240,000 shares", shortQuantity: 100000, approvedAt: local!t1, approverName: "Alex Analyst"),
+      expect: local!plan & "|Approved · " & local!h[1] & "|Stock loan confirms|Closed#6#Nothing needed from you#Waiting for Stock Loan Desk to confirm the borrow.#This page updates itself.#" & "#WAITING_STOCK_LOAN#Waiting on Stock Loan"),
+    a!map(name: "4 closed by stock loan",
+      facts: a!map(status: "Resolved - Analyst", failProbability: 0.83, scored: true(), hasPlan: true(), disposition: "Settled - Borrow Executed", resolvedOn: local!t3, approvedAt: local!t1, approverName: "Alex Analyst", replyAt: local!t2, dispositionAt: local!t3, dispositionBy: "Alex Analyst", penaltyText: "~15.2K EUR"),
+      expect: local!plan & "|Approved · " & local!h[1] & "|Confirmed · " & local!h[2] & "|Closed · " & local!h[3] & "#-1#Closed#Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.#Under Alex Analyst's approval. Penalty avoided: about 15.2K EUR.#" & "#CLOSED_BY_STOCK_LOAN#Closed"),
+    a!map(name: "5 held, no plan",
+      facts: a!map(status: "Pending Analyst", failProbability: 0.79, scored: true(), hasPlan: false(), prefilled: true()),
+      expect: "Flagged · 79%|Agent assessed|Your decision|Closed#3#Needs you#Record how this was settled.#The form opens with the agent's proposal filled in.#RECORD_DISPOSITION" & "#DECIDE#Record how it settled"),
+    a!map(name: "6 in remediation, no plan",
+      facts: a!map(status: "In Remediation", failProbability: 0.74, scored: true(), hasPlan: false()),
+      expect: "Flagged · 74%|Agent assessed|In remediation|Closed#3#Needs you#Record the disposition when it settles.##RECORD_DISPOSITION" & "#IN_REMEDIATION#Record the disposition"),
+    a!map(name: "7 escalated, read by a supervisor",
+      facts: a!map(status: "Escalated", failProbability: 0.86, scored: true()),
+      expect: "Flagged · 86%|Agent assessed|With the supervisor|Closed#3#Needs you#Decide this escalation.##" & "#ESCALATED#With the supervisor"),
+    a!map(name: "8 released by the agent",
+      facts: a!map(status: "Resolved - Straight Through", failProbability: 0.61, scored: true(), disposition: "Settled - Corrected", resolvedOn: local!t2),
+      expect: "Flagged · 61%|Agent assessed|Released by the agent|Closed · " & local!h[2] & "#-1#Closed#The agent released it at " & local!h[2] & ".#No analyst touched it.#" & "#RELEASED#Closed"),
+    a!map(name: "9 closed by a person, no plan",
+      facts: a!map(status: "Resolved - Analyst", failProbability: 0.7, scored: true(), hasPlan: false(), disposition: "Settled - Funding Received", resolvedOn: local!t3, dispositionAt: local!t3, dispositionBy: "Priya Nair"),
+      expect: "Flagged · 70%|Agent assessed|Analyst decided|Closed · " & local!h[3] & "#-1#Closed#Priya Nair recorded Settled - Funding Received at " & local!h[3] & ".##" & "#CLOSED_BY_PERSON#Closed"),
+    a!map(name: "10 reply 30 s old, still in remediation",
+      facts: a!map(status: "In Remediation", failProbability: 0.83, scored: true(), hasPlan: true(), deliverable: "240,000 shares", shortQuantity: 100000, approvedAt: local!t1, approverName: "Alex Analyst", replyAt: local!t2, asOf: local!t2 + intervalds(0, 0, 30)),
+      expect: local!plan & "|Approved · " & local!h[1] & "|Confirmed · " & local!h[2] & "|Closed#7#Nothing needed from you#Stock Loan Desk confirmed the borrow. Closing the case.##" & "#CLOSING#Closing"),
+    a!map(name: "11 resolved 3 s after the reply, no disposition event yet",
+      facts: a!map(status: "Resolved - Analyst", failProbability: 0.83, scored: true(), hasPlan: true(), disposition: "Settled - Borrow Executed", resolvedOn: local!t4, approvedAt: local!t1, approverName: "Alex Analyst", replyAt: local!t2, penaltyText: "~15.2K EUR", asOf: local!t4),
+      expect: local!plan & "|Approved · " & local!h[1] & "|Confirmed · " & local!h[2] & "|Closed · " & local!h[4] & "#-1#Closed#Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.#Under Alex Analyst's approval. Penalty avoided: about 15.2K EUR.#" & "#CLOSED_BY_STOCK_LOAN#Closed"),
+    a!map(name: "12 reply 2 min 30 s old, still in remediation",
+      facts: a!map(status: "In Remediation", failProbability: 0.83, scored: true(), hasPlan: true(), deliverable: "240,000 shares", shortQuantity: 100000, approvedAt: local!t1, approverName: "Alex Analyst", replyAt: local!t2, asOf: local!t2 + intervalds(0, 2, 30)),
+      expect: local!plan & "|Approved · " & local!h[1] & "|Confirmed · " & local!h[2] & "|Closed#7#Needs you#Record the disposition.#Stock Loan Desk has confirmed the borrow.#RECORD_DISPOSITION" & "#CONFIRMED_OPEN#Record the disposition")
+  },
+  local!results: a!forEach(
+    items: local!rows,
+    expression: a!localVariables(
+      local!r: rule!SO_caseNextStep(facts: fv!item.facts),
+      local!got: joinarray(local!r.steps, "|") & "#" & local!r.active & "#" & local!r.tag & "#" & local!r.headline & "#" & local!r.detail & "#" & local!r.action & "#" & local!r.state & "#" & local!r.short,
+      if(local!got = fv!item.expect, "", fv!item.name & " GOT [" & local!got & "] WANTED [" & fv!item.expect & "]")
+    )
+  ),
+  local!fails: reject(fn!isnull, a!forEach(items: local!results, expression: if(fv!item = "", null, fv!item))),
+  index({"ok"}, if(length(local!fails) = 0, "ALL " & length(local!rows) & " ROWS PASS", "FAILED " & length(local!fails) & ": " & joinarray(local!fails, " || ")))
+)

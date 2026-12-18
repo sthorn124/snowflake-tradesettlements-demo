@@ -1,0 +1,56 @@
+·  last read 09:00:30  ·  refreshes every 30s
+TRD000774    1h 59m 11:00       #FBF0DC
+TRD030857    1h 29m 10:30       #FBF0DC
+TRD030639    0h 59m 10:00       #FBE7E5
+TRD9DEMO01   2h 53m 11:53       #FBF0DC
+TRD026800    2h 29m 11:30       #FBF0DC
+TRD021300    7h 29m 16:30       NONE
+TRD022363    20h 29m 05:30 +1   NONE
+TRD006739    10h 29m 19:30      NONE
+TRD032042    9h 29m 18:30       NONE
+TRD046440    6h 59m 16:00       NONE
+TRD023894    2h 14m 11:15       #FBF0DC
+TRD045027    46h 29m 07:30 +2   NONE
+
+·  last read 08:59:30  ·  refreshes every 30s
+TRD000774    2h 00m 11:00       #FBF0DC
+TRD030857    1h 30m 10:30       #FBF0DC
+TRD030639    1h 00m 10:00       #FBF0DC
+TRD9DEMO01   2h 54m 11:53       #FBF0DC
+TRD026800    2h 30m 11:30       #FBF0DC
+TRD021300    7h 30m 16:30       NONE
+TRD022363    20h 30m 05:30 +1   NONE
+TRD006739    10h 30m 19:30      NONE
+TRD032042    9h 30m 18:30       NONE
+TRD046440    7h 00m 16:00       NONE
+TRD023894    2h 15m 11:15       #FBF0DC
+TRD045027    46h 30m 07:30 +2   NONE
+
+·  last read 12:00:30  ·  refreshes every 30s
+TRD021300    4h 29m 16:30       NONE
+TRD022363    17h 29m 05:30 +1   NONE
+TRD006739    7h 29m 19:30       NONE
+TRD032042    6h 29m 18:30       NONE
+TRD046440    3h 59m 16:00       #FBF0DC
+TRD045027    43h 29m 07:30 +2   NONE
+TRD000774    past cutoff 11:00  #FBE7E5
+TRD030857    past cutoff 10:30  #FBE7E5
+TRD030639    past cutoff 10:00  #FBE7E5
+TRD9DEMO01   past cutoff 11:53  #FBE7E5
+TRD026800    past cutoff 11:30  #FBE7E5
+TRD023894    past cutoff 11:15  #FBE7E5
+
+·  last read 11:59:30  ·  refreshes every 30s
+TRD021300    4h 30m 16:30       NONE
+TRD022363    17h 30m 05:30 +1   NONE
+TRD006739    7h 30m 19:30       NONE
+TRD032042    6h 30m 18:30       NONE
+TRD046440    4h 00m 16:00       NONE
+TRD045027    43h 30m 07:30 +2   NONE
+TRD000774    past cutoff 11:00  #FBE7E5
+TRD030857    past cutoff 10:30  #FBE7E5
+TRD030639    past cutoff 10:00  #FBE7E5
+TRD9DEMO01   past cutoff 11:53  #FBE7E5
+TRD026800    past cutoff 11:30  #FBE7E5
+TRD023894    past cutoff 11:15  #FBE7E5
+

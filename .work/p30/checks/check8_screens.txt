@@ -1,0 +1,15 @@
+prompts/030 check 8, the case screen and the Supervisor page render as before. Design account, BOTH, run DEMO.
+Old = throwaway copies calling the old rules: zz_p30supOld (SO_supervisorCommand 24 calling zz_p30cutoffOld = SO_cutoffDisplay 3),
+zz_p30caseOld (SO_caseDetail 30 calling zz_p30cutoffOld, zz_p30nextOld = SO_caseNextStep 3, zz_p30railOld = SO_railFact 5).
+New = the live objects. Each pair rendered one after the other; compared leaf by leaf (render_leafdiff.py), logos by caption (p21_marks.py).
+
+Supervisor: 7,397 leaves each; 1 changed:
+    - 'of 214 flagged trades · 25 settled late'
+    + 'of 214 cases closed · 25 settled late'
+  Logos 2 and 2 (Snowflake on the Ask panel, Databricks on "predicted reasons"). Server time 6,320 / 6,485 ms.
+Case 445 (main, Pending Analyst, plan): 5,918 leaves each; 1 changed, the record action's encrypted onSubmitSaveInto token
+  (opaque, differs with the rendering object). Logos 9 / 9. Strip: APPROVE_PLAN, "Approve the plan." active 5, "Needs you".
+Case 44 (standing, held, TRD000774): 3,831 each; the same token only. Logos 5 / 5. Strip: DECIDE "Record how this was settled."
+Case 446 (escalated demo case): 4,990 each; 0 changed. Logos 9 / 9.
+Case 447 (released by the agent): 5,249 each; 0 changed. Logos 9 / 9.
+Full output: check8_case_diff.txt.

@@ -1,0 +1,34 @@
+== case 445
+before diagnostics: {'durationMs': 8077, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 8108, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 5918, after 5918
+changed 1, removed 0, added 0
+CHG tents[1]/contents/items[2]/item/contents/recordActions[0]/recordAction/onSubmitSaveInto[0]
+    - '<<wx4EAwMC+SsjaXkTDtsBd/CvZs6h5KxgriZqgxukKv3SwAcBpKrBkzpqPKFjhpb3zXZawJN+4wDk\r\nd9xGmK7SeZqCz7qH4WHvQbpF7P2j5mWzjEHfp3frev5GGxq3UVa2pLLd6n0yiW9c7wv/qV0UPeJN\r\nRiFfeL54rRuzcLFX0NAeTF8hO1OBBay8xIM+KTqR1RNvW8iqGri4p7Nf/OdIWaMjzxkOnG0UeM8K\r\nkdcm+l47OmmFdwRo6JqONPy9CsHm4Kq+Dl4vZJb6BOZmvg9wymg0OLYmbvtYOCGN'
+    + '<<wx4EAwMC+SsjaXkTDtsBd/CvZs6h5KxgriZqgxukKv3SwAcBpKrBkzpqPKFjhpP3mXoKk51oVuug\r\nIlyUgOakRAd807SMQfXitvNCjHxy0DSzsif/lxXycgBFhiRvgvzXMUqT1J70vpQ5BeYMIFrv3uhm\r\nIUHb5eecxqLsR3Oo8QvC9b3Xi6wcjbmbJqjjHE1e0feBxouuCcAxeTuPDJYOr0aon4om5jx8rVjL\r\nhdvGTEzKfdGXzw95yPe2cSHrry/aKKbi0ez186adX6jUHCBwSE4lwJEli+KwffGQ'
+case445_old.json                                             Snowflake 6  Databricks 3  total 9  error=None
+case445_new.json                                             Snowflake 6  Databricks 3  total 9  error=None
+== case 44
+before diagnostics: {'durationMs': 7413, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 7002, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 3831, after 3831
+changed 1, removed 0, added 0
+CHG tents[1]/contents/items[2]/item/contents/recordActions[0]/recordAction/onSubmitSaveInto[0]
+    - '<<wx4EAwMC+SsjaXkTDtsBd/CvZs6h5KxgriZqgxukKv3SwAcBpKrBkzpqPKFjhpCkmntcx5AUMPFe\r\nQzCBNGuSUtzcq9XiObRsdLLcdD9AN+9vx5nZ53TXUz8Sg1HjvP0sd4GGDzXvb2xpSJxA3KGweFek\r\nnpwtM0ZJrewBZ/DfyZV2pl/TFpd5y+97Wm/DUbQwCGmRrkwnlHq/VRDKUv/V1/IzdRTt9xEa6dvO\r\nac0NxcCVa/HisOY4skacl8rCLXz/E9jCut8/XdArk/TwuJNQgH4zTVqwZV/Bu7Ah'
+    + '<<wx4EAwMC+SsjaXkTDtsBd/CvZs6h5KxgriZqgxukKv3SwAcBpKrBkzpqPKFjhsGhzCwPwFEn8YpH\r\n9alq8Z/mxUq3cCupadAmJabeHpPOzyCn78lTF99l69RVqQcoRHhFgfRU1Vn/Kuq3yWUQo0lY1fom\r\n8dYdot9KcdVlM49EB9kioy64/0hkef8L8y2E/HZL0K/t6VaczutgLEd108pE6OiEx37b9aNNaZXf\r\n10kSf907G+BkiJ3R8guExrHEi/O3ZKUwPcfic7F4ZaiifsnsW/WhjRM+5U7MZqc5'
+case44_old.json                                              Snowflake 4  Databricks 1  total 5  error=None
+case44_new.json                                              Snowflake 4  Databricks 1  total 5  error=None
+== case 446
+before diagnostics: {'durationMs': 4953, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 4727, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 4990, after 4990
+changed 0, removed 0, added 0
+case446_old.json                                             Snowflake 6  Databricks 3  total 9  error=None
+case446_new.json                                             Snowflake 6  Databricks 3  total 9  error=None
+== case 447
+before diagnostics: {'durationMs': 4927, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 4850, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 5249, after 5249
+changed 0, removed 0, added 0
+case447_old.json                                             Snowflake 6  Databricks 3  total 9  error=None
+case447_new.json                                             Snowflake 6  Databricks 3  total 9  error=None
