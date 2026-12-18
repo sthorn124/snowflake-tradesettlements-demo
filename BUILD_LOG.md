@@ -6213,7 +6213,7 @@ Per the prompt, SO-287's four stored fields and its summary are quoted word for 
 
 Promotion candidates: 1 new, staged; 1 re-staged; none promoted. The skill's source of truth is the Kiro workspace.
 
-- **NEW, STAGED (gate 1): sail's listing prints nothing for an agent chat field or for a tag field's text; both are only in the stored YAML.** On one record view, the listing showed the source cards' headers and bodies, not the `AgentChatWidget` or the "Standing by" tags, while the concise YAML held both. The working form: for a chat field or a tag, search the stored YAML, not the listing (core §4's rule, with the case that bit). *Trigger: the next sail check of a page with tags or a chat field.*
+- **[RESOLVED 2026-12-18, not promoted: reproduced on a tag and a milestone; core §4 already carries the working form] NEW, STAGED (gate 1): sail's listing prints nothing for an agent chat field or for a tag field's text; both are only in the stored YAML.** On one record view, the listing showed the source cards' headers and bodies, not the `AgentChatWidget` or the "Standing by" tags, while the concise YAML held both. The working form: for a chat field or a tag, search the stored YAML, not the listing (core §4's rule, with the case that bit). *Trigger: the next sail check of a page with tags or a chat field.*
 - **[RE-STAGED 2026-12-15] An agent whose instructions name a tool it does not hold substitutes or gives up, run to run.** After Scott's work in Agent Studio, nine runs neither substituted nor gave up. What he changed is not recorded here, so the cause is not confirmed. *New trigger: Scott says what he changed on `SO_TriageAgentBoth` (the TODO item on the tool name).*
 - **Limit re-check, for the workspace copy:** `getAgent` answered HTTP 401 on 26.9.35. The `[limit]` entry `getAiSkill/native-api-401` (m 26.9.20) holds, and its version goes to 26.9.35 in the workspace. The repo copy is not edited here.
 
@@ -7326,5 +7326,151 @@ Promotion candidates: 0 new; no trigger fired; none promoted.
 - No open trigger was exercised in a way that rules it. The sail reads used `load --fresh`, `interact` and `navigate`, as in sessions 15 to 17.
 
 TODO changes: added "Browser checks of `prompts/025`", "One assessment says what its context did not hold" and "`simulate-reset-procedures.sql` still says 'twelve background trades'"; closed "Two of the 30-day past cases say '1 days late'"; updated "Earlier notes from the CTO's office" with what `prompts/025` built.
+
+**Promotion checkpoint: current through this entry.**
+
+## 2026-12-18 — Phase 12 session 19: the case's next step, and the close on Stock Loan Desk's confirmation (`prompts/026`, Claude Code)
+
+**The case closed itself 66.8 s after `alex.analyst` approved the plan** (press 05:13:21.01 UTC to the close's end 05:14:27.80; the timer was 60.71 s of it). A fresh read through sail afterwards showed "Closed". Whether an open page catches the close without a refresh is Scott's browser check 2: sail fetches and does not wait.
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope.
+- **sail:**
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): four Approve Plan submits (SO-385, 390, 395, 400), one Escalate (SO-390), one Record Disposition (SO-395, a demo case). He also read Record Disposition on SO-395 and on standing SO-40 and backed out of both. No disposition was submitted on a standing case.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): the Supervisor page and escalated SO-406.
+  - Both were live by `sail pages settlement-ops`. The default `~/.sail` holds a session for another account (`fraud.specialist`); it was reported and not touched.
+- **Not used:** the runtime server; Designer; Agent Studio; any Snowflake or Databricks path except Appian record types.
+- **Claude Code:** the session ran there, and `credits.py` was not run. NY was down for maintenance part-way through the start, and the work resumed when Scott said it was back. The session's context was summarized once and the work carried on from the summary.
+- **The prompt:** `prompts/026-phase12-case-next-step-and-auto-close.md`. `git pull origin main` at the start brought `HEAD` to `e6c7453`.
+
+**Read:**
+- The appian-supplemental `references/expressions.md` (`sail/rule-query-stale-in-page`) and `references/process-models.md`; Appian's `appian` skill.
+- Docs-search before the layout edit:
+  - `a!refreshVariable`: `refreshInterval` takes 0.5, 1, 2, 3, 4, 5, 10, 30 or 60 minutes and is worked out at every evaluation, so it can be conditional, also on `fv!value`. A variable with an interval cannot be saved into.
+  - `a!milestoneField`: `stepStyle` LINE, CHEVRON or DOT; `active` −1 for all done; no more than seven steps recommended; horizontal step text truncates after three lines; always LINE on mobile.
+  - `a!recordActionField`'s parameters and its refresh after a dialog submit.
+  - Process time zone ("As Configured" or the initiator's).
+
+**Preflight.**
+- Plan real; design surface present.
+- Plugin 26.9.35, build `20261207-185142`, App Market up to date; the drift as in sessions 10 to 18.
+- The preflight script's sail check failed as before (TODO item on the site cell); liveness was checked by hand.
+- The per-session ritual ran inside each of the session's five Prepares.
+
+### What changed, by object
+Sources are in `.work/p26/`. Before each save the deployed object was read and equalled its repo copy (`SO_caseDetail` 28 = `.work/p22/`, `SO_planForCase` 3 = `.work/p20/`, `SO_recordDispositionCaseForm` 1 = `.work/`).
+- **`SO_planForCase`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642504`) 3 → **4**, by `.work/gen/p26_plan_patch.py`:
+  - a new input `withCloseNote` (Boolean) and a new output `closeNote`: "Closed automatically when Stock Loan Desk confirmed the borrow of <short quantity>, under the plan approved at <hh:mm>.";
+  - the time is the newest Plan Approved event, queried only when `withCloseNote` is true.
+- **`SO_approvePlanCase`** (`0001f0df-c244-8000-3159-7f0000014e7a`), instances ran on **9.0**:
+  - **node 13**, XOR "Still in remediation, reply stored?" (`63e17b1b-…`): reads the record and goes to node 14 only when the case is still In Remediation, a STOCK_LOAN_REPLY exists and `SO_remediationForCase` gives a straight-through code; otherwise End;
+  - **node 14**, Sub-Process (`internal.38`, `a7ba663a-…`) on `SO_recordDispositionCase`: synchronous, `caseId`, `disposition` = the straight-through code, `resolutionNote` = `closeNote`;
+  - node 12's flow now goes to node 13. The new flows are not chained, as the timer's are.
+  - `validateDesignObjects`: no errors or warnings. Lint, both MEDIUM and left: "Subprocess can be converted to Start Process", and cleanup is the system default.
+  - The model's own description was not rewritten; nodes 13 and 14 carry their own. Outline: `.work/pm_SO_approvePlanCase.md`.
+- **`SO_caseNextStep`** (new, `_a-0000f0e1-8be8-8000-9c6f-011c48011c48_645719`, version 1): the strip's one definition; its states are in `project.md` (Working style, the next-step strip).
+- **`SO_caseDetail`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564319`) 28 → **29**, by `.work/gen/p26_screen_patch.py`:
+  - the strip card between the header and the Resolution card;
+  - the Approve Plan button removed from the plan block, which now shows only once approved;
+  - `refreshInterval` 0.5 while waiting, and `refreshOnVarChange` on events, notes and messages;
+  - Part 4's mute on the header's Auto-release cell and the agent card's lane tag;
+  - `local!remForCase` also read on Pending Analyst and In Remediation cases;
+  - `local!next` passes the screen's values to `SO_caseNextStep` as `facts`.
+- **`SO_recordDispositionCaseForm`** (`_a-0000f04a-c437-8000-9c47-011c48011c48_561524`) 1 → **2**:
+  - it opens on `SO_remediationForCase`'s straight-through code, with the note "Carried out as the agent proposed: <stored remediation>." and the line under the title;
+  - empty where there is no code or no stored remediation;
+  - the two fields are locals that the submit button saves to the process inputs.
+- **Not changed, as the prompt requires:** `SO_triageCase` (no write to it at all), the agents, `SO_caseContext`, the standing cases' data, the header's shortcuts.
+- **Throwaway objects:** none. `listExpressionRules` and `listInterfaces` with query "zz" on the application returned none.
+
+### Checks (expected values stated before each run)
+- **Check 1, the close (SO-385, run 78, as `alex.analyst` through sail): PASS.**
+  - Before the reply: In Remediation, no disposition.
+  - After: Resolved - Analyst, "Settled - Borrow Executed", `resolvedOn` 00:14:27 EST.
+  - Two comments: the agent's assessment (no author) and one note by `alex.analyst`, "Closed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 00:13."
+  - Four events: Case created, Held, Plan Approved 00:13:22 under `alex.analyst`, and **Disposition Recorded 00:14:28 under `alex.analyst`**, "Disposition: Settled - Borrow Executed".
+  - Process 268491855, initiator `alex.analyst`, time zone America/New_York. Its history shows node 14 05:14:24.75 to 05:14:27.80 and no Record Disposition form.
+  - The note's 00:13 equals the Plan Approved time the screen shows him.
+- **Check 2, the guard, each on a fresh main case: PASS ×3.**
+  - **(a) Escalated during the wait** (run 79, SO-390, process 268491864; Escalate submitted at 05:19:08, the timer ended 05:19:58): node 13 went to End. The case stayed Escalated with no disposition and no `resolvedOn`. Its only note by a person is the escalation reason, and it has no Disposition Recorded event.
+  - **(b) Disposition recorded by hand during the wait** (run 80, SO-395, process 536925060; "Settled - Partial Release" at 00:23:07): node 13 went to End at 05:23:50. The disposition stayed "Settled - Partial Release", with one Disposition Recorded event and one note by `alex.analyst`, his own. The strip read "Alex Analyst recorded Settled - Partial Release at 00:23." with the steps "… Approved · 00:22 | Analyst decided | Closed · 00:23".
+  - **(c) Prepare during the wait** (run 81, SO-400, process 268491874; run 82 pressed 05:26:56): "Case still there?" went to End at 05:27:45. Nodes 12, 13 and 14 never started, and SO-400 reads no row.
+- **Check 3, `SO_caseNextStep`'s table: PASS.**
+  - 9 rows through `validateExpression` (`.work/gen/p26_nextStepTable.sailt`), one per table line NY can produce: assessing, held with a plan, waiting, closed by stock loan, held without a plan, in remediation, escalated as a supervisor, released, and closed by a person. Each row compares steps, active step, tag, headline, detail and action. Result: "ALL 9 ROWS PASS".
+  - The control (row 2 expecting active 4) failed with GOT 5.
+  - `testRule` by `caseId` alone on SO-385 returned the APPROVE_PLAN line (2,609 ms).
+- **Check 4, the strip on screen (renders as the design account, read with `.work/gen/p26_stripRead.py`): PASS.**
+  - **Main case, in its three states:**
+    - SO-385 before approval: "Needs you", "Approve the plan. It accepts the 240,000 shares and borrows the other 100,000.", active 5.
+    - SO-400 while waiting: "Nothing needed from you", "Waiting for Stock Loan Desk to confirm the borrow. This page updates itself.", "Approved · 00:26", active 6.
+    - SO-385 after the close: "Closed", "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed." and "Under Alex Analyst's approval. Penalty avoided: about 15.2K EUR.", steps ending "Approved · 00:13 | Confirmed · 00:14 | Closed · 00:14", active −1.
+  - **Standing cases:**
+    - 37 New: "In progress", "The agent is assessing this case.".
+    - 36 Pending Analyst: "Needs you", "Record how this was settled." and "The form opens with the agent's proposal filled in.".
+    - 38 In Remediation: "Record the disposition when it settles.".
+    - 39 Escalated, as a supervisor: "Needs you", "Decide this escalation.".
+    - 41 Resolved - Analyst: "Alex Analyst recorded Settled - Corrected at 23:45.".
+    - 50 released: "The agent released it at 23:45. No analyst touched it.".
+  - **Run 78:** 386 escalated reads "Decide this escalation."; 387 released reads "The agent released it at 00:04.".
+  - Every milestone rendered `style` CHEVRON.
+- **Check 5, before against after: PASS.**
+  - **Main case** (SO-385, version 28 against 29, same data): the strip's tag, sentence and detail were added, and the Approve Plan action's tooltip moved from the plan block to the strip. Two clock-driven texts changed as well.
+  - **Standing 36:** the strip (with Record Disposition) was added; otherwise only the clock changed.
+  - **SO-405 (run 82) against the SO-385 before render:** the same, plus the run's own times and the agent's wording of the seller's reply.
+  - **Part 4:** before approval the Auto-release cell and the lane tag are `#96590A`; while waiting (SO-400) and after the close (SO-385) they are `#6E7885`. Resolved standing 41's lane tag is now `#6E7885`.
+- **Check 6, the form: PASS.**
+  - On SO-395 before approval, as `alex.analyst` through sail: the line under the title, the dropdown "2 (Settled - Borrow Executed)", and the note "Carried out as the agent proposed: Arrange cover borrow for onward deliveries / accept partial delivery." He backed out.
+  - On SO-40 (Escalated, counterparty default), as `alex.analyst`: no line, the dropdown empty, the note empty. He backed out.
+  - `testInterface` gave the same on 385 and 40.
+- **Check 7, the Supervisor page after check 1, as `sam.supervisor` through sail: PASS.**
+  - "Straight-through · 30 days 63 % 136 of 215 resolved · gate at 80"; "Penalties avoided · 30 days 230.7K USD eq."; "House … 63% straight-through".
+- **Check 8, case screen server time (`testInterface`, one at a time):**
+  - **Before** (version 28, SO-385 Pending Analyst): 4,158 / 3,461 / 2,610 ms.
+  - **After** (version 29, SO-405 Pending Analyst): 3,503 / 3,171 / 3,789 ms.
+  - Standing 36: 1,882 ms before, 2,592 ms after.
+  - Eight renders run in parallel took 5.5 to 10.3 s each, and are not counted.
+- **As `alex.analyst` via sail (run 78):**
+  - Before approval: the strip "Approve the plan. It accepts the 240,000 shares and borrows the other 100,000." with "⤴ Approve Plan", the only Approve Plan on the page. Tag "Needs you" and the chevron steps were in sail's JSON.
+  - He approved from the strip at 05:13:16, process 268491855.
+  - `reload` at 05:13:26: "Waiting for Stock Loan Desk to confirm the borrow. This page updates itself.", "Approved by Alex Analyst · 18 Dec 00:13 Awaiting Stock Loan Desk.", tag "Nothing needed from you".
+  - `reload` at 05:14:39, 83 s after the press: the strip's close sentence, "RESOLUTION", "Resolved by Alex Analyst", "… Accepted as proposed.", the note, and Activity "Disposition Recorded 18 Dec 00:14 · Alex Analyst".
+  - Prepared again afterwards: runs 79 to 82.
+- **As `sam.supervisor` via sail (run 82):** SO-406 (escalated) reads "Decide this escalation."; tag "Needs you"; steps "Flagged · 81% | Agent assessed | With the supervisor | Closed".
+
+**Prepares** (all through `SO_prepareRun`, DEMO, BOTH):
+- run 78 at 05:02:48 UTC (SO-385 to 389);
+- run 79 at 05:16:42 (390 to 394);
+- run 80 at 05:20:45 (395 to 399);
+- run 81 at 05:24:44 (400 to 404);
+- run 82 at 05:26:56 (405 to 409).
+
+Each held its main case and escalated its second story. The other three released (run 80's fifth case was still in triage at the read).
+
+**End state:** NY prepared on both, run 82: "Ready to present on Snowflake and Databricks. Loaded today at 12:27 AM by Scott Thorn." Main case SO-405 Pending Analyst; SO-406 Escalated; SO-407 to 409 released.
+
+### Not verified, and why
+- **The page re-reading by itself** (Part 3): sail fetches and does not wait, and `testInterface` renders once. The condition was read in the source; that a page left open turns "Closed" within about 90 s is Scott's browser check 2.
+- **The chat surviving the refresh:** the chat's variables are plain locals and are not among the refreshed ones (source). That a conversation survives a tick is browser check 3.
+- **Geometry:** the chevrons on one row at his width, no step's words cut (browser check 1).
+- **The strip on a case where the agent is still assessing a demo case** was read on standing 37 (New), not on a demo case mid-triage.
+
+### Deviations
+- **One state the prompt's table does not have, CONFIRMED_OPEN:** approved, reply stored, still open (the close did not run). Without it the strip would call such a case "Waiting" for ever. It reads "Needs you", "Record the disposition." with "Stock Loan Desk has confirmed the borrow." and Record Disposition. NY did not produce it.
+- **The escalated line has no action button for a supervisor:** the table gives none. The header's shortcuts still hold Record Disposition and Assign.
+- **"Analyst decided" is the step's word whoever decided** (a supervisor's disposition too), as the table writes it.
+- **The `closeNote` time is in the process's time zone** (America/New_York for `alex.analyst`). A viewer in another zone sees the strip's times in their own zone and the note's in the approver's.
+
+### Findings
+- **A Sub-Process node can be added over the Dev MCP.** `createProcessModelNode` with type `internal.38`, the child's `pmUUID` and its parameters by their names worked. It ran synchronously, and its writes were attributed to the parent's initiator. `getProcessModelNodeTypeSchema` answered 403 for "Sub-Process" and answered for `internal.38`.
+- **sail's listing again left out a tag field's text and a milestone's steps;** both were in `sail show --json`.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 1 new (staged); 1 trigger fired and ruled; none promoted.
+
+- **NEW, STAGED (gate 1): a Sub-Process node is added over the Dev MCP as type `internal.38`, not by its type name.** `getProcessModelNodeTypeSchema("Sub-Process")` answered HTTP 403; `internal.38` returned the schema. `createProcessModelNode` with `pmUUID` and the child's parameters by name made a node that ran synchronously, and the child's writes were attributed to the parent's initiator. *Trigger: the next session that adds a subprocess over the Dev MCP.*
+- **[RESOLVED 2026-12-18, not promoted] sail's listing prints nothing for an agent chat field or for a tag field's text** (staged 2026-12-15). The trigger fired, and it reproduced on a tag ("Needs you", "Nothing needed from you", "Closed") and on a milestone's steps, read in the listing and then found in `sail show --json` on four record views. It fails the gate's "earns its context cost": core §4 already says "Read the YAML, not just the listing", which is the working form.
+
+TODO changes: added "Browser checks of `prompts/026`"; updated "Scott's click-through, 2026-12-17" with what `prompts/026` built.
 
 **Promotion checkpoint: current through this entry.**

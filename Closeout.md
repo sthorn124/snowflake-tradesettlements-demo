@@ -1,120 +1,85 @@
-# Closeout — 2026-12-17 — prompts/025: two more cases the agent releases, and the cleared trades' list opens under the band
+# Closeout — 2026-12-18 — prompts/026: the case's next step, and the close on Stock Loan Desk's confirmation
 
-**The agent released three cases in each of the three Prepares:** run 75 (Snowflake), run 76 (Databricks) and run 77 (both). Each time it released story 03 and the two new stories, 11 and 15.
+**The case closed itself 66.8 seconds after the approval:** `alex.analyst` pressed "Approve and send" at 05:13:21 UTC, and the subprocess finished the close at 05:14:27.80. Stock Loan Desk's one-minute timer was 60.71 s of that. **Whether an open page caught the close without a refresh was not observed.** sail fetches the page and does not wait, so the session saw "Waiting for Stock Loan Desk…" on a fresh read 10 s after the press and "Closed" on a fresh read 83 s after it. The page re-reads itself every 30 seconds while it waits (read in the source); seeing it change by itself is Scott's browser check 2.
 
 ## Scope and identity
-- **Claude Code.** The session ran in Claude Code, so `credits.py` was not run and there is no credits line. Its context was summarized once mid-session, and the work carried on from the summary.
-- **Dev MCP** as `scott.thorn@appian.com`, which is in `SO Users`, `SO Supervisors` and `SO Demo Admins` and not in `SO Analysts`, so every Dev MCP read is full scope. Groups read back: `SO Users` 13, `SO Analysts` 1 (alex), `SO Supervisors` 12 (sam), `SO Demo Admins` 10.
-- **sail**, read only:
-  - `~/.sail-alex.analyst` (`alex.analyst`, EQ_FLOW);
-  - `~/.sail-sam.supervisor` (`sam.supervisor`).
-  - Both are live. The preflight script's sail check still fails with HTTP 500 because it passes the whole parameter cell as the site name (open TODO item).
-- **Scott ran both Snowflake scripts** in Snowsight as FINSERVADMIN at Part 2's stop. The grid came back 27 of 27 PASS.
-- **Not used:** the runtime server, Designer and Agent Studio. No Dev MCP write touched `SO_triageCase`, so nodes 16, 17 and 18 were not touched.
-- **The prompt:** `prompts/025-phase12-more-agent-releases-and-the-recap.md`. `git pull origin main` found nothing new (`0addc3f`).
-- **Preflight:**
-  - Plugin 26.9.35, build `20261207-185142`, up to date. Drift against the toolchain pins as in earlier sessions; not acted on.
-  - The installed appian-supplemental (2026-12-08) equals the repo's copy.
-  - Docs-search answered both layout questions before the watchlist edit.
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope.
+- **sail:**
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): four Approve Plan submits (SO-385, 390, 395, 400), one Escalate (SO-390), one Record Disposition (SO-395, a demo case). He also read Record Disposition on SO-395 and on standing SO-40 and backed out of both.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): the Supervisor page and SO-406.
+  - Both live. The default `~/.sail` holds another account's session (`fraud.specialist`); it was reported and not touched.
+- **No disposition was submitted on a standing case.** The runtime server, Designer and Agent Studio were not used.
+- **The session ran in Claude Code,** so `credits.py` was not run and there is no credits line. NY was down for maintenance briefly at the start. The context was summarized once mid-session.
+- **Preflight:** plan real; design surface present; plugin 26.9.35, build `20261207-185142`, up to date. The drift was as in the last sessions and was not acted on. The per-session ritual ran inside each Prepare.
 
 ## What changed, by object
+Sources are in `.work/p26/`. Each deployed object was read and compared with its repo copy before the save.
+
 | Object | Version | Change |
 |---|---|---|
-| `snowflake/simulate-reset-procedures.sql` | file | Rows 11 and 15 of the predictions: 0.58 High and 0.64 High. Nothing else. |
-| `snowflake/verification-summary.sql` | file | Check 09 expects five High or Critical rows, all of them stories 01, 02, 03, 11 and 15. Check 24 expects `high_or_critical=5`. |
-| `SO_demoFeedRows` | 2 → 3 | The same two rows. |
-| `SO_intakePlan` | 5 → 6 | Two new stories with no scripted status:<br>• 11 "straight-through 2", `funding_gap`, 480 min<br>• 15 "straight-through 3", `operational_error`, 600 min |
-| `SO_demoRunState` | 7 → 8 | A story with no scripted status is never out of place. Ready still waits for its triage. |
-| `SO_analystWatchlist` | 30 → 31 | The band reads "N scored low by <platform>" and "N released by the agent". A "Show / Hide the N cleared trades" link opens the list under the band, above the queues; it is closed on load. The list's column is now "How it cleared", agent releases first. The old hidden card at the foot is gone. |
-| `SO Past Case` rows 103, 188 | data | Notes written by id: "Onward delivery 1 day late." |
-| `packet-spec.md` | file | Five stories and ten background trades. |
-| `.kiro/steering/project.md` | file | Records the five stories, the band and the list, the House line, the past-case notes, the 5 / 10 packet split, and the `.work/p25/` sources and generators. |
-| `SO_supervisorCommand` | unchanged (22) | The House line already took the tile's percentage (session 17 round 2). It was recorded, not rebuilt. |
+| `SO_caseNextStep` `_a-0000f0e1-8be8-8000-9c6f-011c48011c48_645719` | new, 1 | The strip's one definition: steps, active step, tag and colours, sentence, detail, action. Given `facts` from the screen it runs no query; given `caseId` alone it reads them. |
+| `SO_caseDetail` `_…_564319` | 28 → 29 | The strip card under the header row on every case: chevron milestone, tag, sentence, and Approve Plan or Record Disposition. The Approve Plan button left the plan block. The case row, events, notes and messages re-read every 30 s while a plan waits, and for 2 min after such a case closes. Part 4's mute colours. |
+| `SO_planForCase` `_…_642504` | 3 → 4 | Input `withCloseNote`, output `closeNote`: "Closed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 00:13." |
+| `SO_approvePlanCase` `0001f0df-…` | 9.0 | Node 13, the guard: still In Remediation, reply stored, a straight-through code. Node 14: `SO_recordDispositionCase` as a synchronous subprocess, so the close is that action's own writes under the approver. Not chained, as the timer's flows are. |
+| `SO_recordDispositionCaseForm` `_…_561524` | 1 → 2 | Opens on the straight-through code with "Carried out as the agent proposed: <remediation>." and "Filled in from the agent's proposal. Change either if the outcome was different."; empty for a counterparty default. |
 
-- **How rows 11 and 15 were chosen.** They are the two background equities on EQ_FLOW with the lowest-rate counterparties:
-  - CP0028 Ivory Tower, 2.31%;
-  - CP0046 Alpine Partners, 2.45%;
-  - against a book average of 9.20%.
-- **Generators:**
-  - `.work/gen/p25_watchlist_patch.py` writes the watchlist;
-  - `.work/gen/p25_stories_patch.py` writes the three rules;
-  - `.work/gen/p25_runread.sailt` is the run reader.
-- **Before and after each save:**
-  - each deployed source equalled its repo copy by `cmp` before the save;
-  - each saved expression equals the file sent.
-- **Throwaway:** `zz_p25wlOpen` was the watchlist with the list open. It was deleted under the prompt's yes, and `getInterface` then answered 404.
+- **Not changed:** `SO_triageCase` (no write to it), the agents, `SO_caseContext`, the standing cases' data, the header's shortcuts.
+- **Throwaway objects:** none created; a search for "zz" returned none.
+- **Repo:** `project.md` (the close under the Approve Plan action, a Working style section on the strip with its state table, the form, the Supervisor figures now read, files); `.work/pm_SO_approvePlanCase.md`; generators `.work/gen/p26_screen_patch.py`, `p26_plan_patch.py`, `p26_stripRead.py`, `p26_nextStepTable.sailt`; `.work/rule_SO_remediationForCase.v2.sail` (the deployed rule).
 
 ## Checks
-| Run | Mode | Ready line | Press → last triage | Main | Escalation | 03 | 11 | 15 |
-|---|---|---|---|---|---|---|---|---|
-| 75 | SNOWFLAKE | "Ready to present on Snowflake. Loaded today at 9:59 PM by Scott Thorn." | 97 s | SO-370 held 0.50 | SO-371 escalated 0.20 | SO-372 released 0.92 | SO-373 released 0.90 | SO-374 released 0.90 |
-| 76 | DATABRICKS | "Ready to present on Databricks. Loaded today at 10:02 PM by Scott Thorn." | 102 s | SO-375 held 0.45 | SO-376 escalated 0.25 | SO-377 released 0.90 | SO-378 released 0.92 | SO-379 released 0.90 |
-| 77 | BOTH | "Ready to present on Snowflake and Databricks. Loaded today at 10:05 PM by Scott Thorn." | 108 s | SO-380 held 0.45 | SO-381 escalated 0.30 | SO-382 released 0.92 | SO-383 released 0.90 | SO-384 released 0.90 |
-
-- **Check 1 passed.** Each run opened five cases.
-  - The six new cases and story 03 have the decision reason "Nothing in the case facts counted against this fix."
-  - The main case: "The plan includes a borrow, which a person approves."
-  - The escalation: "Confirmation takes 26.0h and 2.4h were left to cutoff."
-- **Check 2 was not needed:** no new case was held or escalated.
-- **Check 3 passed.**
-  - Run 76: every assessment has its "Genie:" sentence, with fail counts equal to the history (228 / 87, 227 / 70, 49 / 13, 53 / 15, 72 / 13).
-  - Run 77: all five cases have Genie's risk-driver finding, and none says unavailable.
-- **Check 4 passed.** Rows 11 and 15 read 0.58 High and 0.64 High on both platforms.
-- **Check 5 passed** (run 77, design account).
-  - The band reads "10 scored low by Databricks · 3 released by the agent · 1 needs review · 1 escalated · Show the 13 cleared trades", with the list closed.
-  - Opened, the list has 13 rows. SO-382, SO-384 and SO-383 come first, each linked to its case.
-- **Check 6 passed.** On one run, version 30 against version 31, nine leaves changed:
-  - the two band chips;
-  - the read time and six countdowns, all changed by the clock.
-  - The spacer and the link were added, and nothing was removed.
-- **Check 7 passed.** On the Supervisor page:
-  - the tile reads "64 %", "136 of 214 resolved · gate at 80";
-  - the House line ends "· 64% straight-through".
-  - Otherwise only these changed: Penalties avoided (214.3K, tooltip N 189), EQ_FLOW STP 53%, the chart's last point 69, the escalated case's id, "22 cases in scope", and the clock.
-- **Check 8 passed.** Rows 103 and 188 say "1 day late.". The 208 rows' note lengths add to 13,549. The other sums are unchanged: ids 29,016, notional 291,250,000, days late 84, days ago 2,976.
-- **As `alex.analyst` via sail:**
-  - The band reads "3 scored low by Databricks · 3 released by the agent · 1 needs review · 1 escalated · Show the 6 cleared trades".
-  - The link opened the list: 6 rows, the three agent releases first.
-  - TRD9DEMO11 opened SO-383. Its Resolution card reads "… Agent proposed Treasury funding chase at auto-release score 90, releases at 80. Released by the agent without analyst review."
-- **As `sam.supervisor` via sail:**
-  - The watchlist band reads 10 / 3 / 1 / 1 with "Show the 13 cleared trades".
-  - The Supervisor page loads with no ⚠ line. Its House line ends "· 64% straight-through", beside the tile's 64 %.
-
-**End state:** NY is prepared on both, run 77, Ready.
-- Main case SO-380: Pending Analyst.
-- SO-381: Escalated.
-- SO-382, SO-383 and SO-384: released by the agent.
+1. **The close: PASS.** On SO-385 (run 78), as `alex.analyst` through sail.
+   - Before the reply: In Remediation, no disposition.
+   - After: Resolved - Analyst, "Settled - Borrow Executed", `resolvedOn` set. One note by `alex.analyst` with Part 1's words. One "Disposition Recorded" event under `alex.analyst`.
+   - Process initiator `alex.analyst`, and no Record Disposition form was opened.
+   - 66.8 s from the press to the close.
+2. **The guard, each on a fresh main case: PASS ×3.**
+   - **Escalated during the wait** (SO-390): stays Escalated, with no disposition and no close note.
+   - **"Settled - Partial Release" recorded by hand during the wait** (SO-395): not overwritten, and one disposition event.
+   - **Prepare during the wait** (SO-400): the process ended at "Case still there?", and nothing more was written.
+3. **`SO_caseNextStep`: PASS.** Nine table rows were stated before the run: "ALL 9 ROWS PASS". The control, with one expectation wrong, failed.
+4. **The strip on screen: PASS.**
+   - The main case in its three states (SO-385, SO-400 while waiting, SO-385 closed).
+   - Escalated SO-386 and SO-39 (as a supervisor: "Decide this escalation."); released SO-387 and SO-50.
+   - Standing New 37, Pending Analyst 36, In Remediation 38, and resolved 41.
+5. **Before against after: PASS.** On the main case and standing 36, only these changed: the strip, the Approve Plan action's place, and the clock. Part 4: amber `#96590A` before approval; `#6E7885` while waiting, after the close, and on resolved 41's lane tag.
+6. **The form: PASS.** On SO-395 before approval it opens on "Settled - Borrow Executed" with the note filled in. On SO-40 (Escalated, counterparty default) it opens empty. Both were read and backed out of.
+7. **The Supervisor page, as `sam.supervisor`: PASS.** "136 of 215 resolved · gate at 80" and "230.7K USD eq.".
+8. **Case screen server time:** 4,158 / 3,461 / 2,610 ms before; 3,503 / 3,171 / 3,789 ms after.
+- **As `sam.supervisor`:** SO-406's strip reads "Needs you" and "Decide this escalation.".
+- **End state:** NY prepared on both, run 82: "Ready to present on Snowflake and Databricks. Loaded today at 12:27 AM by Scott Thorn." Main case SO-405.
 
 ## Not verified
-- **Geometry** is for the browser checklist below.
-- **A run where the agent holds or escalates story 11 or 15** did not happen. The Ready line in that state was read from the source, not on screen.
-- **The Penalties tile once the main case is closed** (about 230.7K) is computed, not read.
+- The page turning "Closed" by itself (sail cannot wait).
+- The chat surviving the self-refresh (its variables are not refreshed, read in the source).
+- Geometry of the chevrons.
 
-## Browser checklist (Scott; NY is on run 77)
-1. **The band.** As `sam.supervisor` or your own account, open the watchlist. The band should read "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades". Check that it stays on one line at your width, with the link at its end.
-2. **The list.** Press "Show the 13 cleared trades".
-   - The list should open directly under the band and push the two queues down.
-   - Its line should read "10 scored low risk by Databricks, no case opened · 3 released by the agent · 13 of 15 without analyst touch".
-   - The first three rows should read "· agent", then ten rows "Scored low risk, no case".
-   - Press "Hide the 13 cleared trades": the list should close.
-3. **One released case.** From the list, open TRD9DEMO11 (SO-383) and read it from the header to the Resolution card. The card should end "Released by the agent without analyst review."
+These are browser checks 1 to 3 below.
+
+## Browser checklist (Scott; NY is on run 82, main case SO-405)
+As `alex.analyst`, on the main case (TRD9…01):
+1. The strip under the header shows seven chevrons on one row at your width, with no step's words cut off. Then the red "Needs you" tag, "Approve the plan. It accepts the 240,000 shares and borrows the other 100,000.", and the Approve Plan button at the right. The agent card's plan block has no button.
+2. Approve from the strip and leave the page alone. It reads "Waiting for Stock Loan Desk to confirm the borrow. This page updates itself.", and within about 90 s it turns by itself to "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.". The RESOLUTION card then shows "Resolved by Alex Analyst" and "Accepted as proposed.".
+3. Before approving, ask the chat one question and let it answer. After approving, the conversation should still be there across the page's self-refreshes.
+
+Then press Prepare the demo again.
 
 ## Deviations and findings
-- **The SQL files' comments are stale.** The procedure file's "twelve background trades" comment and the verification script's header were left, because the prompt said to change nothing else in either file. What runs is right. This is a TODO item.
-- **SO-383's assessment** (run 77) ends "No seller reply or past cases line was in the case context." This was seen once in 15 assessments. The agents were out of scope, so it is a TODO item for their next change.
-- **`zz_p25wlOpen`'s source** was not kept; the generator writes it again.
+- **An extra state, CONFIRMED_OPEN:** approved, reply stored, still open. It reads "Needs you", "Record the disposition." and Record Disposition, so the strip never says "Waiting" for ever. NY did not produce it.
+- **The escalated line has no button for a supervisor** (the table gives none), and "Analyst decided" is the step's word whoever decided.
+- **The close note's time is in the process's time zone** (the approver's, America/New_York). It equals what the approver sees.
+- **`SO_approvePlanCase`'s own description was not rewritten;** nodes 13 and 14 carry theirs. Lint: "Subprocess can be converted to Start Process" (MEDIUM), left.
+- **Finding:** a Sub-Process node can be added over the Dev MCP as type `internal.38`. The type name "Sub-Process" answers 403.
 
 ## Promotion candidates
-Promotion candidates: 0 found; none promoted. No staged trigger fired. Checkpoint current through session 18.
+Promotion candidates: 1 new (staged); 1 trigger fired and ruled; none promoted.
+- **Staged:** the Sub-Process node over the Dev MCP is type `internal.38`, not its name. Trigger: the next subprocess added over the Dev MCP.
+- **Ruled:** "sail's listing prints nothing for a tag field's text" reproduced on tags and a milestone. Not promoted: core §4 already says to read the YAML, not just the listing.
+- Checkpoint current through session 19.
 
 ## TODO changes
-- Added:
-  - "Browser checks of `prompts/025`";
-  - "One assessment says what its context did not hold";
-  - "`simulate-reset-procedures.sql` still says 'twelve background trades'".
-- Closed: "Two of the 30-day past cases say '1 days late'".
-- Updated: "Earlier notes from the CTO's office", with what `prompts/025` built.
+TODO changes: added "Browser checks of `prompts/026`"; updated "Scott's click-through, 2026-12-17" with what `prompts/026` built.
 
 ## BUILD_PLAN.md changes
-- `prompts/025` is marked ✅ 2026-12-17.
-- Under it, an open item for Scott's browser checks of `prompts/025`.
+- `prompts/026` marked ✅ 2026-12-18, with a sub-item for Scott's browser checks.
+- `prompts/027` and `prompts/028` are untouched and not started.

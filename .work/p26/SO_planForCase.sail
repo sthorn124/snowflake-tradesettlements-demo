@@ -1,0 +1,289 @@
+/*
+ * SO_planForCase — the plan for a case whose seller is short, in words: the two
+ * plan lines, the note to stock loan, the confirmation to the seller and the
+ * text of the Plan Approved event (prompts/017, 2026-12-16).
+ *
+ * ONE HOME FOR THE WORDS. The Approve Plan form, the case screen and the
+ * SO_approvePlanCase process all read this rule, so what the analyst reads,
+ * what is sent and what the audit trail says cannot drift apart.
+ *
+ * Returns null unless the case stores a short quantity (above 0) and a
+ * stock-loan note, and has a SELLER_REPLY message. The third condition follows
+ * from the first two (SO_sellerReplyReading stores the quantity and the note only
+ * on a case with a reply); the confirmation answers that reply, so it is checked
+ * rather than assumed.
+ *
+ * Quantities are worded by SO_quantityDisplay ("240,000 shares"). Plan line 1
+ * says the unit once: "240,000 of 340,000 shares", as the seller's reply does.
+ * Dates read "d mmm yyyy". The settlement date is the trade's, read through
+ * SO_dataRef; the onward date comes from SO_firstOnwardDelivery. The seller's ops
+ * contact is the counterparty's ops contact name, or its name where it has none,
+ * the same fallback SO_deliveryRequestText uses, so the confirmation goes to the
+ * person the request went to. The note's body is the stored stockLoanNote,
+ * unchanged. dataMode is optional; empty reads SO_dataMode once.
+ *
+ * FROM prompts/020 (2026-12-17) THREE MORE THINGS, all on the same plan:
+ *  - protectLine1 / protectLine2, "What it protects": our first onward delivery
+ *    (SO_firstOnwardDelivery: client, date, quantity, value) and the penalty
+ *    that would be ours if it failed with this trade: SO_penaltyAccrual on the
+ *    onward delivery's value, at the asset class's rate, over the days the
+ *    seller's fails for this reason have usually run late (SO_usualDaysLate).
+ *    With the book's average the line ends "at the book's usual N days late
+ *    for this fail reason." No onward delivery: no lines; no usual days: no
+ *    second line.
+ *  - stockLoanReply: the message Stock Loan Desk sends back once the plan is
+ *    approved (SO_approvePlanCase writes it after its timer), kind
+ *    STOCK_LOAN_REPLY. The fee is cons!SO_BORROW_FEE_BPS.
+ *  - borrowCostLine: short quantity x the trade's price (notional / quantity) x
+ *    the fee x the usual days / 360.
+ * usual (optional): what SO_usualDaysLate returned for this case, so a caller
+ * that already has it (the case screen) does not query twice.
+ *
+ * FROM prompts/026 (2026-12-18) closeNote: the note SO_approvePlanCase writes
+ * when Stock Loan Desk's confirmation closes the case, "Closed automatically
+ * when Stock Loan Desk confirmed the borrow of <short quantity>, under the plan
+ * approved at <hh:mm>." The time is the case's newest Plan Approved event
+ * (event type 8), read only when withCloseNote is true, so the form and the
+ * screen run no extra query; with no such event closeNote is null.
+ */
+a!localVariables(
+  local!dataMode: if(a!isNullOrEmpty(ri!dataMode), rule!SO_dataMode(), ri!dataMode),
+  local!fShort: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{3f49a389-9a44-4240-8abd-c42447c59c3c}shortQuantity',
+  local!fNote: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{635d665d-72ef-4f5b-9e67-35e6b188b7e4}stockLoanNote',
+  local!fTradeId: rule!SO_dataRef(dataMode: local!dataMode, key: "case.trade.tradeId"),
+  local!fQty: rule!SO_dataRef(dataMode: local!dataMode, key: "case.trade.quantity"),
+  local!fEsd: rule!SO_dataRef(dataMode: local!dataMode, key: "case.trade.expectedSettlementDate"),
+  local!fInstr: rule!SO_dataRef(dataMode: local!dataMode, key: "case.trade.instrumentId"),
+  local!fTicker: rule!SO_dataRef(dataMode: local!dataMode, key: "case.instrument.ticker"),
+  local!fAsset: rule!SO_dataRef(dataMode: local!dataMode, key: "case.instrument.assetClass"),
+  local!fCpName: rule!SO_dataRef(dataMode: local!dataMode, key: "case.counterparty.name"),
+  local!fOps: rule!SO_dataRef(dataMode: local!dataMode, key: "case.counterparty.opsContactName"),
+  local!fCpId: rule!SO_dataRef(dataMode: local!dataMode, key: "case.counterparty.counterpartyId"),
+  local!fVal: rule!SO_dataRef(dataMode: local!dataMode, key: "case.trade.notional"),
+  local!fCcy: rule!SO_dataRef(dataMode: local!dataMode, key: "case.trade.currency"),
+  local!fFail: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
+  local!c: if(
+    a!isNullOrEmpty(ri!caseId),
+    null,
+    a!queryRecordByIdentifier(
+      recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+      identifier: ri!caseId,
+      fields: {
+        local!fShort, local!fNote, local!fTradeId, local!fQty, local!fEsd,
+        local!fInstr, local!fTicker, local!fAsset, local!fCpName, local!fOps,
+        local!fCpId, local!fVal, local!fCcy, local!fFail
+      }
+    )
+  ),
+  local!short: if(a!isNullOrEmpty(local!c), null, local!c[local!fShort]),
+  local!note: if(a!isNullOrEmpty(local!c), "", trim(a!defaultValue(local!c[local!fNote], ""))),
+  local!stored: and(
+    not(a!isNullOrEmpty(local!short)),
+    a!defaultValue(local!short, 0) > 0,
+    local!note <> ""
+  ),
+  /* The newest reply from the seller: its subject is the confirmation's. */
+  local!reply: if(
+    not(local!stored),
+    null,
+    index(
+      a!queryRecordType(
+        recordType: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message',
+        fields: {
+          'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{ca0e8d61-e3ce-4744-abd8-16c61522a6e9}subject',
+          'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{32b22b05-6a06-405d-afff-fc1f708d568f}sentOn'
+        },
+        filters: a!queryLogicalExpression(
+          operator: "AND",
+          filters: {
+            a!queryFilter(field: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{86a3b683-5d9e-430b-993f-798716dbcbae}caseId', operator: "=", value: ri!caseId),
+            a!queryFilter(field: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{228f2c0c-b661-4434-90b6-e336a2799012}kind', operator: "=", value: "SELLER_REPLY")
+          }
+        ),
+        pagingInfo: a!pagingInfo(
+          startIndex: 1,
+          batchSize: 1,
+          sort: a!sortInfo(field: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{32b22b05-6a06-405d-afff-fc1f708d568f}sentOn', ascending: false)
+        )
+      ).data,
+      1,
+      null
+    )
+  ),
+  if(
+    or(not(local!stored), a!isNullOrEmpty(local!reply)),
+    null,
+    a!localVariables(
+      local!tradeQtyNum: a!defaultValue(local!c[local!fQty], 0),
+      local!asset: local!c[local!fAsset],
+      local!tradeQty: rule!SO_quantityDisplay(quantity: local!tradeQtyNum, assetClass: local!asset),
+      local!delivQ: rule!SO_quantityDisplay(quantity: local!tradeQtyNum - local!short, assetClass: local!asset),
+      local!shortQ: rule!SO_quantityDisplay(quantity: local!short, assetClass: local!asset).display,
+      local!deliv: local!delivQ.display,
+      /* The deliverable without its unit, for "240,000 of 340,000 shares". */
+      local!delivNum: if(
+        a!defaultValue(local!delivQ.unit, "") = "",
+        local!deliv,
+        left(local!deliv, len(local!deliv) - len(local!delivQ.unit) - 1)
+      ),
+      local!esd: local!c[local!fEsd],
+      local!settles: if(a!isNullOrEmpty(local!esd), "date not available", text(local!esd, "d mmm yyyy")),
+      local!onward: rule!SO_firstOnwardDelivery(
+        instrumentId: local!c[local!fInstr],
+        settlementDate: local!esd,
+        dataMode: local!dataMode
+      ),
+      local!onwardDate: index(local!onward, "settlementDate", null),
+      local!onwardText: if(a!isNullOrEmpty(local!onwardDate), "date not available", text(local!onwardDate, "d mmm yyyy")),
+      local!ticker: a!defaultValue(local!c[local!fTicker], "not available"),
+      local!tradeId: a!defaultValue(local!c[local!fTradeId], "not available"),
+      local!ops: if(
+        a!isNullOrEmpty(local!c[local!fOps]),
+        a!defaultValue(local!c[local!fCpName], "Settlements team"),
+        local!c[local!fOps]
+      ),
+      local!cpName: a!defaultValue(local!c[local!fCpName], "the counterparty"),
+      local!shortNumQ: rule!SO_quantityDisplay(quantity: local!short, assetClass: local!asset),
+      local!shortNum: if(
+        a!defaultValue(local!shortNumQ.unit, "") = "",
+        local!shortQ,
+        left(local!shortQ, len(local!shortQ) - len(local!shortNumQ.unit) - 1)
+      ),
+      local!usual: if(
+        a!isNullOrEmpty(ri!usual),
+        rule!SO_usualDaysLate(
+          counterpartyId: local!c[local!fCpId],
+          failReason: local!c[local!fFail],
+          dataMode: local!dataMode
+        ),
+        ri!usual
+      ),
+      local!usualDays: index(local!usual, "days", null),
+      local!usualDaysText: index(local!usual, "daysDisplay", null),
+      local!hasUsual: not(a!isNullOrEmpty(local!usualDays)),
+      local!client: a!defaultValue(index(local!onward, "clientDisplay", null), "our clients"),
+      local!onwardValue: index(local!onward, "value", null),
+      local!onwardCcy: index(local!onward, "currency", null),
+      local!onwardPen: if(
+        or(a!isNullOrEmpty(local!onward), not(local!hasUsual)),
+        null,
+        rule!SO_penaltyAccrual(
+          value: local!onwardValue,
+          currency: local!onwardCcy,
+          assetClass: local!asset,
+          days: local!usualDays
+        )
+      ),
+      local!fee: a!defaultValue(cons!SO_BORROW_FEE_BPS, 30),
+      local!tradeValue: a!defaultValue(local!c[local!fVal], 0),
+      local!price: if(local!tradeQtyNum > 0, local!tradeValue / local!tradeQtyNum, 0),
+      local!borrowCost: if(
+        local!hasUsual,
+        local!short * local!price * local!fee / 10000 * local!usualDays / 360,
+        null
+      ),
+      local!noteSubject: "Borrow request: " & local!ticker & ", " & local!shortQ & ", needed by " & local!onwardText,
+      local!securities: if(lower(a!defaultValue(local!asset, "")) = "bond", "bonds", "shares"),
+      /* The approval this close follows (prompts/026): read only when asked. */
+      local!approvedAt: if(
+        not(a!defaultValue(ri!withCloseNote, false())),
+        null,
+        index(
+          index(
+            a!queryRecordType(
+              recordType: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History',
+              fields: { 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp' },
+              filters: a!queryLogicalExpression(
+                operator: "AND",
+                filters: {
+                  a!queryFilter(field: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6c3a39d8-6dc6-425d-ab58-1d72fb487426}recordId', operator: "=", value: ri!caseId),
+                  a!queryFilter(field: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{4b704e07-732c-4152-9906-ee8107cb8c1b}eventTypeId', operator: "=", value: 8)
+                }
+              ),
+              pagingInfo: a!pagingInfo(
+                startIndex: 1,
+                batchSize: 1,
+                sort: a!sortInfo(field: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp', ascending: false)
+              )
+            ).data,
+            1,
+            null
+          ),
+          'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp',
+          null
+        )
+      ),
+      a!map(
+        planLine1: "Accept partial delivery: " & local!delivNum & " of " & local!tradeQty.display
+          & " settle on " & local!settles & ".",
+        planLine2: "Borrow " & local!shortQ & " to cover the onward delivery on " & local!onwardText & ".",
+        note: a!map(
+          toName: "Stock Loan Desk",
+          subject: local!noteSubject,
+          body: local!note
+        ),
+        confirmation: a!map(
+          toName: local!ops,
+          subject: index(local!reply, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{ca0e8d61-e3ce-4744-abd8-16c61522a6e9}subject', ""),
+          body: local!ops & "," & char(10) & char(10)
+            & "Thank you. We have switched our instruction to allow partial settlement (PART), so the "
+            & local!deliv & " you can deliver will settle on " & local!settles & "." & char(10) & char(10)
+            & "Please deliver the remaining " & local!shortQ & " as soon as you can, and tell us when you have a firm date." & char(10) & char(10)
+            & "Our reference: " & local!tradeId & char(10) & char(10)
+            & "Settlement Operations"
+        ),
+        eventText: "Plan approved: accept partial delivery of " & local!deliv & " and borrow " & local!shortQ
+          & " for the onward delivery on " & local!onwardText & ". Sent to Stock Loan Desk and " & local!ops & ".",
+        protectLine1: if(
+          a!isNullOrEmpty(local!onward),
+          null,
+          "Our delivery to " & local!client & " on " & local!onwardText & ": "
+            & rule!SO_quantityDisplay(quantity: index(local!onward, "quantity", 0), assetClass: local!asset).display
+            & ", " & rule!SO_fmtMoney(amount: local!onwardValue, currency: local!onwardCcy, compact: true) & "."
+        ),
+        protectLine2: if(
+          or(a!isNullOrEmpty(local!onwardPen), not(index(local!onwardPen, "hasRate", false))),
+          null,
+          "If it fails with this trade, the penalty is ours: about "
+            & rule!SO_fmtMoney(amount: index(local!onwardPen, "total", null), currency: local!onwardCcy, compact: true)
+            & if(
+              index(local!usual, "basis", "") = "COUNTERPARTY",
+              " at " & local!cpName & if(right(local!cpName, 1) = "s", "'", "'s") & " usual " & local!usualDaysText & " days late.",
+              " at the book's usual " & local!usualDaysText & " days late for this fail reason."
+            )
+        ),
+        stockLoanReply: a!map(
+          kind: "STOCK_LOAN_REPLY",
+          fromName: "Stock Loan Desk",
+          toName: "Settlement Operations",
+          subject: "Re: " & local!noteSubject,
+          body: "Covered. " & local!shortNum & " " & local!ticker & " borrowed for value " & local!onwardText
+            & ", open term, " & local!fee & " bps a year, against cash collateral. The " & local!securities
+            & " will be in the account before your delivery to " & local!client & ". Tell us when "
+            & local!cpName & " delivers the balance and we will return the loan." & char(10) & char(10)
+            & "Stock Loan Desk"
+        ),
+        closeNote: if(
+          a!isNullOrEmpty(local!approvedAt),
+          null,
+          "Closed automatically when Stock Loan Desk confirmed the borrow of " & local!shortQ
+            & ", under the plan approved at " & text(local!approvedAt, "hh:mm") & "."
+        ),
+        borrowCost: local!borrowCost,
+        borrowCostLine: if(
+          a!isNullOrEmpty(local!borrowCost),
+          null,
+          "Cost of the borrow: about " & rule!SO_fmtMoney(amount: local!borrowCost, currency: local!c[local!fCcy], compact: true)
+            & " over the usual " & local!usualDaysText & " days, at " & local!fee & " bps a year."
+        ),
+        usual: local!usual,
+        deliverable: local!deliv,
+        shortQuantity: local!shortQ,
+        settlementDate: local!esd,
+        onwardDate: local!onwardDate,
+        opsContact: local!ops,
+        tradeId: local!tradeId
+      )
+    )
+  )
+)
