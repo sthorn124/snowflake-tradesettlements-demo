@@ -213,11 +213,11 @@ BEGIN
         ('08', 0.31, 'Medium'  , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('09', 0.21, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('10', 0.28, 'Medium'  , 'Large Notional'   , 0.02, 'Large Notional'   , 0.05),
-        ('11', 0.19, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
+        ('11', 0.58, 'High'    , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
         ('12', 0.33, 'Medium'  , 'Large Notional'   , 0.02, 'Large Notional'   , 0.05),
         ('13', 0.45, 'Medium'  , 'Large Notional'   , 0.02, 'Large Notional'   , 0.05),
         ('14', 0.10, 'Low'     , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01),
-        ('15', 0.26, 'Medium'  , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01)
+        ('15', 0.64, 'High'    , 'Low Base Risk'    , 0.02, 'Normal Operations', 0.01)
     ) AS preds(seq, fail_probability, risk_tier, f1_factor, f1_contribution, f2_factor, f2_contribution)
     JOIN TRADES t         ON t.TRADE_ID = 'TRD9' || :code || preds.seq
     JOIN COUNTERPARTIES c ON c.COUNTERPARTY_ID = t.COUNTERPARTY_ID;

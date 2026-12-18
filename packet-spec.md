@@ -1,7 +1,8 @@
 # Packet Spec — Settlement Operations demo
 
-The Phase 5 simulation packet: **fifteen authored trades per demo run** — three
-seeded stories that open cases, twelve background trades that do not.
+The Phase 5 simulation packet: **fifteen authored trades per demo run** — five
+seeded stories that open cases, ten background trades that do not (three and twelve
+until 2026-12-17).
 Regenerated 2026-09-10 against Scott's four rulings and the measured schema.
 Expands `hero-trade-spec.md`, which stays the contract for the hero and both
 mockups and has been updated to agree with this file.
@@ -29,6 +30,22 @@ both platforms after Prepares using Snowflake, Databricks and both (BUILD_LOG, 2
   instrument … is modified") has this one exception.
 - The same rows live in three places that change together: this file, `SIMULATE_FEED`
   (`snowflake/simulate-reset-procedures.sql`) and Appian's `SO_demoFeedRows`.
+
+**Changed 2026-12-17 — `prompts/025`: two more cases the agent is expected to release.
+Scott ran the Snowflake scripts that day (verification grid, 27 of 27 PASS); the session
+changed `SO_demoFeedRows`, `SO_intakePlan` and `SO_demoRunState`.**
+- **Rows `11` and `15` open cases.** Of the four background equities on EQ_FLOW (rows
+  04, 08, 11, 15), they are the two whose counterparties have the lowest historical
+  fail rates: CP0028 Ivory Tower 2.31% and CP0046 Alpine Partners 2.45%, both `low`
+  tier, against a book average of 9.20% (read through `SO Counterparty`).
+- **Row `11` is 0.58 High** (was 0.19 Low) and **row `15` 0.64 High** (was 0.26
+  Medium). Their risk factors stay Low Base Risk 0.02 + Normal Operations 0.01, with
+  Counterparty Risk at 2.5 × the rate. Everything else on the two rows is unchanged.
+- They are stories 4 and 5 (§5): `funding_gap` on row 11 and `operational_error` on
+  row 15 (both are purchases, so the lower-rate one takes the funding gap), cutoffs
+  480 and 600 minutes after the load, labelled "straight-through 2" and
+  "straight-through 3". **Neither has a scripted status:** the Ready check waits for
+  their triage and never reports them out of place.
 
 > **FINAL 2026-09-10.** Probe P9 supplied the last measured inputs: `SCORED_AT` is
 > `TIMESTAMP_NTZ`; FINSERVADMIN owns the schema and both tables, so no grants are
@@ -145,8 +162,8 @@ same way. It is still an honest stamp on this clock, which is the display condit
 | Medium | 0.251 | 0.4998 | 16,995 |
 | Low | 0.0537 | 0.2498 | 20,544 |
 
-**Packet consequence:** the three stories are High or Critical and open cases. All
-twelve background trades sit **below 0.5003**, the High floor (maximum authored
+**Packet consequence:** the five stories are High or Critical and open cases. All
+ten background trades sit **below 0.5003**, the High floor (maximum authored
 0.45). Every authored probability→tier pair falls inside its band, and
 `snowflake/verification-summary.sql` asserts that for all fifteen (check 08).
 
@@ -170,6 +187,8 @@ This is the proven hero path: the stored event reads
 | `01` | hero · held for review | `insufficient_securities` | `+3h05m` |
 | `02` | escalation · lag exceeds window | `funding_gap` | `+2h30m` |
 | `03` | straight-through · clean facts | `operational_error` | `+9h00m` |
+| `11` | straight-through 2 · clean facts (from 2026-12-17) | `funding_gap` | `+8h00m` |
+| `15` | straight-through 3 · clean facts (from 2026-12-17) | `operational_error` | `+10h00m` |
 
 Keyed by the two-digit sequence at the end of the trade id. Background trades never
 reach case creation, so they carry neither attribute. **Intake does not read
@@ -265,7 +284,7 @@ and its lane.
 
 ---
 
-## 5. The three seeded stories
+## 5. The five seeded stories
 
 ### Story 1 — HERO · held for review (seq `01`)
 
@@ -338,12 +357,33 @@ is coherent: our cash is not in place to pay.
 — 0.75h lag against ~9h, a 2.15% counterparty, a small notional, and "Correct &
 resubmit". Canon expects 0.85 or higher → released straight through.
 
+### Stories 4 and 5 — STRAIGHT-THROUGH 2 and 3 · clean facts (seq `11`, `15`; from 2026-12-17)
+
+Background rows until 2026-12-17 (`prompts/025`). Every column but the prediction is as
+it was; the fail reason and cutoff are Appian-authored in `SO_intakePlan` (§4).
+
+| seq | instrument | dir / quantity | notional | lag h | counterparty | p / tier | fail reason | cutoff | matched |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | INS0167 MSFT US, equity USD | BUY 9,800 sh | 4,067,000 USD | 1.05 | CP0028 Ivory Tower, `low`, 2.31% | **0.58 / High** (was 0.19 Low) | `funding_gap` | +8h00m | 18:02 |
+| 15 | INS0159 6758 JT, equity JPY | BUY 31,000 sh | 434,000,000 JPY | 1.30 | CP0046 Alpine Partners, `low`, 2.45% | **0.64 / High** (was 0.26 Medium) | `operational_error` | +10h00m | 18:40 |
+
+Both are `TR010` on `EQ_FLOW`. **Factors:** Counterparty Risk at 2.5 × the rate (0.05775
+and 0.06125) · Low Base Risk 0.02 · Normal Operations 0.01, the pair story 3 carries.
+
+**Why they release:** as story 3. The lag is about an hour against eight or ten, the
+counterparties are among the book's lowest-rate, the notionals are small for the desk,
+nothing is delivered onward, and neither remediation ("Treasury funding chase" on a BUY
+funding gap, "Correct & resubmit") includes a borrow. A funding gap on an equity BUY is
+coherent (story 2). **No scripted status:** if the agent holds or escalates one, the
+run is still Ready, and the case is an ordinary case on the watchlist.
+
 ---
 
-## 6. The twelve background trades (seq `04`–`15`)
+## 6. The ten background trades (seq `04`–`10`, `12`–`14`)
 
 Volume without agent runs. **All below the High floor (p < 0.5003), so none opens a
-case.** Every id was read live.
+case.** Every id was read live. Rows `11` and `15` were background rows until
+2026-12-17 and are now stories 4 and 5 (§5); their old values are kept there.
 
 | seq | instrument | asset / ccy | desk | dir | quantity | notional | lag h | cpty | p | tier | matched |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -354,11 +394,9 @@ case.** Every id was read live.
 | 08 | INS0150 PFE US | equity USD | EQ_FLOW | BUY | 55,000 sh | 1,617,000 | 2.10 | CP0033 Neptune Finance | 0.31 | Medium | 18:33 |
 | 09 | INS0162 OAT 4.41 06/38 | bond EUR | FI_TRADING | SELL | 8,000,000 face | 8,264,000 | 0.75 | CP0016 Titan Custody | 0.21 | Low | 18:17 |
 | 10 | INS0164 GBPJPY 1M FWD | fx_forward GBP | FX_DESK | BUY | — | 31,900,000 | 4.00 | CP0022 Citadel Prime | 0.28 | Medium | 18:44 |
-| 11 | INS0167 MSFT US | equity USD | EQ_FLOW | BUY | 9,800 sh | 4,067,000 | 1.05 | CP0028 Ivory Tower | 0.19 | Low | 18:02 |
 | 12 | INS0170 TOYOTA 4.505 01/27 | bond JPY | CREDIT | BUY | 900,000,000 face | 918,000,000 | 2.60 | CP0019 Silver Creek | 0.33 | Medium | 18:29 |
 | 13 | INS0057 BAYN GY *(from 2026-12-16: our onward sale of the main case's shares; was INS0155 VOW3 GY, 21,300 sh, 2,151,300)* | equity EUR | EQ_FLOW | SELL | 340,000 sh | 18,768,000 | 1.90 | CP0041 Vertex Holdings | 0.45 | Medium | 51 min before the load, on the run date |
 | 14 | INS0152 PWLB 3.855 01/27 | bond GBP | FI_TRADING | BUY | 4,200,000 face | 4,271,400 | 0.60 | CP0026 Gold Standard | 0.10 | Low | 18:14 |
-| 15 | INS0159 6758 JT | equity JPY | EQ_FLOW | BUY | 31,000 sh | 434,000,000 | 1.30 | CP0046 Alpine Partners | 0.26 | Medium | 18:40 |
 
 - **Factors** (§4): `[0]` Counterparty Risk at 2.5 × the counterparty's rate · `[1]` Low
   Base Risk 0.02 · `[2]` Normal Operations 0.01 — except seq `10` and `12` (the largest
@@ -367,7 +405,7 @@ case.** Every id was read live.
   is the size of the main case's trade, which has it.
 - **FX forwards carry `QUANTITY = NOTIONAL`**, the baseline convention read from
   `TRD000009` (an `INS0160` forward). `SO_quantityDisplay` never renders it.
-- **Traders** — `TR010` on the stories and five EQ_FLOW background rows; `TR002`,
+- **Traders** — `TR010` on the stories and three EQ_FLOW background rows; `TR002`,
   `TR003`, `TR005`, `TR012`, `TR015` and `TR019` elsewhere. All present in live
   trades.
 - **Prices are authored, not read** — there is no price column. They sit at
@@ -380,7 +418,7 @@ case.** Every id was read live.
 - **No `SETTLEMENT_HISTORY` rows.** Packet trades are open. With a packet loaded,
   `TRADES` = 50,015 and `SETTLEMENT_HISTORY` = 50,000, and that asymmetry is correct.
 - **No cases, comments or audit rows.** Those are created by the Part B intake for
-  the three High/Critical stories, tagged with the run name in `sessionID`, and
+  the five High/Critical stories, tagged with the run name in `sessionID`, and
   removed by the console's Appian-side delete.
 - **No Snowflake writes from Appian** other than the two procedure calls.
 

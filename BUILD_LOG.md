@@ -7232,3 +7232,99 @@ Promotion candidates: 0 new; no trigger fired; none promoted.
 TODO changes: closed "The House line under the desk grid still gives the resolved cases' rate" (Scott's ruling (a), version 22).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 18: two more cases the agent releases, and the cleared trades' list opens under the band (`prompts/025`, Claude Code)
+
+**The agent released three cases in each of the three Prepares** (Snowflake, Databricks, both): story 03 as before, and the two new stories, 11 and 15, every time.
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com`. Read back at the start through `validateExpression`: a member of `SO Users`, `SO Supervisors` and `SO Demo Admins`, not of `SO Analysts`, so its reads are full scope. Groups: `SO Users` 13 users (alex and sam in it), `SO Analysts` 1 (alex), `SO Supervisors` 12 (sam), `SO Demo Admins` 10 (neither).
+- **sail**, reading only (one click that opens a list, no write):
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): the watchlist, the cleared trades' list, and SO-383 opened from it.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): the watchlist and the Supervisor page.
+  - Both live: `sail --data-dir ~/.sail-<persona> pages settlement-ops` listed their pages. The preflight script's sail check failed with HTTP 500 as in sessions 15 to 17 (TODO item "The start-up report's persona check passes the whole site cell to sail").
+- **Scott, in Snowsight as FINSERVADMIN:** ran `snowflake/simulate-reset-procedures.sql`, then `snowflake/verification-summary.sql`, and pasted the grid (Part 2's stop).
+- **Not used:** the runtime server; any Snowflake or Databricks path except Appian record types; Designer; Agent Studio.
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session, and the work carried on from the summary.
+- **The prompt:** `prompts/025-phase12-more-agent-releases-and-the-recap.md`, banked at `9f32f1f`. `git pull origin main` at the start found `origin/main` at `0addc3f`, already the local `HEAD`.
+
+**Read:**
+- appian-supplemental `SKILL.md` (version 2026-12-08; the installed copy under `~/.claude/skills/` equals the repo's apart from the backup file `SKILL.md.before-keys-2026-11-08`; the preflight's step 6 compares the Kiro-installed copy, which it reports older) and `references/interfaces.md`.
+- Appian's `appian` skill: `SKILL.md`, `references/interface-generation-checklist.md` and `references/components/rich-text-instructions.md`.
+- Docs-search before the layout edit, two questions:
+  - a `a!dynamicLink` in a `a!richTextItem` that flips a local to show or hide a section: the 26.10 SAIL "Lists" page uses that form, `a!save(local!show, not(local!show))` on a STRONG SMALL link;
+  - `a!cardLayout`'s `showWhen`: the Card Layout page's parameter list.
+
+**Preflight.**
+- Plan real; design surface present (`listRecordTypes` scoped to the application returned its types).
+- Plugin 26.9.35, build `20261207-185142`; `composerCommit` `09f2e130…`; App Market up to date. The drift is as in sessions 10 to 17 (toolchain pins, sail, the Kiro-installed skill manifest) and was not acted on.
+- NY was in BOTH mode, run 74 Ready, so the per-session ritual had run inside that day's Prepare; each of this session's three Prepares ran it again.
+
+### What changed, by object
+Sources are in `.work/p25/`. Before each save the deployed object was read and equalled its repo copy by `cmp` (`.work/p21/SO_analystWatchlist.sail`, `.work/gen/SO_demoFeedRows.sail`, `.work/p18/SO_intakePlan.sail`, `.work/p12new/SO_demoRunState.sail`). After each save the expression the tool wrote back equalled the file sent, by `cmp`.
+- **Part 1, the two new stories.** The four background equities on EQ_FLOW are rows 04, 08, 11 and 15. Their counterparties' historical fail rates, read live: CP0028 Ivory Tower 2.31% (`low`), CP0046 Alpine Partners 2.45% (`low`), CP0033 4.04%, CP0012 4.65%; the book's average 9.20%. So row 11 (MSFT US, BUY, CP0028) takes 0.58 High and `funding_gap` (a BUY's first story), and row 15 (6758 JT, BUY, CP0046) takes 0.64 High and `operational_error`.
+- **`snowflake/simulate-reset-procedures.sql`:** rows 11 and 15 of the predictions VALUES list, `0.58, 'High'` and `0.64, 'High'` (were `0.19, 'Low'` and `0.26, 'Medium'`). Nothing else, as the prompt says, so the section comment above the rows still says "twelve background trades" (`TODO.md`).
+- **`snowflake/verification-summary.sql`:** check 09 expects five High or Critical rows, all five of them stories 01, 02, 03, 11 and 15, and its name says so; check 24 expects `high_or_critical=5` on load and reload. The header was not changed.
+- **`SO_demoFeedRows`** (`_a-0000f0d8-4312-8000-9c6b-011c48011c48_641379`) 2 → **3**: rows 11 and 15 at 0.58 and 0.64 High, and a header note.
+- **`SO_intakePlan`** (`_a-0000f060-57b9-8000-9c4d-011c48011c48_565618`) 5 → **6**: two stories, `seq` "11" "straight-through 2" `funding_gap` 480 minutes and `seq` "15" "straight-through 3" `operational_error` 600 minutes, each with `scriptedStatus` and `sellerReply` null.
+- **`SO_demoRunState`** (`_a-0000f0af-7210-8000-9c5d-011c48011c48_613582`) 7 → **8**: `inPlace` is true for a story with no scripted status. Its Ready check still waits for every story's triage.
+- **`SO_analystWatchlist`** (`_a-0001f054-7a62-8000-9c49-011c48011c48_562262`) 30 → **31**, written by `.work/gen/p25_watchlist_patch.py` from `.work/p21/SO_analystWatchlist.sail`. Words and layout are in `project.md` (Working style, the batch band). In the source:
+  - `howCleared`, `howClearedBy` and `clearedOrder` per cleared row replace `dispLine`, `dispSub` and `isSnowCleared`; `resScore` went with them (nothing read it after).
+  - `local!cleared` sorts by `clearedOrder`, then fail risk descending.
+  - `local!showCleared: false`; the band's link flips it; the list is a card directly after the band card, `showWhen: and(local!hasBatch, local!showCleared)`.
+  - The old Queue 3 card at the foot, hidden since 2026-10-23, is removed.
+- **`SO Past Case`** rows **103 and 188**: `note` written by id with `updateRecordData` (CSV `id,note`, from `fixtures/past-cases.csv`) after a read showed both still ending "Onward delivery 1 days late.". Nothing else on the table changed.
+- **`packet-spec.md`:** five stories and ten background trades (intro, §3, §4's fail-reason table, §5 with a new "Stories 4 and 5", §6 without rows 11 and 15, §7).
+- **`SO_supervisorCommand`: not changed.** The House line already took the tile's percentage (version 22, session 17 round 2), so Part 4's first bullet was recorded, not built.
+- **Not changed, as the prompt requires:** `SO_triageCase` (no write to it at all, so none to nodes 16, 17 or 18), the three triage agents, `SO_triageLane`, the remediation rules, and the other 13 demo trades.
+- **Throwaway:** `zz_p25wlOpen` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_645677`), the watchlist with `local!showCleared: true`, used to read the list open. Its only dependent was the application. Deleted under the prompt's standing yes for this session's `zz` objects; `getInterface` then answered HTTP 404 "not found". Its source was not kept.
+
+### Checks (expected values stated before each run)
+- **Scott's grid: 27 of 27 PASS.** Check 09: "high or critical=5 | of which stories=5 | background max p=0.45". Check 24: "load: OK run=SMOKE trades=15 predictions=15 high_or_critical=5 || reload: …". Check 13's UTC run date 2026-12-18.
+- **Check 1, three Prepares, each through `SO_prepareRun` with run name DEMO. PASS.** Each opened five cases, and each closed LOADED and read Ready. Read with `.work/gen/p25_runread.sailt` through `validateExpression`.
+
+  | Run | Mode | Ready line | Press → last triage event | Main (01) | Escalation (02) | 03 | 11 | 15 |
+  |---|---|---|---|---|---|---|---|---|
+  | 75 | SNOWFLAKE | "Ready to present on Snowflake. Loaded today at 9:59 PM by Scott Thorn." | 97 s | SO-370 held, 0.50 | SO-371 escalated, 0.20 | SO-372 released, 0.92 | SO-373 released, 0.90 | SO-374 released, 0.90 |
+  | 76 | DATABRICKS | "Ready to present on Databricks. Loaded today at 10:02 PM by Scott Thorn." | 102 s | SO-375 held, 0.45 | SO-376 escalated, 0.25 | SO-377 released, 0.90 | SO-378 released, 0.92 | SO-379 released, 0.90 |
+  | 77 | BOTH | "Ready to present on Snowflake and Databricks. Loaded today at 10:05 PM by Scott Thorn." | 108 s | SO-380 held, 0.45 | SO-381 escalated, 0.30 | SO-382 released, 0.92 | SO-383 released, 0.90 | SO-384 released, 0.90 |
+
+  - Processes 268491824, 268491830 and 536925035. Run 77's message: "Snowflake: OK … high_or_critical=5 | Databricks: OK … high_or_critical=5".
+  - Decision reasons: the six new cases and story 03 "Nothing in the case facts counted against this fix."; the main case "The plan includes a borrow, which a person approves."; the escalation "Confirmation takes 26.0h and 2.4h were left to cutoff.".
+  - Run 74, read between the rules' save and run 75's press, said DID_NOT_FINISH: the table now names stories 11 and 15, which run 74 had not cased. Expected; run 75 cleared it.
+- **Check 2: not needed.** No new case was held or escalated in any run.
+- **Check 3, Genie: PASS.** Run 76: each of the five assessments carries one "Genie:" sentence, and its counts equal the counterparty's FAILED rows (228 / 87, 227 / 70, 49 / 13, 53 / 15, 72 / 13). Run 77: the assessments carry their "Cortex:" sentence, and `driversFinding` holds Genie's answer on all five ("Counterparty risk is the top driver …"), none "unavailable".
+- **Check 4, the platforms agree: PASS.** TRD9DEMO11 0.58 High and TRD9DEMO15 0.64 High in `SO Trade Predictions` and in `SO Databricks Trade Prediction`.
+- **Check 5, the band and the list (run 77, design account): PASS.** Band: "10 scored low by Databricks", "3 released by the agent", "1 needs review", "1 escalated", "Show the 13 cleared trades", with the list closed. Opened (through `zz_p25wlOpen`): the line "10 scored low risk by Databricks, no case opened · 3 released by the agent · 13 of 15 without analyst touch"; 13 rows, TRD9DEMO03, TRD9DEMO15 and TRD9DEMO11 first, linked to cases 382, 384 and 383, then ten rows "Scored low risk, no case".
+- **Check 6, nothing else on the watchlist moved: PASS.** On run 74, version 30 against version 31 (`.work/gen/render_leafdiff.py`): 3,766 leaves before and 3,789 after, 9 changed, 23 added, none removed. Changed: the band's two chips ("12 cleared by Databricks" → "12 scored low by Databricks", "1 agent-resolved" → "1 released by the agent"), the read time and six countdowns, the last seven by the clock. Added: a spacer and the link "Show the 13 cleared trades" (SMALL, STRONG), with their attributes. Against run 77 the KPI band reads "12 need action · 4 escalated" as before, the Escalated queue holds the same four trades, and no new case is in either queue; one standing case moved in the first six rows of Needs your action (TRD021300 → TRD022363), by the clock. Server time 2,924 ms before and 1,256 ms after, one draw each.
+- **Check 7, the Supervisor page: PASS.** Run 77 against run 74 (`sup_run74_before.json`, saved before Part 3): 44 leaves changed, none added or removed. Tile "63" → "64", "134 of 212 resolved" → "136 of 214 resolved · gate at 80"; the House line "… · 63% straight-through" → "… · 64% straight-through"; Penalties avoided 207.9K → 214.3K, its tooltip's N 187 → 189; EQ_FLOW STP 51% → 53%; the chart's last point 68 → 69. The rest is the clock, the escalated case's id (SO-368 → SO-381) and "20 cases in scope" → 22. Server time 3,742 ms before and 3,503 ms after.
+- **Check 8, the past cases: PASS.** 243 rows. Rows 103 and 188 end "Onward delivery 1 day late.". The 208 rows with `closedDaysAgo`: ids 29,016, notional 291,250,000, days late 84, days ago 2,976, note lengths **13,549**. Rows 1 to 35: ids 630, note lengths 1,922, notional 209,180,000, equal to the file.
+- **As `alex.analyst` via sail, run 77:**
+  - `load --fresh settlement-ops Watchlist`: "Latest scoring batch  22:05 today  ·  8 trades on your desk", "3 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 6 cleared trades". No ⚠ line.
+  - `interact … "➤ Show the 6 cleared trades"` (sail wants the arrow it prints): the link became "Hide the 6 cleared trades"; the line "3 scored low risk by Databricks, no case opened · 3 released by the agent · 6 of 8 without analyst touch"; the grid "showing 1-6 of 6", TRD9DEMO03 and TRD9DEMO15 "Settled - Corrected · agent" first, with record links on TRD9DEMO03, TRD9DEMO15 and TRD9DEMO11.
+  - `navigate … "⤴ TRD9DEMO11"` opened SO-383: "RESOLUTION", "Disposition Settled - Funding Received", "Resolved by SO Triage Agent", "Resolved 17 Dec 22:06", "Resolved 7h 59m before cutoff", "Penalties avoided (est.) ~3.6K USD", and "Agent proposed Treasury funding chase at auto-release score 90, releases at 80. Released by the agent without analyst review."
+- **As `sam.supervisor` via sail, run 77:** the watchlist's band read "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades" (15 trades on his desk). The Supervisor page loaded with no ⚠ line: "Straight-through · 30 days 64 % 136 of 214 resolved · gate at 80", "Penalties avoided · 30 days 214.3K USD eq.", and "House   16 open  ·  262.4M USD eq.  ·  7 inside 4h  ·  4 escalated  ·  64% straight-through".
+
+**End state:** NY prepared on both, run 77, Ready. Main case SO-380 Pending Analyst; SO-381 Escalated; SO-382, SO-383 and SO-384 released by the agent.
+
+### Not verified, and why
+- **Geometry** is browser-only (`TODO.md`, "Browser checks of `prompts/025`"): whether the band stays on one line at the presenter's width with the link at its end; how the list opens, pushes the queues down and closes; how the "How it cleared" column reads.
+- **A run where the agent holds or escalates story 11 or 15** did not happen, so the Ready line in that state was not read. It follows from `inPlace` being true for a story with no scripted status, which was read in the source.
+- **The Penalties tile once the main case is closed** (about 230.7K) is computed, not read.
+
+### Deviations
+- **The two SQL files' comments are stale** (the procedure's "twelve background trades" comment, the verification script's header): the prompt said to change nothing else in either file. In `TODO.md`.
+- **`zz_p25wlOpen`'s source was not kept in `.work/p25/`**: it differed from version 31 by one value, and the generator writes it again.
+
+### Findings
+- **SO-383's assessment (run 77) ends "No seller reply or past cases line was in the case context."** True, and about the agent's input rather than the case. Seen once in the 15 assessments of the session; the agents were out of scope, so it is in `TODO.md` for the next change to their instructions.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 new; no trigger fired; none promoted.
+
+- No open trigger was exercised in a way that rules it. The sail reads used `load --fresh`, `interact` and `navigate`, as in sessions 15 to 17.
+
+TODO changes: added "Browser checks of `prompts/025`", "One assessment says what its context did not hold" and "`simulate-reset-procedures.sql` still says 'twelve background trades'"; closed "Two of the 30-day past cases say '1 days late'"; updated "Earlier notes from the CTO's office" with what `prompts/025` built.
+
+**Promotion checkpoint: current through this entry.**

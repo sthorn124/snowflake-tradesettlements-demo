@@ -197,12 +197,12 @@ BEGIN
 
     -- 09 case split ----------------------------------------------------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
-    SELECT 9, '09 case split - High or Critical is exactly stories 01-03; background max p below 0.5003',
-           CASE WHEN hc = 3 AND hcs = 3 AND bg < 0.5003 THEN 'PASS' ELSE 'FAIL' END,
+    SELECT 9, '09 case split - High or Critical is exactly stories 01, 02, 03, 11 and 15; background max p below 0.5003',
+           CASE WHEN hc = 5 AND hcs = 5 AND bg < 0.5003 THEN 'PASS' ELSE 'FAIL' END,
            'high or critical=' || hc || ' | of which stories=' || hcs || ' | background max p=' || TO_VARCHAR(bg)
       FROM (SELECT COUNT_IF(RISK_TIER IN ('High', 'Critical')) AS hc,
-                   COUNT_IF(RISK_TIER IN ('High', 'Critical') AND RIGHT(TRADE_ID, 2) IN ('01', '02', '03')) AS hcs,
-                   MAX(CASE WHEN RIGHT(TRADE_ID, 2) NOT IN ('01', '02', '03') THEN FAIL_PROBABILITY END) AS bg
+                   COUNT_IF(RISK_TIER IN ('High', 'Critical') AND RIGHT(TRADE_ID, 2) IN ('01', '02', '03', '11', '15')) AS hcs,
+                   MAX(CASE WHEN RIGHT(TRADE_ID, 2) NOT IN ('01', '02', '03', '11', '15') THEN FAIL_PROBABILITY END) AS bg
               FROM FINSERV.TRADE_SETTLEMENT.TRADE_PREDICTIONS
              WHERE TRADE_ID LIKE 'TRD9SMOKE%' AND LENGTH(TRADE_ID) = 11);
 
@@ -459,8 +459,8 @@ BEGIN
     -- 24 procedure return strings -------------------------------------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
     SELECT 24, '24 procedure messages - load and reload summaries, four refusals, three reset summaries',
-           CASE WHEN r_load   = 'OK run=SMOKE trades=15 predictions=15 high_or_critical=3'
-                 AND r_reload = 'OK run=SMOKE trades=15 predictions=15 high_or_critical=3'
+           CASE WHEN r_load   = 'OK run=SMOKE trades=15 predictions=15 high_or_critical=5'
+                 AND r_reload = 'OK run=SMOKE trades=15 predictions=15 high_or_critical=5'
                  AND g_long  LIKE 'REFUSED%' AND g_chars LIKE 'REFUSED%'
                  AND g_empty LIKE 'REFUSED%' AND g_reset LIKE 'REFUSED%'
                  AND r_vfy1  = 'OK run=VFY1 trades_deleted=15 predictions_deleted=15'

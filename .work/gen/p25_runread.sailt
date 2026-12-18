@@ -1,0 +1,83 @@
+/* prompts/025 checks 1 to 3: the run's demo cases with status, score, mode, decision reason and
+   the full assessment (the newest comment with no author); the run record's status and message.
+   Copied from p22_runread.sailt with the run's message added. Run through validateExpression
+   wrapped in index({"ok"}, ...); the text comes back in the error message. No object is created. */
+a!localVariables(
+  local!mode: rule!SO_dataMode(),
+  local!cases: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: {
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{bd6d3dd4-2c0b-4aaf-936a-4a38da1ffa9a}decisionReason',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1b2c8724-7a1b-4516-8cec-716baa88fdbd}historyFinding',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{af1587cb-ef3e-40a6-a1fb-be105c97900f}driversFinding',
+      rule!SO_dataRef(dataMode: local!mode, key: "case.counterparty.name"),
+      rule!SO_dataRef(dataMode: local!mode, key: "case.trade.counterpartyId")
+    },
+    filters: a!queryFilter(
+      field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1f2150e5-7908-447c-a9a7-0483983c6693}sessionID',
+      operator: "=", value: "DEMO"),
+    pagingInfo: a!pagingInfo(1, 20, a!sortInfo('recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', true))
+  ).data,
+  local!rtH: rule!SO_dataRef(dataMode: local!mode, key: "rt.history"),
+  local!hCp: rule!SO_dataRef(dataMode: local!mode, key: "history.counterpartyId"),
+  local!hSt: rule!SO_dataRef(dataMode: local!mode, key: "history.status"),
+  local!hFr: rule!SO_dataRef(dataMode: local!mode, key: "history.failReason"),
+  /* Timing: the newest SO Demo Run row's press time, and the newest event on each demo case
+     (the lane's own entry is the last write triage makes). */
+  local!run: index(a!queryRecordType(
+    recordType: 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run',
+    fields: {'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{477c5b8e-0603-48fc-831f-7a72c52081da}id', 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{d316b688-1b59-4b94-b1ca-bc8e117575c4}startedOn', 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{0e278cda-bebd-4ec9-b9b8-22eccb81982f}status', 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{94f30f83-8a8e-4f51-bb08-d0b8a231865e}message'},
+    pagingInfo: a!pagingInfo(1, 1, a!sortInfo('recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{477c5b8e-0603-48fc-831f-7a72c52081da}id', false))
+  ).data, 1, null),
+  local!runStart: index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{d316b688-1b59-4b94-b1ca-bc8e117575c4}startedOn', null),
+  local!lastEv: a!forEach(items: local!cases, expression: index(index(a!queryRecordType(
+    recordType: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History',
+    fields: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp',
+    filters: a!queryFilter('recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6c3a39d8-6dc6-425d-ab58-1d72fb487426}recordId', "=", fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID']),
+    pagingInfo: a!pagingInfo(1, 1, a!sortInfo('recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp', false))
+  ).data, 1, null), 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp', null)),
+  local!lastAll: if(a!isNullOrEmpty(local!lastEv), null, max(local!lastEv)),
+  "MODE " & local!mode & " | " & rule!SO_demoRunState(runName: "DEMO").line & char(10) &
+  "RUN " & index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{477c5b8e-0603-48fc-831f-7a72c52081da}id', "") & " " & index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{0e278cda-bebd-4ec9-b9b8-22eccb81982f}status', "")
+    & " | " & index(local!run, 'recordType!{c48c9eb9-96e3-4642-b9c5-63c67b6e023a}SO Demo Run.fields.{94f30f83-8a8e-4f51-bb08-d0b8a231865e}message', "")
+    & " | pressed " & if(a!isNullOrEmpty(local!runStart), "-", text(local!runStart, "yyyy-mm-dd hh:mm:ss")) & " | last triage event " & if(a!isNullOrEmpty(local!lastAll), "-", text(local!lastAll, "hh:mm:ss"))
+    & " | elapsed " & if(or(a!isNullOrEmpty(local!runStart), a!isNullOrEmpty(local!lastAll)), "?", tointeger(round(86400 * todecimal_26r9(local!lastAll - local!runStart), 0)) & " s") & char(10) &
+  joinarray(a!forEach(items: local!cases, expression: a!localVariables(
+    local!c: fv!item,
+    local!cp: local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.trade.counterpartyId")],
+    local!fr: local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason'],
+    local!nAll: a!queryRecordType(recordType: local!rtH, fields: local!hCp,
+      filters: {a!queryFilter(local!hCp, "=", local!cp), a!queryFilter(local!hSt, "=", "FAILED")},
+      pagingInfo: a!pagingInfo(1, 1), fetchTotalCount: true).totalCount,
+    local!nReason: a!queryRecordType(recordType: local!rtH, fields: local!hCp,
+      filters: {a!queryFilter(local!hCp, "=", local!cp), a!queryFilter(local!hSt, "=", "FAILED"), a!queryFilter(local!hFr, "=", local!fr)},
+      pagingInfo: a!pagingInfo(1, 1), fetchTotalCount: true).totalCount,
+    "SO-" & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID']
+    & " " & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID']
+    & " | " & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status']
+    & " | score " & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore']
+    & " | " & local!fr
+    & " | cp " & local!cp & " " & local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.counterparty.name")]
+    & " | FAILED " & local!nAll & ", " & local!fr & " " & local!nReason
+    & char(10) & "  triageDataMode: " & a!defaultValue(local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode'], "<null>")
+    & char(10) & "  decisionReason: " & a!defaultValue(local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{bd6d3dd4-2c0b-4aaf-936a-4a38da1ffa9a}decisionReason'], "<null>")
+    & char(10) & "  assessment: " & a!localVariables(
+      local!a: a!queryRecordType(
+        recordType: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment',
+        fields: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText',
+        filters: {
+          a!queryFilter('recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{387260a3-561d-4cd3-9df7-d65a5cc775b6}caseId', "=", local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID']),
+          a!queryFilter('recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author', "is null")
+        },
+        pagingInfo: a!pagingInfo(1, 1, a!sortInfo('recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', false))
+      ).data,
+      if(a!isNullOrEmpty(local!a), "<none>", tostring(index(local!a, 1, null)['recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText']))
+    )
+  )), char(10))
+)
