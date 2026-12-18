@@ -2,12 +2,15 @@
 
   python3 past_cases_rows.py <repo root>
 
-Rows 36 to 60 (prompts/023) are the cases the desk closed in the last 30 days. They carry
-closedDaysAgo, a whole number of days before today, and no dates, so they never fall out of a
-30-day window. Their counterparties are on no standing or demo case, and no counterparty, fail
-reason and side occurs three times among them, so no case screen ever lists them.
+Rows 36 to 243 (prompts/024; they replace the 25 rows of prompts/023) are the cases the desk
+closed in the last four weeks: 208 of them, about what a desk this size closes in a month.
+They carry closedDaysAgo, a whole number of days before today from 1 to 28, a desk, and no
+dates, so they never fall out of a 30-day window. They feed the Supervisor page's 30-day
+figures and nothing else: SO_pastCases ignores a row that has closedDaysAgo. They are built
+by the fixed patterns in recent_rows() below, with no random number anywhere, so the file is
+the same on every run.
 
-Every row is written out here by hand; nothing is random. Appian side only: these are the
+Rows 1 to 35 are written out here by hand; nothing is random. Appian side only: these are the
 desk's own closed cases, not rows of the Snowflake or Databricks baseline. daysLate is how many
 days after the intended date we settled what we owed: the onward delivery, the cash or the
 corrected instruction (0 = on the intended date). resolution is a disposition code from project.md's
@@ -24,10 +27,14 @@ INSTR = {
     "BATS LN": ("British American Tobacco PLC", "GBP"), "AAPL US": ("Apple Inc", "USD"),
 }
 CP = {"CP0023": "Diamond Trust", "CP0027": "Horizon Securities", "CP0037": "Rosewood Trust"}
-# prompts/023: counterparties of the 30-day rows, ids and names as packet-spec.md records them
-CP.update({"CP0002": "Atlas Securities", "CP0010": "Falcon Capital", "CP0016": "Titan Custody",
-           "CP0019": "Silver Creek", "CP0022": "Citadel Prime", "CP0026": "Gold Standard",
-           "CP0028": "Ivory Tower", "CP0033": "Neptune Finance", "CP0046": "Alpine Partners"})
+# prompts/024: counterparties of the 30-day rows. Ids and names as packet-spec.md and the
+# build log record them; the session checks each against its record before inserting.
+RECENT_CP = {"CP0002": "Atlas Securities", "CP0004": "Vanguard Prime", "CP0010": "Falcon Capital",
+             "CP0012": "Summit Finance", "CP0015": "Sapphire Bank", "CP0016": "Titan Custody",
+             "CP0019": "Silver Creek", "CP0022": "Citadel Prime", "CP0025": "Fortress Bank",
+             "CP0026": "Gold Standard", "CP0028": "Ivory Tower", "CP0031": "Liberty Trust",
+             "CP0033": "Neptune Finance", "CP0041": "Vertex Holdings", "CP0046": "Alpine Partners"}
+CP.update(RECENT_CP)
 AGENT = "SO Triage Agent"
 FX = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27, "CHF": 1.13}   # SO_fxToUsd's rates
 BORROW, PARTIAL, FUNDED, FIXED, PENALTY = ("Settled - Borrow Executed", "Settled - Partial Release",
@@ -76,35 +83,90 @@ ROWS = [
  ("CP0037","operational_error","SELL","IFX GY",  690000,"2026-11-19",1,FIXED,0,"Alex Analyst","Corrected and resubmitted."),
 ]
 
-# prompts/023, the last 30 days:
-# (counterparty, fail reason, direction, ticker, notional, closed days ago, resolution, days late, closed by, note)
-RECENT = [
- ("CP0002","insufficient_securities","SELL","SAP GY", 14200000, 1,BORROW,0,"Alex Analyst","Short 30,000 for delivery. Borrowed from stock loan and delivered on the intended date."),
- ("CP0010","funding_gap","BUY","BATS LN",  9600000, 2,FUNDED,0,AGENT,"Treasury funding chase released without review. Cash in place before cutoff."),
- ("CP0033","operational_error","SELL","AAPL US", 11800000, 2,FIXED,0,AGENT,"Place of settlement corrected and resubmitted without review."),
- ("CP0016","insufficient_securities","BUY","SIE GY", 16500000, 3,BORROW,0,"Priya Nair","Seller short on a recall. Covered our onward delivery with a borrow."),
- ("CP0022","funding_gap","SELL","LGEN LN",  7400000, 4,FUNDED,0,"Tom Becker","Chased the buyer's cash. Funded before cutoff."),
- ("CP0028","operational_error","BUY","MBG GY",  8900000, 5,FIXED,0,AGENT,"Settlement date corrected and resubmitted without review."),
- ("CP0022","insufficient_securities","BUY","RWE GY",  8400000, 6,PARTIAL,4,"Tom Becker","Took the partial and waited for the balance. Onward delivery 4 days late."),
- ("CP0046","funding_gap","BUY","HOLN SW", 10300000, 7,FUNDED,0,"Alex Analyst","Slow confirmation. Treasury funded with two hours to cutoff."),
- ("CP0019","insufficient_securities","SELL","RWE GY",  6700000, 8,BORROW,0,"Tom Becker","Short for delivery after a late recall. Borrowed and delivered on time."),
- ("CP0026","operational_error","SELL","BP LN", 12100000, 9,FIXED,0,"Priya Nair","Counterparty account amended before cutoff."),
- ("CP0002","funding_gap","BUY","ENGI FP", 13400000,10,FUNDED,0,AGENT,"Treasury funding chase released without review. Settled on the intended date."),
- ("CP0010","operational_error","BUY","NG LN",  5200000,11,FIXED,0,AGENT,"Quantity corrected and resubmitted without review."),
- ("CP0046","funding_gap","BUY","SSE LN",  5900000,12,PENALTY,2,"Priya Nair","Confirmation came after the cutoff. Settled 2 days late."),
- ("CP0033","insufficient_securities","BUY","BAYN GY",  9800000,14,BORROW,0,"Alex Analyst","Seller 45,000 short. Borrowed the short and delivered to the client on time."),
- ("CP0016","funding_gap","SELL","SSE LN",  8100000,15,FUNDED,0,"Priya Nair","Buyer's cash chased and received before cutoff."),
- ("CP0022","operational_error","SELL","IFX GY",  4600000,16,FIXED,0,AGENT,"Corrected and resubmitted without review."),
- ("CP0028","insufficient_securities","SELL","SAP GY", 17900000,17,BORROW,0,"Tom Becker","Short 60,000. Borrow arranged the same morning, delivered on time."),
- ("CP0046","operational_error","BUY","AAPL US", 14600000,18,FIXED,0,"Alex Analyst","Trade date mismatch on our instruction. Amended and matched before cutoff."),
- ("CP0019","insufficient_securities","SELL","SIE GY", 10600000,19,PENALTY,6,"Alex Analyst","No lender had the line. Delivered 6 days late."),
- ("CP0019","funding_gap","BUY","BATS LN",  6200000,21,FUNDED,0,AGENT,"Treasury funding chase released without review. Cash in place before cutoff."),
- ("CP0026","insufficient_securities","BUY","MBG GY", 11300000,22,BORROW,0,"Priya Nair","Seller short. Onward delivery covered by a borrow, returned 5 days later."),
- ("CP0002","operational_error","SELL","HOLN SW",  7800000,24,FIXED,0,"Tom Becker","Wrong place of settlement. Corrected and resubmitted."),
- ("CP0010","insufficient_securities","SELL","ENGI FP", 12700000,25,BORROW,0,"Alex Analyst","Short for delivery. Borrowed from stock loan, delivered on the intended date."),
- ("CP0026","funding_gap","SELL","BP LN",  7300000,26,FUNDED,1,"Tom Becker","Buyer's cash arrived a day late."),
- ("CP0033","funding_gap","BUY","LGEN LN",  9100000,28,FUNDED,0,"Priya Nair","Funding chase, cash in place the same day."),
-]
+# prompts/024, the last four weeks. Per week, oldest first: (weeks ago, closed, released by the
+# agent, closed on time by an analyst, closed late). The agent's share rises a little each week.
+WEEKS = [(4, 50, 29, 14, 7), (3, 54, 33, 14, 7), (2, 51, 33, 12, 6), (1, 53, 37, 11, 5)]
+TICKERS = ["SAP GY", "BATS LN", "AAPL US", "SIE GY", "LGEN LN", "MBG GY", "HOLN SW", "RWE GY",
+           "BP LN", "ENGI FP", "NG LN", "BAYN GY", "SSE LN", "IFX GY"]
+DESKS = ["EQ_FLOW", "ETF_MM", "EQ_FLOW", "CREDIT", "FI_TRADING", "EQ_FLOW", "FX_DESK", "ETF_MM", "EQ_FLOW",
+         "CREDIT", "EQ_FLOW", "FI_TRADING", "ETF_MM", "FX_DESK", "EQ_FLOW", "CREDIT", "EQ_FLOW", "ETF_MM",
+         "FI_TRADING", "FX_DESK", "EQ_FLOW", "ETF_MM", "CREDIT", "EQ_FLOW", "FI_TRADING", "FX_DESK"]
+ANALYSTS = ["Alex Analyst", "Priya Nair", "Tom Becker"]
+# routine fixes the agent may release: never a borrow, which a person approves
+AGENT_KINDS = [("operational_error", "SELL", FIXED), ("funding_gap", "BUY", FUNDED),
+               ("operational_error", "BUY", FIXED), ("funding_gap", "SELL", FUNDED)]
+PERSON_KINDS = [("insufficient_securities", "SELL", BORROW), ("insufficient_securities", "BUY", BORROW),
+                ("funding_gap", "BUY", FUNDED), ("insufficient_securities", "SELL", BORROW),
+                ("operational_error", "SELL", FIXED)]
+LATE_KINDS = [("insufficient_securities", "BUY", PARTIAL), ("funding_gap", "BUY", PENALTY),
+              ("insufficient_securities", "SELL", PENALTY), ("funding_gap", "SELL", FUNDED),
+              ("insufficient_securities", "BUY", PARTIAL)]
+LATE_DAYS = [4, 2, 6, 1, 7, 3, 5, 2, 9, 1]
+AGENT_SIZES = [270000, 480000, 370000, 850000, 580000, 1450000, 420000, 690000, 1050000, 1750000,
+               320000, 520000, 1250000]
+PERSON_SIZES = [1400000, 2600000, 1700000, 4300000, 2200000, 3200000, 1150000, 4900000, 2000000,
+                2900000, 1550000]
+NOTES = {
+ ("A", "operational_error"): ["Place of settlement corrected and resubmitted without review.",
+                              "Settlement date corrected and resubmitted without review.",
+                              "Quantity corrected and resubmitted without review.",
+                              "Counterparty account corrected and resubmitted without review."],
+ ("A", "funding_gap", "BUY"): ["Treasury funding chase released without review. Cash in place before cutoff.",
+                               "Treasury funding chase released without review. Settled on the intended date."],
+ ("A", "funding_gap", "SELL"): ["Funding chase to the buyer released without review. Cash received before cutoff."],
+ ("P", BORROW, "SELL"): ["Short for delivery. Borrowed from stock loan and delivered on the intended date.",
+                         "Short after a late recall. Borrow arranged, delivered on time."],
+ ("P", BORROW, "BUY"): ["Seller short. Onward delivery covered by a borrow.",
+                        "Seller short on a recall. Borrowed the short and delivered to the client on time."],
+ ("P", FUNDED): ["Slow confirmation. Treasury funded before cutoff."],
+ ("P", FIXED): ["Instruction amended by hand and matched before cutoff."],
+}
+
+def recent_rows():
+    """The 208 rows, oldest week first. Fixed strides stand in for variety; nothing is random."""
+    cps_all = sorted(RECENT_CP)                       # 15
+    cps_agent = [c for c in cps_all if c != "CP0031"]  # 14: no agent release on the highest-rate counterparty
+    rows, g, na, np_, nl = [], 0, 0, 0, 0
+    for weeks_ago, closed, by_agent, on_time, late in WEEKS:
+        assert closed == by_agent + on_time + late
+        kinds = ["A"] * by_agent + ["P"] * on_time + ["L"] * late
+        order = [kinds[(k * 19) % closed] for k in range(closed)]   # 19 shares no factor with any week's count
+        assert sorted(order) == sorted(kinds)
+        for k, kind in enumerate(order):
+            ago = 7 * (weeks_ago - 1) + 1 + (k % 7)
+            ticker = TICKERS[(g * 5) % 14]
+            desk = DESKS[g % 26]
+            if kind == "A":
+                reason, direction, res = AGENT_KINDS[na % 4]
+                cp = cps_agent[(g * 3) % 14]
+                notional, late_days, by = AGENT_SIZES[na % 13], 0, AGENT
+                notes = NOTES[("A", reason)] if reason == "operational_error" else NOTES[("A", reason, direction)]
+                note = notes[(na // 4) % len(notes)]
+                na += 1
+            elif kind == "P":
+                reason, direction, res = PERSON_KINDS[np_ % 5]
+                cp = cps_all[(g * 7) % 15]
+                notional, late_days, by = PERSON_SIZES[np_ % 11], 0, ANALYSTS[np_ % 3]
+                notes = NOTES[("P", res, direction)] if res == BORROW else NOTES[("P", res)]
+                note = notes[(np_ // 5) % len(notes)]
+                np_ += 1
+            else:
+                reason, direction, res = LATE_KINDS[nl % 5]
+                cp = cps_all[(g * 7) % 15]
+                notional, late_days, by = PERSON_SIZES[(nl + 4) % 11], LATE_DAYS[nl % 10], ANALYSTS[(nl + 1) % 3]
+                if res == FUNDED:
+                    late_days = 1
+                    note = "Buyer's cash arrived a day late."
+                elif res == PARTIAL:
+                    note = "Took the partial and waited for the balance. Onward delivery %d days late." % late_days
+                elif reason == "funding_gap":
+                    note = "Confirmation came after the cutoff. Settled %d day%s late." % (late_days, "" if late_days == 1 else "s")
+                else:
+                    note = "No lender had the line. Delivered %d day%s late." % (late_days, "" if late_days == 1 else "s")
+                nl += 1
+            rows.append((cp, reason, direction, ticker, notional, ago, res, late_days, by, note, desk))
+            g += 1
+    return rows
 
 def main(root):
     out = []
@@ -116,19 +178,16 @@ def main(root):
         c = o + datetime.timedelta(days=days_open)
         while c.weekday() >= 5:
             c += datetime.timedelta(days=1)
-        out.append([i, cp, CP[cp], reason, direction, ticker, name, notional, ccy, o.isoformat(), c.isoformat(), res, late, by, note, ""])
-    seen = {}
-    for j, r in enumerate(RECENT, len(ROWS) + 1):
-        cp, reason, direction, ticker, notional, ago, res, late, by, note = r
+        out.append([i, cp, CP[cp], reason, direction, ticker, name, notional, ccy, o.isoformat(), c.isoformat(), res, late, by, note, "", ""])
+    for j, r in enumerate(recent_rows(), len(ROWS) + 1):
+        cp, reason, direction, ticker, notional, ago, res, late, by, note, desk = r
         name, ccy = INSTR[ticker]
-        assert cp not in ("CP0023", "CP0027", "CP0037") and 1 <= ago <= 29, (j, cp, ago)
-        assert not (by == AGENT and res == BORROW), (j, "a borrow is never released without a person")
-        seen[(cp, reason, direction)] = seen.get((cp, reason, direction), 0) + 1
-        assert seen[(cp, reason, direction)] < 3, (j, cp, reason, direction)
-        out.append([j, cp, CP[cp], reason, direction, ticker, name, notional, ccy, "", "", res, late, by, note, ago])
+        assert cp not in ("CP0023", "CP0027", "CP0037") and 1 <= ago <= 28, (j, cp, ago)
+        assert not (by == AGENT and (res == BORROW or late != 0)), (j, "the agent releases no borrow and nothing late")
+        out.append([j, cp, CP[cp], reason, direction, ticker, name, notional, ccy, "", "", res, late, by, note, ago, desk])
     with open(root + "/fixtures/past-cases.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["id","counterpartyId","counterpartyName","failReason","direction","ticker","instrumentName","notional","currency","openedOn","closedOn","resolution","daysLate","closedBy","note","closedDaysAgo"])
+        w.writerow(["id","counterpartyId","counterpartyName","failReason","direction","ticker","instrumentName","notional","currency","openedOn","closedOn","resolution","daysLate","closedBy","note","closedDaysAgo","desk"])
         w.writerows(out)
     # the figures prompts/022 states
     def grp(cp, reason):
@@ -140,12 +199,21 @@ def main(root):
     for cp, reason in (("CP0023","insufficient_securities"),("CP0027","funding_gap"),("CP0037","operational_error"),("CP0023","funding_gap")):
         print(cp, reason, grp(cp, reason))
     print("rows", len(out))
-    # the 30-day rows (prompts/023)
+    # the 30-day rows (prompts/024)
     rec = [x for x in out if x[15] != ""]
     ontime = [x for x in rec if x[12] == 0]
+    agent = [x for x in rec if x[13] == AGENT]
     usd = sum(x[7] * FX[x[8]] for x in ontime)
-    print("recent", len(rec), "on time", len(ontime), "by the agent", sum(1 for x in rec if x[13] == AGENT),
-          "| on-time value USD eq.", round(usd), "| at 1 bp a day:", round(usd / 10000, 2), "a day")
+    print("recent", len(rec), "| by the agent", len(agent), "| on time", len(ontime), "| late", len(rec) - len(ontime))
+    print("on-time value USD eq.", round(usd), "| at 1 bp a day:", round(usd / 10000, 2), "a day")
+    for w in (4, 3, 2, 1):
+        wk = [x for x in rec if 7 * (w - 1) < x[15] <= 7 * w]
+        print("  weeks ago", w, "closed", len(wk), "by the agent", sum(1 for x in wk if x[13] == AGENT),
+              "=", round(100 * sum(1 for x in wk if x[13] == AGENT) / len(wk)), "%")
+    for d in sorted(set(x[16] for x in rec)):
+        dk = [x for x in rec if x[16] == d]
+        print("  desk", d, "closed", len(dk), "by the agent", sum(1 for x in dk if x[13] == AGENT),
+              "=", round(100 * sum(1 for x in dk if x[13] == AGENT) / len(dk)), "%")
     print("recent ids", sum(x[0] for x in rec), "notional", sum(x[7] for x in rec), "daysLate", sum(x[12] for x in rec),
           "daysAgo", sum(x[15] for x in rec), "note length", sum(len(x[14]) for x in rec))
 

@@ -1,61 +1,244 @@
-id,counterpartyId,counterpartyName,failReason,direction,ticker,instrumentName,notional,currency,openedOn,closedOn,resolution,daysLate,closedBy,note,closedDaysAgo
-1,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,9400000,EUR,2026-01-14,2026-01-15,Settled - Borrow Executed,0,Alex Analyst,"Seller 40,000 short. Borrowed the short from stock loan and delivered to the client on time. Seller's balance arrived 7 days later.",
-2,CP0023,Diamond Trust,insufficient_securities,BUY,SIE GY,Siemens AG,12650000,EUR,2026-02-03,2026-02-04,Settled - Borrow Executed,0,Priya Nair,"Seller short on a recall. Covered by a borrow, client delivered in full. Balance came in after 9 days.",
-3,CP0023,Diamond Trust,insufficient_securities,BUY,BAYN GY,Bayer AG,6200000,EUR,2026-02-19,2026-02-27,Settled - Partial Release,7,Tom Becker,Took the partial and waited for the balance. Onward delivery 7 days late.,
-4,CP0023,Diamond Trust,insufficient_securities,BUY,RWE GY,RWE AG,4850000,EUR,2026-03-05,2026-03-06,Settled - Borrow Executed,0,Alex Analyst,"Borrowed 60,000 to cover the onward delivery. Returned the loan when the seller delivered, 6 days on.",
-5,CP0023,Diamond Trust,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,15300000,EUR,2026-03-24,2026-04-06,Failed - Penalty Accrued,11,Tom Becker,No cover arranged; seller said two days. Client delivery 11 days late and the client claimed.,
-6,CP0023,Diamond Trust,insufficient_securities,BUY,ENGI FP,Engie SA,7750000,EUR,2026-04-09,2026-04-10,Settled - Borrow Executed,0,Priya Nair,Covered by a borrow. Client delivered on time.,
-7,CP0023,Diamond Trust,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,3900000,EUR,2026-04-28,2026-05-05,Settled - Partial Release,6,Alex Analyst,Accepted the partial. Balance and our onward delivery 6 days late.,
-8,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,11200000,EUR,2026-05-13,2026-05-14,Settled - Borrow Executed,0,Alex Analyst,Borrowed the short. Delivered to the client on the intended date.,
-9,CP0023,Diamond Trust,insufficient_securities,BUY,BAYN GY,Bayer AG,8600000,EUR,2026-06-02,2026-06-03,Settled - Borrow Executed,0,Tom Becker,Covered by a borrow after the seller's reply. Seller's balance arrived 10 days later.,
-10,CP0023,Diamond Trust,insufficient_securities,BUY,SIE GY,Siemens AG,5400000,EUR,2026-06-25,2026-07-06,Settled - Partial Release,9,Priya Nair,Took the partial and chased the balance. Onward delivery 9 days late.,
-11,CP0023,Diamond Trust,insufficient_securities,BUY,RWE GY,RWE AG,9900000,EUR,2026-07-16,2026-07-17,Settled - Borrow Executed,0,Alex Analyst,"Borrowed 85,000. Client delivered in full and on time.",
-12,CP0023,Diamond Trust,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,7100000,EUR,2026-08-20,2026-08-31,Settled - Partial Release,10,Tom Becker,Partial accepted. Balance and our onward delivery 10 days late.,
-13,CP0023,Diamond Trust,insufficient_securities,BUY,ENGI FP,Engie SA,13800000,EUR,2026-09-29,2026-09-30,Settled - Borrow Executed,0,Priya Nair,Covered by a borrow. Returned 8 days later when the seller delivered.,
-14,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,10500000,EUR,2026-11-05,2026-11-06,Settled - Borrow Executed,0,Alex Analyst,Borrowed the short from stock loan. Client delivered on time.,
-15,CP0023,Diamond Trust,funding_gap,SELL,IFX GY,Infineon Technologies AG,4300000,EUR,2026-03-11,2026-03-13,Settled - Funding Received,1,Priya Nair,Chased the buyer's cash. Funded a day late.,
-16,CP0023,Diamond Trust,funding_gap,SELL,BAYN GY,Bayer AG,6900000,EUR,2026-07-02,2026-07-03,Settled - Funding Received,0,Tom Becker,Cash arrived before cutoff after a chase.,
-17,CP0023,Diamond Trust,operational_error,BUY,SIE GY,Siemens AG,2800000,EUR,2026-05-27,2026-05-28,Settled - Corrected,0,Alex Analyst,Wrong place of settlement on our instruction. Corrected and resubmitted.,
-18,CP0023,Diamond Trust,operational_error,SELL,RWE GY,RWE AG,3500000,EUR,2026-10-08,2026-10-09,Settled - Corrected,0,Priya Nair,"Instruction amended, settled on the intended date.",
-19,CP0027,Horizon Securities,funding_gap,BUY,BATS LN,British American Tobacco PLC,8200000,GBP,2026-01-22,2026-01-23,Settled - Funding Received,0,Tom Becker,Treasury funded before cutoff.,
-20,CP0027,Horizon Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,5600000,GBP,2026-02-26,2026-02-27,Settled - Funding Received,0,Alex Analyst,"Funding chase, cash in place the same day.",
-21,CP0027,Horizon Securities,funding_gap,BUY,SSE LN,SSE PLC,9700000,GBP,2026-04-02,2026-04-06,Failed - Penalty Accrued,2,Priya Nair,Confirmation came too late for the cutoff. Settled 2 days late.,
-22,CP0027,Horizon Securities,funding_gap,BUY,BP LN,BP PLC,4100000,GBP,2026-05-07,2026-05-08,Settled - Funding Received,0,Tom Becker,Treasury funded before cutoff.,
-23,CP0027,Horizon Securities,funding_gap,BUY,NG LN,National Grid PLC,6300000,GBP,2026-06-18,2026-06-19,Settled - Funding Received,0,Alex Analyst,"Slow confirmation, funded with an hour to cutoff.",
-24,CP0027,Horizon Securities,funding_gap,BUY,BATS LN,British American Tobacco PLC,12400000,GBP,2026-08-06,2026-08-10,Failed - Penalty Accrued,3,Priya Nair,Window gone before the confirmation arrived. Settled 3 days late.,
-25,CP0027,Horizon Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,3700000,GBP,2026-09-17,2026-09-18,Settled - Funding Received,0,Tom Becker,"Funding chase, settled on the intended date.",
-26,CP0027,Horizon Securities,funding_gap,BUY,SSE LN,SSE PLC,7800000,GBP,2026-11-12,2026-11-13,Settled - Funding Received,0,Alex Analyst,Treasury funded before cutoff.,
-27,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,720000,EUR,2026-01-08,2026-01-09,Settled - Corrected,0,Priya Nair,Corrected and resubmitted.,
-28,CP0037,Rosewood Trust,operational_error,SELL,SAP GY,SAP SE,1150000,EUR,2026-02-12,2026-02-13,Settled - Corrected,0,Tom Becker,Settlement date fixed on the instruction.,
-29,CP0037,Rosewood Trust,operational_error,SELL,RWE GY,RWE AG,540000,EUR,2026-03-19,2026-03-20,Settled - Corrected,0,Alex Analyst,Corrected and resubmitted.,
-30,CP0037,Rosewood Trust,operational_error,SELL,SIE GY,Siemens AG,980000,EUR,2026-04-23,2026-04-24,Settled - Corrected,0,Priya Nair,Quantity amended before cutoff.,
-31,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,610000,EUR,2026-06-04,2026-06-05,Settled - Corrected,0,Tom Becker,Corrected and resubmitted.,
-32,CP0037,Rosewood Trust,operational_error,SELL,ENGI FP,Engie SA,830000,EUR,2026-07-09,2026-07-10,Settled - Corrected,0,Alex Analyst,Account number fixed on the instruction.,
-33,CP0037,Rosewood Trust,operational_error,SELL,BAYN GY,Bayer AG,1340000,EUR,2026-08-27,2026-08-28,Settled - Corrected,0,Priya Nair,Corrected and resubmitted.,
-34,CP0037,Rosewood Trust,operational_error,SELL,MBG GY,Mercedes-Benz Group AG,470000,EUR,2026-10-01,2026-10-02,Settled - Corrected,0,Tom Becker,Counterparty account amended before cutoff.,
-35,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,690000,EUR,2026-11-19,2026-11-20,Settled - Corrected,0,Alex Analyst,Corrected and resubmitted.,
-36,CP0002,Atlas Securities,insufficient_securities,SELL,SAP GY,SAP SE,14200000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short 30,000 for delivery. Borrowed from stock loan and delivered on the intended date.",1
-37,CP0010,Falcon Capital,funding_gap,BUY,BATS LN,British American Tobacco PLC,9600000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,2
-38,CP0033,Neptune Finance,operational_error,SELL,AAPL US,Apple Inc,11800000,USD,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,2
-39,CP0016,Titan Custody,insufficient_securities,BUY,SIE GY,Siemens AG,16500000,EUR,,,Settled - Borrow Executed,0,Priya Nair,Seller short on a recall. Covered our onward delivery with a borrow.,3
-40,CP0022,Citadel Prime,funding_gap,SELL,LGEN LN,Legal & General Group PLC,7400000,GBP,,,Settled - Funding Received,0,Tom Becker,Chased the buyer's cash. Funded before cutoff.,4
-41,CP0028,Ivory Tower,operational_error,BUY,MBG GY,Mercedes-Benz Group AG,8900000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,5
-42,CP0022,Citadel Prime,insufficient_securities,BUY,RWE GY,RWE AG,8400000,EUR,,,Settled - Partial Release,4,Tom Becker,Took the partial and waited for the balance. Onward delivery 4 days late.,6
-43,CP0046,Alpine Partners,funding_gap,BUY,HOLN SW,Holcim AG,10300000,CHF,,,Settled - Funding Received,0,Alex Analyst,Slow confirmation. Treasury funded with two hours to cutoff.,7
-44,CP0019,Silver Creek,insufficient_securities,SELL,RWE GY,RWE AG,6700000,EUR,,,Settled - Borrow Executed,0,Tom Becker,Short for delivery after a late recall. Borrowed and delivered on time.,8
-45,CP0026,Gold Standard,operational_error,SELL,BP LN,BP PLC,12100000,GBP,,,Settled - Corrected,0,Priya Nair,Counterparty account amended before cutoff.,9
-46,CP0002,Atlas Securities,funding_gap,BUY,ENGI FP,Engie SA,13400000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,10
-47,CP0010,Falcon Capital,operational_error,BUY,NG LN,National Grid PLC,5200000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,11
-48,CP0046,Alpine Partners,funding_gap,BUY,SSE LN,SSE PLC,5900000,GBP,,,Failed - Penalty Accrued,2,Priya Nair,Confirmation came after the cutoff. Settled 2 days late.,12
-49,CP0033,Neptune Finance,insufficient_securities,BUY,BAYN GY,Bayer AG,9800000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Seller 45,000 short. Borrowed the short and delivered to the client on time.",14
-50,CP0016,Titan Custody,funding_gap,SELL,SSE LN,SSE PLC,8100000,GBP,,,Settled - Funding Received,0,Priya Nair,Buyer's cash chased and received before cutoff.,15
-51,CP0022,Citadel Prime,operational_error,SELL,IFX GY,Infineon Technologies AG,4600000,EUR,,,Settled - Corrected,0,SO Triage Agent,Corrected and resubmitted without review.,16
-52,CP0028,Ivory Tower,insufficient_securities,SELL,SAP GY,SAP SE,17900000,EUR,,,Settled - Borrow Executed,0,Tom Becker,"Short 60,000. Borrow arranged the same morning, delivered on time.",17
-53,CP0046,Alpine Partners,operational_error,BUY,AAPL US,Apple Inc,14600000,USD,,,Settled - Corrected,0,Alex Analyst,Trade date mismatch on our instruction. Amended and matched before cutoff.,18
-54,CP0019,Silver Creek,insufficient_securities,SELL,SIE GY,Siemens AG,10600000,EUR,,,Failed - Penalty Accrued,6,Alex Analyst,No lender had the line. Delivered 6 days late.,19
-55,CP0019,Silver Creek,funding_gap,BUY,BATS LN,British American Tobacco PLC,6200000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,21
-56,CP0026,Gold Standard,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,11300000,EUR,,,Settled - Borrow Executed,0,Priya Nair,"Seller short. Onward delivery covered by a borrow, returned 5 days later.",22
-57,CP0002,Atlas Securities,operational_error,SELL,HOLN SW,Holcim AG,7800000,CHF,,,Settled - Corrected,0,Tom Becker,Wrong place of settlement. Corrected and resubmitted.,24
-58,CP0010,Falcon Capital,insufficient_securities,SELL,ENGI FP,Engie SA,12700000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short for delivery. Borrowed from stock loan, delivered on the intended date.",25
-59,CP0026,Gold Standard,funding_gap,SELL,BP LN,BP PLC,7300000,GBP,,,Settled - Funding Received,1,Tom Becker,Buyer's cash arrived a day late.,26
-60,CP0033,Neptune Finance,funding_gap,BUY,LGEN LN,Legal & General Group PLC,9100000,GBP,,,Settled - Funding Received,0,Priya Nair,"Funding chase, cash in place the same day.",28
+id,counterpartyId,counterpartyName,failReason,direction,ticker,instrumentName,notional,currency,openedOn,closedOn,resolution,daysLate,closedBy,note,closedDaysAgo,desk
+1,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,9400000,EUR,2026-01-14,2026-01-15,Settled - Borrow Executed,0,Alex Analyst,"Seller 40,000 short. Borrowed the short from stock loan and delivered to the client on time. Seller's balance arrived 7 days later.",,
+2,CP0023,Diamond Trust,insufficient_securities,BUY,SIE GY,Siemens AG,12650000,EUR,2026-02-03,2026-02-04,Settled - Borrow Executed,0,Priya Nair,"Seller short on a recall. Covered by a borrow, client delivered in full. Balance came in after 9 days.",,
+3,CP0023,Diamond Trust,insufficient_securities,BUY,BAYN GY,Bayer AG,6200000,EUR,2026-02-19,2026-02-27,Settled - Partial Release,7,Tom Becker,Took the partial and waited for the balance. Onward delivery 7 days late.,,
+4,CP0023,Diamond Trust,insufficient_securities,BUY,RWE GY,RWE AG,4850000,EUR,2026-03-05,2026-03-06,Settled - Borrow Executed,0,Alex Analyst,"Borrowed 60,000 to cover the onward delivery. Returned the loan when the seller delivered, 6 days on.",,
+5,CP0023,Diamond Trust,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,15300000,EUR,2026-03-24,2026-04-06,Failed - Penalty Accrued,11,Tom Becker,No cover arranged; seller said two days. Client delivery 11 days late and the client claimed.,,
+6,CP0023,Diamond Trust,insufficient_securities,BUY,ENGI FP,Engie SA,7750000,EUR,2026-04-09,2026-04-10,Settled - Borrow Executed,0,Priya Nair,Covered by a borrow. Client delivered on time.,,
+7,CP0023,Diamond Trust,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,3900000,EUR,2026-04-28,2026-05-05,Settled - Partial Release,6,Alex Analyst,Accepted the partial. Balance and our onward delivery 6 days late.,,
+8,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,11200000,EUR,2026-05-13,2026-05-14,Settled - Borrow Executed,0,Alex Analyst,Borrowed the short. Delivered to the client on the intended date.,,
+9,CP0023,Diamond Trust,insufficient_securities,BUY,BAYN GY,Bayer AG,8600000,EUR,2026-06-02,2026-06-03,Settled - Borrow Executed,0,Tom Becker,Covered by a borrow after the seller's reply. Seller's balance arrived 10 days later.,,
+10,CP0023,Diamond Trust,insufficient_securities,BUY,SIE GY,Siemens AG,5400000,EUR,2026-06-25,2026-07-06,Settled - Partial Release,9,Priya Nair,Took the partial and chased the balance. Onward delivery 9 days late.,,
+11,CP0023,Diamond Trust,insufficient_securities,BUY,RWE GY,RWE AG,9900000,EUR,2026-07-16,2026-07-17,Settled - Borrow Executed,0,Alex Analyst,"Borrowed 85,000. Client delivered in full and on time.",,
+12,CP0023,Diamond Trust,insufficient_securities,BUY,MBG GY,Mercedes-Benz Group AG,7100000,EUR,2026-08-20,2026-08-31,Settled - Partial Release,10,Tom Becker,Partial accepted. Balance and our onward delivery 10 days late.,,
+13,CP0023,Diamond Trust,insufficient_securities,BUY,ENGI FP,Engie SA,13800000,EUR,2026-09-29,2026-09-30,Settled - Borrow Executed,0,Priya Nair,Covered by a borrow. Returned 8 days later when the seller delivered.,,
+14,CP0023,Diamond Trust,insufficient_securities,BUY,SAP GY,SAP SE,10500000,EUR,2026-11-05,2026-11-06,Settled - Borrow Executed,0,Alex Analyst,Borrowed the short from stock loan. Client delivered on time.,,
+15,CP0023,Diamond Trust,funding_gap,SELL,IFX GY,Infineon Technologies AG,4300000,EUR,2026-03-11,2026-03-13,Settled - Funding Received,1,Priya Nair,Chased the buyer's cash. Funded a day late.,,
+16,CP0023,Diamond Trust,funding_gap,SELL,BAYN GY,Bayer AG,6900000,EUR,2026-07-02,2026-07-03,Settled - Funding Received,0,Tom Becker,Cash arrived before cutoff after a chase.,,
+17,CP0023,Diamond Trust,operational_error,BUY,SIE GY,Siemens AG,2800000,EUR,2026-05-27,2026-05-28,Settled - Corrected,0,Alex Analyst,Wrong place of settlement on our instruction. Corrected and resubmitted.,,
+18,CP0023,Diamond Trust,operational_error,SELL,RWE GY,RWE AG,3500000,EUR,2026-10-08,2026-10-09,Settled - Corrected,0,Priya Nair,"Instruction amended, settled on the intended date.",,
+19,CP0027,Horizon Securities,funding_gap,BUY,BATS LN,British American Tobacco PLC,8200000,GBP,2026-01-22,2026-01-23,Settled - Funding Received,0,Tom Becker,Treasury funded before cutoff.,,
+20,CP0027,Horizon Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,5600000,GBP,2026-02-26,2026-02-27,Settled - Funding Received,0,Alex Analyst,"Funding chase, cash in place the same day.",,
+21,CP0027,Horizon Securities,funding_gap,BUY,SSE LN,SSE PLC,9700000,GBP,2026-04-02,2026-04-06,Failed - Penalty Accrued,2,Priya Nair,Confirmation came too late for the cutoff. Settled 2 days late.,,
+22,CP0027,Horizon Securities,funding_gap,BUY,BP LN,BP PLC,4100000,GBP,2026-05-07,2026-05-08,Settled - Funding Received,0,Tom Becker,Treasury funded before cutoff.,,
+23,CP0027,Horizon Securities,funding_gap,BUY,NG LN,National Grid PLC,6300000,GBP,2026-06-18,2026-06-19,Settled - Funding Received,0,Alex Analyst,"Slow confirmation, funded with an hour to cutoff.",,
+24,CP0027,Horizon Securities,funding_gap,BUY,BATS LN,British American Tobacco PLC,12400000,GBP,2026-08-06,2026-08-10,Failed - Penalty Accrued,3,Priya Nair,Window gone before the confirmation arrived. Settled 3 days late.,,
+25,CP0027,Horizon Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,3700000,GBP,2026-09-17,2026-09-18,Settled - Funding Received,0,Tom Becker,"Funding chase, settled on the intended date.",,
+26,CP0027,Horizon Securities,funding_gap,BUY,SSE LN,SSE PLC,7800000,GBP,2026-11-12,2026-11-13,Settled - Funding Received,0,Alex Analyst,Treasury funded before cutoff.,,
+27,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,720000,EUR,2026-01-08,2026-01-09,Settled - Corrected,0,Priya Nair,Corrected and resubmitted.,,
+28,CP0037,Rosewood Trust,operational_error,SELL,SAP GY,SAP SE,1150000,EUR,2026-02-12,2026-02-13,Settled - Corrected,0,Tom Becker,Settlement date fixed on the instruction.,,
+29,CP0037,Rosewood Trust,operational_error,SELL,RWE GY,RWE AG,540000,EUR,2026-03-19,2026-03-20,Settled - Corrected,0,Alex Analyst,Corrected and resubmitted.,,
+30,CP0037,Rosewood Trust,operational_error,SELL,SIE GY,Siemens AG,980000,EUR,2026-04-23,2026-04-24,Settled - Corrected,0,Priya Nair,Quantity amended before cutoff.,,
+31,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,610000,EUR,2026-06-04,2026-06-05,Settled - Corrected,0,Tom Becker,Corrected and resubmitted.,,
+32,CP0037,Rosewood Trust,operational_error,SELL,ENGI FP,Engie SA,830000,EUR,2026-07-09,2026-07-10,Settled - Corrected,0,Alex Analyst,Account number fixed on the instruction.,,
+33,CP0037,Rosewood Trust,operational_error,SELL,BAYN GY,Bayer AG,1340000,EUR,2026-08-27,2026-08-28,Settled - Corrected,0,Priya Nair,Corrected and resubmitted.,,
+34,CP0037,Rosewood Trust,operational_error,SELL,MBG GY,Mercedes-Benz Group AG,470000,EUR,2026-10-01,2026-10-02,Settled - Corrected,0,Tom Becker,Counterparty account amended before cutoff.,,
+35,CP0037,Rosewood Trust,operational_error,SELL,IFX GY,Infineon Technologies AG,690000,EUR,2026-11-19,2026-11-20,Settled - Corrected,0,Alex Analyst,Corrected and resubmitted.,,
+36,CP0002,Atlas Securities,operational_error,SELL,SAP GY,SAP SE,270000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,22,EQ_FLOW
+37,CP0012,Summit Finance,funding_gap,BUY,MBG GY,Mercedes-Benz Group AG,480000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,23,ETF_MM
+38,CP0046,Alpine Partners,insufficient_securities,SELL,NG LN,National Grid PLC,1400000,GBP,,,Settled - Borrow Executed,0,Alex Analyst,Short for delivery. Borrowed from stock loan and delivered on the intended date.,24,EQ_FLOW
+39,CP0026,Gold Standard,operational_error,BUY,BATS LN,British American Tobacco PLC,370000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,25,CREDIT
+40,CP0041,Vertex Holdings,funding_gap,SELL,HOLN SW,Holcim AG,850000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,26,FI_TRADING
+41,CP0016,Titan Custody,insufficient_securities,BUY,BAYN GY,Bayer AG,2200000,EUR,,,Settled - Partial Release,4,Priya Nair,Took the partial and waited for the balance. Onward delivery 4 days late.,27,EQ_FLOW
+42,CP0015,Sapphire Bank,operational_error,SELL,AAPL US,Apple Inc,580000,USD,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,28,FX_DESK
+43,CP0015,Sapphire Bank,insufficient_securities,BUY,RWE GY,RWE AG,2600000,EUR,,,Settled - Borrow Executed,0,Priya Nair,Seller short. Onward delivery covered by a borrow.,22,ETF_MM
+44,CP0028,Ivory Tower,funding_gap,BUY,SSE LN,SSE PLC,1450000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,23,EQ_FLOW
+45,CP0046,Alpine Partners,operational_error,BUY,SIE GY,Siemens AG,420000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,24,CREDIT
+46,CP0028,Ivory Tower,funding_gap,BUY,BP LN,BP PLC,1700000,GBP,,,Settled - Funding Received,0,Tom Becker,Slow confirmation. Treasury funded before cutoff.,25,EQ_FLOW
+47,CP0016,Titan Custody,funding_gap,SELL,IFX GY,Infineon Technologies AG,690000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,26,FI_TRADING
+48,CP0025,Fortress Bank,operational_error,SELL,LGEN LN,Legal & General Group PLC,1050000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,27,ETF_MM
+49,CP0004,Vanguard Prime,funding_gap,BUY,ENGI FP,Engie SA,3200000,EUR,,,Failed - Penalty Accrued,2,Tom Becker,Confirmation came after the cutoff. Settled 2 days late.,28,FX_DESK
+50,CP0002,Atlas Securities,funding_gap,BUY,SAP GY,SAP SE,1750000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,22,EQ_FLOW
+51,CP0002,Atlas Securities,insufficient_securities,SELL,MBG GY,Mercedes-Benz Group AG,4300000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,Short for delivery. Borrowed from stock loan and delivered on the intended date.,23,CREDIT
+52,CP0019,Silver Creek,operational_error,BUY,NG LN,National Grid PLC,320000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,24,EQ_FLOW
+53,CP0026,Gold Standard,funding_gap,SELL,BATS LN,British American Tobacco PLC,520000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,25,ETF_MM
+54,CP0019,Silver Creek,operational_error,SELL,HOLN SW,Holcim AG,2200000,CHF,,,Settled - Corrected,0,Priya Nair,Instruction amended by hand and matched before cutoff.,26,FI_TRADING
+55,CP0004,Vanguard Prime,operational_error,SELL,BAYN GY,Bayer AG,1250000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,27,FX_DESK
+56,CP0016,Titan Custody,insufficient_securities,SELL,AAPL US,Apple Inc,3200000,USD,,,Settled - Borrow Executed,0,Tom Becker,"Short after a late recall. Borrow arranged, delivered on time.",28,EQ_FLOW
+57,CP0033,Neptune Finance,insufficient_securities,SELL,RWE GY,RWE AG,1150000,EUR,,,Failed - Penalty Accrued,6,Alex Analyst,No lender had the line. Delivered 6 days late.,22,ETF_MM
+58,CP0028,Ivory Tower,funding_gap,BUY,SSE LN,SSE PLC,270000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,23,CREDIT
+59,CP0031,Liberty Trust,insufficient_securities,BUY,SIE GY,Siemens AG,1150000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,Seller short on a recall. Borrowed the short and delivered to the client on time.,24,EQ_FLOW
+60,CP0010,Falcon Capital,operational_error,BUY,BP LN,BP PLC,480000,GBP,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,25,FI_TRADING
+61,CP0016,Titan Custody,funding_gap,SELL,IFX GY,Infineon Technologies AG,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,26,FX_DESK
+62,CP0010,Falcon Capital,funding_gap,SELL,LGEN LN,Legal & General Group PLC,4900000,GBP,,,Settled - Funding Received,1,Priya Nair,Buyer's cash arrived a day late.,27,EQ_FLOW
+63,CP0033,Neptune Finance,operational_error,SELL,ENGI FP,Engie SA,850000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,28,ETF_MM
+64,CP0004,Vanguard Prime,funding_gap,BUY,SAP GY,SAP SE,4900000,EUR,,,Settled - Funding Received,0,Priya Nair,Slow confirmation. Treasury funded before cutoff.,22,EQ_FLOW
+65,CP0012,Summit Finance,funding_gap,BUY,MBG GY,Mercedes-Benz Group AG,580000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,23,CREDIT
+66,CP0019,Silver Creek,operational_error,BUY,NG LN,National Grid PLC,1450000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,24,FI_TRADING
+67,CP0022,Citadel Prime,insufficient_securities,SELL,BATS LN,British American Tobacco PLC,2000000,GBP,,,Settled - Borrow Executed,0,Tom Becker,"Short after a late recall. Borrow arranged, delivered on time.",25,EQ_FLOW
+68,CP0041,Vertex Holdings,funding_gap,SELL,HOLN SW,Holcim AG,420000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,26,FX_DESK
+69,CP0004,Vanguard Prime,operational_error,SELL,BAYN GY,Bayer AG,690000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,27,ETF_MM
+70,CP0041,Vertex Holdings,insufficient_securities,BUY,AAPL US,Apple Inc,2000000,USD,,,Settled - Partial Release,7,Tom Becker,Took the partial and waited for the balance. Onward delivery 7 days late.,28,EQ_FLOW
+71,CP0022,Citadel Prime,funding_gap,BUY,RWE GY,RWE AG,1050000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,22,CREDIT
+72,CP0033,Neptune Finance,operational_error,SELL,SSE LN,SSE PLC,2900000,GBP,,,Settled - Corrected,0,Alex Analyst,Instruction amended by hand and matched before cutoff.,23,EQ_FLOW
+73,CP0046,Alpine Partners,operational_error,BUY,SIE GY,Siemens AG,1750000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,24,FI_TRADING
+74,CP0010,Falcon Capital,funding_gap,SELL,BP LN,BP PLC,320000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,25,ETF_MM
+75,CP0012,Summit Finance,insufficient_securities,SELL,IFX GY,Infineon Technologies AG,1550000,EUR,,,Settled - Borrow Executed,0,Priya Nair,Short for delivery. Borrowed from stock loan and delivered on the intended date.,26,FX_DESK
+76,CP0025,Fortress Bank,operational_error,SELL,LGEN LN,Legal & General Group PLC,520000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,27,EQ_FLOW
+77,CP0010,Falcon Capital,insufficient_securities,BUY,ENGI FP,Engie SA,1400000,EUR,,,Settled - Borrow Executed,0,Tom Becker,Seller short. Onward delivery covered by a borrow.,28,CREDIT
+78,CP0026,Gold Standard,insufficient_securities,BUY,SAP GY,SAP SE,2900000,EUR,,,Settled - Partial Release,3,Alex Analyst,Took the partial and waited for the balance. Onward delivery 3 days late.,22,EQ_FLOW
+79,CP0012,Summit Finance,funding_gap,BUY,MBG GY,Mercedes-Benz Group AG,1250000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,23,ETF_MM
+80,CP0025,Fortress Bank,funding_gap,BUY,NG LN,National Grid PLC,2600000,GBP,,,Settled - Funding Received,0,Alex Analyst,Slow confirmation. Treasury funded before cutoff.,24,FI_TRADING
+81,CP0026,Gold Standard,operational_error,BUY,BATS LN,British American Tobacco PLC,270000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,25,FX_DESK
+82,CP0041,Vertex Holdings,funding_gap,SELL,HOLN SW,Holcim AG,480000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,26,EQ_FLOW
+83,CP0046,Alpine Partners,funding_gap,BUY,BAYN GY,Bayer AG,1550000,EUR,,,Failed - Penalty Accrued,5,Priya Nair,Confirmation came after the cutoff. Settled 5 days late.,27,ETF_MM
+84,CP0015,Sapphire Bank,operational_error,SELL,AAPL US,Apple Inc,370000,USD,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,28,CREDIT
+85,CP0041,Vertex Holdings,insufficient_securities,SELL,RWE GY,RWE AG,1700000,EUR,,,Settled - Borrow Executed,0,Priya Nair,Short for delivery. Borrowed from stock loan and delivered on the intended date.,22,EQ_FLOW
+86,CP0028,Ivory Tower,funding_gap,BUY,SSE LN,SSE PLC,850000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,15,FI_TRADING
+87,CP0046,Alpine Partners,operational_error,BUY,SIE GY,Siemens AG,580000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,16,FX_DESK
+88,CP0015,Sapphire Bank,operational_error,SELL,BP LN,BP PLC,4300000,GBP,,,Settled - Corrected,0,Tom Becker,Instruction amended by hand and matched before cutoff.,17,EQ_FLOW
+89,CP0016,Titan Custody,funding_gap,SELL,IFX GY,Infineon Technologies AG,1450000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,18,ETF_MM
+90,CP0025,Fortress Bank,operational_error,SELL,LGEN LN,Legal & General Group PLC,420000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,19,EQ_FLOW
+91,CP0028,Ivory Tower,insufficient_securities,SELL,ENGI FP,Engie SA,2200000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short after a late recall. Borrow arranged, delivered on time.",20,CREDIT
+92,CP0002,Atlas Securities,funding_gap,BUY,SAP GY,SAP SE,690000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,21,FI_TRADING
+93,CP0012,Summit Finance,operational_error,BUY,MBG GY,Mercedes-Benz Group AG,1050000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,15,EQ_FLOW
+94,CP0004,Vanguard Prime,insufficient_securities,BUY,NG LN,National Grid PLC,3200000,GBP,,,Settled - Borrow Executed,0,Priya Nair,Seller short on a recall. Borrowed the short and delivered to the client on time.,16,FX_DESK
+95,CP0026,Gold Standard,funding_gap,SELL,BATS LN,British American Tobacco PLC,1750000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,17,ETF_MM
+96,CP0041,Vertex Holdings,operational_error,SELL,HOLN SW,Holcim AG,320000,CHF,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,18,EQ_FLOW
+97,CP0022,Citadel Prime,insufficient_securities,SELL,BAYN GY,Bayer AG,1400000,EUR,,,Failed - Penalty Accrued,2,Tom Becker,No lender had the line. Delivered 2 days late.,19,CREDIT
+98,CP0015,Sapphire Bank,funding_gap,BUY,AAPL US,Apple Inc,520000,USD,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,20,EQ_FLOW
+99,CP0022,Citadel Prime,operational_error,BUY,RWE GY,RWE AG,1250000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,21,FI_TRADING
+100,CP0041,Vertex Holdings,funding_gap,SELL,SSE LN,SSE PLC,2600000,GBP,,,Settled - Funding Received,1,Alex Analyst,Buyer's cash arrived a day late.,15,ETF_MM
+101,CP0046,Alpine Partners,funding_gap,SELL,SIE GY,Siemens AG,270000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,16,FX_DESK
+102,CP0033,Neptune Finance,funding_gap,BUY,BP LN,BP PLC,1150000,GBP,,,Settled - Funding Received,0,Tom Becker,Slow confirmation. Treasury funded before cutoff.,17,EQ_FLOW
+103,CP0015,Sapphire Bank,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,1700000,EUR,,,Settled - Partial Release,1,Priya Nair,Took the partial and waited for the balance. Onward delivery 1 days late.,18,CREDIT
+104,CP0025,Fortress Bank,operational_error,SELL,LGEN LN,Legal & General Group PLC,480000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,19,EQ_FLOW
+105,CP0012,Summit Finance,insufficient_securities,SELL,ENGI FP,Engie SA,4900000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short after a late recall. Borrow arranged, delivered on time.",20,ETF_MM
+106,CP0002,Atlas Securities,funding_gap,BUY,SAP GY,SAP SE,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,21,FI_TRADING
+107,CP0012,Summit Finance,operational_error,BUY,MBG GY,Mercedes-Benz Group AG,850000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,15,FX_DESK
+108,CP0026,Gold Standard,operational_error,SELL,NG LN,National Grid PLC,2000000,GBP,,,Settled - Corrected,0,Priya Nair,Instruction amended by hand and matched before cutoff.,16,EQ_FLOW
+109,CP0026,Gold Standard,funding_gap,SELL,BATS LN,British American Tobacco PLC,580000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,17,ETF_MM
+110,CP0041,Vertex Holdings,operational_error,SELL,HOLN SW,Holcim AG,1450000,CHF,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,18,CREDIT
+111,CP0002,Atlas Securities,insufficient_securities,SELL,BAYN GY,Bayer AG,2900000,EUR,,,Settled - Borrow Executed,0,Tom Becker,Short for delivery. Borrowed from stock loan and delivered on the intended date.,19,EQ_FLOW
+112,CP0015,Sapphire Bank,funding_gap,BUY,AAPL US,Apple Inc,420000,USD,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,20,FI_TRADING
+113,CP0022,Citadel Prime,operational_error,BUY,RWE GY,RWE AG,690000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,21,FX_DESK
+114,CP0019,Silver Creek,insufficient_securities,BUY,SSE LN,SSE PLC,1550000,GBP,,,Settled - Borrow Executed,0,Alex Analyst,Seller short. Onward delivery covered by a borrow.,15,EQ_FLOW
+115,CP0046,Alpine Partners,funding_gap,SELL,SIE GY,Siemens AG,1050000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,16,ETF_MM
+116,CP0010,Falcon Capital,operational_error,SELL,BP LN,BP PLC,1750000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,17,EQ_FLOW
+117,CP0033,Neptune Finance,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,4300000,EUR,,,Settled - Partial Release,4,Tom Becker,Took the partial and waited for the balance. Onward delivery 4 days late.,18,CREDIT
+118,CP0025,Fortress Bank,funding_gap,BUY,LGEN LN,Legal & General Group PLC,320000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,19,FI_TRADING
+119,CP0031,Liberty Trust,funding_gap,BUY,ENGI FP,Engie SA,1400000,EUR,,,Settled - Funding Received,0,Priya Nair,Slow confirmation. Treasury funded before cutoff.,20,EQ_FLOW
+120,CP0012,Summit Finance,funding_gap,BUY,SAP GY,SAP SE,2200000,EUR,,,Failed - Penalty Accrued,2,Alex Analyst,Confirmation came after the cutoff. Settled 2 days late.,21,FX_DESK
+121,CP0012,Summit Finance,operational_error,BUY,MBG GY,Mercedes-Benz Group AG,520000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,15,ETF_MM
+122,CP0010,Falcon Capital,insufficient_securities,SELL,NG LN,National Grid PLC,2600000,GBP,,,Settled - Borrow Executed,0,Tom Becker,Short for delivery. Borrowed from stock loan and delivered on the intended date.,16,EQ_FLOW
+123,CP0026,Gold Standard,funding_gap,SELL,BATS LN,British American Tobacco PLC,1250000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,17,CREDIT
+124,CP0041,Vertex Holdings,operational_error,SELL,HOLN SW,Holcim AG,270000,CHF,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,18,EQ_FLOW
+125,CP0025,Fortress Bank,operational_error,SELL,BAYN GY,Bayer AG,1700000,EUR,,,Settled - Corrected,0,Alex Analyst,Instruction amended by hand and matched before cutoff.,19,FI_TRADING
+126,CP0015,Sapphire Bank,funding_gap,BUY,AAPL US,Apple Inc,480000,USD,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,20,ETF_MM
+127,CP0022,Citadel Prime,operational_error,BUY,RWE GY,RWE AG,370000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,21,FX_DESK
+128,CP0046,Alpine Partners,insufficient_securities,SELL,SSE LN,SSE PLC,4300000,GBP,,,Settled - Borrow Executed,0,Priya Nair,"Short after a late recall. Borrow arranged, delivered on time.",15,EQ_FLOW
+129,CP0046,Alpine Partners,funding_gap,SELL,SIE GY,Siemens AG,850000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,16,CREDIT
+130,CP0010,Falcon Capital,operational_error,SELL,BP LN,BP PLC,580000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,17,EQ_FLOW
+131,CP0016,Titan Custody,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,2200000,EUR,,,Settled - Borrow Executed,0,Tom Becker,Seller short on a recall. Borrowed the short and delivered to the client on time.,18,ETF_MM
+132,CP0025,Fortress Bank,funding_gap,BUY,LGEN LN,Legal & General Group PLC,1450000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,19,FI_TRADING
+133,CP0033,Neptune Finance,operational_error,BUY,ENGI FP,Engie SA,420000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,20,FX_DESK
+134,CP0031,Liberty Trust,insufficient_securities,SELL,SAP GY,SAP SE,3200000,EUR,,,Failed - Penalty Accrued,6,Priya Nair,No lender had the line. Delivered 6 days late.,21,EQ_FLOW
+135,CP0012,Summit Finance,funding_gap,SELL,MBG GY,Mercedes-Benz Group AG,690000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,15,ETF_MM
+136,CP0019,Silver Creek,operational_error,SELL,NG LN,National Grid PLC,1050000,GBP,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,16,CREDIT
+137,CP0010,Falcon Capital,funding_gap,SELL,BATS LN,British American Tobacco PLC,1150000,GBP,,,Settled - Funding Received,1,Tom Becker,Buyer's cash arrived a day late.,17,EQ_FLOW
+138,CP0041,Vertex Holdings,funding_gap,BUY,HOLN SW,Holcim AG,1750000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,18,FI_TRADING
+139,CP0004,Vanguard Prime,funding_gap,BUY,BAYN GY,Bayer AG,3200000,EUR,,,Settled - Funding Received,0,Alex Analyst,Slow confirmation. Treasury funded before cutoff.,19,FX_DESK
+140,CP0015,Sapphire Bank,operational_error,BUY,AAPL US,Apple Inc,320000,USD,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,8,EQ_FLOW
+141,CP0022,Citadel Prime,funding_gap,SELL,RWE GY,RWE AG,520000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,9,ETF_MM
+142,CP0022,Citadel Prime,insufficient_securities,SELL,SSE LN,SSE PLC,1150000,GBP,,,Settled - Borrow Executed,0,Priya Nair,"Short after a late recall. Borrow arranged, delivered on time.",10,EQ_FLOW
+143,CP0046,Alpine Partners,operational_error,SELL,SIE GY,Siemens AG,1250000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,11,CREDIT
+144,CP0010,Falcon Capital,funding_gap,BUY,BP LN,BP PLC,270000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,12,FI_TRADING
+145,CP0041,Vertex Holdings,operational_error,SELL,IFX GY,Infineon Technologies AG,4900000,EUR,,,Settled - Corrected,0,Tom Becker,Instruction amended by hand and matched before cutoff.,13,EQ_FLOW
+146,CP0025,Fortress Bank,operational_error,BUY,LGEN LN,Legal & General Group PLC,480000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,14,FX_DESK
+147,CP0033,Neptune Finance,funding_gap,SELL,ENGI FP,Engie SA,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,8,ETF_MM
+148,CP0015,Sapphire Bank,insufficient_securities,BUY,SAP GY,SAP SE,4900000,EUR,,,Settled - Partial Release,7,Alex Analyst,Took the partial and waited for the balance. Onward delivery 7 days late.,9,EQ_FLOW
+149,CP0012,Summit Finance,operational_error,SELL,MBG GY,Mercedes-Benz Group AG,850000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,10,CREDIT
+150,CP0012,Summit Finance,insufficient_securities,SELL,NG LN,National Grid PLC,2000000,GBP,,,Settled - Borrow Executed,0,Alex Analyst,Short for delivery. Borrowed from stock loan and delivered on the intended date.,11,EQ_FLOW
+151,CP0026,Gold Standard,funding_gap,BUY,BATS LN,British American Tobacco PLC,580000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,12,FI_TRADING
+152,CP0041,Vertex Holdings,operational_error,BUY,HOLN SW,Holcim AG,1450000,CHF,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,13,ETF_MM
+153,CP0026,Gold Standard,insufficient_securities,BUY,BAYN GY,Bayer AG,2900000,EUR,,,Settled - Borrow Executed,0,Priya Nair,Seller short. Onward delivery covered by a borrow.,14,FX_DESK
+154,CP0015,Sapphire Bank,funding_gap,SELL,AAPL US,Apple Inc,420000,USD,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,8,EQ_FLOW
+155,CP0022,Citadel Prime,operational_error,SELL,RWE GY,RWE AG,690000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,9,CREDIT
+156,CP0002,Atlas Securities,insufficient_securities,BUY,SSE LN,SSE PLC,2000000,GBP,,,Settled - Partial Release,3,Priya Nair,Took the partial and waited for the balance. Onward delivery 3 days late.,10,EQ_FLOW
+157,CP0046,Alpine Partners,funding_gap,BUY,SIE GY,Siemens AG,1050000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,11,ETF_MM
+158,CP0046,Alpine Partners,funding_gap,BUY,BP LN,BP PLC,1550000,GBP,,,Settled - Funding Received,0,Tom Becker,Slow confirmation. Treasury funded before cutoff.,12,FI_TRADING
+159,CP0016,Titan Custody,operational_error,BUY,IFX GY,Infineon Technologies AG,1750000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,13,FX_DESK
+160,CP0025,Fortress Bank,funding_gap,SELL,LGEN LN,Legal & General Group PLC,320000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,14,EQ_FLOW
+161,CP0016,Titan Custody,insufficient_securities,SELL,ENGI FP,Engie SA,1400000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,Short for delivery. Borrowed from stock loan and delivered on the intended date.,8,ETF_MM
+162,CP0002,Atlas Securities,operational_error,SELL,SAP GY,SAP SE,520000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,9,CREDIT
+163,CP0012,Summit Finance,funding_gap,BUY,MBG GY,Mercedes-Benz Group AG,1250000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,10,EQ_FLOW
+164,CP0031,Liberty Trust,funding_gap,BUY,NG LN,National Grid PLC,2900000,GBP,,,Failed - Penalty Accrued,5,Tom Becker,Confirmation came after the cutoff. Settled 5 days late.,11,FI_TRADING
+165,CP0026,Gold Standard,operational_error,BUY,BATS LN,British American Tobacco PLC,270000,GBP,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,12,FX_DESK
+166,CP0028,Ivory Tower,operational_error,SELL,HOLN SW,Holcim AG,2600000,CHF,,,Settled - Corrected,0,Priya Nair,Instruction amended by hand and matched before cutoff.,13,EQ_FLOW
+167,CP0004,Vanguard Prime,funding_gap,SELL,BAYN GY,Bayer AG,480000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,14,ETF_MM
+168,CP0015,Sapphire Bank,operational_error,SELL,AAPL US,Apple Inc,370000,USD,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,8,EQ_FLOW
+169,CP0004,Vanguard Prime,insufficient_securities,SELL,RWE GY,RWE AG,1700000,EUR,,,Settled - Borrow Executed,0,Tom Becker,"Short after a late recall. Borrow arranged, delivered on time.",9,CREDIT
+170,CP0028,Ivory Tower,funding_gap,BUY,SSE LN,SSE PLC,850000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,10,FI_TRADING
+171,CP0046,Alpine Partners,operational_error,BUY,SIE GY,Siemens AG,580000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,11,EQ_FLOW
+172,CP0022,Citadel Prime,insufficient_securities,SELL,BP LN,BP PLC,1550000,GBP,,,Failed - Penalty Accrued,2,Alex Analyst,No lender had the line. Delivered 2 days late.,12,FX_DESK
+173,CP0016,Titan Custody,funding_gap,SELL,IFX GY,Infineon Technologies AG,1450000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,13,ETF_MM
+174,CP0019,Silver Creek,insufficient_securities,BUY,LGEN LN,Legal & General Group PLC,4300000,GBP,,,Settled - Borrow Executed,0,Alex Analyst,Seller short on a recall. Borrowed the short and delivered to the client on time.,14,EQ_FLOW
+175,CP0033,Neptune Finance,operational_error,SELL,ENGI FP,Engie SA,420000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,8,CREDIT
+176,CP0002,Atlas Securities,funding_gap,BUY,SAP GY,SAP SE,690000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,9,EQ_FLOW
+177,CP0033,Neptune Finance,funding_gap,BUY,MBG GY,Mercedes-Benz Group AG,2200000,EUR,,,Settled - Funding Received,0,Priya Nair,Slow confirmation. Treasury funded before cutoff.,10,FI_TRADING
+178,CP0019,Silver Creek,operational_error,BUY,NG LN,National Grid PLC,1050000,GBP,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,11,ETF_MM
+179,CP0026,Gold Standard,funding_gap,SELL,BATS LN,British American Tobacco PLC,1750000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,12,FX_DESK
+180,CP0012,Summit Finance,funding_gap,SELL,HOLN SW,Holcim AG,1400000,CHF,,,Settled - Funding Received,1,Priya Nair,Buyer's cash arrived a day late.,13,EQ_FLOW
+181,CP0004,Vanguard Prime,operational_error,SELL,BAYN GY,Bayer AG,320000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,14,CREDIT
+182,CP0010,Falcon Capital,insufficient_securities,SELL,AAPL US,Apple Inc,3200000,USD,,,Settled - Borrow Executed,0,Tom Becker,"Short after a late recall. Borrow arranged, delivered on time.",8,EQ_FLOW
+183,CP0022,Citadel Prime,funding_gap,BUY,RWE GY,RWE AG,520000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,9,ETF_MM
+184,CP0028,Ivory Tower,operational_error,BUY,SSE LN,SSE PLC,1250000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,10,FI_TRADING
+185,CP0025,Fortress Bank,operational_error,SELL,SIE GY,Siemens AG,1150000,EUR,,,Settled - Corrected,0,Alex Analyst,Instruction amended by hand and matched before cutoff.,11,FX_DESK
+186,CP0010,Falcon Capital,funding_gap,SELL,BP LN,BP PLC,270000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,12,EQ_FLOW
+187,CP0016,Titan Custody,operational_error,SELL,IFX GY,Infineon Technologies AG,480000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,13,ETF_MM
+188,CP0046,Alpine Partners,insufficient_securities,BUY,LGEN LN,Legal & General Group PLC,2600000,GBP,,,Settled - Partial Release,1,Tom Becker,Took the partial and waited for the balance. Onward delivery 1 days late.,14,CREDIT
+189,CP0033,Neptune Finance,funding_gap,BUY,ENGI FP,Engie SA,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,8,EQ_FLOW
+190,CP0002,Atlas Securities,operational_error,BUY,SAP GY,SAP SE,850000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,9,FI_TRADING
+191,CP0012,Summit Finance,funding_gap,SELL,MBG GY,Mercedes-Benz Group AG,580000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,1,FX_DESK
+192,CP0019,Silver Creek,operational_error,SELL,NG LN,National Grid PLC,1450000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,2,EQ_FLOW
+193,CP0015,Sapphire Bank,insufficient_securities,SELL,BATS LN,British American Tobacco PLC,4900000,GBP,,,Settled - Borrow Executed,0,Priya Nair,Short for delivery. Borrowed from stock loan and delivered on the intended date.,3,ETF_MM
+194,CP0041,Vertex Holdings,funding_gap,BUY,HOLN SW,Holcim AG,420000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,4,EQ_FLOW
+195,CP0004,Vanguard Prime,operational_error,BUY,BAYN GY,Bayer AG,690000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,5,CREDIT
+196,CP0028,Ivory Tower,insufficient_securities,BUY,AAPL US,Apple Inc,2000000,USD,,,Settled - Borrow Executed,0,Tom Becker,Seller short. Onward delivery covered by a borrow.,6,FI_TRADING
+197,CP0022,Citadel Prime,funding_gap,SELL,RWE GY,RWE AG,1050000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,7,EQ_FLOW
+198,CP0028,Ivory Tower,operational_error,SELL,SSE LN,SSE PLC,1750000,GBP,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,1,FX_DESK
+199,CP0004,Vanguard Prime,funding_gap,BUY,SIE GY,Siemens AG,2900000,EUR,,,Settled - Funding Received,0,Alex Analyst,Slow confirmation. Treasury funded before cutoff.,2,ETF_MM
+200,CP0010,Falcon Capital,funding_gap,BUY,BP LN,BP PLC,320000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,3,EQ_FLOW
+201,CP0016,Titan Custody,operational_error,BUY,IFX GY,Infineon Technologies AG,520000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,4,CREDIT
+202,CP0022,Citadel Prime,insufficient_securities,BUY,LGEN LN,Legal & General Group PLC,1700000,GBP,,,Settled - Partial Release,4,Alex Analyst,Took the partial and waited for the balance. Onward delivery 4 days late.,5,EQ_FLOW
+203,CP0033,Neptune Finance,funding_gap,SELL,ENGI FP,Engie SA,1250000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,6,FI_TRADING
+204,CP0002,Atlas Securities,operational_error,SELL,SAP GY,SAP SE,270000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,7,ETF_MM
+205,CP0012,Summit Finance,funding_gap,BUY,MBG GY,Mercedes-Benz Group AG,480000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,1,FX_DESK
+206,CP0019,Silver Creek,operational_error,BUY,NG LN,National Grid PLC,370000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,2,EQ_FLOW
+207,CP0033,Neptune Finance,insufficient_securities,SELL,BATS LN,British American Tobacco PLC,1550000,GBP,,,Settled - Borrow Executed,0,Priya Nair,Short for delivery. Borrowed from stock loan and delivered on the intended date.,3,CREDIT
+208,CP0041,Vertex Holdings,funding_gap,SELL,HOLN SW,Holcim AG,850000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,4,EQ_FLOW
+209,CP0004,Vanguard Prime,operational_error,SELL,BAYN GY,Bayer AG,580000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,5,ETF_MM
+210,CP0012,Summit Finance,operational_error,SELL,AAPL US,Apple Inc,1400000,USD,,,Settled - Corrected,0,Tom Becker,Instruction amended by hand and matched before cutoff.,6,FI_TRADING
+211,CP0022,Citadel Prime,funding_gap,BUY,RWE GY,RWE AG,1450000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,7,FX_DESK
+212,CP0028,Ivory Tower,operational_error,BUY,SSE LN,SSE PLC,420000,GBP,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,1,EQ_FLOW
+213,CP0026,Gold Standard,insufficient_securities,SELL,SIE GY,Siemens AG,2600000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short after a late recall. Borrow arranged, delivered on time.",2,ETF_MM
+214,CP0010,Falcon Capital,funding_gap,SELL,BP LN,BP PLC,690000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,3,CREDIT
+215,CP0016,Titan Custody,operational_error,SELL,IFX GY,Infineon Technologies AG,1050000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,4,EQ_FLOW
+216,CP0002,Atlas Securities,funding_gap,BUY,LGEN LN,Legal & General Group PLC,4300000,GBP,,,Failed - Penalty Accrued,2,Priya Nair,Confirmation came after the cutoff. Settled 2 days late.,5,FI_TRADING
+217,CP0033,Neptune Finance,funding_gap,BUY,ENGI FP,Engie SA,1750000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,6,FX_DESK
+218,CP0002,Atlas Securities,operational_error,BUY,SAP GY,SAP SE,320000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,7,EQ_FLOW
+219,CP0012,Summit Finance,funding_gap,SELL,MBG GY,Mercedes-Benz Group AG,520000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,1,ETF_MM
+220,CP0019,Silver Creek,operational_error,SELL,NG LN,National Grid PLC,1250000,GBP,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,2,EQ_FLOW
+221,CP0016,Titan Custody,insufficient_securities,BUY,BATS LN,British American Tobacco PLC,1700000,GBP,,,Settled - Borrow Executed,0,Priya Nair,Seller short on a recall. Borrowed the short and delivered to the client on time.,3,CREDIT
+222,CP0041,Vertex Holdings,funding_gap,BUY,HOLN SW,Holcim AG,270000,CHF,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,4,FI_TRADING
+223,CP0004,Vanguard Prime,operational_error,BUY,BAYN GY,Bayer AG,480000,EUR,,,Settled - Corrected,0,SO Triage Agent,Settlement date corrected and resubmitted without review.,5,EQ_FLOW
+224,CP0031,Liberty Trust,funding_gap,BUY,AAPL US,Apple Inc,4300000,USD,,,Settled - Funding Received,0,Tom Becker,Slow confirmation. Treasury funded before cutoff.,6,FX_DESK
+225,CP0022,Citadel Prime,funding_gap,SELL,RWE GY,RWE AG,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,7,ETF_MM
+226,CP0028,Ivory Tower,operational_error,SELL,SSE LN,SSE PLC,850000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,1,EQ_FLOW
+227,CP0010,Falcon Capital,insufficient_securities,SELL,SIE GY,Siemens AG,2200000,EUR,,,Failed - Penalty Accrued,6,Tom Becker,No lender had the line. Delivered 6 days late.,2,CREDIT
+228,CP0010,Falcon Capital,funding_gap,BUY,BP LN,BP PLC,580000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,3,EQ_FLOW
+229,CP0016,Titan Custody,operational_error,BUY,IFX GY,Infineon Technologies AG,1450000,EUR,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,4,FI_TRADING
+230,CP0025,Fortress Bank,funding_gap,SELL,LGEN LN,Legal & General Group PLC,3200000,GBP,,,Settled - Funding Received,1,Alex Analyst,Buyer's cash arrived a day late.,5,ETF_MM
+231,CP0033,Neptune Finance,funding_gap,SELL,ENGI FP,Engie SA,420000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,6,FX_DESK
+232,CP0022,Citadel Prime,insufficient_securities,SELL,SAP GY,SAP SE,2200000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short after a late recall. Borrow arranged, delivered on time.",7,EQ_FLOW
+233,CP0012,Summit Finance,operational_error,SELL,MBG GY,Mercedes-Benz Group AG,690000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,1,CREDIT
+234,CP0019,Silver Creek,funding_gap,BUY,NG LN,National Grid PLC,1050000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,2,EQ_FLOW
+235,CP0041,Vertex Holdings,operational_error,SELL,BATS LN,British American Tobacco PLC,3200000,GBP,,,Settled - Corrected,0,Priya Nair,Instruction amended by hand and matched before cutoff.,3,ETF_MM
+236,CP0041,Vertex Holdings,operational_error,BUY,HOLN SW,Holcim AG,1750000,CHF,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,4,FI_TRADING
+237,CP0004,Vanguard Prime,funding_gap,SELL,BAYN GY,Bayer AG,320000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,5,FX_DESK
+238,CP0015,Sapphire Bank,insufficient_securities,SELL,AAPL US,Apple Inc,1150000,USD,,,Settled - Borrow Executed,0,Tom Becker,Short for delivery. Borrowed from stock loan and delivered on the intended date.,6,EQ_FLOW
+239,CP0022,Citadel Prime,operational_error,SELL,RWE GY,RWE AG,520000,EUR,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,7,ETF_MM
+240,CP0028,Ivory Tower,funding_gap,BUY,SSE LN,SSE PLC,1250000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,1,CREDIT
+241,CP0028,Ivory Tower,insufficient_securities,BUY,SIE GY,Siemens AG,1150000,EUR,,,Settled - Partial Release,7,Priya Nair,Took the partial and waited for the balance. Onward delivery 7 days late.,2,EQ_FLOW
+242,CP0010,Falcon Capital,operational_error,BUY,BP LN,BP PLC,270000,GBP,,,Settled - Corrected,0,SO Triage Agent,Place of settlement corrected and resubmitted without review.,3,FI_TRADING
+243,CP0016,Titan Custody,funding_gap,SELL,IFX GY,Infineon Technologies AG,480000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,4,FX_DESK
