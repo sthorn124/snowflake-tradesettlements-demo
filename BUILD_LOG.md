@@ -7063,3 +7063,133 @@ Promotion candidates: 0 new; no trigger fired; none promoted.
 TODO changes: closed "The Supervisor tile read '2.0K' where a complete run should read about 2.7K" (Part 1's finding). Added "Browser checks of `prompts/023`" and "Standing case 50 is a state the flow can no longer produce".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 17: the Supervisor page's straight-through figures read the last 30 days (`prompts/024`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com`. That account is in `SO Supervisors`, `SO Users` and `SO Demo Admins`, so its reads are full scope; it is not in `SO Analysts`. Read back at the start: `SO Users` 13 users with subgroups `SO Administrators`, `SO Supervisors` and `SO Analysts`; `SO Analysts` 1 user; `SO Supervisors` 12; `SO Demo Admins` 10, no subgroups.
+- **sail:**
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`) loaded the Supervisor page after the Prepare.
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW) opened the Cases page, the main case of run 74 and its past cases list.
+  - Both sessions were live (`sail pages settlement-ops` listed 3 and 2 pages). No sail write.
+  - The preflight script's sail check failed with HTTP 500 as in sessions 15 and 16 (it passes the build parameter's whole cell as the site name).
+- **Not used:** the runtime server; any Snowflake or Databricks path except Appian record types; Designer; Agent Studio. No script for Scott.
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session, and the work carried on from the summary.
+- **The prompt:** the planning chat's banked copy, `prompts/024-phase12-supervisor-last-30-days.md`, pulled from `origin/main` at `9f32f1f` together with `prompts/025`, which was not run.
+
+**Read:**
+- appian-supplemental `SKILL.md` (version 2026-12-08; the installed copy equals the repo's apart from a backup file kept beside it) and `references/record-types.md` (the `addRecordTypeField` entries).
+- Appian's `appian` skill: `SKILL.md` and `references/tools-mcp.md` (the CSV form of `insertRecordData`).
+- Docs-search before the chart edit: the Line Chart Component (`categories` a text list shown left to right in its order, `series`, `yAxisMin`/`yAxisMax`, `referenceLines`, `height` SHORT among MICRO/SHORT/MEDIUM/TALL) and the Chart Reference Line Component (`label`, `value`, `color` hex, `style` DASH). Every parameter the card uses was already on it; only the categories and the data changed.
+
+**Preflight.**
+- Plan real; design surface present (`listRecordTypes` with query "Past" found `SO Past Case`).
+- Plugin 26.9.35, build `20261207-185142`; its `composerCommit` `09f2e130…` equals the pack's manifest; App Market up to date. The drift is as in sessions 10 to 16 (toolchain pins, sail, the Kiro-installed skill manifest) and was not acted on.
+- NY was in BOTH mode, run 73 Ready since 8:22 PM, so the per-session ritual had run inside that day's Prepare.
+
+### What changed, by object
+Sources are in `.work/p24/`. Each is what the save tool wrote back after the last save; the page's equals what was sent, by `cmp`.
+- **`SO Past Case`** (`08e35598-1e37-4b9c-a832-c63245f61165`) version 4 → **5**.
+  - New field `desk`: `db205c85-fcf8-4f43-a6ee-b39cf238d6eb`, TEXT, VARCHAR(255), display "Desk", empty on rows 1 to 35.
+  - **Rows 36 to 60 deleted** by id with `deleteRecordData` ("Deleted successfully"). A read first showed 60 rows, id sum 1,830, max id 60, and all 25 of ids 36 to 60, each with `closedDaysAgo`. A read after showed 35 rows, id sum 630, max 35, none of ids 36 to 243.
+  - **Rows 36 to 243** of `fixtures/past-cases.csv` inserted by id with `insertRecordData`, in two calls (36 to 139, 140 to 243), with `versionId` 5. The CSV left out `openedOn` and `closedOn`, which are empty on these rows. Each response echoed every row.
+  - The file was regenerated from `.work/gen/past_cases_rows.py` to scratch and was equal to the repo's copy by `cmp`.
+- **`SO_pastCases`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_645609`) 1 → **2**: one more filter, `closedDaysAgo` is null. `.work/p22/SO_pastCases.sail` was equal to deployed version 1 by `cmp` before the edit.
+- **`SO_penaltiesAvoidedRecent`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_645643`) 1 → **2**.
+  - One query for every row with `closedDaysAgo` filled and at most 30, with the fields the counts need (`closedBy`, `closedDaysAgo`, `desk` among them).
+  - It returns what version 1 did (`totalUsd`, `count`, `windowDays`, priced the same way), and adds `closedCount`, `agentCount`, `byWeek` and `byDesk`. `project.md` has the shapes.
+  - `.work/p23/SO_penaltiesAvoidedRecent.sail` was equal to deployed version 1 by `cmp` before the edit. The save's only warning: `batchSize` 1000 is above 500.
+- **`SO_supervisorCommand`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564509`) 20 → **21**.
+  - Written by `.work/gen/p24_sup_patch.py` from `.work/p23/SO_supervisorCommand.sail`, which was equal by `cmp` to deployed version 20, read again just before the save.
+  - New locals: `recentClosed`, `recentAgent`, `recentWeeks`, `recentDesks`, `st30Count`, `st30Total`, `st30Pct`, `gatePct`, `weekLabels`, `weekRows`; per desk `dRecIdx`, `dRec`, `dSt`, `dStAll`, `dAll`. `haveTrend` is now "the rule returned rows".
+  - Changed: the fifth tile, the desk grid's `stPct` and its column tooltip, the trend card's title and the chart's categories and data. Words and figures are in `project.md`.
+- **Not changed, as the prompt requires:** rows 1 to 35, `SO_caseContext`, `SO_caseDetail`, the standing cases, the agents, the 15 demo trades, the penalty rates; on the page, the House line and everything outside the two tiles, the trend card and the STP column.
+- **Prepare on both** (`SO_prepareRun` `0000f0b2-3422-8000-2c92-7f0000014e7a` through `testProcessModel`, run name DEMO, mode BOTH): process 536925020, run record **74**, pressed 02:24:37 UTC (9:24 PM local). Read Ready at about 02:26:30 UTC: "Ready to present on Snowflake and Databricks. Loaded today at 9:25 PM by Scott Thorn." Cases **367** Pending Analyst (main, TRD9DEMO01), **368** Escalated, **369** Resolved - Straight Through.
+
+### Checks (expected values stated before each run)
+- **Check 1, the rows: PASS.** Read through `validateExpression` after the insert.
+  - 243 rows.
+  - The 208 new rows: ids 29,016, notional 291,250,000, days late 84, days ago 2,976, note lengths 13,551, all as computed from the file. Also: no empty `closedDaysAgo` or `desk`, both dates empty on all 208, 132 closed by the agent, 183 on time.
+  - Rows 1 to 35 unchanged: id sum 630, notional 209,180,000, days late 49, note lengths 1,922, `closedDaysAgo` and `desk` empty, dates present.
+  - The 15 counterparties: each id and name equal to its record through `SO_dataRef` in SNOWFLAKE and DATABRICKS mode (CP0002 Atlas Securities … CP0046 Alpine Partners).
+- **Check 2, `SO_pastCases`: PASS on version 2.**
+  - Control first, on version 1 with the 243 rows: Summit Finance (CP0012), funding gap, BUY returned six of the new rows (ids 205, 163, 120, 79, 65, 37) and "5 of 6 past cases were funded. Those settled on time. The other 1 settled 2.0 days late on average.".
+  - On version 2: Diamond Trust, insufficient securities, BUY: 14 rows, "9 of 14 past cases were covered by a borrow. Those settled on time. The other 5 settled 8.6 days late on average." Horizon Securities, funding gap, BUY: 8 rows, "6 of 8 past cases were funded. Those settled on time. The other 2 settled 2.5 days late on average." Rosewood Trust, operational error, SELL: 9 rows, "9 of 9 past cases were corrected and resubmitted. Those settled on time." Summit Finance, funding gap, BUY: 0 rows, no finding.
+- **Check 3, the rule: PASS.**
+  - `testRule` in SNOWFLAKE and in DATABRICKS: `closedCount` 208, `agentCount` 132, `count` 183, `windowDays` 30, `totalUsd` 205,161.26974.
+  - By week, oldest first: 50/29, 54/33, 51/33, 53/37. By desk: EQ_FLOW 72/37, ETF_MM 40/28, CREDIT 32/21, FI_TRADING 32/23, FX_DESK 32/23.
+  - One `validateExpression` assertion over SNOWFLAKE, DATABRICKS, BOTH, empty, and BOTH with `stats` from `SO_failHistoryStats`: every count, both lists and the total rounded to 205,161.27 equal in all five. The control, `agentCount` expected 133, failed with `Invalid index (0)`.
+  - **The hand table:**
+    - Inputs read from NY in one `validateExpression`: `SO_fxToUsd` of one million (EUR 1,080,000; GBP 1,270,000; CHF 1,130,000; USD 1,000,000), the equity rate 1 bp a day, and `SO_usualDaysLate` for the 43 counterparty and reason pairs of the on-time rows. Every pair has the COUNTERPARTY basis, with 9 to 81 fails.
+    - The table is `.work/p24/on-time-hand-table.tsv`, written by `.work/gen/p24_hand_table.py` from the file and those inputs (`.work/p24/usual-days-2026-12-17.txt`).
+    - Result: 183 rows, 262,596,700.00 USD eq., avoided **205,161.27**, equal to the rule to the cent.
+  - **No scaling.** The prompt estimated about 196K. The band of 180K to 225K holds, so no notional was changed.
+- **Check 4, the page after a fresh Prepare on both** (run 74, Ready; design account render, 3,187 ms, no error):
+  - The resolved cases are SO-41 and SO-42 (Resolved - Analyst), SO-50 and SO-369 (Resolved - Straight Through). All four are on EQ_FLOW.
+  - **Tile:** "Straight-through · 30 days", "63" in green (`#17715B`), " %", "134 of 212 resolved · gate at 80". By hand: (132 + 2) / (208 + 4) = 63.2%.
+  - **Trend:** "STRAIGHT-THROUGH RATE BY WEEK"; chart categories "4 wks ago", "3 wks ago", "2 wks ago", "Last 7 days"; data 58, 61, 65, 68; reference line "target 60%" at 60, `#B3261E`, DASH; "Gate held at 80 throughout."; no "cycle on record" text. By hand: 29/50 = 58.0, 33/54 = 61.1, 33/51 = 64.7, (37 + 2) / (53 + 4) = 68.4.
+  - **Desk STP:**
+    - EQ_FLOW 51% (amber `#96590A`): (37 + 2) / (72 + 4) = 51.3.
+    - FX_DESK 72%: 23/32 = 71.9.
+    - CREDIT 66%: 21/32 = 65.6.
+    - ETF_MM 70%: 28/40 = 70.0.
+    - All three in green. FI_TRADING is not listed, as before.
+  - **Penalties avoided · 30 days:** "207.9K USD eq.", "of ~403.8K a month lost to fails", tooltip "An estimate. 187 cases closed on time in the last 30 days, …".
+    - The parts: the four resolved cases 2,724.88 USD eq. (SO-41 6.17, SO-42 5.10, SO-50 2,033.29, SO-369 680.31) plus the rule's 205,161.27, which makes 207,886.15.
+    - **Once the main case is closed** it will read **224.3K**: SO-367's expected penalty, 15,174.94 EUR = 16,388.93 USD eq. (Diamond Trust, insufficient securities, 8.114942 days), joins the sum (224,275.08). Computed, not read: the case was not closed.
+  - The House line under the desk grid reads "16 open · 262.4M USD eq. · 7 inside 4h · 4 escalated · 50% straight-through", unchanged by design.
+- **Check 5, page server time** (`testInterface` durationMs):
+  - Before the change: 3,266, 3,264, 3,203.
+  - After the Prepare, one at a time: 3,187, 3,237, 3,366.
+  - Between the deploy and the Prepare: 2,938 alone, then 4,770 and 4,622 for two renders sent at the same moment.
+- **Check 6, against the render saved before the change: PASS.** `.work/gen/render_leafdiff.py`, version 20 against version 21 on the same data (run 73): 27 changed, 26 removed, 63 added.
+  - **Changed by the edit:** the fifth tile (label, value, colour, sub-line, tooltip), the Penalties tile's value (189.8K → 207.9K) and the count in its tooltip (25 → 187), the STP column's four figures, three colours and help tooltip, and the trend card's title.
+  - **Removed and added:** the "1 cycle on record" text and its sentence went, and the chart and "Gate held at 80 throughout." came in.
+  - **Clock-driven, in code the edit did not touch:** the "read" time; "oldest waiting"; three analyst-queue "oldest" figures; one "h to cutoff"; three wait times in the escalations grid; and the cutoff runway's 22:00 and 23:00 values. In the runway, 0.27M moved from one hour to the other and the total was the same.
+  - Nothing else changed.
+- **As `sam.supervisor` via sail, run 74:**
+  - `load --fresh settlement-ops Supervisor` loaded with no error and no ⚠ line.
+  - The tile: "Straight-through · 30 days\n63 %\n134 of 212 resolved · gate at 80".
+  - The Penalties tile: "Penalties avoided · 30 days\n207.9K USD eq.\nof ~403.8K a month lost to fails".
+  - The trend card: "STRAIGHT-THROUGH RATE BY WEEK", "Straight-through %: 4 wks ago=58, 3 wks ago=61, 2 wks ago=65, Last 7 days=68", "Gate held at 80 throughout.", and no "cycle on record".
+  - The desk grid in sail's stored YAML: EQ_FLOW 51%, FX_DESK 72%, CREDIT 66%, ETF_MM 70%.
+- **As `alex.analyst` via sail, run 74:**
+  - The Cases page listed 00367, 00368 and 00369.
+  - SO-367's record view (opened by `navigate`) showed "Appian · Past cases". The pane read "9 of 14 past cases were covered by a borrow.", "Those settled on time. The other 5 settled 8.6 days late on average.", and "→ See the 14 cases".
+  - The click turned it into "Hide the 14 cases" and opened "Past cases · this desk's 14 closed cases with Diamond Trust for insufficient securities on a purchase, newest first", with a grid "showing 1-14 of 14". The first row is as in sessions 15 and 16: "6 Nov 2026, SAP GY SAP SE, 10.5M EUR, Settled - Borrow Executed, On time, Alex Analyst, …".
+  - No ⚠ line.
+
+**Throwaway objects:** none was created. Every read ran through `validateExpression`, `testRule` or `testInterface`.
+
+**End state:** NY prepared on both, run 74, "Ready to present on Snowflake and Databricks. Loaded today at 9:25 PM by Scott Thorn."; main case SO-367 Pending Analyst.
+
+### Not verified, and why
+- **Geometry** is browser-only (`TODO.md`, "Browser checks of `prompts/024`"):
+  - whether the six tiles are the same height;
+  - whether the new tile's label and its line each fit one line;
+  - whether the chart's four labels overlap;
+  - how the chart draws its line and target.
+- **The trend card's fallback** (the "N cycle on record" text, shown only when the rule returns no rows) was not rendered on version 21. Its expression is version 20's, which rendered it on the before render; only the condition that shows it changed.
+- **The tile's empty branch** ("—" and "nothing resolved yet") needs no resolved case and no rule row, and was not rendered.
+- **The Penalties tile after the main case is closed** is computed, not read: the prompt asks for what it will read, and the case was left open.
+- **The Supervisor page as an analyst** was not read: it is gated to `SO Supervisors`.
+
+### Deviations
+- **The House line is unchanged** and still gives the resolved cases' rate (50%) beside the tile's 63%. The prompt said nothing else on the page changes. A ruling is in `TODO.md`.
+- **The tile's empty line reads "nothing resolved yet"**, where version 20 read "nothing resolved yet today". The prompt did not word the empty state, and "today" no longer describes the tile.
+- **A week with no cases would show a gap** (`pct` null) rather than 0. The prompt did not cover that case, and all four weeks have cases.
+- **Rows 103 and 188 were inserted with their notes as the file has them** ("Onward delivery 1 days late."), so check 1's note lengths still matched the file. The fix belongs to the generator (`TODO.md`).
+
+### Findings
+- **The avoided total is 205,161.27 USD eq., not the prompt's estimate of about 196K.** The hand table agrees with the rule to the cent, from the same days the case screen uses. The estimate was within the band, so nothing was scaled. Read against the 262,596,700 USD eq. value, the days average 7.81 weighted by value. Where the planning chat's figure came from was not traced.
+- **Two renders sent at the same moment took 4.8 and 4.6 s**, against 2.9 to 3.4 s for one at a time on the same page. Two sent together before the change took 3.3 and 3.2 s. One draw each, not a measurement of the page.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 new; no trigger fired; none promoted.
+
+- No open trigger was exercised in a way that rules it. No rule took a minimum or maximum over a record query's dates. The sail reads opened the record view by `navigate` after `load --fresh`, so the `sail load` replay candidate was not tested.
+
+TODO changes: added "Browser checks of `prompts/024`", "The House line under the desk grid still gives the resolved cases' rate" and "Two of the 30-day past cases say '1 days late'".
+
+**Promotion checkpoint: current through this entry.**

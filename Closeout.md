@@ -1,137 +1,153 @@
-# Closeout — 2026-12-17 — prompts/023: Penalties avoided reads the last 30 days
+# Closeout — 2026-12-17 — prompts/024: the Supervisor page's straight-through figures read the last 30 days
 
-## What the tile reads
+## What the two tiles read
 
-**On a fresh Prepare on both (run 73, read once the status line said Ready): "Penalties avoided · 30 days", 189.8K USD eq., "of ~403.8K a month lost to fails".**
-- The figure is 189,815.07 USD eq.
-- 2,724.88 of it is the four resolved cases: standing cases SO-41, SO-42 and SO-50, and the run's released case SO-366.
-- 187,090.19 is the 21 cases the desk closed on time in the last 30 days, from `SO_penaltiesAvoidedRecent`.
-- `sam.supervisor` read the same tile through sail.
+These are the readings on a fresh Prepare on both platforms (run 74), taken once the status line said Ready. `sam.supervisor` saw the same through sail.
 
-**After the main case is closed: about 206.2K.** SO-364's expected penalty is 15,174.94 EUR, which is 16,388.93 USD eq. Adding it gives 206,204.00. This is computed, not read: the prompt says not to close the main case.
+**"Straight-through · 30 days": 63 %, "134 of 212 resolved · gate at 80".**
+- 132 of the 208 cases the desk closed in the last 30 days were closed by the agent.
+- Two of the page's four resolved cases add to that: SO-50 and the run's released case SO-369.
+- (132 + 2) / (208 + 4) = 63.2%.
 
-## Part 1: the 2.0K, settled before any write
+**"Penalties avoided · 30 days": 207.9K USD eq., "of ~403.8K a month lost to fails".**
+- 2,724.88 USD eq. comes from the four resolved cases: SO-41 6.17, SO-42 5.10, SO-50 2,033.29 and SO-369 680.31.
+- 205,161.27 comes from the 183 cases closed on time in the last 30 days (`SO_penaltiesAvoidedRecent`).
+- Together that is 207,886.15. The tooltip's count is 187.
 
-The released case is in the sum. On run 72, Ready, the tile read "2.7K" as `sam.supervisor` through sail and as the design account. The resolved cases added to 2,724.88 USD eq.:
+**Once the main case is closed: about 224.3K.**
+- SO-367's expected penalty is 15,174.94 EUR, which is 16,388.93 USD eq. Adding it gives 224,275.08.
+- This is computed, not read: the case was left open.
 
-| Case | Status | Counterparty, reason, asset class | Penalty |
-|---|---|---|---|
-| SO-41 | Resolved - Analyst | Vanguard Prime, operational error, ETF, 2,402,071 JPY | 921.61 JPY = 6.17 USD eq. |
-| SO-42 | Resolved - Analyst | Liberty Trust, insufficient securities, bond, 11,101,052 JPY | 761.99 JPY = 5.10 |
-| SO-50 | Resolved - Straight Through | Fortress Bank, insufficient securities, bond, 27,202,243 EUR | 1,882.68 EUR = 2,033.29 |
-| SO-363 | Resolved - Straight Through | Rosewood Trust, operational error, equity, 634,800 EUR | 629.91 EUR = 680.31 |
-
-Without SO-363 the four cases add to 2,044.56, which is the "2.0K". So session 15's reading was taken while the released case was not yet resolved, during a Prepare or before its triage finished. Which of the two was not established. Nothing in `SO_supervisorCommand`'s sum was changed for it.
-
-**Case 50, reported and not changed:**
-- Status Resolved - Straight Through; `insufficient_securities` on a SELL.
-- Proposed remediation "Arrange cover borrow / partial release"; disposition "Settled - Borrow Executed".
-- Since `prompts/016` such a plan goes to a person whatever it scores, so the real flow can no longer produce this case. It is a new TODO item for the planning chat and Scott.
+**The page's other changes on that Prepare:**
+- **The trend card:** "STRAIGHT-THROUGH RATE BY WEEK". The chart shows 58, 61, 65 and 68 at "4 wks ago", "3 wks ago", "2 wks ago" and "Last 7 days", under the dashed 60% target line, and the card ends "Gate held at 80 throughout."
+- **The desk grid's STP column:** EQ_FLOW 51% (amber), FX_DESK 72%, CREDIT 66%, ETF_MM 70%.
 
 ## Scope and identity
 
-- **Dev MCP:** every call ran as `scott.thorn@appian.com`, in `SO Supervisors`, `SO Users` and `SO Demo Admins`, so reads are full scope; not in `SO Analysts`. Read back at the start.
-- **sail, reading only:**
-  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): the Supervisor page.
-  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): the Cases page and the main case.
-  - Both were live. The preflight script's sail check failed with HTTP 500 as before, because it passes the build parameter's whole cell as the site name.
-- **Not used:** the runtime server; any Snowflake or Databricks path except Appian record types; Designer; Agent Studio. No script for Scott.
-- **Claude Code:** the session ran there, so `credits.py` was not run and there is no credits line. The context was summarized once mid-session.
-- **Read:**
-  - appian-supplemental `SKILL.md` 2026-12-08 (the installed copy equals the repo's) and `references/record-types.md`.
-  - Appian's `appian` skill: `SKILL.md`, `references/record-types.md` and `references/tools-mcp.md`. The pack's manifest equals the plugin's `composerCommit` `09f2e130…`.
-  - No docs-search: the interface edit changed one card's words and values, not its layout or styling.
-- **Preflight:** plugin 26.9.35, build `20261207-185142`, App Market up to date. Drift as before, not acted on. The per-session ritual had run inside that day's Prepare (run 72).
+- **The session:** ran in Claude Code from `prompts/024-phase12-supervisor-last-30-days.md`. It was pulled from `origin/main` at `9f32f1f`, together with `prompts/025`, which was not run. `credits.py` was not run: Claude Code has no Kiro session store. The context was summarized once mid-session, and the work carried on from the summary.
+- **Dev MCP:** every read, write, render and process run went through the Dev MCP as `scott.thorn@appian.com`. That account is in `SO Supervisors`, `SO Users` and `SO Demo Admins`, so its reads are full scope; it is not in `SO Analysts`. Groups were read back as `project.md` records them.
+- **sail:** two persona sessions, both live, reading only.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`) on the Supervisor page.
+  - `~/.sail-alex.analyst` (`alex.analyst`, desk EQ_FLOW) on the Cases page and the main case.
+- **Not used:** the runtime server; Snowflake or Databricks except through Appian record types; Designer; Agent Studio. No script for Scott.
+- **Docs:** consulted before the chart edit: the Line Chart and Chart Reference Line components.
 
 ## What changed, by object
 
-- **`SO Past Case`** (`08e35598-…`), version 3 → 4:
-  - New field `closedDaysAgo` (`67e21305-357d-49ef-884d-ebad54305fd4`, Integer), empty on rows 1 to 35.
-  - Rows 36 to 60 of `fixtures/past-cases.csv`, inserted by id after a read showed none of those ids existed. The file regenerated from its script was equal to the repo's copy; it needed no scaling and no correction.
-  - The 25 rows are the desk's cases closed in the last 30 days: nine other counterparties, 14 equity tickers, 21 settled on time, 7 closed by the agent. They have no dates, so the window never empties.
-- **`SO_penaltiesAvoidedRecent`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_645643`, new, version 1), with inputs `dataMode` and `stats`.
-  - It reads the rows with `closedDaysAgo` filled and at most 30 (one named value) and `daysLate` 0.
-  - Each row is priced as the tile prices a resolved case: its value in USD eq., at the equity rate, times its counterparty's usual days late for its reason.
-  - It returns `totalUsd`, `count` and `windowDays`.
-- **`SO_supervisorCommand`** (`_a-0000f057-…_564509`), version 19 → 20, written by `.work/gen/p23_sup_patch.py`:
-  - label "Penalties avoided · 30 days";
-  - value: the resolved sum plus the rule's total, unit "USD eq.";
-  - line under it: "of ~<yearly ÷ 12> a month lost to fails";
-  - tooltip: "An estimate. N cases closed on time in the last 30 days, …" with the FX basis note;
-  - `SO_failHistoryStats` is read once whether or not a case is resolved, and passed to the rule.
-  - Nothing else on the page changed.
-- **Not changed, as required:** rows 1 to 35, `SO_pastCases`, `SO_caseContext`, `SO_caseDetail` (its Resolution card still reads "Penalties avoided (est.)"), the standing cases, the agents, the 15 demo trades and the penalty rates.
+- **`SO Past Case`**, version 4 → 5.
+  - New field `desk` (`db205c85-fcf8-4f43-a6ee-b39cf238d6eb`, Text). It is empty on rows 1 to 35.
+  - Rows 36 to 60 were deleted by id. A read first showed all 25 were there.
+  - Rows 36 to 243 of `fixtures/past-cases.csv` were inserted by id, in two calls. A read first showed none of those ids existed.
+- **`SO_pastCases`**, version 1 → 2. A row with `closedDaysAgo` filled is not read, so the case screen still reads rows 1 to 35 only.
+- **`SO_penaltiesAvoidedRecent`**, version 1 → 2.
+  - One query over the 30-day rows.
+  - Unchanged: the on-time total, the count and `windowDays`.
+  - New: `closedCount`, `agentCount`, `byWeek` (four weeks, oldest first) and `byDesk`.
+- **`SO_supervisorCommand`**, version 20 → 21, generated by `.work/gen/p24_sup_patch.py` from the version 20 source.
+  - The Straight-through tile.
+  - The trend card, now by week.
+  - The desk STP column and its tooltip.
+  - The Penalties tile's value follows the new rows; its words did not change.
+- **Prepare on both:** run 74, process 536925020, pressed 02:24:37 UTC.
+- **Sources:** in `.work/p24/`. The hand table of the 183 on-time rows is `.work/p24/on-time-hand-table.tsv`, written by `.work/gen/p24_hand_table.py`.
 
 ## Checks
 
-| Check | Result |
-|---|---|
-| Before the insert | The nine counterparties and 14 tickers equal their records by id, name, asset class (equity) and currency, in SNOWFLAKE and DATABRICKS mode |
-| 1. The rows | PASS. 60 rows. New 25: ids 1,200, notional 250,400,000, daysLate 13, closedDaysAgo 325, note 1,528, text 3,972, as the file. Old 35 unchanged: ids 630, notional 209,180,000, daysLate 49 |
-| 2. `SO_pastCases` | PASS. The three findings word for word from 14, 8 and 9 rows; no new row on any case |
-| 3. The rule | PASS. 187,090.19 over 21 rows (hand table 187,090.14) in every mode, with and without `stats`. The control expecting 187,190.14 failed. Window break-test: 10 days gave 10 rows, 30 gave 21, 0 gave none |
-| 4. Fresh Prepare on both | Run 73, process 268491809, pressed 01:22:18 UTC, Ready at the first read 98 s later. The tile is 2,724.88 + 187,090.19 = 189,815.07, "189.8K" |
-| 5. Server time | Before: 1,929 / 2,164 / 2,010 ms. After: 1,850 / 2,672 / 2,238 ms |
-| 6. Only the tile changed | PASS. 15 of 5,095 leaves changed: the tile's 4, and 11 that follow the clock (read time, waits, hours left, two runway bars where one item of about 0.27M crossed an hour) |
+1. **The rows: PASS.**
+   - 243 rows.
+   - The 208 new rows: ids 29,016, notional 291,250,000, days late 84, days ago 2,976, note lengths 13,551. All equal the file.
+   - Rows 1 to 35 are unchanged.
+   - The 15 counterparty ids and names equal their records on both platforms.
+2. **`SO_pastCases`: PASS.**
+   - The three findings of `prompts/022` read word for word, from 14, 8 and 9 rows.
+   - Summit Finance (CP0012), funding gap, BUY returns no rows and no finding. Before the filter it returned six rows and a finding.
+3. **The rule: PASS.**
+   - Counts: 208 closed, 132 by the agent, 183 on time.
+   - By week: 29 of 50, 33 of 54, 33 of 51, 37 of 53.
+   - By desk: EQ_FLOW 37 of 72, ETF_MM 28 of 40, CREDIT 21 of 32, FI_TRADING 23 of 32, FX_DESK 23 of 32.
+   - Total: 205,161.27 USD eq. The hand table gives the same to the cent.
+   - The results were identical in SNOWFLAKE, DATABRICKS, BOTH and empty mode, and with `stats`. A control with one wrong expectation failed.
+   - No scaling was needed. The prompt estimated about 196K, and the band is 180K to 225K.
+4. **The page after a fresh Prepare on both: PASS.** The figures are in the first section, and each equals the counts added by hand. All four resolved cases are on EQ_FLOW, so EQ_FLOW is (37 + 2) / (72 + 4) = 51%.
+5. **Page server time:** 3,266, 3,264 and 3,203 ms before; 3,187, 3,237 and 3,366 ms after.
+6. **Against the render saved before the change: PASS.**
+   - Changed by the edit: the two tiles, the trend card and the STP column.
+   - Also changed: clock-driven text in code the edit did not touch (read time, wait times, the runway's split between two hours).
 
-The rule's per-row table is in `BUILD_LOG.md`, 2026-12-17 session 16. Every row's usual days are its counterparty's own.
+## As personas, through sail (run 74)
 
-## As personas, through sail (run 73)
-
-- **`sam.supervisor`, Supervisor page:** "Penalties avoided · 30 days", "189.8K USD eq.", "of ~403.8K a month lost to fails". "Straight-through today" reads "2 of 4 resolved".
-- **`alex.analyst`, main case SO-364:**
-  - The pane "Appian · Past cases" reads "9 of 14 past cases were covered by a borrow." and "Those settled on time. The other 5 settled 8.6 days late on average."
-  - "See the 14 cases" opens the list, "showing 1-14 of 14", newest first, as in session 15. No ⚠ line.
+- **`sam.supervisor`, Supervisor page:** it loaded with no error.
+  - The tile read "Straight-through · 30 days", "63 %", "134 of 212 resolved · gate at 80".
+  - The trend card showed the chart (58, 61, 65, 68) and no "cycle on record" text.
+  - The STP column read 51%, 72%, 66% and 70%.
+- **`alex.analyst`, main case SO-367:**
+  - The pane "Appian · Past cases" read "9 of 14 past cases were covered by a borrow."
+  - "See the 14 cases" opened the list, "showing 1-14 of 14".
 
 ## Not verified, and why
 
-- **Geometry, browser-only:** whether the six tiles are the same height, whether the new label and its line each fit one line, and how the tooltip reads.
-- **The withheld branch** ("N fails prevented · CSDR est.") was not rendered. It needs a partial history read, and the page's readers are full scope.
-- **The tile after the main case is closed** is computed, not read.
+- **Geometry** is browser-only: the tile heights, one-line labels, and how the chart draws its line and labels.
+- **The trend card's fallback text,** shown only when the rule returns no rows, was not rendered on version 21. Its expression is version 20's, which did render.
+- **The tile's empty branch** ("—", "nothing resolved yet") was not rendered.
+- **The Penalties tile after the main case closes** is computed, not read.
 
 ## Browser checklist for Scott (also in `TODO.md`)
 
-NY is prepared on both: run 73, main case SO-364.
-1. As `sam.supervisor`, open the Supervisor page. The sixth tile reads "Penalties avoided · 30 days", "189.8K USD eq.", "of ~403.8K a month lost to fails". Check the six tiles are the same height, and that the label and the line under the figure each stay on one line at your width.
-2. Hover the tile. It reads "An estimate. 25 cases closed on time in the last 30 days, each at a CSDR-style daily accrual for its asset class times the days its counterparty's fails for that reason have usually run late. The monthly figure is the same sum over every failed settlement in the history, per month." then the FX basis note. Check it reads well.
-3. Optional: close the main case with Record Disposition. The tile should read about 206.2K.
+NY is prepared on both (run 74; main case SO-367). As `sam.supervisor`, open the Supervisor page:
+1. The six tiles are the same height. On the fifth, "Straight-through · 30 days" and "134 of 212 resolved · gate at 80" each fit one line.
+2. STRAIGHT-THROUGH RATE BY WEEK draws four points joined by a line (58, 61, 65, 68) under the dashed "target 60%" line. The labels "4 wks ago", "3 wks ago", "2 wks ago" and "Last 7 days" do not overlap.
+3. The desk grid's STP column has a figure on every row: EQ_FLOW 51% (amber), FX_DESK 72%, CREDIT 66%, ETF_MM 70%.
+4. Hover the tile: "The share of cases closed in the last 30 days that the agent released without a person. The gate has been 80 throughout."
 
 ## Rulings needed
 
-- **Case 50:** whether it moves to a state the flow can produce, for example Resolved - Analyst with a person's disposition, or onto a fail reason the agent can release. Either changes the Straight-through tile. The planning chat proposes.
+- **The House line under the desk grid** still ends "· 50% straight-through", the resolved cases alone, beside the tile's 63%. The prompt said nothing else changes, so it was left. Options:
+  - (a) make it the 30-day figure;
+  - (b) keep the figure and say "today";
+  - (c) drop it.
 
 ## Deviations
 
-- The rule also returns `windowDays`, so the tile's label and tooltip take the 30 from one place.
-- The tooltip's N is the resolved cases plus the rule's count, 25 on a fresh Prepare, matching the two parts of the value.
+- The House line was left as it was (above).
+- The tile's empty line reads "nothing resolved yet". It said "… today", and the prompt did not word the empty state.
+- A week with no cases would show a gap, not 0. All four weeks have cases.
+- Rows 103 and 188 went in with the file's note "Onward delivery 1 days late.". This is the generator's wording, so the note lengths still matched the file. The fix is in `TODO.md`.
+
+## Findings
+
+- **The avoided total is 205.2K, not the prompt's estimate of about 196K.** The hand table and the rule agree, and the total is within the band. Where the estimate came from was not traced.
+- **Two renders sent at the same moment took 4.8 and 4.6 s, against 2.9 to 3.4 s one at a time.** This is one draw each, not a measurement of the page.
 
 ## Throwaway objects
 
-None was created. Every read ran through `validateExpression`, and the application lists no `zz` rule or interface.
+None was created. Every read ran through `validateExpression`, `testRule` or `testInterface`. The application lists no `zz` rule or interface.
 
 ## Promotion candidates
 
-Promotion candidates: 0 found; none promoted. No open trigger fired. Checkpoint current through session 16.
+Promotion candidates: 0 found; none promoted. No open trigger fired. Checkpoint current through session 17.
 
 ## TODO changes
 
-- **Closed:** "The Supervisor tile read '2.0K' where a complete run should read about 2.7K", with Part 1's finding and the new tile's figures.
-- **Added:**
-  - "Browser checks of `prompts/023`" (the checklist above).
-  - "Standing case 50 is a state the flow can no longer produce".
+Added:
+- "Browser checks of `prompts/024`" (the checklist above).
+- "The House line under the desk grid still gives the resolved cases' rate" (a ruling for Scott).
+- "Two of the 30-day past cases say '1 days late'" (for the planning chat).
 
 ## BUILD_PLAN.md changes
 
-- The `prompts/023` item is marked ✅ 2026-12-17.
-- Added under it: "Scott's browser checks of `prompts/023`".
+- The `prompts/024` item is marked ✅ 2026-12-17.
+- Added under it: "Scott's browser checks of `prompts/024`" and his ruling on the House line.
 
 ## `project.md` changes
 
-- `SO Past Case`: the field and the 25 rows.
-- What a fail costs: `SO_penaltiesAvoidedRecent`, and the tile as built in version 20 (189.8K on a fresh Prepare, 206.2K once the main case is closed).
-- The files list: `.work/p23/` and the two generators.
-- The fixtures line: the file now holds 60 rows.
+- **`SO Past Case`:** the `desk` field and the 243 rows, described by counterparty, reason, side, desk and who closed them.
+- **`SO_pastCases` version 2:** what it no longer reads, and the Summit Finance control.
+- **`SO_penaltiesAvoidedRecent` version 2:** its outputs and what was measured.
+- **The Penalties tile:** 207.9K on a fresh Prepare, 224.3K once the main case is closed.
+- **New entry:** the page's straight-through figures, as built in version 21.
+- **Files list and fixtures line:** `.work/p24/`, the two generators, and the file's 243 rows.
 
 ## End state
 
-NY prepared on both, run 73: "Ready to present on Snowflake and Databricks. Loaded today at 8:22 PM by Scott Thorn." Main case SO-364 is Pending Analyst, SO-365 Escalated, SO-366 Resolved - Straight Through.
+- NY is prepared on both, run 74: "Ready to present on Snowflake and Databricks. Loaded today at 9:25 PM by Scott Thorn."
+- Cases: main case SO-367 is Pending Analyst, SO-368 is Escalated, SO-369 is Resolved - Straight Through.
