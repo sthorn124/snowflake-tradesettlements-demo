@@ -8,6 +8,16 @@ From Scott's click-through of the main case, 2026-12-17:
 
 The approved design for Parts 2 and 3 is `mockups/approve_plan_form.html` (Scott, 2026-12-17: "yes. that mockup is much better."). Run this after `prompts/026`. No script. Scott changes one chat agent himself (Part 5); this session does not wait for it.
 
+## Part 0: the page's re-read and the close must not land together
+
+From the review of `prompts/026` (added 2026-12-18). The case screen re-reads every 30 seconds from the approval. Stock Loan Desk's reply was written 62.9 s after the approval and the close ended at 66.8 s (measured). So the page's second re-read lands inside those four seconds, and for half a minute it can show "Needs you · Record the disposition." or a close with no name.
+
+1. **`SO_approvePlanCase` node 10 waits 45 seconds,** not one minute. Consult the docs on the timer event's delay first: a delay under a minute may need the expression form. Nothing else in that model changes.
+2. **`SO_caseNextStep` reads right at any moment of the close.**
+   - Still "In Remediation", with Stock Loan Desk's reply under two minutes old: tag "Nothing needed from you", **"Stock Loan Desk confirmed the borrow. Closing the case."**, the closed row's steps with "Closed" as the current step, and `waiting` true. "Record the disposition." shows only once the reply is two minutes old.
+   - A case closed by the confirmation is told by its `resolvedOn`, from one second before the reply to two minutes after it, not by the Disposition Recorded event's time. A read that lands before that event is written then says the same.
+3. **Record Disposition opens empty on an Escalated case.** The agent's path was not taken there, so "Carried out as the agent proposed" is the wrong start. Every other open case opens filled in as now.
+
 ## Part 1: the evidence block says what it is
 
 In `SO_caseDetail`, on every case that shows evidence:
@@ -57,7 +67,7 @@ The agent card's score bar has 20 cells and is cut off with "…" in a window 1,
 
 ## Rules
 
-- No Dev MCP write touches nodes 16, 17 or 18 of `SO_triageCase`. This session does not change that model, `SO_approvePlanCase`, the agents or the standing cases.
+- No Dev MCP write touches nodes 16, 17 or 18 of `SO_triageCase`. This session does not change that model, the agents or the standing cases. In `SO_approvePlanCase` it changes node 10's delay and nothing else.
 - Keep everything `prompts/026` built: the next-step strip, the button's place, the refresh.
 - Consult the docs before the layout edits (columns in a dialog, the tag and stamp components).
 - No new platform logo anywhere.
@@ -66,6 +76,10 @@ The agent card's score bar has 20 cells and is cut off with "…" in a window 1,
 
 ## Checks
 
+0. **Part 0.**
+   - As `alex.analyst` on a fresh main case, approve the plan. Report the seconds from the approval to the reply and to the end of the close. A fresh read at about 35 seconds says "Waiting for Stock Loan Desk"; one at about 65 seconds says "Closed".
+   - `SO_caseNextStep`: the nine rows of `prompts/026` still pass, with two new rows (the reply 30 seconds old and the case still In Remediation; Resolved - Analyst with `resolvedOn` three seconds after the reply and no disposition event). A control with one expectation wrong fails.
+   - The form opens empty on the run's escalated case and filled on the main case.
 1. **Part 4, three Prepares: Snowflake, Databricks, both.** In each, the main case's stored note reads "Needed by: 19 Dec 2026." and holds no "2026-12". The five stories land as before: held, escalated, three released. The 17 standing cases' context equals a copy taken before the change.
 2. **The evidence block,** on the main case in each mode and on the escalated case: the heading with the right N, and each label as Part 1 gives it. In a one-platform mode the other platform's name appears nowhere on the screen.
 3. **The seller's pane:** both boxes, the request's subject equal to the stored message, both links opening and closing, as the design account.
@@ -78,14 +92,15 @@ The agent card's score bar has 20 cells and is cut off with "…" in a window 1,
 
 Through sail, where a live session exists. Otherwise the checks join Scott's list.
 
-- **`alex.analyst`, prepared on both:** the main case shows "What the agent checked · 4 sources", the pane "Appian · Delivery check with the seller" with "We asked" above "<sender> replied", and he opens "Read our request". From the strip he opens the dialog: it reads "Approve the plan", two cards, "Approve and send both". He cancels.
+- **`alex.analyst`, prepared on both:** the main case shows "What the agent checked · 4 sources", the pane "Appian · Delivery check with the seller" with "We asked" above "<sender> replied", and he opens "Read our request". From the strip he opens the dialog: it reads "Approve the plan", two cards, "Approve and send both". He cancels. An escalated case's strip reads "Nothing needed from you" and "With the supervisor." (not read in `prompts/026`).
 - **`sam.supervisor`:** the same case reads the same.
 
 Scott's browser list:
 
+0. After approving, leave the page alone. About 65 seconds later it turns "Closed" by itself, the strip included, and it never shows "Record the disposition." on the way. This replaces browser check 2 of `prompts/026`; its checks 1 and 3 still stand.
 1. The dialog's two cards sit side by side, and nothing in either is cut off.
 2. The chat is about as tall as the two source cards beside it.
 3. The score bar shows whole, with the gate mark, and no "…".
 4. After pasting section 3 of `agent/ask-agents.md` into `SO_AskAgentBoth`: the new first question lights both source cards and the answer shows in the chat.
 
-Close out as core §10 says. Say first whether the note's dates read "19 Dec 2026" in all three modes.
+Close out as core §10 says. Say first whether the note's dates read "19 Dec 2026" in all three modes, and how many seconds after the approval the reply and the close landed.
