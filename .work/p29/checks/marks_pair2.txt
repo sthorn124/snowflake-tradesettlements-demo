@@ -1,0 +1,6 @@
+old2.json                                                    Snowflake 1  Databricks 1  total 2  error=None
+    Snowflake  ASK ACROSS THE BOOK | Answers computed in Snowflake over all 50,000 trades — nothing copie
+    Databricks predicted reasons
+new2.json                                                    Snowflake 1  Databricks 1  total 2  error=None
+    Snowflake  ASK ACROSS THE BOOK | Answers computed in Snowflake over all 50,000 trades — nothing copie
+    Databricks predicted reasons

@@ -1,0 +1,1 @@
+p28_figures.py reads version 22 as its old page (it looks for the tile 'Straight-through · 30 days', gone in version 23) and stops with StopIteration on a version 23 render. The whole-page comparison for prompts/029 is diff_pair*.txt (p21_marks.py diff).

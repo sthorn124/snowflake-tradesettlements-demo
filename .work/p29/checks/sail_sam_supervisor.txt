@@ -1,0 +1,30 @@
+# sail as sam.supervisor (~/.sail-sam.supervisor), run 90 (BOTH), Supervisor page, 2026-12-18T13:51Z
+✓ Loaded settlement-ops page KcBgbw
+
+On screen there are 11 actions you can take and 75 read-only values:
+    "Supervisor Command    4 desks  ·  settlement cycle Fri 18 Dec  ·  T+1" <display>
+    "Predictions live from Databricks  ·  house view across 4 desks  ·  22 cases in scope  ·  read 08:50:45" <display>
+    "PENALTIES AVOIDED · LAST 30 DAYS · USD EQ.\n$214.3K" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇" <display>
+    "53% of the ~$403.8K this book loses to fails in a month" <display>
+    "PREDICTED FAILS PREVENTED · LAST 30 DAYS\n189" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇" <display>
+    "of 214 flagged trades · 25 settled late" <display>
+  [Straight-through, last 30 days]
+    "64%" <display>
+    "target 60" <display>
+    "STRAIGHT-THROUGH · LAST 30 DAYS" <display>
+    "136 of 214 cases closed with no analyst" <display>
+    "4 wks" <display>
+    "→" <display>
+    "3 wks" <display>
+    "→" <display>
+    "2 wks" <display>
+    "→" <display>
+    "last 7 days" <display>
+    "▲ 11 points in four weeks · gate held at 80 throughout" <display>
+
+# from sail's stored page: outcome cards in order (count x text, colour, size)
+1 x PENALTIES AVOIDED · LAST 30 DAYS · USD EQ. #BFE5DA SMALL; 1 x $214.3K #FFFFFF EXTRA_LARGE; 17 x ▇ #FFFFFF; 15 x ▇ #448173; 53% #FFFFFF; ' of the ~$403.8K this book loses to fails in a month' #E4F4EF
+1 x PREDICTED FAILS PREVENTED · LAST 30 DAYS #6E7885 SMALL; 1 x 189 #17715B EXTRA_LARGE; 28 x ▇ #17715B; 4 x ▇ #A8322A; 'of 214 flagged trades · 25 settled late' #454F5C STANDARD
+new card tooltip: Cases closed in the last 30 days. Prevented means the trade settled on its intended date. The 25 that settled late took 3.4 days on average, against the book's usual 7.9, and accrued about $23.4K in penalties.

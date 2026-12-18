@@ -1,0 +1,30 @@
+# prompts/029 checks 1, 3 and 5, as the design account (scott.thorn@appian.com, SO Supervisors, full scope), 2026-12-18
+
+## Check 1: SO_penaltiesAvoidedRecent version 3, through testRule and validateExpression
+Expected (planning chat, from fixtures/past-cases.csv): lateCount 25, lateDaysAvg 3.36, lateAccruedUsd 23,401.55.
+Recomputed here from fixtures/past-cases.csv (Python, SO_fxToUsd's rates, equity rate 1 bp/day): window 208 rows, late 25, avg 3.36, accrued 23,401.55.
+NY, BOTH / SNOWFLAKE / DATABRICKS / empty mode: lateCount 25, lateDaysAvg 3.36, lateAccruedUsd 23401.550000000003.
+Other outputs equal version 2's (rule_v2_before.json): totalUsd 205161.27, count 183, windowDays 30, closedCount 208, agentCount 132,
+  byWeek 22-28 50/29, 15-21 54/33, 8-14 51/33, 1-7 53/37; byDesk EQ_FLOW 72/37, ETF_MM 40/28, CREDIT 32/21, FI_TRADING 32/23, FX_DESK 32/23.
+Assertion through validateExpression (index({"ok"}, if(...,1,0))) passed; the control with lateCount = 26 failed as it should.
+No difference from the planning chat's figures.
+
+## Check 3: the fail-risk tier of every resolved case the page counts (run 89, both; the same six on run 90 bar the new demo ids)
+SO-41  TRD040157  Resolved - Analyst           Critical 0.8213
+SO-42  TRD012727  Resolved - Analyst           Critical 0.7595
+SO-50  TRD049072  Resolved - Straight Through  Medium   0.3628   <-- not High or Critical, on both platforms
+SO-442 TRD9DEMO03 Resolved - Straight Through  High     0.72
+SO-443 TRD9DEMO11 Resolved - Straight Through  High     0.58
+SO-444 TRD9DEMO15 Resolved - Straight Through  High     0.64
+(run 90's demo cases are SO-447, SO-448, SO-449, the same stories.)
+The 208 SO Past Case rows the page also counts carry no fail risk, so their tier cannot be read.
+Ruling applied: the tooltip's last sentence ("A case opens when a trade's fail risk is 50% or higher.") is left out.
+
+## Check 5: share of High or Critical history trades that failed (first try; nothing built)
+Read: validateExpression over a!queryRecordType on SO Settlement History (Snowflake record type), grouped by
+trade.tradePredictions.riskTier and status, COUNT. Design account.
+Critical  FAILED 548   SETTLED 1,276   (1,824)  30.0%
+High      FAILED 2,416 SETTLED 8,221   (10,637) 22.7%
+Medium    FAILED 2,119 SETTLED 14,876  (16,995) 12.5%
+Low       FAILED 1,333 SETTLED 19,211  (20,544)  6.5%
+High or Critical: 2,964 failed of 12,461 = 23.8%. The book: 6,416 of 50,000 = 12.83%.
