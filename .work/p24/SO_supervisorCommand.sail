@@ -992,7 +992,7 @@ a!localVariables(
                                 a!richTextItem(
                                   text: local!openCount & " open  ·  " & rule!SO_fmtMoney(amount: local!varUsd, currency: "", compact: true)
                                     & " USD eq.  ·  " & count(local!inside) & " inside 4h  ·  " & count(local!escalated) & " escalated"
-                                    & if(local!resolvedCount = 0, "", "  ·  " & local!stPct & "% straight-through"),
+                                    & if(local!st30Total = 0, "", "  ·  " & local!st30Pct & "% straight-through"),
                                   color: "#1B2330", size: "SMALL", style: "STRONG"
                                 )
                               }

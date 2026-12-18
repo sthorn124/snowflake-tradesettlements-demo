@@ -14,8 +14,10 @@ closed in the last 30 days):
     last; the "cycle on record" text only when the rule returns no rows;
   - the desk grid's STP column: each listed desk's resolved cases plus its
     byDesk rows, tooltip "in the last 30 days". No desk is added.
-The Penalties tile already reads the rule. The House line is left on the
-resolved cases alone ("nothing else on the page changes").
+The Penalties tile already reads the rule.
+Version 22 (Scott's ruling, 2026-12-17, "Make it 30 days"; prompts/025 Part 4's
+first bullet): the House line under the desk grid ends with the tile's 30-day
+percentage, the same words. Version 21 was this script without step 7.
 Every replacement must match exactly once, or the script stops.
 """
 import pathlib
@@ -130,6 +132,10 @@ s = sub(s, """                            categories: a!forEach(items: local!cyc
                             series: a!chartSeries(label: "Straight-through %", data: a!forEach(items: local!cycleRows, expression: index(fv!item, "pct", 0))),""",
 """                            categories: a!forEach(items: local!weekRows, expression: index(fv!item, "label", "")),
                             series: a!chartSeries(label: "Straight-through %", data: a!forEach(items: local!weekRows, expression: index(fv!item, "pct", null))),""")
+
+# 7. The House line: the tile's 30-day percentage (version 22).
+s = sub(s, """                                    & if(local!resolvedCount = 0, "", "  ·  " & local!stPct & "% straight-through"),""",
+"""                                    & if(local!st30Total = 0, "", "  ·  " & local!st30Pct & "% straight-through"),""")
 
 out = root / ".work/p24/SO_supervisorCommand.sail"
 out.write_text(s)

@@ -7193,3 +7193,42 @@ Promotion candidates: 0 new; no trigger fired; none promoted.
 TODO changes: added "Browser checks of `prompts/024`", "The House line under the desk grid still gives the resolved cases' rate" and "Two of the 30-day past cases say '1 days late'".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 17, round 2: the House line reads 30 days (Scott's ruling, Claude Code)
+
+**Scope.**
+- Same session and identities as round 1. Dev MCP as `scott.thorn@appian.com` (full scope); sail as `sam.supervisor` (`~/.sail-sam.supervisor`), reading only. No runtime server, no Designer, no script for Scott.
+- **The ruling:** Scott, replying to round 1's close-out: "Make it 30 days" (option (a) of the TODO item "The House line under the desk grid still gives the resolved cases' rate").
+- **Before the change:** `git pull` brought `1a8e8e4`, the planning chat's evaluation of round 1. It accepts the close-out, and it writes this change into `prompts/025` as Part 4's first bullet, worded the same way: "The line takes the tile's percentage … Change that one clause and nothing else on the page." This round built it to those words. `prompts/025` was not run.
+- No docs-search: the edit changes one figure in a rich text item, not a layout, style or component parameter.
+
+### What changed, by object
+- **`SO_supervisorCommand`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564509`) 21 → **22**.
+  - Deployed version 21 was read first and equalled `.work/p24/SO_supervisorCommand.sail` by `cmp`.
+  - `.work/gen/p24_sup_patch.py` gained step 7 and wrote the new source. Its only difference from version 21 is line 995: `if(local!st30Total = 0, "", "  ·  " & local!st30Pct & "% straight-through")`, where version 21 read `resolvedCount` and `stPct`.
+  - `local!stPct` is still read by the trend card's fallback text, so no local went unused.
+
+### Checks
+- **Render, design account, run 74:** 3,282 ms, no error.
+  - Against version 21's last render on the same run (`.work/gen/render_leafdiff.py`): 21 leaves changed, none removed or added.
+  - Changed by the edit: one leaf, the House line, "… · 4 escalated · 50% straight-through" → "… · 4 escalated · 63% straight-through".
+  - Changed by the clock, in code the edit did not touch: the read time, "oldest waiting", three analyst-queue "oldest" figures, one "h to cutoff", three wait times and two of their colours (two crossed one hour), and the runway's split between hours. The runway's totals are equal before and after (144.0229 and 68.8329).
+- **As `sam.supervisor` via sail:** `load --fresh settlement-ops Supervisor` loaded with no error or ⚠ line. It read "House   16 open  ·  262.4M USD eq.  ·  7 inside 4h  ·  4 escalated  ·  63% straight-through", beside the tile's "Straight-through · 30 days\n63 %\n134 of 212 resolved · gate at 80".
+
+**Throwaway objects:** none.
+
+**End state:** unchanged from round 1. NY is prepared on both, run 74, Ready; main case SO-367 Pending Analyst.
+
+### Not verified, and why
+- Geometry: the House line's length at the presenter's width. The line is one character no longer than before (it was already "50%"), so this adds nothing to the browser checklist.
+
+### Findings
+- **`prompts/025` Part 4's first bullet is now already done.** Its check 7 expects "only that clause changed" against a render saved before Part 4. The session that runs it will find the clause already reads the tile's percentage, and should record that rather than change anything. This is written in `TODO.md` and `BUILD_PLAN.md`. The prompt file is left as banked.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 new; no trigger fired; none promoted.
+
+TODO changes: closed "The House line under the desk grid still gives the resolved cases' rate" (Scott's ruling (a), version 22).
+
+**Promotion checkpoint: current through this entry.**
