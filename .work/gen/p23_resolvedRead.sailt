@@ -1,0 +1,70 @@
+/* prompts/023 Part 1: every resolved case in the book, as SO_supervisorCommand version 19
+   adds them up for "Penalties avoided (est.)", with each one's expected penalty in USD eq.,
+   the sum, the run's state, and standing case 50's stored remediation and disposition.
+   Run through validateExpression wrapped in index({"ok"}, ...); the text comes back in the
+   error message. No object is created. Same rules and the same inputs as the tile. */
+a!localVariables(
+  local!mode: rule!SO_dataMode(),
+  local!cases: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: {
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1f2150e5-7908-447c-a9a7-0483983c6693}sessionID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{a0a31026-e28d-4526-9c51-19b314a2fb33}resolvedOn',
+      rule!SO_dataRef(dataMode: local!mode, key: "case.trade.notional"),
+      rule!SO_dataRef(dataMode: local!mode, key: "case.trade.currency"),
+      rule!SO_dataRef(dataMode: local!mode, key: "case.trade.counterpartyId"),
+      rule!SO_dataRef(dataMode: local!mode, key: "case.instrument.assetClass"),
+      rule!SO_dataRef(dataMode: local!mode, key: "case.counterparty.name")
+    },
+    filters: a!queryFilter(
+      field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      operator: "in", value: {"Resolved - Straight Through", "Resolved - Analyst"}),
+    pagingInfo: a!pagingInfo(1, 100, a!sortInfo('recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', true))
+  ).data,
+  local!stats: rule!SO_failHistoryStats(dataMode: local!mode),
+  local!lines: a!forEach(items: local!cases, expression: a!localVariables(
+    local!c: fv!item,
+    local!cp: local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.trade.counterpartyId")],
+    local!fr: local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason'],
+    local!ccy: local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.trade.currency")],
+    local!n: todecimal_26r9(a!defaultValue(local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.trade.notional")], 0)),
+    local!ac: local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.instrument.assetClass")],
+    local!u: rule!SO_usualDaysLate(counterpartyId: local!cp, failReason: local!fr, dataMode: local!mode, stats: local!stats),
+    local!days: index(local!u, "days", null),
+    local!pen: if(a!isNullOrEmpty(local!days), 0, todecimal_26r9(a!defaultValue(index(rule!SO_penaltyAccrual(value: local!n, currency: local!ccy, assetClass: local!ac, days: local!days), "total", 0), 0))),
+    local!usd: if(a!isNullOrEmpty(local!days), 0, rule!SO_fxToUsd(amount: local!pen, currency: local!ccy)),
+    a!map(usd: local!usd, line:
+      "SO-" & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID']
+      & " " & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID']
+      & " | " & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status']
+      & " | session " & local!c['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1f2150e5-7908-447c-a9a7-0483983c6693}sessionID']
+      & " | " & local!cp & " " & local!c[rule!SO_dataRef(dataMode: local!mode, key: "case.counterparty.name")] & " | " & local!fr
+      & " | " & local!ac & " " & text(local!n, "#,##0") & " " & local!ccy
+      & " | days " & a!defaultValue(text(local!days, "0.000000"), "-") & " " & a!defaultValue(index(local!u, "basis", null), "-")
+      & " | penalty " & text(local!pen, "#,##0.00") & " " & local!ccy & " = " & text(local!usd, "#,##0.00") & " USD eq.")
+  )),
+  local!c50: index(a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: {
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{c01cfb58-c4ed-4c25-82b2-d819b8bc8952}disposition',
+      rule!SO_dataRef(dataMode: local!mode, key: "case.trade.direction")
+    },
+    filters: a!queryFilter('recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', "=", 50),
+    pagingInfo: a!pagingInfo(1, 1)
+  ).data, 1, null),
+  "MODE " & local!mode & " | " & rule!SO_demoRunState(runName: "DEMO").line & char(10)
+  & joinarray(a!forEach(local!lines, fv!item.line), char(10)) & char(10)
+  & "SUM " & text(sum(a!forEach(local!lines, fv!item.usd)), "#,##0.00") & " USD eq. over " & count(local!cases) & " resolved" & char(10)
+  & "CASE 50: " & local!c50['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status']
+  & " | " & local!c50['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason']
+  & " | direction " & local!c50[rule!SO_dataRef(dataMode: local!mode, key: "case.trade.direction")]
+  & " | proposedRemediation: " & local!c50['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation']
+  & " | disposition: " & local!c50['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{c01cfb58-c4ed-4c25-82b2-d819b8bc8952}disposition']
+)

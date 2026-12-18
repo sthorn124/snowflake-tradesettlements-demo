@@ -6913,3 +6913,153 @@ Promotion candidates: 0 new; 1 trigger fired and its candidate re-staged; none p
 TODO changes: closed "Run `prompts/021`, then `prompts/020`, then `prompts/022`", "The generated history's trades are too small" (Appian read both platforms) and "An escalation assessment says 'this goes to an analyst'"; amended "The main case can escalate on the agent's flag" (three of three runs since the sheet, Pending Analyst), "Browser checks of `prompts/020`" (new figures and run) and "What is still open from Mike Beckley's notes" ((6) built); added "Browser checks of `prompts/022`" and "The agent's 'Past cases:' sentence repeats the context line's prefix".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 16: Penalties avoided reads the last 30 days (`prompts/023`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com`. That account is in `SO Supervisors`, `SO Users` and `SO Demo Admins`, so its reads are full scope; it is not in `SO Analysts` (read back at the start, 20:12:40 local).
+- **sail:**
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`) loaded the Supervisor page before the change and again after the Prepare.
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW) opened the Cases page, the main case of run 73 and its past cases list.
+  - Both sessions were live (`sail pages settlement-ops` listed 3 and 2 pages). No sail write.
+  - The preflight script's sail check failed with HTTP 500 as in session 15, for the same reason: it passes the build parameter's whole cell as the site name.
+- **Not used:** the runtime server; any Snowflake or Databricks path except Appian record types; Designer; Agent Studio. No script for Scott.
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session, and the work carried on from the summary.
+- **The prompt:** the planning chat's banked copy, `prompts/023-phase12-penalties-avoided-30-days.md`, pulled from `origin/main` at `6aae577`. It replaces a first `prompts/023` that was withdrawn and never run.
+
+**Read:**
+- appian-supplemental `SKILL.md` (version 2026-12-08; the installed copy equals the repo's apart from a backup file kept beside it) and `references/record-types.md` (the `addRecordTypeField` entries).
+- Appian's `appian` skill: `SKILL.md`, `references/record-types.md` and `references/tools-mcp.md` (the CSV form of `insertRecordData`).
+- No docs-search: the interface edit changed one card's words and values, not its layout, styling or any component parameter.
+
+**Preflight.**
+- Plan real; design surface present (`listRecordTypes` on the application: 20 types).
+- Plugin 26.9.35, build `20261207-185142`; its `composerCommit` `09f2e130…` equals the pack's manifest; App Market up to date. The drift is as in sessions 10 to 15 (toolchain pins, sail, the Kiro-installed skill manifest) and was not acted on.
+- Groups read back as in `project.md`.
+- NY was in BOTH mode, run 72 Ready since 7:36 PM, so the per-session ritual had run inside that day's Prepare.
+
+### What changed, by object
+Sources are in `.work/p23/`, each equal by `cmp` to the deployed object after the last save.
+- **`SO Past Case`** (`08e35598-1e37-4b9c-a832-c63245f61165`) version 3 → **4**.
+  - New field `closedDaysAgo`: `67e21305-357d-49ef-884d-ebad54305fd4`, INTEGER, column `CLOSED_DAYS_AGO`, empty on rows 1 to 35.
+  - **Rows 36 to 60** of `fixtures/past-cases.csv`, inserted by id with `insertRecordData`. A read first showed 35 rows, id sum 630, max id 35, and none of ids 36 to 60. The response echoed all 25.
+  - The file was regenerated from `.work/gen/past_cases_rows.py` to scratch and was equal to the repo's copy by `cmp`. No scaling and no correction were needed.
+- **Created: `SO_penaltiesAvoidedRecent`** (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_645643`, version 1).
+  - Inputs: `dataMode` (Text) and `stats` (Map, multiple). Returns `a!map(totalUsd, count, windowDays)`; `project.md` has the rest.
+  - Test cases: SNOWFLAKE, and all null.
+- **`SO_supervisorCommand`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564509`) 19 → **20**.
+  - Written by `.work/gen/p23_sup_patch.py` from `.work/p20/SO_supervisorCommand.sail`, which was equal by `cmp` to deployed version 19 before the patch.
+  - `local!failStats` is now read whatever is resolved.
+  - Five new locals: `recentAvoided`, `recentCount`, `windowDays`, `avoidedTotalUsd`, `avoidedCount`.
+  - The sixth tile's label, value, sub-line and tooltip, as in `project.md`. Nothing else changed.
+- **Not changed, as the prompt requires:** rows 1 to 35, `SO_pastCases`, `SO_caseContext`, `SO_caseDetail`, the standing cases, the agents, the 15 demo trades and the penalty rates. The case screen's Resolution card still reads "Penalties avoided (est.)".
+
+### Part 1, read before any write (run 72, BOTH, Ready)
+- **The tile:**
+  - As `sam.supervisor` via sail: "Penalties avoided (est.)", "2.7K USD eq.", "of ~4.8M a year lost to fails".
+  - The design account's render read the same.
+- **The resolved cases in its sum,** each at its expected penalty in USD eq.:
+  | Case | Trade | Status | Counterparty | Fail reason | Asset class | Notional | Usual days (basis) | Penalty |
+  |---|---|---|---|---|---|---|---|---|
+  | SO-41 | TRD040157 | Resolved - Analyst | CP0004 Vanguard Prime | operational_error | etf | 2,402,071 JPY | 7.673469 (counterparty) | 921.61 JPY = 6.17 |
+  | SO-42 | TRD012727 | Resolved - Analyst | CP0031 Liberty Trust | insufficient_securities | bond | 11,101,052 JPY | 6.864197 (counterparty) | 761.99 JPY = 5.10 |
+  | SO-50 | TRD049072 | Resolved - Straight Through | CP0025 Fortress Bank | insufficient_securities | bond | 27,202,243 EUR | 6.921052 (counterparty) | 1,882.68 EUR = 2,033.29 |
+  | SO-363 | TRD9DEMO03 | Resolved - Straight Through | CP0037 Rosewood Trust | operational_error | equity | 634,800 EUR | 9.923076 (counterparty) | 629.91 EUR = 680.31 |
+  Sum: 2,724.88 USD eq. over 4.
+- **The released case is in the sum.**
+  - The "2.0K" of session 15 equals the sum without it (2,044.56). So it was a read taken while that case was not yet resolved, during a Prepare or before its triage finished; which of the two was not established.
+  - `SO_supervisorCommand`'s sum was not changed for it.
+- **Case 50, reported and not changed:** Resolved - Straight Through; `insufficient_securities`; SELL; proposed remediation "Arrange cover borrow / partial release"; disposition "Settled - Borrow Executed". Since `prompts/016` a plan with that code goes to a person whatever it scores (`TODO.md`).
+- The reader is `.work/gen/p23_resolvedRead.sailt`, run through `validateExpression`.
+
+### Checks (expected values stated before each run)
+- **Before the insert:**
+  - The nine counterparties (CP0002 Atlas Securities, CP0010 Falcon Capital, CP0016 Titan Custody, CP0019 Silver Creek, CP0022 Citadel Prime, CP0026 Gold Standard, CP0028 Ivory Tower, CP0033 Neptune Finance, CP0046 Alpine Partners) were read by id. Each name was equal to its record in SNOWFLAKE and in DATABRICKS mode.
+  - The 14 tickers were read the same way. Each has exactly one instrument record, of asset class equity, whose name and currency equal the file on both platforms: AAPL US INS0108, BATS LN INS0153, BAYN GY INS0057, BP LN INS0157, ENGI FP INS0175, HOLN SW INS0043, IFX GY INS0143, LGEN LN INS0051, MBG GY INS0072, NG LN INS0015, RWE GY INS0161, SAP GY INS0147, SIE GY INS0013, SSE LN INS0172.
+- **Check 1, the rows: PASS.**
+  - 60 rows in all.
+  - The 25 new rows equal the file's fingerprints: id sum 1,200, notional 250,400,000, daysLate 13, closedDaysAgo 325 (none empty), dates empty on all 25, note length 1,528, text length 3,972.
+  - The 35 old rows are unchanged: id sum 630, notional 209,180,000, daysLate 49, closedDaysAgo empty on all 35, dates on all 35, note length 1,922, text length 5,359.
+  - The first query named a wrong field UUID for `instrumentName` and was refused before it ran; it passed with `bd2c266f-…`.
+- **Check 2, `SO_pastCases`: PASS.**
+  - Diamond Trust, insufficient securities, BUY: 14 rows, "9 of 14 past cases were covered by a borrow. Those settled on time. The other 5 settled 8.6 days late on average."
+  - Horizon Securities, funding gap, BUY: 8 rows, "6 of 8 past cases were funded. Those settled on time. The other 2 settled 2.5 days late on average."
+  - Rosewood Trust, operational error, SELL: 9 rows, "9 of 9 past cases were corrected and resubmitted. Those settled on time."
+  - Diamond Trust, funding gap, SELL: 2 rows, no finding.
+  - Of the 20 cases on NY, only the three demo cases match past cases, and no new row is listed on any case.
+- **Check 3, the rule: PASS.**
+  - The hand table: the 21 rows of the window that settled on time, each at its counterparty's own usual days. Identical in SNOWFLAKE and DATABRICKS mode.
+    | Id | Counterparty | Fail reason | Value USD eq. | Days (fails) | Penalty USD eq. |
+    |---|---|---|---|---|---|
+    | 36 | CP0002 | insufficient_securities | 15,336,000 | 9.619047 (21) | 14,751.77 |
+    | 37 | CP0010 | funding_gap | 12,192,000 | 6.307692 (13) | 7,690.33 |
+    | 38 | CP0033 | operational_error | 11,800,000 | 7.75 (16) | 9,145.00 |
+    | 39 | CP0016 | insufficient_securities | 17,820,000 | 6.416666 (24) | 11,434.50 |
+    | 40 | CP0022 | funding_gap | 9,398,000 | 6.181818 (22) | 5,809.67 |
+    | 41 | CP0028 | operational_error | 9,612,000 | 6.636363 (11) | 6,378.87 |
+    | 43 | CP0046 | funding_gap | 11,639,000 | 6.347826 (23) | 7,388.23 |
+    | 44 | CP0019 | insufficient_securities | 7,236,000 | 6.129032 (31) | 4,434.96 |
+    | 45 | CP0026 | operational_error | 15,367,000 | 7.857142 (21) | 12,074.07 |
+    | 46 | CP0002 | funding_gap | 14,472,000 | 7.851851 (27) | 11,363.20 |
+    | 47 | CP0010 | operational_error | 6,604,000 | 7.375 (16) | 4,870.45 |
+    | 49 | CP0033 | insufficient_securities | 10,584,000 | 7.607142 (28) | 8,051.40 |
+    | 50 | CP0016 | funding_gap | 10,287,000 | 6.571428 (21) | 6,760.02 |
+    | 51 | CP0022 | operational_error | 4,968,000 | 5.2 (15) | 2,583.36 |
+    | 52 | CP0028 | insufficient_securities | 19,332,000 | 7.6 (20) | 14,692.32 |
+    | 53 | CP0046 | operational_error | 14,600,000 | 9.538461 (13) | 13,926.15 |
+    | 55 | CP0019 | funding_gap | 7,874,000 | 8.0 (36) | 6,299.20 |
+    | 56 | CP0026 | insufficient_securities | 12,204,000 | 7.633333 (30) | 9,315.72 |
+    | 57 | CP0002 | operational_error | 8,814,000 | 9.833333 (12) | 8,667.10 |
+    | 58 | CP0010 | insufficient_securities | 13,716,000 | 9.473684 (19) | 12,994.10 |
+    | 60 | CP0033 | funding_gap | 11,557,000 | 7.32 (25) | 8,459.72 |
+    The values add to 245,412,000, as the generator printed. The rounded penalties add to 187,090.14.
+  - The rule returned **187,090.19, count 21, window 30** in SNOWFLAKE, DATABRICKS, BOTH and empty mode, and with `stats` passed in SNOWFLAKE and DATABRICKS. This is inside 180K to 225K, so the notionals were not scaled.
+  - Equal to the hand table within 0.10. The control that expected 187,190.14 failed.
+  - Break-test of the window: 10 days gave 10 rows, 30 gave 21, and 0 gave none.
+- **Check 4, the tile after a fresh Prepare on both.**
+  - The Prepare: `SO_prepareRun` through `testProcessModel`, run name DEMO, mode BOTH; process 268491809, run record 73. Pressed at 01:22:18 UTC (8:22 PM local).
+  - The first read, at 01:23:56 UTC, was READY: "Ready to present on Snowflake and Databricks. Loaded today at 8:22 PM by Scott Thorn."
+  - Cases: SO-364 Pending Analyst (main), SO-365 Escalated, SO-366 Resolved - Straight Through.
+  - Read the same way as Part 1: the resolved part was **2,724.88** over 4 (SO-41, SO-42, SO-50 and SO-366 at 680.31), and the rule's part **187,090.19** over 21. Together **189,815.07, "189.8K"**.
+  - The render (2,279 ms, error null) read "Penalties avoided · 30 days", "189.8K", " USD eq.", "of ~403.8K a month lost to fails". The tooltip began "An estimate. 25 cases closed on time in the last 30 days, …" and ended with the FX basis note.
+  - **After the main case is closed:** SO-364's expected penalty is 15,174.94 EUR (CP0023 Diamond Trust, `insufficient_securities`, equity, 18,700,000 EUR, 8.114942 days), which is 16,388.93 USD eq. The tile would then read 206,204.00, **"206.2K"**. This is computed; the main case was not closed.
+- **Check 5, page server time:** before the change 1,929 / 2,164 / 2,010 ms, and after it 1,850 / 2,672 / 2,238 ms. In each set the first read ran alone and the other two ran together.
+- **Check 6, only the tile changed: PASS.**
+  - The leaf diff (`.work/gen/render_leafdiff.py`) of the before and after renders: 5,095 leaves in each, 15 changed.
+  - Four are the tile: label, value, sub-line and tooltip.
+  - The other eleven follow the clock: the read time; the oldest waits; the "oldest N h" lines; one "1.9h to cutoff" that read 1.8h; and two values of the cutoff runway.
+  - The runway buckets by whole hours left to cutoff. One item of about 0.27M moved from the 22:00 bar to the 21:00 bar, and the series total, 60.16, is unchanged.
+- **As `sam.supervisor` via sail, run 73:** the tile reads "Penalties avoided · 30 days\n189.8K USD eq.\nof ~403.8K a month lost to fails". "Straight-through today" reads "50 %", "2 of 4 resolved · gate at 80".
+- **As `alex.analyst` via sail, run 73:**
+  - The Cases page listed 00364, 00365 and 00366.
+  - SO-364's record view showed "Appian · Seller's reply" and "Appian · Past cases". The pane read "9 of 14 past cases were covered by a borrow." and "Those settled on time. The other 5 settled 8.6 days late on average.", with the lineage and "→ See the 14 cases".
+  - "See the 14 cases" became "Hide the 14 cases" and opened "Past cases · this desk's 14 closed cases with Diamond Trust for insufficient securities on a purchase, newest first", with a grid "showing 1-14 of 14". Its first rows are as in session 15.
+  - The first `interact` was refused by sail because the address lacked the leading "➤" that sail's listing quotes; the second used the listed text. No ⚠ line.
+
+**Throwaway objects:** none was created; every read ran through `validateExpression`. `listExpressionRules` and `listInterfaces` on the application with query "zz" return none.
+
+**End state:** NY prepared on both, run 73, "Ready to present on Snowflake and Databricks. Loaded today at 8:22 PM by Scott Thorn."; main case SO-364 Pending Analyst.
+
+### Not verified, and why
+- **Geometry** is browser-only (`TODO.md`, "Browser checks of `prompts/023`"): whether the six tiles are the same height, whether the label and the line under the figure each fit one line, and how the tooltip reads.
+- **The withheld branch** ("N fails prevented · CSDR est.", when the yearly figure is withheld) was not rendered. It needs a reader whose history traversal comes back partial, and the Supervisor page is read by full-scope accounts.
+- **The tile after the main case is closed** is computed, not read: the prompt says not to close it.
+
+### Deviations
+- **The rule returns `windowDays` beside the total and the count.** The tile's label and tooltip take the 30 from it, so the window is named once.
+- **The tooltip's N is the two counts added:** the resolved cases plus the rule's count, 25 on a fresh Prepare. The value adds the same two parts.
+
+### Findings
+- **The "2.0K" was a read taken while the released case was not resolved.** This is inferred from the arithmetic: it equals the sum without that case, and the case is counted when it is resolved. The moment of that read was not reconstructed.
+- **Case 50 is a state the real flow can no longer produce** (above; `TODO.md`).
+- **The 30-day part does not age.** The 25 rows carry `closedDaysAgo` and no dates, so the window holds the same 21 rows on every day. The prompt designed it that way so the window never empties.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 new; no trigger fired; none promoted.
+
+- No open trigger was exercised in a way that rules it. No rule took a minimum or maximum over a record query's dates. The sail reads opened the record view by `navigate` after `load --fresh`, so the `sail load` replay candidate was not tested.
+
+TODO changes: closed "The Supervisor tile read '2.0K' where a complete run should read about 2.7K" (Part 1's finding). Added "Browser checks of `prompts/023`" and "Standing case 50 is a state the flow can no longer produce".
+
+**Promotion checkpoint: current through this entry.**
