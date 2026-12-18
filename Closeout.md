@@ -1,85 +1,91 @@
-# Closeout — 2026-12-18 — prompts/026: the case's next step, and the close on Stock Loan Desk's confirmation
+# Closeout — 2026-12-18 — prompts/027: what the agent checked, the seller's pane as the exchange, the Approve Plan dialog as two cards, and Stock Loan Desk's 45-second wait
 
-**The case closed itself 66.8 seconds after the approval:** `alex.analyst` pressed "Approve and send" at 05:13:21 UTC, and the subprocess finished the close at 05:14:27.80. Stock Loan Desk's one-minute timer was 60.71 s of that. **Whether an open page caught the close without a refresh was not observed.** sail fetches the page and does not wait, so the session saw "Waiting for Stock Loan Desk…" on a fresh read 10 s after the press and "Closed" on a fresh read 83 s after it. The page re-reads itself every 30 seconds while it waits (read in the source); seeing it change by itself is Scott's browser check 2.
+**The note's dates read "19 Dec 2026" in all three modes.** On each Prepare's main case the stored stock-loan note read "Needed by: 19 Dec 2026." and held no "2026-12": SO-410 (Snowflake, run 83), SO-415 (Databricks, run 84), SO-420 (both, run 85) and SO-425 (both, run 86).
+
+**After the approval, Stock Loan Desk's reply landed at 47.3 s and the close at 50.9 s.** `alex.analyst` approved the plan on SO-420 through sail (process 536925100). The process started at 06:11:48.25 UTC, the timer ran 45.03 s, the reply was written at 06:12:35.59 and the close ended at 06:12:39.13. A fresh read at 30 s said "Waiting for Stock Loan Desk to confirm the borrow."; one at 67 s said "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed."
 
 ## Scope and identity
-- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope.
+- **Dev MCP:** everything ran as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope. The runtime server was not used.
 - **sail:**
-  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): four Approve Plan submits (SO-385, 390, 395, 400), one Escalate (SO-390), one Record Disposition (SO-395, a demo case). He also read Record Disposition on SO-395 and on standing SO-40 and backed out of both.
-  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): the Supervisor page and SO-406.
-  - Both live. The default `~/.sail` holds another account's session (`fraud.specialist`); it was reported and not touched.
-- **No disposition was submitted on a standing case.** The runtime server, Designer and Agent Studio were not used.
-- **The session ran in Claude Code,** so `credits.py` was not run and there is no credits line. NY was down for maintenance briefly at the start. The context was summarized once mid-session.
-- **Preflight:** plan real; design surface present; plugin 26.9.35, build `20261207-185142`, up to date. The drift was as in the last sessions and was not acted on. The per-session ritual ran inside each Prepare.
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): read SO-420, opened and closed its links, opened and cancelled the Approve Plan dialog, then approved (one write, initiator `alex.analyst`), and read escalated SO-421.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`): read SO-420 after the close.
+  - Both were live. The default `~/.sail` holds an expired `fraud.specialist` session; it was reported and not touched.
+- **Claude Code:** the session ran there. `credits.py` was not run, so this file has no credits line. The context was summarized once mid-session.
+- **Start:** `git pull origin main` brought `HEAD` to `e28436b`. Preflight: plan real, design surface present, plugin 26.9.35 (build `20261207-185142`), the installed appian-supplemental equal to the repo copy. The script's sail check failed as before (TODO item on the site cell); liveness was checked by hand.
 
 ## What changed, by object
-Sources are in `.work/p26/`. Each deployed object was read and compared with its repo copy before the save.
-
 | Object | Version | Change |
 |---|---|---|
-| `SO_caseNextStep` `_a-0000f0e1-8be8-8000-9c6f-011c48011c48_645719` | new, 1 | The strip's one definition: steps, active step, tag and colours, sentence, detail, action. Given `facts` from the screen it runs no query; given `caseId` alone it reads them. |
-| `SO_caseDetail` `_…_564319` | 28 → 29 | The strip card under the header row on every case: chevron milestone, tag, sentence, and Approve Plan or Record Disposition. The Approve Plan button left the plan block. The case row, events, notes and messages re-read every 30 s while a plan waits, and for 2 min after such a case closes. Part 4's mute colours. |
-| `SO_planForCase` `_…_642504` | 3 → 4 | Input `withCloseNote`, output `closeNote`: "Closed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 00:13." |
-| `SO_approvePlanCase` `0001f0df-…` | 9.0 | Node 13, the guard: still In Remediation, reply stored, a straight-through code. Node 14: `SO_recordDispositionCase` as a synchronous subprocess, so the close is that action's own writes under the approver. Not chained, as the timer's flows are. |
-| `SO_recordDispositionCaseForm` `_…_561524` | 1 → 2 | Opens on the straight-through code with "Carried out as the agent proposed: <remediation>." and "Filled in from the agent's proposal. Change either if the outcome was different."; empty for a counterparty default. |
+| `SO_approvePlanCase` | 9.0 → 10.0 | Node 10 waits 45 s (Delay until `now() + intervalds(0, 0, 45)`). Nothing else changed. |
+| `SO_caseNextStep` | → 3 | `facts.asOf`; a new CLOSING state ("Nothing needed from you", "Stock Loan Desk confirmed the borrow. Closing the case."). CONFIRMED_OPEN only once the reply is 2 min old. The close is told by `resolvedOn`. |
+| `SO_recordDispositionCaseForm` | → 4 | Opens empty on an Escalated case. |
+| `SO_caseContext` | → 10 | The SELLER REPLY line's two dates read "d mmm yyyy". Nothing else changed. |
+| `SO_caseDetail` | 29 → 30 | A page clock passed as `asOf`. The evidence heading reads "What the agent checked · N sources · <run time>", and each pane's label is its question. The seller's pane is the exchange. The chat is SHORT_PLUS, adds the fail reason to its context, and in both mode gets a new first question. The score bar has 10 cells. |
+| `SO_approvePlanCaseForm` | 1 → 2 | "Approve the plan" as two cards side by side, and the button "Approve and send both". |
+| `zz_p27ctxOld` | created, deleted | A frozen copy of `SO_caseContext` 9 for check 1. After the delete, a read answered 404. |
 
-- **Not changed:** `SO_triageCase` (no write to it), the agents, `SO_caseContext`, the standing cases' data, the header's shortcuts.
-- **Throwaway objects:** none created; a search for "zz" returned none.
-- **Repo:** `project.md` (the close under the Approve Plan action, a Working style section on the strip with its state table, the form, the Supervisor figures now read, files); `.work/pm_SO_approvePlanCase.md`; generators `.work/gen/p26_screen_patch.py`, `p26_plan_patch.py`, `p26_stripRead.py`, `p26_nextStepTable.sailt`; `.work/rule_SO_remediationForCase.v2.sail` (the deployed rule).
+Not changed: `SO_triageCase` (and its nodes 16, 17, 18), the agents, the standing cases, the Approve Plan action (its dialog is MEDIUM_PLUS), `SO_planForCase`.
 
-## Checks
-1. **The close: PASS.** On SO-385 (run 78), as `alex.analyst` through sail.
-   - Before the reply: In Remediation, no disposition.
-   - After: Resolved - Analyst, "Settled - Borrow Executed", `resolvedOn` set. One note by `alex.analyst` with Part 1's words. One "Disposition Recorded" event under `alex.analyst`.
-   - Process initiator `alex.analyst`, and no Record Disposition form was opened.
-   - 66.8 s from the press to the close.
-2. **The guard, each on a fresh main case: PASS ×3.**
-   - **Escalated during the wait** (SO-390): stays Escalated, with no disposition and no close note.
-   - **"Settled - Partial Release" recorded by hand during the wait** (SO-395): not overwritten, and one disposition event.
-   - **Prepare during the wait** (SO-400): the process ended at "Case still there?", and nothing more was written.
-3. **`SO_caseNextStep`: PASS.** Nine table rows were stated before the run: "ALL 9 ROWS PASS". The control, with one expectation wrong, failed.
-4. **The strip on screen: PASS.**
-   - The main case in its three states (SO-385, SO-400 while waiting, SO-385 closed).
-   - Escalated SO-386 and SO-39 (as a supervisor: "Decide this escalation."); released SO-387 and SO-50.
-   - Standing New 37, Pending Analyst 36, In Remediation 38, and resolved 41.
-5. **Before against after: PASS.** On the main case and standing 36, only these changed: the strip, the Approve Plan action's place, and the clock. Part 4: amber `#96590A` before approval; `#6E7885` while waiting, after the close, and on resolved 41's lane tag.
-6. **The form: PASS.** On SO-395 before approval it opens on "Settled - Borrow Executed" with the note filled in. On SO-40 (Escalated, counterparty default) it opens empty. Both were read and backed out of.
-7. **The Supervisor page, as `sam.supervisor`: PASS.** "136 of 215 resolved · gate at 80" and "230.7K USD eq.".
-8. **Case screen server time:** 4,158 / 3,461 / 2,610 ms before; 3,503 / 3,171 / 3,789 ms after.
-- **As `sam.supervisor`:** SO-406's strip reads "Needs you" and "Decide this escalation.".
-- **End state:** NY prepared on both, run 82: "Ready to present on Snowflake and Databricks. Loaded today at 12:27 AM by Scott Thorn." Main case SO-405.
+## How it works
+- **The close and the page.** Stock Loan Desk's reply now lands about 47 s after the approval and the close about 51 s after it, between the page's re-reads at 30 s and 60 s. If a re-read does land inside the close, the strip says "Closing the case." rather than "Record the disposition.". The page passes its own clock (`local!clock`, refreshed on the case row's test) to `SO_caseNextStep`, so the strip can change state on an open page without a reload.
+- **The evidence.** "What the agent checked" counts the panes shown: the seller's pane, the past cases pane, and one platform pane (two in both mode). The labels read "How did cases like this end before?", "How has this counterparty failed before?" and "Why did the model flag this trade?".
+- **The seller's pane.** It shows our automatic request ("We asked · <time> · sent automatically when the case opened", its subject, "Read our request"), then the reply ("<sender> replied · <time>", the finding, "Read the reply"), then "The Appian agent read the reply and built the plan from it.".
+- **The dialog.** Each card is one line of the plan and the one message it sends. Every word comes from `SO_planForCase`, and the note's lines are split at the first ": " into label and value rows.
+
+## Verified
+- **Check 0, the truth table.** Twelve rows pass: the nine from `prompts/026` and three new ones (reply 30 s old; `resolvedOn` 3 s after the reply with no disposition event; reply 2 min 30 s old). The control with one expectation wrong failed.
+- **Check 0, the form.** It opens empty on SO-406 (Escalated) and filled on SO-405.
+- **Check 0, the timing.** As above. The model reads back as version 10.0.
+- **Check 1, the Prepares.** Three Prepares (runs 83 Snowflake, 84 Databricks, 85 both) each held the main case (0.40, 0.55, 0.50), escalated the second story (0.30, 0.20, 0.30) and released three (0.90 to 0.93). Each main case's note reads "19 Dec 2026". The 17 standing cases' context equals the frozen version 9 copy in all three modes, 51 of 51. On the main case only the SELLER REPLY dates differ.
+- **Check 2, the evidence block.** Main case: 3, 3 and 4 sources (Snowflake, Databricks, both). Escalated case: 2, 2 and 3. The labels are as above. In Snowflake mode no string on either render names "Databricks" or "Genie", and in Databricks mode none names "Snowflake" or "Cortex".
+- **Check 3, the seller's pane.** Both boxes show, and the request's subject equals the stored message. As `alex.analyst` both links opened their message in place and closed again.
+- **Check 4, the dialog.** On SO-405 every word of both messages equals the old form's render. With no plan (SO-406) the button is disabled.
+- **Check 5, against the before-renders.** On SO-405 only the evidence heading and labels, the seller's pane, the chat (context, height, welcome) and the bar changed, plus clock text. On standing 36 only the chat (context, height, welcome in both mode) and the bar changed, plus clock text.
+- **Check 6, the welcome.** In both mode the list starts "Does Diamond Trust's record back up this prediction?" ("Horizon Securities' record" on the escalated case). Snowflake and Databricks mode are unchanged.
+- **Check 7, server time on SO-405.** Before: 5,027, 3,515 and 4,058 ms. After: 3,836, 4,191 and 3,278 ms. Standing 36: 2,312 → 2,413 ms.
+- **Persona checks.** As `alex.analyst` the main case reads "What the agent checked · 4 sources", with "We asked" above "Diamond Trust Settlements replied". From the strip the dialog opens on "Approve the plan" with two cards and "Approve and send both". On the escalated case the strip reads "Nothing needed from you" / "With the supervisor.". `sam.supervisor` reads the same main case.
+- **End state.** NY is prepared on both (run 86): "Ready to present on Snowflake and Databricks. Loaded today at 1:14 AM by Scott Thorn." Main case SO-425 is open (Pending Analyst), SO-426 is escalated, and SO-427 to SO-429 were released.
 
 ## Not verified
-- The page turning "Closed" by itself (sail cannot wait).
-- The chat surviving the self-refresh (its variables are not refreshed, read in the source).
-- Geometry of the chevrons.
+- That an open page turns "Closed" by itself and never shows "Record the disposition." (sail fetches and does not wait).
+- Geometry: the dialog's cards side by side in a MEDIUM_PLUS dialog; the chat's height against the source cards; the bar at Scott's width.
+- The new both-mode question lighting both source cards. It needs Scott's paste into `SO_AskAgentBoth`; the chat was not asked anything.
+- CLOSING and CONFIRMED_OPEN on a live case (truth table only).
 
-These are browser checks 1 to 3 below.
+## Scott's browser checklist (as `alex.analyst`, NY prepared on both, main case SO-425 / TRD9…01)
+0. Approve from the strip and leave the page alone. About 65 s later it turns "Closed" by itself, the strip included, and never shows "Record the disposition." on the way. This replaces check 2 of `prompts/026`; its checks 1 and 3 still stand.
+1. Before approving, open the dialog. The two cards sit side by side and nothing in either is cut off. If they are cramped, widening the Approve Plan action's dialog from MEDIUM_PLUS to WIDE is one setting, and it needs your ruling.
+2. The chat is about as tall as the two source cards beside it.
+3. The score bar shows whole: 11 glyphs, the gate mark after the eighth cell, no "…".
+4. After pasting section 3 of `agent/ask-agents.md` into `SO_AskAgentBoth`, the first question "Does Diamond Trust's record back up this prediction?" lights both source cards, and the answer shows in the chat.
 
-## Browser checklist (Scott; NY is on run 82, main case SO-405)
-As `alex.analyst`, on the main case (TRD9…01):
-1. The strip under the header shows seven chevrons on one row at your width, with no step's words cut off. Then the red "Needs you" tag, "Approve the plan. It accepts the 240,000 shares and borrows the other 100,000.", and the Approve Plan button at the right. The agent card's plan block has no button.
-2. Approve from the strip and leave the page alone. It reads "Waiting for Stock Loan Desk to confirm the borrow. This page updates itself.", and within about 90 s it turns by itself to "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.". The RESOLUTION card then shows "Resolved by Alex Analyst" and "Accepted as proposed.".
-3. Before approving, ask the chat one question and let it answer. After approving, the conversation should still be there across the page's self-refreshes.
+## Deviations
+- Check 3's links were opened as `alex.analyst` through sail, not as the design account, because `testInterface` cannot click.
+- The dialog's "Standard reply" and "Internal" tags use the screen's SYS chip colours (`#ECEFF3` on `#4A5462`). The prompt says "slate"; the mockup uses `#EEF1F5`.
+- The "about 35 s" read was taken at 30 s.
 
-Then press Prepare the demo again.
+## Findings
+- Once the context's dates changed, the agent wrote the note's onward sentence as "We deliver 340,000 shares onward on 19 Dec 2026." in place of "Our onward delivery: … on 2026-12-19.".
+- `fixed()` is unavailable on this site; `text(x, "0.00")` works.
+- The chat's third suggested question writes "Horizon Securities's". The fault predates this session; the prompt kept the other questions as they were, so it is in TODO.
 
-## Deviations and findings
-- **An extra state, CONFIRMED_OPEN:** approved, reply stored, still open. It reads "Needs you", "Record the disposition." and Record Disposition, so the strip never says "Waiting" for ever. NY did not produce it.
-- **The escalated line has no button for a supervisor** (the table gives none), and "Analyst decided" is the step's word whoever decided.
-- **The close note's time is in the process's time zone** (the approver's, America/New_York). It equals what the approver sees.
-- **`SO_approvePlanCase`'s own description was not rewritten;** nodes 13 and 14 carry theirs. Lint: "Subprocess can be converted to Start Process" (MEDIUM), left.
-- **Finding:** a Sub-Process node can be added over the Dev MCP as type `internal.38`. The type name "Sub-Process" answers 403.
+## Rulings needed
+- Only if browser check 1 shows the cards cramped: widen the Approve Plan dialog from MEDIUM_PLUS to WIDE.
 
 ## Promotion candidates
-Promotion candidates: 1 new (staged); 1 trigger fired and ruled; none promoted.
-- **Staged:** the Sub-Process node over the Dev MCP is type `internal.38`, not its name. Trigger: the next subprocess added over the Dev MCP.
-- **Ruled:** "sail's listing prints nothing for a tag field's text" reproduced on tags and a milestone. Not promoted: core §4 already says to read the YAML, not just the listing.
-- Checkpoint current through session 19.
+Promotion candidates: 0 new; 1 staged carried (a Sub-Process node over the Dev MCP as `internal.38`; its trigger did not fire); none promoted. Checkpoint current through the 2026-12-18 session 20 entry.
 
 ## TODO changes
-TODO changes: added "Browser checks of `prompts/026`"; updated "Scott's click-through, 2026-12-17" with what `prompts/026` built.
+Added "Browser checks of `prompts/027`" and "The chat's third suggested question writes "Horizon Securities's"". Updated "Browser checks of `prompts/026`" and "Scott's click-through, 2026-12-17" with what `prompts/027` did.
 
 ## BUILD_PLAN.md changes
-- `prompts/026` marked ✅ 2026-12-18, with a sub-item for Scott's browser checks.
-- `prompts/027` and `prompts/028` are untouched and not started.
+`prompts/027` marked ✅ 2026-12-18. `prompts/028` (the Supervisor page) is next and has not been started.
+
+## Files
+- `.work/p27/`: the five objects as deployed.
+- `.work/gen/p27_screen_patch.py` and `p27_rules_patch.py`: the generators.
+- `p27_nextStepTable.sailt`: the truth table.
+- `p27_evidenceCheck.py`: the render checker.
+- `p27_runread.sailt`: the run reader.
+- `.work/pm_SO_approvePlanCase.md`: the model outline, now at version 10.0.
+- `.kiro/steering/project.md`: records the pane, the dialog, the chat, the bar, the CLOSING state and the 45-second wait.
