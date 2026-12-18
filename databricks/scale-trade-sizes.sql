@@ -98,11 +98,17 @@ pen AS (
            sum(CASE WHEN sh.COUNTERPARTY_ID = 'CP0023' AND sh.FAIL_REASON = 'insufficient_securities'
                     THEN c.o_notional * c.usd_rate * c.rate_bp / 10000 * sh.DAYS_LATE ELSE 0 END) AS dt_before,
            sum(CASE WHEN sh.COUNTERPARTY_ID = 'CP0023' AND sh.FAIL_REASON = 'insufficient_securities'
-                    THEN c.NOTIONAL   * c.usd_rate * c.rate_bp / 10000 * sh.DAYS_LATE ELSE 0 END) AS dt_after,
-           datediff(max(sh.ACTUAL_SETTLEMENT_DATE), min(sh.ACTUAL_SETTLEMENT_DATE)) / 365.25 AS years
+                    THEN c.NOTIONAL   * c.usd_rate * c.rate_bp / 10000 * sh.DAYS_LATE ELSE 0 END) AS dt_after
       FROM cur c
       JOIN capital_markets.trade_settlement.settlement_history sh ON sh.TRADE_ID = c.TRADE_ID
      WHERE sh.STATUS = 'FAILED'
+),
+-- The span is the whole history's, first to last settlement date, as the Appian rule
+-- SO_failsCostPerYear measures it (929 days). The failed rows alone span 924.
+span AS (
+    SELECT datediff(max(ACTUAL_SETTLEMENT_DATE), min(ACTUAL_SETTLEMENT_DATE)) / 365.25 AS years
+      FROM capital_markets.trade_settlement.settlement_history
+     WHERE ACTUAL_SETTLEMENT_DATE IS NOT NULL
 )
 SELECT check_name, result, detail FROM (
     SELECT 1 AS ord, 'originals_kept' AS check_name,
@@ -132,14 +138,14 @@ SELECT check_name, result, detail FROM (
     UNION ALL
     SELECT 5, 'failed_settlements_untouched',
            CASE WHEN n_fail = 6416 THEN 'PASS' ELSE 'FAIL' END,
-           concat(CAST(n_fail AS STRING), ' failed settlements over ', format_number(years, 4), ' years')
-      FROM pen
+           concat(CAST(n_fail AS STRING), ' failed settlements; the history spans ', format_number(years, 4), ' years')
+      FROM pen CROSS JOIN span
     UNION ALL
     SELECT 6, 'book_penalties_per_year_usd_eq',
            CASE WHEN abs(before_total / years - 549261.34) / 549261.34 < 0.005 THEN 'PASS' ELSE 'FAIL' END,
            concat('before ', format_number(before_total / years, 2), ' (Appian read 549,261.34); after ',
                   format_number(after_total / years, 2))
-      FROM pen
+      FROM pen CROSS JOIN span
     UNION ALL
     SELECT 7, 'diamond_trust_short_deliveries_usd_eq',
            CASE WHEN dt_n = 87 AND abs(dt_before - 23125.61) / 23125.61 < 0.005 THEN 'PASS' ELSE 'FAIL' END,

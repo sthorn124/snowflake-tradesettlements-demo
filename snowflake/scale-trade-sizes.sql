@@ -109,11 +109,17 @@ pen AS (
            SUM(IFF(sh.COUNTERPARTY_ID = 'CP0023' AND sh.FAIL_REASON = 'insufficient_securities',
                    c.o_notional * c.usd_rate * c.rate_bp / 10000 * sh.DAYS_LATE, 0)) AS dt_before,
            SUM(IFF(sh.COUNTERPARTY_ID = 'CP0023' AND sh.FAIL_REASON = 'insufficient_securities',
-                   c.NOTIONAL   * c.usd_rate * c.rate_bp / 10000 * sh.DAYS_LATE, 0)) AS dt_after,
-           DATEDIFF(day, MIN(sh.ACTUAL_SETTLEMENT_DATE), MAX(sh.ACTUAL_SETTLEMENT_DATE)) / 365.25 AS years
+                   c.NOTIONAL   * c.usd_rate * c.rate_bp / 10000 * sh.DAYS_LATE, 0)) AS dt_after
       FROM cur c
       JOIN FINSERV.TRADE_SETTLEMENT.SETTLEMENT_HISTORY sh ON sh.TRADE_ID = c.TRADE_ID
      WHERE sh.STATUS = 'FAILED'
+),
+-- The span is the whole history's, first to last settlement date, as the Appian rule
+-- SO_failsCostPerYear measures it (929 days). The failed rows alone span 924.
+span AS (
+    SELECT DATEDIFF(day, MIN(ACTUAL_SETTLEMENT_DATE), MAX(ACTUAL_SETTLEMENT_DATE)) / 365.25 AS years
+      FROM FINSERV.TRADE_SETTLEMENT.SETTLEMENT_HISTORY
+     WHERE ACTUAL_SETTLEMENT_DATE IS NOT NULL
 )
 SELECT check_name, result, detail FROM (
     SELECT 1 AS ord, 'originals_kept' AS check_name,
@@ -143,14 +149,14 @@ SELECT check_name, result, detail FROM (
     UNION ALL
     SELECT 5, 'failed_settlements_untouched',
            IFF(n_fail = 6416, 'PASS', 'FAIL'),
-           n_fail || ' failed settlements over ' || TO_VARCHAR(ROUND(years, 4)) || ' years'
-      FROM pen
+           n_fail || ' failed settlements; the history spans ' || TO_VARCHAR(ROUND(years, 4)) || ' years'
+      FROM pen CROSS JOIN span
     UNION ALL
     SELECT 6, 'book_penalties_per_year_usd_eq',
            IFF(ABS(before_total / years - 549261.34) / 549261.34 < 0.005, 'PASS', 'FAIL'),
            'before ' || TO_VARCHAR(ROUND(before_total / years, 2)) || ' (Appian read 549,261.34); after '
            || TO_VARCHAR(ROUND(after_total / years, 2))
-      FROM pen
+      FROM pen CROSS JOIN span
     UNION ALL
     SELECT 7, 'diamond_trust_short_deliveries_usd_eq',
            IFF(dt_n = 87 AND ABS(dt_before - 23125.61) / 23125.61 < 0.005, 'PASS', 'FAIL'),
