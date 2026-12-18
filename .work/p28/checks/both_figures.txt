@@ -1,0 +1,109 @@
+EQUAL   Predicted fails — open: value
+        old: 16
+        new: 16
+EQUAL   Predicted fails — open: sub
+        old: 1 carried over · avg 7.9d late
+        new: 1 carried over · avg 7.9d late
+EQUAL   Value at risk: value
+        old: 262.4M USD eq.
+        new: 262.4M USD eq.
+EQUAL   Value at risk: sub
+        old: across 16 open items
+        new: across 16 open items
+EQUAL   Inside critical window: value
+        old: 7
+        new: 7
+EQUAL   Inside critical window: sub
+        old: cutoff within 4h · 71.9M USD eq.
+        new: cutoff within 4h · 71.9M USD eq.
+EQUAL   Escalations: value
+        old: 4
+        new: 4
+EQUAL   Escalations: sub
+        old: oldest waiting 6h 41m · SLA 1h
+        new: oldest waiting 6h 41m · SLA 1h
+EQUAL   Predicted fails — open: tooltip
+        old: Carried over = open and already past its own cutoff, so it did not clear in its own cycle. Days late is the mean DAYS_LATE over the 500 most recent settled fails in SETTLEMENT_HISTORY — a sample of the history, not all of it.
+        new: Carried over = open and already past its own cutoff, so it did not clear in its own cycle. Days late is the mean DAYS_LATE over the 500 most recent settled fails in SETTLEMENT_HISTORY — a sample of the history, not all of it.
+EQUAL   Value at risk: tooltip
+        old: Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.  Cross-currency total: nothing in the source data carries an FX rate. Converted at indicative static rates (SO_fxToUsd) for aggregation only — not a market feed, not a rate of record.
+        new: Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.  Cross-currency total: nothing in the source data carries an FX rate. Converted at indicative static rates (SO_fxToUsd) for aggregation only — not a market feed, not a rate of record.
+EQUAL   Inside critical window: tooltip
+        old: Cross-currency total: nothing in the source data carries an FX rate. Converted at indicative static rates (SO_fxToUsd) for aggregation only — not a market feed, not a rate of record.
+        new: Cross-currency total: nothing in the source data carries an FX rate. Converted at indicative static rates (SO_fxToUsd) for aggregation only — not a market feed, not a rate of record.
+EQUAL   Escalations awaiting action: tooltip
+        old: SLA is one hour from the escalation write. Waiting is measured from that write, not from when the case was created.
+        new: SLA is one hour from the escalation write. Waiting is measured from that write, not from when the case was created.
+EQUAL   Straight-through: value
+        old: 64%
+        new: 64%
+EQUAL   Straight-through: A of B
+        old: 136 of 214
+        new: 136 of 214
+EQUAL   Straight-through: gate
+        old: 80
+        new: 80
+EQUAL   Straight-through: tooltip
+        old: The share of cases closed in the last 30 days that the agent released without a person. The gate has been 80 throughout.
+        new: The share of cases closed in the last 30 days that the agent released without a person. The gate has been 80 throughout.
+EQUAL   Penalties avoided: value
+        old: 214.3K USD eq.
+        new: 214.3K USD eq.
+EQUAL   Penalties avoided: monthly figure
+        old: 403.8K
+        new: 403.8K
+EQUAL   Penalties avoided: tooltip
+        old: An estimate. 189 cases closed on time in the last 30 days, each at a CSDR-style daily accrual for its asset class times the days its counterparty's fails for that reason have usually run late. The monthly figure is the same sum over every failed settlement in the history, per month. Cross-currency t
+        new: An estimate. 189 cases closed on time in the last 30 days, each at a CSDR-style daily accrual for its asset class times the days its counterparty's fails for that reason have usually run late. The monthly figure is the same sum over every failed settlement in the history, per month. Cross-currency t
+EQUAL   Penalties avoided: N cases (tooltip vs line)
+        old: 189
+        new: 189
+EQUAL   Weekly figures
+        old: 58 61 65 69
+        new: 58 61 65 69
+EQUAL   Runway: total
+        old: 212.9M
+        new: 212.9M
+EQUAL   Runway: heading tooltip = old sentences
+        old: 212.9M USD eq. settling in the next 12 hours  ·  49.6M outside them (1 past cutoff, 2 settling later) — the two make up the 262.4M headline.
+At-risk value only — the book's total hourly settlement volume is not derivable (settlement dates carry no time of day).
+        new: 212.9M USD eq. settling in the next 12 hours  ·  49.6M outside them (1 past cutoff, 2 settling later) — the two make up the 262.4M headline.
+At-risk value only — the book's total hourly settlement volume is not derivable (settlement dates carry no time of day).
+EQUAL   Runway: outside amount
+        old: 49.6M
+        new: 49.6M
+EQUAL   Runway: past cutoff / later
+        old: 1 past cutoff / 2 settling later
+        new: 1 past cutoff / 2 settling later
+EQUAL   Exposure by desk grid + House line
+        old: [27 items, equal]
+        new: [27 items, equal]
+EQUAL   Exposure by desk bars
+        old: [48 items, equal]
+        new: [48 items, equal]
+EQUAL   Open fails by predicted reason
+        old: [16 items, equal]
+        new: [16 items, equal]
+EQUAL   Reason bars
+        old: [56 items, equal]
+        new: [56 items, equal]
+EQUAL   Analyst queues rows
+        old: [12 items, equal]
+        new: [12 items, equal]
+EQUAL   Analyst queues count
+        old: 16 in queue across 3 holders
+        new: 16 in queue across 3 holders
+EQUAL   Analyst queue bars
+        old: [42 items, equal]
+        new: [42 items, equal]
+EQUAL   Escalations grid
+        old: [39 items, equal]
+        new: [39 items, equal]
+EQUAL   Ask panel
+        old: [4 items, equal]
+        new: [4 items, equal]
+EQUAL   Page head
+        old: [2 items, equal]
+        new: [2 items, equal]
+35 rows, 0 differ
+old durationMs 3806 new durationMs 2500

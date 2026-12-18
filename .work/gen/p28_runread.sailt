@@ -1,0 +1,32 @@
+/* prompts/028: the DEMO run's state and each demo case's id, story, status, score and triage
+   mode. Run through validateExpression wrapped in index({"ok"}, ...); the text comes back in the
+   error message. No object is created. Written from .work/gen/p27_runread.sailt without the note. */
+a!localVariables(
+  local!st: rule!SO_demoRunState(runName: cons!SO_DEMO_RUN_NAME, asOf: null, dataMode: rule!SO_dataMode()),
+  local!cases: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: {
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode'
+    },
+    filters: a!queryFilter(
+      field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{1f2150e5-7908-447c-a9a7-0483983c6693}sessionID',
+      operator: "=", value: "DEMO"),
+    pagingInfo: a!pagingInfo(1, 20, a!sortInfo('recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', true))
+  ).data,
+  "STATE " & index(local!st, "state", "") & " | " & index(local!st, "line", "") & " || "
+  & joinarray(
+    a!forEach(
+      items: local!cases,
+      expression: "SO-" & fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID']
+          & " " & right(fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e030ef7d-9626-47f2-90ca-fe586a435e6f}tradeID'], 2)
+          & " " & fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status']
+          & " " & text(a!defaultValue(fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{fe73bdaa-5959-4ca5-97e9-82ccf8d7ade1}confidenceScore'], 0), "0.00")
+          & " " & fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{97d6c853-c020-4d86-9d49-d8c637b34db3}triageDataMode']
+    ),
+    " | "
+  )
+)

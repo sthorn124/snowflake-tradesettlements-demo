@@ -1,0 +1,15 @@
+hour   unresolved  remediation   sum      expected block        | new block
+06:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 06:00      · #EEF1F5 #B4BCC8  EQUAL
+07:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 07:00      · #EEF1F5 #B4BCC8  EQUAL
+08:00      0.0000      67.5368   67.5368    67.5M #D9A441 #3D2A00  | 08:00  67.5M #D9A441 #3D2A00  EQUAL
+09:00      9.6702       0.0000    9.6702     9.7M #F3C9C4 #6E1A14  | 09:00   9.7M #F3C9C4 #6E1A14  EQUAL
+10:00     24.8878       0.0000   24.8878    24.9M #DE7D74 #FFFFFF  | 10:00  24.9M #DE7D74 #FFFFFF  EQUAL
+11:00     38.8226       0.0000   38.8226    38.8M #A8322A #FFFFFF  | 11:00  38.8M #A8322A #FFFFFF  EQUAL
+12:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 12:00      · #EEF1F5 #B4BCC8  EQUAL
+13:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 13:00      · #EEF1F5 #B4BCC8  EQUAL
+14:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 14:00      · #EEF1F5 #B4BCC8  EQUAL
+15:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 15:00      · #EEF1F5 #B4BCC8  EQUAL
+16:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 16:00      · #EEF1F5 #B4BCC8  EQUAL
+17:00      0.0000       0.0000    0.0000        · #EEF1F5 #B4BCC8  | 17:00      · #EEF1F5 #B4BCC8  EQUAL
+first hour bold: True · others plain: True
+ALL BLOCKS EQUAL

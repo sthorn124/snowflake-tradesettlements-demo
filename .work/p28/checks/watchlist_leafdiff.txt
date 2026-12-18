@@ -1,0 +1,25 @@
+before diagnostics: {'durationMs': 4048, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 1496, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 3789, after 3789
+changed 7, removed 0, added 0
+CHG /contents[0]/contents[0]/columns[0]/contents[1]/value/values[1]/text[0]
+    - '  ·  last read 06:22:09  ·  refreshes every 30s'
+    + '  ·  last read 06:34:17  ·  refreshes every 30s'
+CHG /columns[0]/contents[0]/contents[0]/contents[2]/columns[6]/data[0]/value/values[0]/text[0]
+    - '3h 07m'
+    + '2h 55m'
+CHG /columns[0]/contents[0]/contents[0]/contents[2]/columns[6]/data[1]/value/values[0]/text[0]
+    - '6h 07m'
+    + '5h 55m'
+CHG /columns[0]/contents[0]/contents[0]/contents[2]/columns[6]/data[2]/value/values[0]/text[0]
+    - '5h 07m'
+    + '4h 55m'
+CHG /columns[0]/contents[0]/contents[0]/contents[2]/columns[6]/data[3]/value/values[0]/text[0]
+    - '16h 07m'
+    + '15h 55m'
+CHG /columns[0]/contents[0]/contents[0]/contents[2]/columns[6]/data[4]/value/values[0]/text[0]
+    - '2h 37m'
+    + '2h 25m'
+CHG /columns[0]/contents[0]/contents[0]/contents[2]/columns[6]/data[5]/value/values[0]/text[0]
+    - '42h 07m'
+    + '41h 55m'

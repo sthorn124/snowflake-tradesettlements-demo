@@ -1,91 +1,110 @@
-# Closeout — 2026-12-18 — prompts/027: what the agent checked, the seller's pane as the exchange, the Approve Plan dialog as two cards, and Stock Loan Desk's 45-second wait
+# Closeout — 2026-12-18 — prompts/028: the Supervisor page's louder top (two outcome cards, four filled tiles, the runway as twelve hour blocks, Analyst queues under Exposure by desk)
 
-**The note's dates read "19 Dec 2026" in all three modes.** On each Prepare's main case the stored stock-loan note read "Needed by: 19 Dec 2026." and held no "2026-12": SO-410 (Snowflake, run 83), SO-415 (Databricks, run 84), SO-420 (both, run 85) and SO-425 (both, run 86).
+**No figure moved.** The old page (version 22, through a throwaway copy) and the new one (version 23) were rendered seconds apart on the same load five times, across all three data modes. All 35 figures compared read the same each time, apart from one escalation's wait that ticked from "11h 32m" to "11h 33m" between two renders. The figures compared: the six tile values, sub-lines and tooltips, the four weekly figures, the runway's total and what lies outside it, the desk grid and the House line, the reasons, the queues, the escalations grid and the Ask panel.
 
-**After the approval, Stock Loan Desk's reply landed at 47.3 s and the close at 50.9 s.** `alex.analyst` approved the plan on SO-420 through sail (process 536925100). The process started at 06:11:48.25 UTC, the timer ran 45.03 s, the reply was written at 06:12:35.59 and the close ended at 06:12:39.13. A fresh read at 30 s said "Waiting for Stock Loan Desk to confirm the borrow."; one at 67 s said "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed."
+**NY is prepared on both (run 89, Ready).** As `sam.supervisor` through sail, the page opens with no error. Top to bottom it shows: the two outcome cards, the four tiles, the twelve hour blocks, Exposure by desk, then Analyst queues. There is no STRAIGHT-THROUGH RATE BY WEEK card.
 
 ## Scope and identity
 - **Dev MCP:** everything ran as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope. The runtime server was not used.
 - **sail:**
-  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): read SO-420, opened and closed its links, opened and cancelled the Approve Plan dialog, then approved (one write, initiator `alex.analyst`), and read escalated SO-421.
-  - `~/.sail-sam.supervisor` (`sam.supervisor`): read SO-420 after the close.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): loaded the Supervisor page on run 89.
+  - `~/.sail-alex.analyst`: liveness only.
   - Both were live. The default `~/.sail` holds an expired `fraud.specialist` session; it was reported and not touched.
 - **Claude Code:** the session ran there. `credits.py` was not run, so this file has no credits line. The context was summarized once mid-session.
-- **Start:** `git pull origin main` brought `HEAD` to `e28436b`. Preflight: plan real, design surface present, plugin 26.9.35 (build `20261207-185142`), the installed appian-supplemental equal to the repo copy. The script's sail check failed as before (TODO item on the site cell); liveness was checked by hand.
+- **Start:** `git pull origin main` brought `HEAD` to `7a8633d`.
+- **Preflight:**
+  - The plan is real and the design surface is present (20 record types).
+  - Identity read back as `scott.thorn@appian.com`, with the groups siblings under `SO Users`.
+  - Plugin 26.9.35 (build `20261207-185142`). **The version tool reports 26.9.40 on the App Market**: the site admin updates the plugin before a bundle download is worthwhile.
+  - appian-supplemental: the repo copy and the copy under `~/.claude/skills` are equal (2026-12-08). The copy under `~/.kiro/skills` is older (2026-11-20.2); reported, not synced.
+  - The script's sail check failed as before (TODO item on the site cell), so liveness was checked by hand.
 
 ## What changed, by object
-| Object | Version | Change |
-|---|---|---|
-| `SO_approvePlanCase` | 9.0 → 10.0 | Node 10 waits 45 s (Delay until `now() + intervalds(0, 0, 45)`). Nothing else changed. |
-| `SO_caseNextStep` | → 3 | `facts.asOf`; a new CLOSING state ("Nothing needed from you", "Stock Loan Desk confirmed the borrow. Closing the case."). CONFIRMED_OPEN only once the reply is 2 min old. The close is told by `resolvedOn`. |
-| `SO_recordDispositionCaseForm` | → 4 | Opens empty on an Escalated case. |
-| `SO_caseContext` | → 10 | The SELLER REPLY line's two dates read "d mmm yyyy". Nothing else changed. |
-| `SO_caseDetail` | 29 → 30 | A page clock passed as `asOf`. The evidence heading reads "What the agent checked · N sources · <run time>", and each pane's label is its question. The seller's pane is the exchange. The chat is SHORT_PLUS, adds the fail reason to its context, and in both mode gets a new first question. The score bar has 10 cells. |
-| `SO_approvePlanCaseForm` | 1 → 2 | "Approve the plan" as two cards side by side, and the button "Approve and send both". |
-| `zz_p27ctxOld` | created, deleted | A frozen copy of `SO_caseContext` 9 for check 1. After the delete, a read answered 404. |
-
-Not changed: `SO_triageCase` (and its nodes 16, 17, 18), the agents, the standing cases, the Approve Plan action (its dialog is MEDIUM_PLUS), `SO_planForCase`.
+- **`SO_supervisorCommand`** 22 → **23** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564509`), generated by `.work/gen/p28_sup_patch.py` from `.work/p24/SO_supervisorCommand.sail`, which equals version 22 byte for byte.
+  - Part 1: two outcome cards replace tiles 5 and 6 and the trend card.
+  - Part 2: the four tiles use `SO_kpiCard`'s new headline tile.
+  - Part 3: the runway's column chart is now twelve hour blocks, and its two sentences are the heading's tooltip.
+  - Part 4: Analyst queues sit under Exposure by desk, with the count beside the heading. The rail holds Ask, then the reasons.
+- **`SO_kpiCard`** 5 → **6** (`_a-0001f054-7a62-8000-9c49-011c48011c48_562244`): five optional inputs, `headline`, `fillColor`, `inkColor`, `subColor` and `tag`. With `headline` empty the old body runs unchanged, and the watchlist passes none of them.
+- **Throwaways** `zz_p28supOld` (version 22 under a new name) and `zz_p28supSla` (version 23 with the past-SLA test inverted): created and deleted under the prompt's yes. Each now answers HTTP 404.
+- **Prepares:** runs 87 (Snowflake), 88 (Databricks) and 89 (both), all Ready.
 
 ## How it works
-- **The close and the page.** Stock Loan Desk's reply now lands about 47 s after the approval and the close about 51 s after it, between the page's re-reads at 30 s and 60 s. If a re-read does land inside the close, the strip says "Closing the case." rather than "Record the disposition.". The page passes its own clock (`local!clock`, refreshed on the case row's test) to `SO_caseNextStep`, so the strip can change state on an open page without a reload.
-- **The evidence.** "What the agent checked" counts the panes shown: the seller's pane, the past cases pane, and one platform pane (two in both mode). The labels read "How did cases like this end before?", "How has this counterparty failed before?" and "Why did the model flag this trade?".
-- **The seller's pane.** It shows our automatic request ("We asked · <time> · sent automatically when the case opened", its subject, "Read our request"), then the reply ("<sender> replied · <time>", the finding, "Read the reply"), then "The Appian agent read the reply and built the plan from it.".
-- **The dialog.** Each card is one line of the plan and the one message it sends. Every word comes from `SO_planForCase`, and the note's lines are split at the first ": " into label and value rows.
+- **Penalties avoided:** a solid `#0F5E4B` card. "214.3K USD eq." at EXTRA_LARGE, then a bar of 32 "▇" glyphs, white up to P. Then "53% of the ~403.8K this book loses to fails in a month · 189 cases closed on time", where P = value ÷ (yearly ÷ 12) and 189 is the tooltip's count. With the yearly figure withheld there is no bar, and the old line "N fails prevented · CSDR est." shows.
+- **Straight-through:** a white card.
+  - A LARGE gauge with "64%" and "target 60", green at 60 or more and amber below.
+  - "136 of 214 cases closed with no analyst".
+  - The four weekly figures 58 → 61 → 65 → 69, labelled "4 wks", "3 wks", "2 wks" and "last 7 days", with the last one filled green.
+  - "▲ 11 points in four weeks · gate held at 80 throughout".
+- **The tiles:** each number is LARGE_PLUS, with the fills and bars from the prompt's table. The escalations tile is solid red with a "PAST SLA" tag while its oldest escalation has waited more than the one-hour SLA, and white with the red bar otherwise.
+- **The blocks:** each hour's value is the old chart's two series added together.
+  - Zero is grey.
+  - An hour with more in remediation than unresolved is amber.
+  - Any other hour is red in three steps, by its share of the largest such hour.
+  - A legend line runs under the blocks and ends with "49.6M outside the window: 1 past cutoff, 2 settling later".
 
 ## Verified
-- **Check 0, the truth table.** Twelve rows pass: the nine from `prompts/026` and three new ones (reply 30 s old; `resolvedOn` 3 s after the reply with no disposition event; reply 2 min 30 s old). The control with one expectation wrong failed.
-- **Check 0, the form.** It opens empty on SO-406 (Escalated) and filled on SO-405.
-- **Check 0, the timing.** As above. The model reads back as version 10.0.
-- **Check 1, the Prepares.** Three Prepares (runs 83 Snowflake, 84 Databricks, 85 both) each held the main case (0.40, 0.55, 0.50), escalated the second story (0.30, 0.20, 0.30) and released three (0.90 to 0.93). Each main case's note reads "19 Dec 2026". The 17 standing cases' context equals the frozen version 9 copy in all three modes, 51 of 51. On the main case only the SELLER REPLY dates differ.
-- **Check 2, the evidence block.** Main case: 3, 3 and 4 sources (Snowflake, Databricks, both). Escalated case: 2, 2 and 3. The labels are as above. In Snowflake mode no string on either render names "Databricks" or "Genie", and in Databricks mode none names "Snowflake" or "Cortex".
-- **Check 3, the seller's pane.** Both boxes show, and the request's subject equals the stored message. As `alex.analyst` both links opened their message in place and closed again.
-- **Check 4, the dialog.** On SO-405 every word of both messages equals the old form's render. With no plan (SO-406) the button is disabled.
-- **Check 5, against the before-renders.** On SO-405 only the evidence heading and labels, the seller's pane, the chat (context, height, welcome) and the bar changed, plus clock text. On standing 36 only the chat (context, height, welcome in both mode) and the bar changed, plus clock text.
-- **Check 6, the welcome.** In both mode the list starts "Does Diamond Trust's record back up this prediction?" ("Horizon Securities' record" on the escalated case). Snowflake and Databricks mode are unchanged.
-- **Check 7, server time on SO-405.** Before: 5,027, 3,515 and 4,058 ms. After: 3,836, 4,191 and 3,278 ms. Standing 36: 2,312 → 2,413 ms.
-- **Persona checks.** As `alex.analyst` the main case reads "What the agent checked · 4 sources", with "We asked" above "Diamond Trust Settlements replied". From the strip the dialog opens on "Approve the plan" with two cards and "Approve and send both". On the escalated case the strip reads "Nothing needed from you" / "With the supervisor.". `sam.supervisor` reads the same main case.
-- **End state.** NY is prepared on both (run 86): "Ready to present on Snowflake and Databricks. Loaded today at 1:14 AM by Scott Thorn." Main case SO-425 is open (Pending Analyst), SO-426 is escalated, and SO-427 to SO-429 were released.
+- **Check 1, every figure:** 35 of 35 equal on runs 86, 87, 88 and 89. On the second pair on run 86, 33 of 35, and both differences are the clock (the escalation sub and the grid's Waiting column, each a minute on). The side-by-side table is in BUILD_LOG.
+- **Check 2, the outcome cards by hand:**
+  - P = 214.3K ÷ 403.8K = 53.07% → "53%". The bar has 17 of 32 cells white, which is round(32 × 0.53).
+  - d = 69 − 58 = 11 → "▲ 11", in green.
+  - The gauge reads 64 in `#17715B`, since 64 ≥ 60.
+- **Check 3, the blocks:** the expected value and colour of every block were written to a file before each render (`.work/p28/checks/`). All twelve matched on four loads. Run 89: ·, 11.8M light red, 40.0M dark red, 20.2M mid red, ·, ·, ·, 67.5M amber, 9.7M light red, 24.9M mid red, 38.8M dark red, ·.
+- **Check 4, the escalations tile both ways:** on NY it is solid `#A8322A` with "PAST SLA". In the probe it is white, with the bar `#7C211B`, "4" in `#B3261E` and no tag.
+- **Check 5, the watchlist:** 3,789 leaves before and after the change. Only the "last read" time and six countdowns differ.
+- **Check 6, logos:** the same two in each mode, old and new. In BOTH, Snowflake on the Ask title and Databricks on "predicted reasons". In SNOWFLAKE both are Snowflake, and in DATABRICKS both are Databricks.
+- **Check 7, server time:**
+  - Version 22 at the start: 5,838 / 2,884 / 3,730 ms.
+  - Version 23: 4,225 / 3,529 / 2,812 / 2,745 / 2,500 ms.
+  - The old copy on the same loads: 4,110 / 3,512 / 3,290 / 3,128 / 3,806 ms.
+- **Persona, `sam.supervisor` through sail, run 89:** every text above, in that order. The weekly figures and the "PAST SLA" tag were read from the saved page, because the listing leaves tag text out.
 
 ## Not verified
-- That an open page turns "Closed" by itself and never shows "Record the disposition." (sail fetches and does not wait).
-- Geometry: the dialog's cards side by side in a MEDIUM_PLUS dialog; the chat's height against the source cards; the bar at Scott's width.
-- The new both-mode question lighting both source cards. It needs Scott's paste into `SO_AskAgentBoth`; the chat was not asked anything.
-- CLOSING and CONFIRMED_OPEN on a live case (truth table only).
+- **Geometry** (Scott's list below). The render carries no sizes.
+- **Not rendered**, because NY produces none of these states:
+  - the withheld-yearly-figure state of the penalties card;
+  - the no-30-day-rows state of the straight-through card;
+  - a falling or level four weeks ("▼" in amber, "No change in four weeks").
 
-## Scott's browser checklist (as `alex.analyst`, NY prepared on both, main case SO-425 / TRD9…01)
-0. Approve from the strip and leave the page alone. About 65 s later it turns "Closed" by itself, the strip included, and never shows "Record the disposition." on the way. This replaces check 2 of `prompts/026`; its checks 1 and 3 still stand.
-1. Before approving, open the dialog. The two cards sit side by side and nothing in either is cut off. If they are cramped, widening the Approve Plan action's dialog from MEDIUM_PLUS to WIDE is one setting, and it needs your ruling.
-2. The chat is about as tall as the two source cards beside it.
-3. The score bar shows whole: 11 glyphs, the gate mark after the eighth cell, no "…".
-4. After pasting section 3 of `agent/ask-agents.md` into `SO_AskAgentBoth`, the first question "Does Diamond Trust's record back up this prediction?" lights both source cards, and the answer shows in the chat.
+  Each was read in the source only.
+
+## Scott's browser checklist (as `sam.supervisor`, NY prepared on both, run 89, page Supervisor)
+1. The two outcome cards are the same height, and neither "214.3K USD eq." nor the gauge ("64%", "target 60") is cut off.
+2. The four tiles are the same height. The escalations tile is solid red with "PAST SLA" beside its 4.
+3. The twelve hour blocks sit on one row at your width, and each value fits its block (every value is five characters, such as "67.5M" at 13:00).
+4. The left column (runway, Exposure by desk, Analyst queues) no longer ends in white space beside the rail.
+- Also look at: the green card's bar is about half filled (53%), and the four weekly figures sit in one row with their "→" and labels.
 
 ## Deviations
-- Check 3's links were opened as `alex.analyst` through sail, not as the design account, because `testInterface` cannot click.
-- The dialog's "Standard reply" and "Internal" tags use the screen's SYS chip colours (`#ECEFF3` on `#4A5462`). The prompt says "slate"; the mockup uses `#EEF1F5`.
-- The "about 35 s" read was taken at 30 s.
+- **The penalties bar is a glyph run**, as the page's other bars are, not a progress bar component. A progress bar component on the dark card was not tried.
+- **The weekly figures are tags**, as the mockup draws them.
+- **Sub-line colours:** the tiles' sub-line colours are the mockup's, because the prompt names only the fills and bars.
+- **Inside critical window:** the number is `#8A5200` whatever its value, as the prompt says. Version 22 coloured it by value.
+- **Escalations, white state:** it keeps version 22's number colour.
+- **Runway heading:** its right side shows only when the total is above 0, so the empty state is unchanged.
+- **Analyst queues line:** it reads "open work, by who holds it · 16 in queue across 3 holders".
+- **Renders:** the 2.5 MB of saved renders were not committed. The checks' printed results are in `.work/p28/checks/`.
 
 ## Findings
-- Once the context's dates changed, the agent wrote the note's onward sentence as "We deliver 340,000 shares onward on 19 Dec 2026." in place of "Our onward delivery: … on 2026-12-19.".
-- `fixed()` is unavailable on this site; `text(x, "0.00")` works.
-- The chat's third suggested question writes "Horizon Securities's". The fault predates this session; the prompt kept the other questions as they were, so it is in TODO.
+- The Supervisor page's server time spreads by up to 3 s on one version within a session. Read on the same load, the new page was never more than 115 ms slower than the old one. This is recorded on the TODO item about the page's timing.
 
 ## Rulings needed
-- Only if browser check 1 shows the cards cramped: widen the Approve Plan dialog from MEDIUM_PLUS to WIDE.
+- None from this prompt. Open as before: the plugin update to 26.9.40 (the site admin), and which way to sync the older appian-supplemental copy under `~/.kiro/skills`.
 
 ## Promotion candidates
-Promotion candidates: 0 new; 1 staged carried (a Sub-Process node over the Dev MCP as `internal.38`; its trigger did not fire); none promoted. Checkpoint current through the 2026-12-18 session 20 entry.
+Promotion candidates: 0 new; 1 staged carried (a Sub-Process node over the Dev MCP as `internal.38`; its trigger did not fire); none promoted. Checkpoint current through the 2026-12-18 session 21 entry.
 
 ## TODO changes
-Added "Browser checks of `prompts/027`" and "The chat's third suggested question writes "Horizon Securities's"". Updated "Browser checks of `prompts/026`" and "Scott's click-through, 2026-12-17" with what `prompts/027` did.
+- Added "Browser checks of `prompts/028`".
+- Updated "The Supervisor page took about 3.2 s …" with this session's times.
+- Closed "Scott's click-through, 2026-12-17 …": its three prompts have all run, and what is left is in their browser-check items and Scott's paste into `SO_AskAgentBoth`.
 
 ## BUILD_PLAN.md changes
-`prompts/027` marked ✅ 2026-12-18. `prompts/028` (the Supervisor page) is next and has not been started.
+`prompts/028` is marked ✅ 2026-12-18, with a sub-item for Scott's browser checks.
 
 ## Files
-- `.work/p27/`: the five objects as deployed.
-- `.work/gen/p27_screen_patch.py` and `p27_rules_patch.py`: the generators.
-- `p27_nextStepTable.sailt`: the truth table.
-- `p27_evidenceCheck.py`: the render checker.
-- `p27_runread.sailt`: the run reader.
-- `.work/pm_SO_approvePlanCase.md`: the model outline, now at version 10.0.
-- `.kiro/steering/project.md`: records the pane, the dialog, the chat, the bar, the CLOSING state and the 45-second wait.
+- `.work/p28/`: `SO_supervisorCommand` (version 23) and `SO_kpiCard` (version 6) as deployed, the two versions they replaced (`live_*`), the two throwaway sources, and `checks/` (the figure tables, the block expectations and comparisons, and the watchlist diff).
+- `.work/gen/p28_sup_patch.py`: the generator (`--probe-sla` writes the probe).
+- `.work/gen/p28_figures.py`: compares two Supervisor renders figure by figure; `--blocks` states and checks the blocks.
+- `.work/gen/p28_runread.sailt`: the run reader.
+- `.kiro/steering/project.md`: records the page's top (Working style), the two moved figures (Business rules) and the files.
