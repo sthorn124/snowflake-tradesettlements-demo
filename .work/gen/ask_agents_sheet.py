@@ -9,6 +9,9 @@ import sys
 
 SIZE_Q = '"How does this trade\'s <notional> notional compare with typical <asset class> trades?"'
 TIER_Q = '"How many of the scored trades are in the <risk tier> risk tier, out of how many?"'
+PRED_Q = '"What are the fail probability, risk tier and risk factors of trade <trade id>?"'
+RECORD_Q = ('"How many settlement fails has <counterparty name> had, how many of them were for <fail reason>, and how '
+            'many days late did those run on average?"')
 RATE_Q = ('"What is <counterparty name>\'s historical fail rate on its counterparty record, and what is the '
           'average historical fail rate across all counterparties?"')
 POLL = ("If the Genie tool replies that the query is still processing, call the poll tool it names, with the "
@@ -28,6 +31,11 @@ STEP1 = f'''1. Decide what to ask. Send the question as the person wrote it and 
    - A general question about the case, such as how unusual or how risky this trade is, when the context is not empty. Ask these two questions in its place, filled in from the context:
      - Size: {SIZE_Q}
      - Risk tier: {TIER_Q}'''
+
+STEP1_BOTH = STEP1.replace("Two exceptions.", "Three exceptions.") + f'''
+   - A question about whether the counterparty's record backs up, supports or explains this trade's prediction, when the context is not empty. Ask these two questions in its place, filled in from the context:
+     - Prediction: {PRED_Q}
+     - Record: {RECORD_Q}'''
 
 STEP4 = ('4. Reply from what {src} returned and from nothing else. Lead with the answer in your first sentence. Keep the '
          'whole reply to two to four sentences. Whenever you give a rate or a percentage, give the numerator and '
@@ -85,8 +93,8 @@ DATABRICKS = single(
 BOTH = f'''You answer questions from a settlements desk about trade settlement fails, risk and counterparties. Every fact you give comes from one of two tools. settlement_risk_agent, Snowflake's own agent, holds the trades, instruments, counterparties and settlement history. The Genie tool, in Databricks, holds the fail predictions: fail probability, risk tier and risk factors.
 
 ### How to answer
-{STEP1}
-2. Send each question to the tool that holds its data. The size question, and any question on trades, instruments, counterparties or settlement history, goes to settlement_risk_agent. The risk tier question, and any question on fail probability, risk tier or risk factors, goes to the Genie tool. A question that needs predictions together with other data goes to the Genie tool. Ask each tool at most one question for a message, and when you ask both, ask them in the same step. {SENTENCES} {POLL}
+{STEP1_BOTH}
+2. Send each question to the tool that holds its data. The size question, and any question on trades, instruments, counterparties or settlement history, goes to settlement_risk_agent. The risk tier question, and any question on fail probability, risk tier or risk factors, goes to the Genie tool. The prediction question goes to the Genie tool and the record question to settlement_risk_agent. Any other question that needs predictions together with other data goes to the Genie tool. Ask each tool at most one question for a message, and when you ask both, ask them in the same step. {SENTENCES} {POLL}
 3. Set both outputs as the Outputs section says.
 {STEP4.format(src="the tools")}
 
@@ -116,6 +124,9 @@ def check():
         assert word not in DATABRICKS, word
     for word in ("settlement_risk_agent", "Genie tool", "snowflakeFinding", "databricksFinding", "poll tool"):
         assert word in BOTH, word
+    assert PRED_Q in BOTH and RECORD_Q in BOTH and "Three exceptions." in BOTH
+    for text in (SNOWFLAKE, DATABRICKS):
+        assert PRED_Q not in text and RECORD_Q not in text and "Two exceptions." in text
 
 
 OUT_DESC = {
@@ -132,6 +143,8 @@ Three chat agents answer the follow-up chat on the case screen, one for each dat
 | `SO_AskAgentSnowflake` (new) | Snowflake | Snowflake's own agent | `snowflakeFinding` |
 | `SO_AskAgentDatabricks` (exists) | Databricks | Genie | `databricksFinding` |
 | `SO_AskAgentBoth` (new) | both | Snowflake's agent for trades, counterparties and settlement history; Genie for fail predictions | `snowflakeFinding` and `databricksFinding` |
+
+**Version 3 (2026-12-17) changes `SO_AskAgentBoth` only.** Scott's click-through that day: the suggested question on the main case "didn't trigger a response from databricks". Section 3's text has a third exception: asked whether the counterparty's record backs up this trade's prediction, the agent asks Genie for the prediction and Snowflake's agent for the record, so both cards answer. `prompts/027` makes "Does <counterparty>'s record back up this prediction?" the first suggested question in both mode and adds the case's fail reason to the context line. To apply it, replace the whole instructions text of `SO_AskAgentBoth` with section 3's. To tell whether an agent holds it, search its instructions for "Three exceptions". Sections 1 and 2 are unchanged.
 
 What is new in all three:
 - **An output for each platform.** The page reads it to fill that platform's card under "Sources for the latest answer": the finding when the platform answered, "none" when it was not asked, "unavailable" when it did not answer.
@@ -184,7 +197,7 @@ Both are Text. The description to give each:
 {BOTH}
 ```
 
-5. Test, two questions. "What is the overall settlement fail rate?" should be answered from Snowflake: 12.83 percent, 6,416 of 50,000 trades. "How many trades are in the Critical risk tier?" should be answered from Databricks: 1,824 of 50,000, or 1,826 of 50,015 while a demo run is loaded in Databricks.
+5. Test, two questions (and a third from version 3, on a case screen in both mode: "Does <counterparty>'s record back up this prediction?" should light both source cards). "What is the overall settlement fail rate?" should be answered from Snowflake: 12.83 percent, 6,416 of 50,000 trades. "How many trades are in the Critical risk tier?" should be answered from Databricks: 1,824 of 50,000, or 1,826 of 50,015 while a demo run is loaded in Databricks.
 '''
 
 if __name__ == "__main__":
