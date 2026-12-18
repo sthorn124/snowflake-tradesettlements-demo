@@ -101,7 +101,7 @@ id,counterpartyId,counterpartyName,failReason,direction,ticker,instrumentName,no
 100,CP0041,Vertex Holdings,funding_gap,SELL,SSE LN,SSE PLC,2600000,GBP,,,Settled - Funding Received,1,Alex Analyst,Buyer's cash arrived a day late.,15,ETF_MM
 101,CP0046,Alpine Partners,funding_gap,SELL,SIE GY,Siemens AG,270000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,16,FX_DESK
 102,CP0033,Neptune Finance,funding_gap,BUY,BP LN,BP PLC,1150000,GBP,,,Settled - Funding Received,0,Tom Becker,Slow confirmation. Treasury funded before cutoff.,17,EQ_FLOW
-103,CP0015,Sapphire Bank,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,1700000,EUR,,,Settled - Partial Release,1,Priya Nair,Took the partial and waited for the balance. Onward delivery 1 days late.,18,CREDIT
+103,CP0015,Sapphire Bank,insufficient_securities,BUY,IFX GY,Infineon Technologies AG,1700000,EUR,,,Settled - Partial Release,1,Priya Nair,Took the partial and waited for the balance. Onward delivery 1 day late.,18,CREDIT
 104,CP0025,Fortress Bank,operational_error,SELL,LGEN LN,Legal & General Group PLC,480000,GBP,,,Settled - Corrected,0,SO Triage Agent,Quantity corrected and resubmitted without review.,19,EQ_FLOW
 105,CP0012,Summit Finance,insufficient_securities,SELL,ENGI FP,Engie SA,4900000,EUR,,,Settled - Borrow Executed,0,Alex Analyst,"Short after a late recall. Borrow arranged, delivered on time.",20,ETF_MM
 106,CP0002,Atlas Securities,funding_gap,BUY,SAP GY,SAP SE,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Cash in place before cutoff.,21,FI_TRADING
@@ -186,7 +186,7 @@ id,counterpartyId,counterpartyName,failReason,direction,ticker,instrumentName,no
 185,CP0025,Fortress Bank,operational_error,SELL,SIE GY,Siemens AG,1150000,EUR,,,Settled - Corrected,0,Alex Analyst,Instruction amended by hand and matched before cutoff.,11,FX_DESK
 186,CP0010,Falcon Capital,funding_gap,SELL,BP LN,BP PLC,270000,GBP,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,12,EQ_FLOW
 187,CP0016,Titan Custody,operational_error,SELL,IFX GY,Infineon Technologies AG,480000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,13,ETF_MM
-188,CP0046,Alpine Partners,insufficient_securities,BUY,LGEN LN,Legal & General Group PLC,2600000,GBP,,,Settled - Partial Release,1,Tom Becker,Took the partial and waited for the balance. Onward delivery 1 days late.,14,CREDIT
+188,CP0046,Alpine Partners,insufficient_securities,BUY,LGEN LN,Legal & General Group PLC,2600000,GBP,,,Settled - Partial Release,1,Tom Becker,Took the partial and waited for the balance. Onward delivery 1 day late.,14,CREDIT
 189,CP0033,Neptune Finance,funding_gap,BUY,ENGI FP,Engie SA,370000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Treasury funding chase released without review. Settled on the intended date.,8,EQ_FLOW
 190,CP0002,Atlas Securities,operational_error,BUY,SAP GY,SAP SE,850000,EUR,,,Settled - Corrected,0,SO Triage Agent,Counterparty account corrected and resubmitted without review.,9,FI_TRADING
 191,CP0012,Summit Finance,funding_gap,SELL,MBG GY,Mercedes-Benz Group AG,580000,EUR,,,Settled - Funding Received,0,SO Triage Agent,Funding chase to the buyer released without review. Cash received before cutoff.,1,FX_DESK

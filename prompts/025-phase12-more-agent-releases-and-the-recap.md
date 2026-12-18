@@ -5,7 +5,7 @@ Two things from the CTO's office and Scott, 2026-12-17:
 - A run scores 15 trades, opens three cases and releases one of them. "We should have some of the 12 processed by AI and auto resolved" (Scott). Two of the twelve background trades become cases the agent releases.
 - The watchlist says "12 cleared by Snowflake" and lists nothing. Scott: "we want the card back but maybe it should be expandable or collapsible underneath the cleared trades banner". The list of cleared trades comes back, opening under the band.
 
-Run this after `prompts/024`. It has one stop for Scott in the middle: a Snowflake script. No agent change.
+`prompts/024` has run. This session has one stop for Scott in the middle: a Snowflake script. No agent change.
 
 ## Part 1: pick the two trades
 
@@ -36,13 +36,18 @@ In `SO_analystWatchlist`:
 - **The grid** keeps its columns, and "Disposition" becomes "How it cleared": "Scored low risk, no case" for a trade that opened none; the disposition and "· agent" for one the agent released; the disposition and "· analyst" for one a person closed. Agent-released rows come first, then an analyst's, then the rest, each by fail risk, highest first. A row with a case links to it, as now.
 - **The old card at the foot of the page goes.** Its grid is the one that now opens under the band. No platform logo is added anywhere.
 
+## Part 4: two leftovers from `prompts/024`
+
+- **The House line under the desk grid** (`SO_supervisorCommand`) still ends "· 50% straight-through". That is today's resolved cases alone, under a column and a tile that read 30 days. Scott's rule of 2026-12-17: a Supervisor figure reads the last 30 days. The line takes the tile's percentage, so it ends "· 63% straight-through" on a fresh Prepare before this session's new cases. Change that one clause and nothing else on the page.
+- **Two notes in `SO Past Case`.** Rows 103 and 188 say "Onward delivery 1 days late." `fixtures/past-cases.csv` now says "1 day late." Write those two notes by id from the file, after a read shows both rows hold the old words.
+
 ## Rules
 
 - No Dev MCP write touches nodes 16, 17 or 18 of `SO_triageCase`. This session does not change that model, the agents, the lane rule or the remediation rules.
 - The other thirteen demo trades do not change.
 - Consult the docs before the layout edit.
 - Scott's yes, given here: delete any `zz` object this session creates. Nothing else.
-- Record the stories, the band and the list in `project.md`. End with NY prepared on both.
+- Record the stories, the band, the list and the House line in `project.md`. End with NY prepared on both.
 
 ## Checks
 
@@ -52,14 +57,15 @@ In `SO_analystWatchlist`:
 4. **Databricks equals Snowflake** on the two changed rows: probability and tier.
 5. **The band and the list,** prepared on both, as the design account: the chips read 10 scored low, 3 released by the agent, 1 needs review, 1 escalated when every new case was released. The list is closed on load. Opened, it has 13 rows, the three agent-released first, and each of those links to its case.
 6. **Against a watchlist render saved before Part 3:** only the band's words, the link and the list changed. The two queues are unchanged, apart from the two new cases where one was held.
-7. **The Supervisor page**, if `prompts/024` has run: the straight-through tile reads "136 of 214 resolved" when every new case was released.
+7. **The Supervisor page:** the straight-through tile reads "136 of 214 resolved" when every new case was released, and the House line ends with the tile's percentage (64% then). Against a render saved before Part 4, only that clause changed, apart from what the new cases move.
+8. **The two notes:** rows 103 and 188 end "Onward delivery 1 day late.", and the 208 rows' note lengths add up to 13,549. The other sums of `prompts/024`'s check 1 are as they were.
 
 ## Verification
 
 Through sail, where a live session exists (`sail pages settlement-ops`). Otherwise the checks join Scott's list.
 
 - **`alex.analyst`, prepared on both:** the band's chips, reported as he sees them (his rows are one desk's). He opens the list, opens one agent-released case from it, and its Resolution card reads "Released by the agent without analyst review."
-- **`sam.supervisor`, prepared on both:** the watchlist's band reads check 5's counts, and the Supervisor page loads with no error.
+- **`sam.supervisor`, prepared on both:** the watchlist's band reads check 5's counts. The Supervisor page loads with no error, and its House line ends with the tile's percentage.
 
 Scott's browser list:
 

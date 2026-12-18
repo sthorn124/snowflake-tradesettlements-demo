@@ -158,7 +158,7 @@ def recent_rows():
                     late_days = 1
                     note = "Buyer's cash arrived a day late."
                 elif res == PARTIAL:
-                    note = "Took the partial and waited for the balance. Onward delivery %d days late." % late_days
+                    note = "Took the partial and waited for the balance. Onward delivery %d day%s late." % (late_days, "" if late_days == 1 else "s")
                 elif reason == "funding_gap":
                     note = "Confirmation came after the cutoff. Settled %d day%s late." % (late_days, "" if late_days == 1 else "s")
                 else:
