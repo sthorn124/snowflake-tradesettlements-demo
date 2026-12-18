@@ -6362,7 +6362,7 @@ TODO changes: added "Browser checks of `prompts/015`, the chat tray" and "No tri
 Promotion candidates: 2 new, staged; none promoted.
 
 - **NEW, STAGED (gate 1): a cloud-DB record type's table can reach MariaDB's 65,535-byte row limit, and then adding a Text field fails.** `addRecordTypeField` with TEXT length 4000 answered HTTP 500 "Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535" on a record type that already had several Text 4000 fields. The same field as EXTRA_LONG_TEXT (LONGVARCHAR) was accepted, because the limit does not count BLOBs. The working form: on a wide record type, add long text as EXTRA_LONG_TEXT, or keep Text fields at the length they need, since each Text 4000 counts in full against the row. *Trigger: the next text field added to a record type with five or more Text 4000 fields, or a second record type that refuses the same way.*
-- **NEW, STAGED (gate 1): SAIL `min()` and `max()` over a list of Date values from a record query fail** with "Cannot compare incompatible operands of type Date with Timezone and type Number". The working form: sort the query by the date and take row 1. *Trigger: the next rule that takes a minimum or maximum over dates.*
+- [RE-STAGED 2026-12-17, session 15: the trigger fired, and over another record query's dates `min()` and `max()` returned values printed one day early instead of failing; ruled in that entry] **NEW, STAGED (gate 1): SAIL `min()` and `max()` over a list of Date values from a record query fail** with "Cannot compare incompatible operands of type Date with Timezone and type Number". The working form: sort the query by the date and take row 1. *Trigger: the next rule that takes a minimum or maximum over dates.*
 - **Re-confirmed, not a candidate:** writes to other nodes of a model with Designer-filled v2 agent nodes leave the agents' inputs and outputs in place. Five writes this session, each followed by a read of nodes 16, 17 and 18.
 
 TODO changes: added "Browser checks of `prompts/016`" and "Prepare takes longer than 96 s in Databricks and both mode"; closed "Run the short-delivery story's three scripts" and "Start the short-delivery build: agents, then `prompts/016`, then the Designer step"; amended "Design the story that answers Mike Beckley's main complaint" (its trigger fired), "An escalation assessment says "this goes to an analyst"" (seen again, new trigger) and "Reset leaves each run's assessment comments in the table, hidden" (messages too).
@@ -6822,5 +6822,94 @@ Promotion candidates: 3 found; staged.
 - **STAGED (gate 1, re-verify per instance): a "Delay for 1 minute" timer fires about 60 to 61 s after its node activates on NY.** *Trigger: the next timer built on another instance or with a longer delay.*
 
 TODO changes: closed "A resolved case's 'Broker confirmation lag' colour follows the live clock" and "The case screen shows a broker confirmation lag of 1.2 hours as '1h 11m'"; added "Browser checks of `prompts/020`" and "An analyst does not see the seller's total; should he?"; amended "Run `prompts/021`, then `prompts/020`, then `prompts/022`" (020 ran) and "What is still open from Mike Beckley's notes" ((1) and (5) built).
+
+**Promotion checkpoint: current through this entry.**
+
+## 2026-12-17 — Phase 12 session 15: the desk's past cases, and the money after the trade sizes were scaled (`prompts/022`, Claude Code)
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and Prepare went through it as `scott.thorn@appian.com` (`SO Supervisors` and `SO Users`, full scope; not `SO Analysts`, read back at start).
+- **sail:** `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW) opened the main case of run 72 and its list; `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`) opened the Supervisor page and the escalated case of run 72 and its list. Both live (`sail pages settlement-ops` listed 2 and 3 pages). No sail write. The preflight script's sail liveness check failed with HTTP 500 for every directory because it passed the build parameter's whole cell, note included, as the site name; the two personas were checked by hand with the stub alone. The default `~/.sail` holds an expired `fraud.specialist` session, as flagged before.
+- **Not used:** the runtime server; any Snowflake or Databricks path but Appian record types; Designer; Agent Studio. No script for Scott.
+- **Claude Code:** the session ran there, and `credits.py` was not run. Its context was summarized once mid-session; the work carried on from the summary.
+- **The prompt** is the planning chat's banked copy, `prompts/022-phase12-past-cases.md`, pulled from `origin/main` at the start. Scott's message: he had pasted the three texts of `agent/triage-past-cases.md` into Agent Studio and run both `scale-trade-sizes` scripts (all checks passed, both grids in `TODO.md`). The prompt's question whether the texts were pasted was answered by that message.
+
+**Read:** appian-supplemental `SKILL.md` (version 2026-12-08; the installed copy equals the repo's) and `references/record-types.md` (searched for record-type creation, inserts and security); Appian's `appian` skill `SKILL.md` and `references/record-types.md` (lines 1–100 and 180–270). Docs-search (core §5), two questions before the screen edit: the column layout's widths (AUTO, 1X to 10X, and the fixed widths), and a grid over a list of maps (the docs' More-Less pattern, a grid on local data).
+
+**Preflight.** Plan real; design surface present; plugin 26.9.35, build `20261207-185142`. Drift as in sessions 10 to 14 (toolchain pins, sail, the Kiro-installed skill manifest), not acted on. Groups read back as in `project.md`. NY read BOTH mode, run 69 from session 14 (SO-352 Pending Analyst at 0.45, SO-353 Escalated at 0.25, SO-354 Resolved - Straight Through at 0.9); its assessments held no "Past cases:" sentence, and the escalated one still said "this goes to an analyst". The per-session ritual ran inside each Prepare.
+
+### What changed, by object
+All UUIDs below without a prefix are `_a-0000f0dd-89f9-8000-9c6d-011c48011c48_…`. Sources in `.work/p22/`, each equal to the deployed object by `cmp` after the last save.
+- **Created: record type `SO Past Case`** (`08e35598-1e37-4b9c-a832-c63245f61165`), cloud DB, table `SO_PAST_CASE` on `jdbc/Appian`, version 2; in the application (`listRecordTypes`). Physical columns read back: NOTIONAL DOUBLE, NOTE VARCHAR(4000). Security read back: administrator `SO Administrators`, viewer `SO Users`, default no access; no record-level rule; no relationship. 35 rows inserted by id with `insertRecordData` from `fixtures/past-cases.csv`. Field UUIDs:
+  | Field | UUID |
+  |---|---|
+  | `id` | `d11f09ba-ffea-4818-ac22-13b12b9bb853` |
+  | `counterpartyId` | `43d56bf1-211d-42ca-9122-c44c6bc9e7bf` |
+  | `counterpartyName` | `2d4c78fb-9cc8-49c8-b4c6-38e3421b6814` |
+  | `failReason` | `fe0bdba2-8985-4f34-8267-ff0747a7a129` |
+  | `direction` | `8f404dfd-e96f-4e26-978e-9ea0fa5016d4` |
+  | `ticker` | `719f44ba-e6b2-48e1-b717-df63a1389299` |
+  | `instrumentName` | `bd2c266f-d619-4a6d-9d4b-e16b05fc0d02` |
+  | `notional` (DECIMAL) | `3fedea13-3373-45f5-9712-5884c30aa28e` |
+  | `currency` | `7599dc4f-e5df-4c7c-9437-5451bc8bcc0f` |
+  | `openedOn` (DATE) | `b3394d65-aea3-420a-ae83-1b4dad162406` |
+  | `closedOn` (DATE) | `03898c56-92ec-4971-8304-7677b21780ee` |
+  | `resolution` | `f521a81a-4226-49f4-889e-aec196c6fb74` |
+  | `daysLate` | `b604cfea-01d3-49ff-a309-fcc0bf4dceec` |
+  | `closedBy` | `dc7ec7bd-ab0e-4027-8a0d-ac7d5644d8af` |
+  | `note` | `26b30bb4-1c29-4f4d-b3c5-e5f3ad37adf3` |
+- **Created: `SO_pastCases`** (`_645609`, version 1): inputs counterpartyId, failReason, direction; returns `a!map(count, rows, resolution, topCount, finding)` (`project.md`, the data model).
+- **`SO_caseContext`** (`_a-0000f04a-c437-8000-9c47-011c48011c48_561804`) 8 → **9**: the PAST CASES line after ONWARD DELIVERIES and before SELLER REPLY, when `SO_pastCases` has a finding.
+- **`SO_caseDetail`** (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564319`) 27 → **28**, from `.work/gen/p22_screen_patch.py` over `.work/p20/SO_caseDetail.sail` (equal by `cmp` to deployed version 27 before the patch): the pane "Appian · Past cases", the list behind "See the N cases", and the two-row layout in BOTH mode when a case has both Appian panes. Its description gained a sentence on the pane.
+- **Not changed, as the prompt requires:** `SO_triageCase`, `SO_triageLane`, the remediation rules, the agents (Scott's paste aside), the watchlist, the Supervisor page, the 15 demo trades.
+
+### Checks (expected values stated before each run)
+- **Check 1, the rows: PASS.** 35 rows: CP0023 18, CP0027 8, CP0037 9. Fingerprints equal to the file: notional sum 209,180,000; daysLate sum 49; text length 5,359; note length 1,922 (longest 131); closed minus opened 87 days in all; id sum 630.
+- **Check 2, the rule: PASS.** Diamond Trust, insufficient securities, BUY, 14: "9 of 14 past cases were covered by a borrow. Those settled on time. The other 5 settled 8.6 days late on average." Horizon Securities, funding gap, BUY, 8: "6 of 8 past cases were funded. Those settled on time. The other 2 settled 2.5 days late on average." Rosewood Trust, operational error, SELL, 9: "9 of 9 past cases were corrected and resubmitted. Those settled on time." Diamond Trust, funding gap, SELL: 2 cases, no finding. The negative control (8.7 expected) failed.
+- **Check 3, the context: PASS.** All 17 standing cases' context equal to a frozen copy of version 8 (`zz_p22caseContextV8`) in SNOWFLAKE, DATABRICKS and BOTH (51 of 51); the three demo cases of run 69 differ by the PAST CASES line only. No standing case matches a combination in the table.
+- **Check 4, the three modes** (all three Prepares through `testProcessModel` on `SO_prepareRun`, run name DEMO; read through `zz_p22runRead`):
+  | Run | Mode | Pressed (local) | To last triage event | Main case | Escalated | Released |
+  |---|---|---|---|---|---|---|
+  | 70 | SNOWFLAKE | 19:30:55 | 105 s | SO-355 Pending Analyst, 0.4 | SO-356, 0.25 | SO-357, 0.9 |
+  | 71 | DATABRICKS | 19:33:54 | 87 s | SO-358 Pending Analyst, 0.5 | SO-359, 0.25 | SO-360, 0.92 |
+  | 72 | BOTH | 19:35:43 | 96 s | SO-361 Pending Analyst, 0.6 | SO-362, 0.25 | SO-363, 0.92 |
+  Before this session: the main case scored 0.45 on run 69, 0.55 / 0.60 / 0.55 on `prompts/017`'s three runs, and 0.40 Escalated once on `prompts/021`'s. **Every lane is the scripted one, and every decision reason the process's** ("The plan includes a borrow, which a person approves."; "Confirmation takes 26.0h and 2.4h were left to cutoff."; "Nothing in the case facts counted against this fix."). **All nine assessments carry one sentence beginning "Past cases:" with the line's figures exact** (9 of 14, 5, 8.6; 6 of 8, 2, 2.5; 9 of 9). Five give the finding word for word; four join its sentences ("…covered by a borrow and settled on time, and the other 5…", "…and those settled on time"); four repeat the context line's prefix before it ("Past cases: this desk's closed cases with Rosewood Trust for operational error on a sale: 9 of 9…"): SO-357, SO-359, SO-360, SO-363. **The three escalated assessments no longer say where the case goes or who gets it** (SO-359: "…so the lag exceeds the time left and the remediation cannot complete in time."). Each Databricks or both assessment also carries its "Genie:" or "Cortex:" sentence and, on the main case, the "Seller:" sentence.
+  **The other platform's name on the main case's screen:** SO-355 (Snowflake) rendered with no place naming Databricks, tooltips included, as one row [Seller's reply 1X | Past cases 1X | Snowflake · Cortex Agent 2X]; SO-358 (Databricks) with no place naming Snowflake, as [Seller's reply 1X | Past cases 1X | Databricks · Genie 2X].
+- **Check 5, the screen, run 72 (BOTH), `diagnostics.error` null on each:** SO-361 two rows, [Seller's reply | Past cases] then [Snowflake · Cortex Agent | Databricks · Genie], the pane reading "9 of 14" " past cases were covered by a borrow." / "Those settled on time. The other 5 settled 8.6 days late on average." / "SO Past Case · Diamond Trust · Insufficient securities" / "See the 14 cases"; SO-362 one row [Past cases | Snowflake | Databricks], "6 of 8 … were funded.", "See the 8 cases"; SO-363 one row, "9 of 9 … corrected and resubmitted.", "See the 9 cases"; standing case 36 no pane. **The list,** through a throwaway copy with it open (`zz_p22caseProbe`, run 69's cases): 14 rows on the main case and 8 on the escalated one, newest first, every cell equal to the file (14 of 14, 8 of 8).
+- **Part 5, the money after the scaling** (expected from the scripts' grids: 214,801.07 and about 4,845,395.68):
+  - `SO_usualDaysLate` CP0023 `insufficient_securities`, SNOWFLAKE and DATABRICKS: basis COUNTERPARTY, 87 fails, 8.1149 days, **totalUsd 214,801.07**, not withheld. Equal to the grids.
+  - `SO_failsCostPerYear`, both modes: 12,324,084.63 USD eq. over 6,416 fails, complete, 2023-01-03 to 2025-07-20, 2.5434633812 years, **4,845,394.95 a year**. The grids' 4,845,395.68 divides by the span rounded to six places (2.543463, implied by the grid); the ratio, 1.5 in ten million, also explains the 0.08 between the grid's 549,261.42 and Appian's 549,261.34 before the scaling. The totals are equal to the cent.
+  - **The 17 standing cases' daily and expected penalties: 17 of 17 equal to session 14's record** (their trades were not scaled). Cases 36 to 41 read here, 42 to 52 by a subagent through `.work/gen/p22_penaltyRead.py`. Their foot lines grew: 36 Vanguard Prime 76 fails 136.8K; 37 Beacon Finance 62, 131.9K; 38 Quartz Bank 74, 128.4K; 39 Diamond Trust 67, 59.0K; 40 Beacon Finance 38, 55.2K; 41 Vanguard Prime 49, 136.0K; 42 Liberty Trust 81, 131.5K; 43 Liberty Trust 34, 78.9K; 44 Delta Securities 67, 104.2K; 45 Quartz Bank 74, 128.4K; 46 Beacon Finance 77, 227.2K; 47 Delta Securities 67, 104.2K; 48 Jade Capital 94, 177.9K; 49 Emerald Bank 69, 105.6K; 50 Fortress Bank 38, 71.5K; 51 Summit Finance 29, 39.8K; 52 Sapphire Bank 15, 53.8K (USD eq.).
+  - The three demo cases of run 72: SO-361 "~1.9K EUR / day", "Expected penalty" "~15.2K EUR", "Diamond Trust's 87 past fails for this reason accrued about 214.8K USD eq. in penalties."; SO-362 "~2.0K GBP / day", "~14.0K GBP", Horizon Securities' 70, 118.4K; SO-363 "~63 EUR / day", "~630 EUR", Rosewood Trust's 13, 96.3K.
+  - **As `sam.supervisor` via sail, the Supervisor page:** "Penalties avoided (est.)" "2.0K USD eq." "of ~4.8M a year lost to fails".
+- **As `alex.analyst` via sail, run 72:** the Cases page listed 00361; its record view showed "Appian · Seller's reply" and "Appian · Past cases" with "9 of 14 past cases were covered by a borrow." and "Those settled on time. The other 5 settled 8.6 days late on average.", and the lineage. "See the 14 cases" became "Hide the 14 cases" and added "Past cases · this desk's 14 closed cases with Diamond Trust for insufficient securities on a purchase, newest first" and a grid "showing 1-14 of 14", first rows "6 Nov 2026, SAP GY SAP SE, 10.5M EUR, Settled - Borrow Executed, On time, Alex Analyst, Borrowed the short from stock loan. Client delivered on time." and "30 Sep 2026, ENGI FP Engie SA, 13.8M EUR, …, Priya Nair, …". No ⚠ line. The analyst reads all 14: the table has no row rule.
+- **As `sam.supervisor` via sail, run 72:** SO-362 showed "6 of 8 past cases were funded." and, opened, "Past cases · this desk's 8 closed cases with Horizon Securities for funding gap on a purchase, newest first", "showing 1-8 of 8", first row "13 Nov 2026, SSE LN SSE PLC, 7.8M GBP, Settled - Funding Received, On time, Alex Analyst, Treasury funded before cutoff."
+
+**Throwaway objects** (Scott's yes in the prompt): `zz_p22caseContextV8` (`_645603`), `zz_p22caseProbe` (interface `_645623`) and `zz_p22runRead` (`_645630`) deleted; each answered 404 afterwards, and `listExpressionRules` on the application with query "zz_p22" returned none. The reader's source is `.work/gen/p22_runread.sailt`.
+
+**End state:** NY prepared on both, run 72, "Ready to present on Snowflake and Databricks. Loaded today at 7:36 PM by Scott Thorn."; main case SO-361 Pending Analyst.
+
+### Not verified, and why
+- **Geometry:** the two rows of panes on the main case in BOTH mode at the presenter's width, the lineage box at 1X in one-platform mode, the list's readability and how its notes wrap. Browser-only (`TODO.md`, "Browser checks of `prompts/022`").
+- **The list in one-platform mode** was not opened: the panes were rendered in SNOWFLAKE and DATABRICKS mode, the list in BOTH mode and in the probe copy.
+- **The follow-up chat** does not get the past cases (out of scope by the prompt) and was not exercised.
+- **One flip of the escalate flag is rare:** three runs since the sheet was applied put the main case in Pending Analyst each time; that does not prove the flip gone (`TODO.md`).
+
+### Deviations
+- None from the prompt's build. Part 5's yearly figure reads 4,845,394.95 where the prompt expected 4,845,395.68; the difference is the scripts' rounding of the span, above.
+
+### Findings
+- **The agent's "Past cases:" sentence repeats the context line's prefix in four of nine assessments.** The figures are exact in all nine; the text reads long ("Past cases: this desk's closed cases with Rosewood Trust for operational error on a sale: 9 of 9…"). For the planning chat (`TODO.md`).
+- **`listDatabaseTableColumns` on `jdbc/Appian` answered 404 for `SO_CASE_MESSAGE`**, a table of a record type the build created on the cloud DB in `prompts/016`: that table is on another data source handle. `SO Past Case` went on `jdbc/Appian`, as `SO Demo Run`, and its columns read back there.
+- **`min()` and `max()` over the Date values of a record query returned values that `text(…, "yyyy-mm-dd")` printed one day early:** 2026-01-07 and 2026-11-19 for a file whose earliest `openedOn` is 2026-01-08 and latest `closedOn` 2026-11-20. Each row's dates are right (closed minus opened summed to 87 days, as in the file). The values are Date with Timezone; a GMT-midnight value printed in a UTC−5 session reads the day before (an inference, not measured). Staged candidate below.
+
+### Promotion candidates (staging)
+
+Promotion candidates: 0 new; 1 trigger fired and its candidate re-staged; none promoted.
+
+- **[RE-STAGED 2026-12-17, session 15] SAIL `min()` and `max()` over a list of Date values from a record query** (staged at line "NEW, STAGED (gate 1): SAIL `min()` and `max()` over a list of Date values from a record query fail", 2026-12-16). Its trigger fired: this session took both over `SO Past Case`'s `openedOn` and `closedOn`. They did not fail; they returned values that printed one day early through `text()`. Two observations, two behaviours, so neither is the rule yet. The working form holds for both: sort the query by the date and take row 1, or compare dates row by row. *New trigger: the next rule that takes a minimum or maximum over a record query's dates; record the list's contents (nulls, mixed types) and the session's time zone.*
+- No other open trigger was exercised in a way that rules it: the session's sail reads opened the record view by `navigate`, which fetches it, so the `sail load` replay candidate was not tested; the chat field was not read through sail.
+
+TODO changes: closed "Run `prompts/021`, then `prompts/020`, then `prompts/022`", "The generated history's trades are too small" (Appian read both platforms) and "An escalation assessment says 'this goes to an analyst'"; amended "The main case can escalate on the agent's flag" (three of three runs since the sheet, Pending Analyst), "Browser checks of `prompts/020`" (new figures and run) and "What is still open from Mike Beckley's notes" ((6) built); added "Browser checks of `prompts/022`" and "The agent's 'Past cases:' sentence repeats the context line's prefix".
 
 **Promotion checkpoint: current through this entry.**
