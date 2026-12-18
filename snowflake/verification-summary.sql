@@ -9,6 +9,11 @@
    checks 25 and 26 are new (row 13 as the main case's onward sale, and
    Bayer's instrument row with its real ISIN).  They show last in the grid.
 
+   CHANGED 2026-12-17 (prompts/025): rows 11 and 15 are High and open cases
+   the agent releases, so a load has five stories and ten background trades.
+   Check 09 expects five High or Critical rows (01, 02, 03, 11 and 15) and
+   check 24 expects high_or_critical=5.
+
    ONE STATEMENT, ONE GRID (CLAUDE.md, Snowsight deliverables).
    Returns one row per check: check_name | result | detail, result PASS/FAIL.
 

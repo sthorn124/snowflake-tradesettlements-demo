@@ -131,7 +131,7 @@ BEGIN
             DATEADD(minute, matched_min,
                     DATEADD(hour, 18, TO_TIMESTAMP_NTZ(DATEADD(day, trade_day, :run_date)))))
     FROM VALUES
-        /* ---- the three seeded stories — High/Critical, open cases ---- */
+        /* ---- stories 01 to 03 — High/Critical, open cases ---- */
         -- 01 HERO — held for review: timing fits; a 19.89% counterparty and a
         --    large notional compound into a human decision.  Bayer from
         --    2026-12-16: 340,000 x 55.00 EUR.
@@ -140,7 +140,8 @@ BEGIN
         ('02','INS0153','CP0027','BUY' , 19584000.00,'GBP',26.07,'TR010','EQ_FLOW'   ,    640000.00,37,-1, 0),
         -- 03 STRAIGHT-THROUGH — clean across the board (0.72, High).
         ('03','INS0143','CP0037','SELL',   634800.00,'EUR', 0.75,'TR010','EQ_FLOW'   ,     18400.00, 5,-1, 0),
-        /* ---- twelve background trades — all below the High floor ---- */
+        /* ---- rows 04 to 15 — ten background trades below the High floor, and
+                stories 11 and 15 (High from 2026-12-17, released by the agent) ---- */
         ('04','INS0003','CP0012','SELL',   287700.00,'GBP', 1.40,'TR010','EQ_FLOW'   ,     42000.00,48,-1, 0),
         ('05','INS0158','CP0010','BUY' ,  5118000.00,'EUR', 0.50,'TR005','FI_TRADING',   5000000.00,21,-1, 0),
         ('06','INS0160','CP0002','SELL', 22400000.00,'AUD', 3.20,'TR003','FX_DESK'   ,  22400000.00,56,-1, 0),
