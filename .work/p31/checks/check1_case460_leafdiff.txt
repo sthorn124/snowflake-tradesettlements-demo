@@ -1,0 +1,7 @@
+before diagnostics: {'durationMs': 6118, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 6280, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 5911, after 5911
+changed 1, removed 0, added 0
+CHG tents[1]/contents/items[2]/item/contents/recordActions[0]/recordAction/onSubmitSaveInto[0]
+    - '<<wx4EAwMC+SsjaXkTDtsBd/CvZs6h5KxgriZqgxukKv3SwAcBpKrBkzpqPKFjhsKiyipXxKmbNBkW\r\nzfvwzRDeVK6Y8zk2g3fH4G1fPIr51gU6zktGRfEQqyEP2r2WhTN1lopCygJ+yDsKxZI7hKmX7Sk4\r\n+jplIsmlW4wZ7CGgPkh/1SQrwNHQUdQ0oxTHc24NnwoNAAuugat8GVQ4z29DVPmzeVoVVywVei8H\r\naVMErOaRi9FHqhbUVHhjE2ScZ7c+sPj6ZXdY30/eE/xxlcKWJte+9JoW0SfOwq9T'
+    + '<<wx4EAwMC+SsjaXkTDtsBd/CvZs6h5KxgriZqgxukKv3SwAcBpKrBkzpqPKFjhpCkyykNwk/zutaO\r\nHwF+QkHB1PpM+ovoFfUINd1+K0RBJb03RiNnHz/Yuy3ipK4s7+T5Yan5TCOPvWz2rLa1CqrBoJQL\r\n1qbmEZYT87cH6/xKSnVzX95nRaqJ8WDnF0Sq6XTxx6YFaywJZlhKOc38Db+qcZM5bBZI1UH8uK47\r\ncND6HNpnjq39AcYx+4Gyd9R7fb/QgeOqxIp2rS7WSDLP3SfuN5u7ATT3u7b1wT3g'

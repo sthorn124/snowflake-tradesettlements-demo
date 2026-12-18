@@ -1,0 +1,15 @@
+prompts/031 persona verification through sail, run 96 (BOTH, prepared 12:55 local), 2026-12-18.
+
+alex.analyst (~/.sail-alex.analyst), watchlist hDGI5A, 17:57:31Z:
+  - loaded with no error ("✓ Loaded settlement-ops page hDGI5A").
+  - line above NEEDS YOUR ACTION: "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here."
+  - strip: 14:00 1 10.5M | 15:00 2 13.1M | 16:00 1 20.2M | 20:00 2 67.5M | 22:00 1 24.9M | 23:00 1 27.8M | others "·" | "0 past cutoff · 1 beyond twelve hours"
+  - equal, block for block, to gen/p30_stripExpected.sailt with a desk = EQ_FLOW filter, run as the design account at 12:57:53 (queue 9).
+
+sam.supervisor (~/.sail-sam.supervisor):
+  - watchlist hDGI5A, last read 12:58:06 local: the same BOTH line; strip 14:00 2 11.8M | 15:00 3 15.1M | 16:00 1 20.2M | 20:00 2 67.5M | 22:00 1 24.9M | 23:00 1 27.8M | "0 past cutoff · 2 beyond twelve hours"; ULVR LN row cutoff 14:00.
+  - Supervisor KcBgbw, 17:58:01Z and again 17:58:15Z: runway "212.9M USD eq. at risk, settling by hour"; 12:00 · | 13:00 · | 14:00 11.8M | 15:00 40.0M | 16:00 20.2M | 17-19 · | 20:00 67.5M | 21:00 9.7M | 22:00 24.9M | 23:00 38.8M; "49.6M outside the window: 1 past cutoff, 2 settling later".
+    ULVR LN (SO-37, cutoff 14:00) sits under 14:00 on both pages (strip 2 / 11.8M = ULVR LN 14:00 + AAPL US 14:30; the runway's 14:00 block 11.8M, no escalation cuts off in that hour on run 96).
+  - escalations grid (from the stored YAML, settlement-ops-ui-concise.yaml, 17:58:15Z): SO-39 6h 58m | SO-43 1h 28m | SO-40 1h 28m | SO-476 0h 01m.
+    SO-476 is run 96's escalation: modifiedOn EMPTY, newest type-7 event 12:57:10 local (read through validateExpression); 12:58:15 - 12:57:10 = 1m05s -> "0h 01m".
+  - tile: "Escalations awaiting action / oldest waiting 6h 58m · SLA 1h" (SO-39).

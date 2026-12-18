@@ -1,0 +1,4 @@
+gen/p31_cutoffCheck.sailt, READ mode, through validateExpression, design account, 2026-12-18 ~12:50 EST:
+short of the gap, 1..600 min, clock A (now, whole s) v5 0 v4 301 | clock B (18:00:00Z) v5 0 v4 301 | 2h59m: v5 2h 59m v4 2h 59m | 2h59m59s: v5 2h 59m | no asOf, eight cutoffs: 1:same 2:same 3:same 4:same 5:same 6:same 7:same 8:same
+(v4 = zz_p31cutoffOld, a copy of SO_cutoffDisplay version 4; v5 = SO_cutoffDisplay version 5)
+Assert form of gen/p31_cutoffCheck.sailt: hasErrors false. Control (2h59m expected as "2h 58m"): Invalid index (0), failed as it should.

@@ -1,0 +1,40 @@
+before diagnostics: {'durationMs': 4396, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 4093, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 7613, after 7643
+changed 2, removed 0, added 30
+CHG mns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[4]/text[0]
+    - ' are model output — computed in Databricks, read live, never copied here.'
+    + ' are model output, computed in Databricks.'
+CHG contents[5]/columns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/tooltip
+    - 'Fail reason and fail risk are model output, computed in Databricks and read live.'
+    + 'Fail reason and fail risk are model output, computed in Databricks. Trades and counterparties are read from Snowflake. Both are read live.'
+ADD ntents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/@attributes/@nil = None
+ADD mns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/text[0] = '  '
+ADD umns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/styles = None
+ADD olumns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/size = 'SMALL'
+ADD lumns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/color = '#6E7885'
+ADD olumns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/link = None
+ADD s[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/linkStyle = None
+ADD mns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[5]/actions = None
+ADD tents[1]/contents[0]/contents[0]/value/values[6]/@attributes/@anyAttribute/inRichTextImage = True
+ADD ntents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/@attributes/@nil = None
+ADD tents[1]/contents[0]/contents[0]/value/values[6]/image/@attributes/@anyAttribute/_opaqueId = 'onaeb83OPoCwDPTQgTsfHXSKAGkqsGTOmo8oWOGlqKbeV-JidinO3i6uappuO9GsOtJIlG2gUV_tq8'
+ADD [0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/@attributes/@nil = None
+ADD contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/document = 60461
+ADD /contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/caption = 'Live from Snowflake'
+ADD /contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/altText = 'Live from Snowflake'
+ADD [0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/link = None
+ADD /contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/actions = None
+ADD s[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/backgroundColor = None
+ADD /contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/version = None
+ADD contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/opaqueId = None
+ADD ts[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/image/fallbackSource = None
+ADD mns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[6]/actions = None
+ADD ntents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/@attributes/@nil = None
+ADD mns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/text[0] = '  Trades and counterparties are read from Snowflake. Both are read live, never copied here.'
+ADD umns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/styles = None
+ADD olumns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/size = 'SMALL'
+ADD lumns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/color = '#6E7885'
+ADD olumns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/link = None
+ADD s[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/linkStyle = None
+ADD mns[0]/contents[0]/contents[0]/contents[1]/contents[0]/contents[0]/value/values[7]/actions = None

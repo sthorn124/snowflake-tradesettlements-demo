@@ -1,0 +1,66 @@
+/* prompts/031 check 3: each runway hour's value on the Supervisor page, worked
+   out a different way from the screen. The screen buckets by SO_cutoffDisplay's
+   hourIndex (whole seconds from the start of the current UTC hour); this reader
+   compares the cutoff's local "yyyy-mm-dd HH" text with the text of now() plus
+   0..11 hours. Rows: every open case (status not Resolved), Escalated included,
+   split into unresolved and In Remediation as the runway's two series. Values
+   are each case's notional through SO_fxToUsd, read through SO_dataRef in the
+   current mode. Also prints the cases whose cutoff is on the hour, with the
+   label each should sit under. Run through validateExpression wrapped in
+   index({"ok"}, ...); no object. */
+a!localVariables(
+  local!mode: rule!SO_dataMode(),
+  local!fN: rule!SO_dataRef(dataMode: local!mode, key: "case.trade.notional"),
+  local!fC: rule!SO_dataRef(dataMode: local!mode, key: "case.trade.currency"),
+  local!fT: rule!SO_dataRef(dataMode: local!mode, key: "case.instrument.ticker"),
+  local!now: now(),
+  local!rows: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: {
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{8fad5b1f-c63c-44e6-a4de-5b87bf59f0ad}cutoffTs',
+      'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      local!fN, local!fC, local!fT
+    },
+    filters: a!queryFilter(
+      field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status',
+      operator: "not in", value: { "Resolved - Straight Through", "Resolved - Analyst" }
+    ),
+    pagingInfo: a!pagingInfo(1, 500)
+  ).data,
+  local!n: count(local!rows),
+  local!ix: if(local!n = 0, {}, enumerate(local!n) + 1),
+  local!keys: a!forEach(items: enumerate(12), expression: text(local!now + intervalds(fv!item, 0, 0), "yyyy-mm-dd HH")),
+  local!co: a!forEach(items: local!rows, expression: fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{8fad5b1f-c63c-44e6-a4de-5b87bf59f0ad}cutoffTs']),
+  local!rk: a!forEach(items: local!co, expression: if(isnull(fv!item), "", text(fv!item, "yyyy-mm-dd HH"))),
+  local!future: a!forEach(items: local!co, expression: if(isnull(fv!item), false, fv!item > local!now)),
+  local!rem: a!forEach(items: local!rows, expression: fv!item['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status'] = "In Remediation"),
+  local!usd: a!forEach(items: local!rows, expression: rule!SO_fxToUsd(amount: fv!item[local!fN], currency: fv!item[local!fC])),
+  local!blocks: a!forEach(
+    items: enumerate(12) + 1,
+    expression: a!localVariables(
+      local!k: index(local!keys, fv!item, ""),
+      local!hit: a!forEach(items: local!ix, expression: and(index(local!future, fv!item, false), index(local!rk, fv!item, "") = local!k)),
+      local!u: sum(a!forEach(items: local!ix, expression: if(and(index(local!hit, fv!item, false), not(index(local!rem, fv!item, false))), index(local!usd, fv!item, 0), 0))),
+      local!r: sum(a!forEach(items: local!ix, expression: if(and(index(local!hit, fv!item, false), index(local!rem, fv!item, false)), index(local!usd, fv!item, 0), 0))),
+      right(local!k, 2) & ":00 " & if(local!u + local!r = 0, "·", rule!SO_fmtMoney(amount: local!u + local!r, currency: "", compact: true) & if(local!r > local!u, " amber", ""))
+        & " [u=" & text(local!u, "#,##0") & " r=" & text(local!r, "#,##0") & "]"
+    )
+  ),
+  local!inBlock: a!forEach(items: local!ix, expression: and(index(local!future, fv!item, false), contains(local!keys, index(local!rk, fv!item, "")))),
+  local!blockUsd: sum(a!forEach(items: local!ix, expression: if(index(local!inBlock, fv!item, false), index(local!usd, fv!item, 0), 0))),
+  local!past: sum(a!forEach(items: local!ix, expression: if(and(not(isnull(index(local!co, fv!item, null))), not(index(local!future, fv!item, false))), 1, 0))),
+  local!beyond: sum(a!forEach(items: local!ix, expression: if(and(index(local!future, fv!item, false), not(index(local!inBlock, fv!item, false))), 1, 0))),
+  local!total: sum(local!usd),
+  local!onHour: a!forEach(items: local!ix, expression:
+    if(and(index(local!future, fv!item, false), right(text(index(local!co, fv!item, null), "HH:mm:ss"), 5) = "00:00"),
+      "SO-" & local!rows[fv!item]['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID']
+        & " " & local!rows[fv!item][local!fT] & " " & text(index(local!co, fv!item, null), "HH:mm") & " -> " & right(index(local!rk, fv!item, ""), 2) & ":00; ",
+      "")),
+  "now " & text(local!now, "HH:mm:ss") & " | mode " & local!mode & " | open " & local!n & " | " & joinarray(local!blocks, " | ")
+    & " | blocks " & text(local!blockUsd, "#,##0") & " | outside " & text(local!total - local!blockUsd, "#,##0")
+    & " | total " & text(local!total, "#,##0") & " (" & rule!SO_fmtMoney(amount: local!total, currency: "", compact: true) & ")"
+    & " | past " & local!past & " | beyond " & local!beyond
+    & " | on the hour: " & joinarray(local!onHour, "")
+    & " | all: " & joinarray(a!forEach(items: local!ix, expression: local!rows[fv!item]['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID'] & "=" & if(isnull(index(local!co, fv!item, null)), "none", text(index(local!co, fv!item, null), "HH:mm:ss"))), ",")
+)

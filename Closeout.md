@@ -1,194 +1,166 @@
-# Closeout — 2026-12-18 — prompts/030: the watchlist's sharper queue, and "cases closed" on the fails prevented card
+# Closeout — 2026-12-18 — prompts/031: a Snowflake logo above Needs your action, the runway by clock hour, the countdown on an exact minute, and the demo escalation's wait
 
-**No figure moved.** Version 31 and version 32 of the watchlist were rendered one after the other on the same load, twice, as the design account. Each figure was compared: the tiles, the batch band, the queue's order, each row's figures and holder, and every cell of the Escalated queue.
-- With the top six rows shown: 53 comparisons, none different.
-- With the whole queue shown: 95 comparisons, none different.
-- A control with two figures edited found both.
+**No figure moved other than the runway's blocks and the demo escalation's wait.** On one load of run 93 (BOTH), as the design account, old and new were rendered side by side:
 
-On the case screen and the Supervisor page, the only change in words is Part 6's line: "of 214 flagged trades · 25 settled late" now reads "of 214 cases closed · 25 settled late".
+- **Watchlist (33 → 34).** Only the line above NEEDS YOUR ACTION and its tooltip differ: two leaves changed and 30 added, all Part 1. The tiles, the batch band, every row, the countdowns and the strip's twelve counts and values are equal.
+- **Case screen.** SO-460 (the main case) and SO-36 (standing) each differ in one leaf only, an opaque save token the platform mints per interface.
+- **Supervisor page (25 → 26).** 22 leaves changed. 21 are the runway's blocks, each value one block later than before, with its fill and ink. The last is SO-461's wait, "0h 00m" → "0h 32m".
+  - "Settling later" did not change: 2 then and 2 now.
+  - The heading, the line under the blocks, the tiles, the oldest wait and every other figure are equal.
 
-What is new on the watchlist:
-- the tiles' look;
-- the strip of cutoff hours;
-- the bars;
-- the Cutoff tints;
-- the Next step column;
-- the panel opening on the top row;
-- the countdowns moving on the refresh;
-- in BOTH mode, one Snowflake logo in the panel.
+NY is prepared on both: run 96, Ready, loaded 12:55 PM.
 
-**NY is prepared on both (run 93, Ready).** As `alex.analyst` through sail, the watchlist opens with the top row selected and the panel on ULVR LN. It reads, from the top:
-- **Tiles:** 12 open, 242.9M, 5 inside the critical window, 6 of 8 straight-through.
-- **Strip:** 14:00 1, 15:00 3, 20:00 2, 22:00 1, 23:00 1, and "0 past cutoff · 1 beyond twelve hours".
-- **Main case's row:** "Held · 55 ▇▇▇▇▇▇▇▇┃▇▇" and "Approve the plan".
-
-Picking the 15:00 block showed "NEEDS YOUR ACTION (3 of 9) · cutoff in the 15:00 hour Clear", and picking it again restored the queue.
+The session ran in Claude Code. `credits.py` was not run, so this file carries no credits or elapsed-time line.
 
 ## Scope and identity
-- **Dev MCP:** everything ran as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`, so its reads are full scope. The runtime server was not used.
+
+- **Dev MCP.** Every read, write, render, process run and Prepare ran as `scott.thorn@appian.com`, a member of `SO Users` and `SO Supervisors` and not of `SO Analysts`. Its reads are full scope.
 - **sail:**
-  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, EQ_FLOW): drove the watchlist on run 93.
-  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): drove the watchlist and read the Supervisor page on run 93.
-  - Both were live. The default `~/.sail` holds an expired `fraud.specialist` session; it was reported and not touched.
-- **Claude Code:** the session ran there. `credits.py` was not run, so this file has no credits line. The context was summarized once mid-session.
-- **Start:** `git pull origin main` brought `HEAD` from `424d55f` to `3c4f02c`, which banked the prompt and the approved mockup.
-- **Preflight:**
-  - The plan is real and the design surface is present.
-  - Identity read back as `scott.thorn@appian.com`. `sam.supervisor` is in `SO Supervisors` (12 members), and `alex.analyst` is the only member of `SO Analysts`.
-  - Plugin 26.9.35 (build `20261207-185142`). **The version tool reports 26.9.40 on the App Market**: the site admin updates the plugin before a bundle download is worthwhile.
-  - sail 26.9.35.
-  - appian-supplemental: the repo copy and the copy under `~/.claude/skills` are equal (2026-12-08). The copy under `~/.kiro/skills` is older; reported, not synced.
-  - NY was in BOTH mode on run 90, loaded that morning, so the per-session re-date had run inside that Prepare.
+  - `~/.sail-alex.analyst` (`alex.analyst`, `SO Analysts`, desk EQ_FLOW): loaded the watchlist on run 96.
+  - `~/.sail-sam.supervisor` (`sam.supervisor`, `SO Supervisors`): loaded the watchlist and the Supervisor page on run 96.
+  - Both sessions were live, checked by hand with `sail pages`. The start-up report's own check failed as in earlier sessions; that is the standing TODO item.
+  - The default `~/.sail` holds a session for another account (`fraud.specialist`). It was reported and not touched.
+- **Not used:** the runtime server, Designer, Agent Studio, and any Snowflake or Databricks path other than Appian record types.
+- **Start of session:**
+  - `git pull` moved `HEAD` from `ad5912f` to `bdcb394`.
+  - Plugin 26.9.35 (`20261207-185142`); 26.9.40 is on the App Market, and the site admin updates the plugin first. `sail` is 26.9.35.
+  - The Appian skill's manifest differs from the bundle's composer commit: drift, as before.
+  - appian-supplemental: the repo copy equals `~/.claude/skills` (2026-12-08). The `~/.kiro` copy is older; reported, not synced.
 
 ## What changed, by object
-All six objects were generated by `.work/gen/p30_patch.py` from the sources read from NY at the start (`.work/p30/live_*.sail`). Their stored sources were read back into `.work/p30/` at the end.
 
-| Object | Versions | Change |
-|---|---|---|
-| `SO_cutoffDisplay` | 3 → **4** | An optional `asOf`. Empty means `now()`; every `now()` in the rule reads it. |
-| `SO_caseNextStep` | 3 → **4** | A new output, `short`: the Next step label per state. The other outputs are unchanged. |
-| `SO_railFact` | 5 → **6** | An optional `mark` that puts a platform logo after the label. Empty gives the old look. |
-| `SO_watchlistPreviewRail` | 19 → **20** | Counterparty fail history passes `mark` when its platform is not the Risk profile heading's, which happens only in BOTH mode, with Snowflake. |
-| `SO_supervisorCommand` | 24 → **25** | "flagged trades" becomes "cases closed". Nothing else. |
-| `SO_analystWatchlist` | 31 → **32**, then **33** (description only) | The page; see below. |
+All three objects were generated by `.work/gen/p31_patch.py` from the live sources read at the start. Each stored source was read back at the end and equals the generated file byte for byte.
 
-**The short labels in `SO_caseNextStep`:**
-- "Agent assessing"
-- "Approve the plan"
-- "Waiting on Stock Loan"
-- "Closing"
-- "Record the disposition" (two states)
-- "Record how it settled"
-- "With the supervisor"
-- "Closed" (three states)
+- **`SO_cutoffDisplay` 4 → 5**
+  - The countdown rounds before it floors: `floor(round(abs(hours) * 60, 6))` (Part 3).
+  - New local `hourStart`, built with `datetime()` from the clock's UTC parts.
+  - New output `hourIndex`: whole clock hours from the start of the clock's current hour to the cutoff, in whole seconds; null with no cutoff or once it has passed (Part 2). The clock is `asOf`, or `now()` when it is empty.
+  - No other output changed. The description does not name `hourIndex`; the source header does.
+- **`SO_analystWatchlist` 33 → 34**
+  - **The line in BOTH mode** (Part 1):
+    - Databricks logo, then "**Fail reason** and **Fail risk** are model output, computed in Databricks.", styled as before.
+    - Snowflake logo with two spaces either side, then "Trades and counterparties are read from Snowflake. Both are read live, never copied here." in SMALL `#6E7885`.
+    - The BOTH tooltip, as the prompt words it.
+  - SNOWFLAKE and DATABRICKS mode keep the line and tooltip word for word.
+  - The strip reads each row's `hourIndex`, with null where -1 stood. "Beyond twelve hours" is `hourIndex` 12 or more (Part 2).
+- **`SO_supervisorCommand` 25 → 26**
+  - **Runway:** block h holds the open rows whose `hourIndex` is h, and "settling later" counts the rows at 12 or more (Part 2).
+  - **Escalation wait:** an escalated case with no `modifiedOn` waits from its newest event of type 7 "Escalated". The prompt said to read the type, not assume it. One query covers all such cases, by id. The grid's wait, its sort and the tile's oldest wait read that one value (Part 4).
 
-**Throwaways:** seven `zz_p30*` copies were created for the same-load comparisons and the fixed-clock probe. All were deleted under the prompt's yes, and each answers HTTP 404.
+**Throwaway objects, created and deleted this session** under the prompt's yes:
+- `zz_p31cutoffOld`, `zz_p31wlOld`, `zz_p31supOld` and `zz_p31caseOld`, each holding the old version against the old rule.
+- Each read back HTTP 404 after deletion.
 
-**Prepares:** run 91 (Snowflake), 92 (Databricks) and 93 (both), each Ready.
+## How it works now
 
-## How the watchlist works now
-- **Tiles:** `SO_kpiCard`'s headline tile, with the prompt's fills, bars and sub-line colours. The figures, sub-lines and tooltips are as before. The Inside critical window number is always `#8A5200`, where it used to turn red.
-- **YOUR CUTOFFS — NEXT 12 HOURS:**
-  - **Position:** under the batch band's list of cleared trades, which still opens directly under the band, and above the two queues.
-  - **Blocks:** twelve clock hours from the current one, each showing the rows of NEEDS YOUR ACTION whose cutoff falls in that hour, and their USD eq. value. Every row counts, not only the six shown.
-  - **Colour:** set by the hour's most urgent row.
-  - **Picking:** picking a block filters the queue to that hour, and picking it again, or Clear, restores the queue.
-  - **Under the blocks:** "<n> past cutoff · <m> beyond twelve hours".
-- **Cells:**
-  - **Fail risk:** a bar of ten "▇" under the percentage.
-  - **Agent:** on a held row, the panel's score bar, with "below the 80 release gate" as the tooltip.
-  - **Cutoff:** pink past cutoff or inside an hour, amber inside four.
-  - **NEXT STEP** replaces Status: a red or grey dot, the rule's short label, then the holder. The Escalated queue keeps Status.
-- **The panel** opens on the top row; picking another row moves it.
-- **The countdowns** take the page's 30-second clock through `asOf`.
-- **The plan rows' facts** (approval, Stock Loan Desk's reply) are read in one query each, for all such rows together.
+- **One hour per cutoff on both pages.** `hourIndex` counts from the start of the current UTC hour, so a cutoff at 14:00:00 is in the hour it starts. The watchlist passes its 30-second clock; the Supervisor page passes none.
+  - Both pages label block h with the local clock hour now + h. The labels and the index agree while the reader's offset from UTC is a whole number of hours.
+  - The two pages still count different rows. The strip counts NEEDS YOUR ACTION only. The runway counts every open case, escalations included, as unresolved plus in-remediation value.
+- **The demo escalation's wait** reads from the moment triage escalated it. Standing escalations still read from their re-dated `modifiedOn`.
 
 ## Verified
-- **Check 1, nothing else moved:** above.
-- **Check 2, Next step:**
-  - The rule's table, `prompts/027`'s twelve rows each also checked for its state and short label, passed 12 of 12. A control with one expectation wrong failed.
-  - On NY the main case reads "Approve the plan" (red), a held standing case "Record how it settled" (red), In Remediation "Record the disposition" (red), and New "Agent assessing" (grey).
-  - The main case's screen strip names the same state, APPROVE_PLAN.
-- **Check 3, the strip:** each block's count and value was worked out another way and matched:
-  | Hour | Cases | Value |
-  |---|---|---|
-  | 10:00 | 2 | 11.8M |
-  | 11:00 | 4 | 35.3M |
-  | 16:00 | 2 | 67.5M |
-  | 18:00 | 1 | 24.9M |
-  | 19:00 | 1 | 27.8M |
-  - 0 past cutoff and 2 beyond twelve hours.
-  - 10 + 0 + 2 = 12, the queue's count.
-  - Each colour follows its hour's most urgent row.
-- **Check 4, tints and countdowns:** read on a fixed clock 30 seconds either side of the one-hour and four-hour marks.
-  | Countdown | Tint |
-  |---|---|
-  | "0h 59m" | pink |
-  | "1h 00m" | amber |
-  | "3h 59m" | amber |
-  | "4h 00m" | none |
-  - The countdowns follow the clock.
-- **Check 5, `SO_cutoffDisplay`:**
-  - Two clocks a minute apart read a minute apart.
-  - With no `asOf`, version 4 equals version 3 on eight cutoffs, all ten outputs.
-  - Found a pre-existing defect (Findings).
-- **Check 6, the panel:** it opens on the top row with no pick.
-- **Check 7, logos with the panel open:**
-  | Mode | Snowflake | Databricks |
-  |---|---|---|
-  | BOTH | 1 (Counterparty fail history) | 2 |
-  | SNOWFLAKE | 2 | 0 |
-  | DATABRICKS | 0 | 2 |
-  - Neither one-platform mode names the other platform anywhere on the page.
-- **Check 8, the case screen and the Supervisor page:** compared leaf by leaf against copies calling the old rules.
-  | Screen | Leaves | Changed | Logos |
-  |---|---|---|---|
-  | Supervisor | 7,397 | 1, Part 6's line | the same 2 |
-  | Case 445 | 5,918 | none but the record action's encrypted submit token | the same 9 |
-  | Case 44 | 3,831 | none but the same token | the same 5 |
-  | Case 446 | 4,990 | none | the same 9 |
-  | Case 447 | 5,249 | none | the same 9 |
-- **Check 9, server time:**
-  - version 31: 2,240 / 1,973 / 2,537 ms;
-  - version 32: 1,994 / 2,407 / 2,228 ms;
-  - version 33 on run 93: 2,096 ms.
-- **Persona, `alex.analyst` (run 93):**
-  - Tiles, strip, rows and panel as at the top.
-  - Strip colours: 14:00 and 15:00 amber, 20:00, 22:00 and 23:00 pale blue.
-  - Cutoff tints: amber on three rows.
-  - Picked 15:00 (3 of 9), then 20:00 (2 of 9), then Clear.
-  - The main case's screen strip reads "Approve the plan. It accepts the 240,000 shares and borrows the other 100,000."
-- **Persona, `sam.supervisor` (run 93):**
-  - Watchlist: queue 12; strip 14:00 2, 15:00 4, 20:00 2, 22:00 1, 23:00 1; 2 beyond.
-  - Picked 15:00 (4 of 12), then Clear.
-  - Escalated keeps its Status.
-  - Supervisor page: "189" over "of 214 cases closed · 25 settled late".
+
+All checks ran as the design account through the Dev MCP unless a persona is named. The printed results are in `.work/p31/checks/`.
+
+1. **Nothing else moved.** As above. The fourth dependent of `SO_cutoffDisplay`, `SO_triageCase` node 11, reads only `hoursRemaining`, which check 2 shows did not change.
+2. **The countdown** (`.work/gen/p31_cutoffCheck.sailt` through `validateExpression`):
+   - Version 5 reads none of the whole-minute gaps from 1 to 600 short, on two clocks. A copy of version 4 reads 301 short on each.
+   - 2h 59m reads "2h 59m", and so does 2h 59m 59s.
+   - With no `asOf`, the eight cutoffs of `prompts/030` check 5 give all ten outputs equal to version 4's.
+   - The assert form validated clean. A control with one expectation wrong failed.
+3. **The hour:**
+   - **Expected, worked out before the deploy** by bucketing on the cutoff's local hour text (`.work/gen/p31_runwayExpected.sailt`): 14:00 36.6M, 15:00 35.3M, 20:00 67.5M (amber), 21:00 9.7M, 22:00 24.9M, 23:00 38.8M, the rest empty.
+   - **The version 26 render** shows the same twelve values in the same hours, each fill as its share calls for.
+   - **Totals:** 212.9M in the blocks plus 49.6M outside (1 past cutoff, 2 settling later) equals the 262.4M Value at risk.
+   - **The on-the-hour case:** SO-37, ULVR LN, cutoff 14:00, is under 14:00 on both pages on one load. Version 25 had it under 13:00.
+   - **An `hourIndex` truth table** at 17:46:10Z: 0, 0, 1, 1, 2, 11, 12 across the hour boundaries, and null for past or empty cutoffs.
+4. **The wait:**
+   - SO-461 (escalated 12:13:59) read "0h 32m" at 12:46.
+   - SO-39 6h 46m, and SO-43 and SO-40 1h 16m, in both versions.
+   - The order and the tile's oldest wait (SO-39) are unchanged.
+5. **Logos**, the watchlist with the panel open:
+   - **BOTH** (run 93): 2 Databricks and 2 Snowflake, where version 33 had 2 and 1.
+   - **SNOWFLAKE** (run 94): 2 Snowflake and no Databricks. Old and new differ only in the "last read" second.
+   - **DATABRICKS** (run 95): 2 Databricks and no Snowflake. Old and new are identical.
+   - **Supervisor page:** 2 logos in every mode, the same two as before.
+6. **Server time**, three sequential reads each:
+   - Watchlist: 1,727 / 2,020 / 1,596 ms before; 2,167 / 1,718 / 1,503 after.
+   - Supervisor page: 2,741 / 2,929 / 2,759 before; 2,805 / 2,693 / 2,675 after.
+
+**Persona, `alex.analyst` through sail (run 96).**
+- The watchlist loaded with no error, and the line reads the BOTH sentence.
+- The strip (14:00 1 10.5M, 15:00 2 13.1M, 16:00 1 20.2M, 20:00 2 67.5M, 22:00 1 24.9M, 23:00 1 27.8M; 0 past, 1 beyond) equals prompt 030's independent reader limited to EQ_FLOW.
+
+**Persona, `sam.supervisor` through sail (run 96).**
+- The watchlist shows the same line.
+- ULVR LN (14:00) is under 14:00 on the strip (2, 11.8M) and on the runway (11.8M), read nine seconds apart.
+- The escalations grid, from the stored YAML: SO-476 "0h 01m". Its escalation event is at 12:57:10 and the read at 12:58:15.
+- The standing waits are 6h 58m, 1h 28m and 1h 28m.
 
 ## Not verified
-- **Geometry** (the render carries no sizes): row heights, the twelve blocks on one row, how readable the tints are (also on a selected row), and whether the tiles are even.
-- **Behaviour over time:** whether the countdowns visibly move, and whether a pick or a selected row survives the 30-second refresh. sail does not wait on a refresh.
-- **A block with one case:** sail calls its link "DynamicLink N". Clicking it is a browser check.
-- **Empty states**, read in the source only: no case in twelve hours, an empty queue, no batch.
 
-## Scott's browser checklist (as `alex.analyst`, page Watchlist; Prepare on both first, because run 93 stops being Ready about an hour after 12:12 PM)
-1. Every row of both queues is two lines tall. The Fail risk bar and the held row's Agent bar each sit on their second line, with nothing cut off.
-2. The twelve hour blocks of YOUR CUTOFFS sit on one row at your width, and each count and value fits its block.
-3. The pink and amber Cutoff cells are readable, also on the selected row.
-4. Leave the page open for a minute or two. The countdowns go down on the 30-second refresh, and a row you selected stays selected.
-5. The page opens with the top row selected and the panel filled. In BOTH mode the Snowflake logo follows "Counterparty fail history".
-- Also pick an hour with one case, then pick it again.
+- **Geometry**, which is Scott's browser check (below).
+- **A person escalating a standing case.** Not exercised, because it would change a standing case. Read from the model instead (Findings).
+- **A reader whose offset from UTC is not a whole number of hours.** None exists on NY.
 
-When these pass, `mockups/analyst_watchlist_v2.html` gets its superseded header.
+## Scott's browser checklist
 
-## Decisions taken in the build
-- **The strip counts by clock hour:** a 14:00 cutoff is in the "14:00" block. The Supervisor runway counts whole hours from now, and the prompt left it alone. So one case can sit an hour apart on the two pages: ULVR LN, cutoff 14:00, is in the watchlist's 14:00 block and the runway's 13:00 block. **A ruling for Scott (TODO).**
-- **The strip sits under the list of cleared trades**, so that list still opens directly under the band.
-- **A pick is held as an hour,** not a block position, so it means the same hour after the clock moves. The "showing top 6" footer hides while an hour is picked, because all of that hour's rows show.
-- **Column widths:** Fail risk widened from NARROW to NARROW_PLUS to seat "87%  Critical" on one line; NEXT STEP is NARROW_PLUS.
+Prepare on both first: run 96 stops being Ready about an hour after 12:55 PM.
+
+1. As `alex.analyst` or your own account, open Watchlist. The line above NEEDS YOUR ACTION:
+   - sits on one line at your width;
+   - has the Databricks logo before "Fail reason";
+   - has the Snowflake logo before "Trades and counterparties are read from Snowflake. Both are read live, never copied here."
+2. As `sam.supervisor`, open Supervisor:
+   - the runway's twelve blocks still sit on one row;
+   - ULVR LN (cutoff 14:00, if still ahead) is in the block labelled as on the watchlist's strip.
+3. On the same page, the escalations grid's Waiting for the run's escalation (TRD9…02) reads minutes since its triage, not "0h 00m".
 
 ## Findings
-- **`SO_cutoffDisplay` floors an exact whole-minute gap one minute short.** This is version 3's arithmetic, not new: 2h 59m exactly reads "2h 58m", and 301 of the gaps from 1 to 600 minutes do it. A live page clock carries milliseconds, so it almost never shows. It was not fixed, under the prompt's rule. It is a TODO with the fix, which is to round before the floor.
-- **The strip and the runway can disagree by an hour,** as above.
+
+- **A standing case a person escalates waits from its re-dated `modifiedOn`, not from the escalation.**
+  - The page reads `modifiedOn` first, in the prompt's order, and `SO_escalateCase` does not write `modifiedOn`.
+  - There are two possible fixes: prefer the newest "Escalated" event, or have `SO_escalateCase` write `modifiedOn`. Added to TODO for the planning chat.
+- **`validateExpression` refuses `todecimal()` on this site**; `todecimal_26r9` works. This is already in appian-supplemental.
 
 ## Deviations
-- **None from the prompt's parts.** The two choices it left open are under Decisions.
-- **The renders were not kept in the repo.** The checks' printed results are in `.work/p30/checks/`.
-- **No family reference file of either skill was read this session.** Both skills were invoked, and the earlier sessions' readings were relied on.
+
+- **None from the prompt's parts.**
+- NY was prepared in SNOWFLAKE (run 94) and DATABRICKS (run 95) to count logos in those modes, as `prompts/030` did, and then on both (run 96).
+- The renders were not kept in the repo.
 
 ## Promotion candidates
-Promotion candidates: 1 new, staged at gate 1. The trap: an Appian interval taken to decimal days and floored to minutes comes out one minute short on an exact minute. Its trigger is the next session that changes `SO_cutoffDisplay` or floors an interval to minutes. 1 staged carried: the Sub-Process node as `internal.38`, whose trigger did not fire. None promoted. Promotion checkpoint: current through the 2026-12-18 session 23 entry.
+
+**Promotion candidates: 0 new; 1 staged ruled; 1 staged carried; none promoted.**
+
+- **Ruled, discarded at gate 3:** "an interval floored to minutes floors an exact minute one short". This session changed `SO_cutoffDisplay`, which fired its trigger.
+  - **Re-measured on a second expression:** 301 of 600 gaps short when two datetimes are subtracted, and none after rounding first.
+  - **Why discarded:** the pack's `date-time-patterns.md` already records the hazard ("an Interval * 24 is still an Interval (1.99999... days)") and its `round()` working form.
+- **Carried:** the Sub-Process node as `internal.38`. Its trigger did not fire.
 
 ## TODO changes
-- **Added:** "Browser checks of `prompts/030`"; "Ruling: the cutoff strip and the Supervisor runway put one case in different hours"; "`SO_cutoffDisplay` floors an exact whole-minute gap one minute short".
-- **Closed:** "The watchlist reads plain beside the Supervisor page"; "Ruling: "flagged trades" on the fails prevented card", built by Part 6.
-- **Note added** to the closed 2026-11-13 countdown item: fixed by `prompts/030`.
+
+- **Added:**
+  - "Browser checks of `prompts/031`".
+  - "A standing case a person escalates waits from its re-dated `modifiedOn`, not from the escalation".
+- **Closed:**
+  - "A Snowflake logo above Needs your action in BOTH mode".
+  - "Ruling: the cutoff strip and the Supervisor runway put one case in different hours".
+  - "`SO_cutoffDisplay` floors an exact whole-minute gap one minute short".
+  - "The demo's own escalation always reads "0h 00m" in the Supervisor page's escalations grid".
 
 ## BUILD_PLAN.md changes
-- **Marked done:** `prompts/030` (✅ 2026-12-18).
-- **Added under it:** Scott's browser checks, the strip-versus-runway ruling, and the `SO_cutoffDisplay` minute floor.
+
+- `prompts/031` is ticked ✅ 2026-12-18. Two sub-items were added under it: Scott's browser checks, and the standing-case wait.
+- Under `prompts/030`, the strip-and-runway ruling and the minute floor are ticked.
 
 ## project.md changes
-- **Working style:** the page, as "The watchlist's sharper queue". The countdowns entry is rewritten: they move on the refresh from today, and the 2026-11-13 acceptance is kept as history.
-- **Where the marks go:** the top row selected on load, and the BOTH-mode Snowflake logo with its counts.
-- **The rules:** `SO_caseNextStep`'s `short`; the Supervisor line's new words.
-- **Files:** `.work/p30/` and `.work/gen/p30_*`.
+
+- **Where the marks go:** the BOTH line, the `SO_dataRef` precondition, and the logo counts in all three modes.
+- **The watchlist's sharper queue:**
+  - The strip-and-runway bullet now says the two pages put a case in the same hour.
+  - The countdown bullet says the minute floor is fixed.
+- **The Supervisor page's top:**
+  - The runway counts by clock hour.
+  - New bullets for `SO_cutoffDisplay`'s `hourIndex` and for the escalations' wait.
+- **Files in this repo:** `.work/p31/` and the four `.work/gen/p31_*` files.

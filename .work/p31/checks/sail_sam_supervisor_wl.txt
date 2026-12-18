@@ -1,0 +1,113 @@
+✓ Loaded settlement-ops page hDGI5A
+
+On screen there are 21 actions you can take and 65 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Fri 18 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 12:58:06  ·  refreshes every 30s" <display>
+    "16" <display>
+    "Predicted fails — open\n12 need action · 4 escalated" <display>
+    "262.4M USD eq." <display>
+    "Value at risk\nacross 16 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "13" <display>
+    "Straight-through today\n13 of 15 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  12:55 today  ·  15 trades on your desk" <display>
+    "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades" <display>
+    "➤ Show the 13 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "2\n11.8M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "15:00" <display>
+    "3\n15.1M" <display>
+    "➤ 3" <click>
+    "16:00" <display>
+    "1\n20.2M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 2 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (12)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030857, Sell AAPL US Equity · Apple Inc, Quartz Bank, 1.3M USD, 80% Critical ▇▇▇▇▇▇▇▇▇▇, Proposed Chase counterparty for funding, 1h 31m 14:30, Record the disposition Sam Supervisor | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 01m 14:00, Agent assessing Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☑ NEEDS YOUR ACTION / TRD030857"
+        handle: "☐ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD000774"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD021300"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030857" <navigate> — opens a record view
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD000774" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD021300" <navigate> — opens a record view
+    "showing top 6 by priority     View all 12" <display>
+    "➤ View all 12" <click>
+    "ESCALATED — WITH SUPERVISOR (4)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 07:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 15:26 | +2 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "S  AAPL US" <display>
+    "1h 31m\nto cutoff · 14:30" <display>
+    "Apple Inc" <display>
+    "Position\nSELL 7,800 shares" <display>
+    "Counterparty\nQuartz Bank" <display>
+    "Value\n1.3M USD" <display>
+    "Settles\nFri 18 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 31m <display> = "100%"
+    Broker confirmation lag   0h 30m <display> = "33%"
+    "Fits the window — confirmation takes 0.5h against 1.5h remaining, completing about 1.0h before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n80%  ·  Critical tier" <display>
+    "Predicted reason\nFunding gap" <display>
+    "Counterparty fail history  \n19.0%  ·  12 mo  ·  High tier" <display>
+    "RECOMMENDED ACTION\nChase counterparty for funding" <display>
+    "Held for review\nAuto-release score 72, releases at 80" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇┃▇▇▇" <display>
+    "SO Triage Agent  ·  11:30" <display>
+    "Broker confirmation lag is 0.5 hours against roughly 3.0 hours remaining to cutoff, so chasing the counterparty for funding has time to complete even inside this short window. Quartz Bank is high risk tier at a 19.0% twelve-month fail rate against the 9.2% book average; that, not the timing, is what holds this back from automatic release. …" <display>
+    record actions <display> = "none available to you"
+    "Open case →" <display>
+    "⤴ Open case →" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

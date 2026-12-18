@@ -1,0 +1,45 @@
+/* prompts/031 check 2: the countdown on an exact minute. SO_cutoffDisplay
+   version 5 against version 4 (the throwaway copy zz_p31cutoffOld), through
+   validateExpression; no object. Two clocks with whole seconds, because a page
+   clock with milliseconds almost never lands on an exact minute:
+     - every whole-minute gap from 1 to 600 minutes, asOf given: how many read
+       short of the gap (h & "h " & mm & "m");
+     - a gap of exactly 2h 59m, and of 2h 59m 59s;
+     - with no asOf, the eight cutoffs of prompts/030 check 5: every one of
+       version 4's ten outputs equal in version 5.
+   READ mode prints the numbers through the index error; ASSERT mode (the
+   if(..., 1, 0) at the end) validates clean when everything holds. */
+a!localVariables(
+  local!clocks: {
+    datetime(year(now()), month(now()), day(now()), hour(now()), minute(now()), second(now())),
+    datetime(2026, 12, 18, 18, 0, 0)
+  },
+  local!short: a!forEach(items: local!clocks, expression: a!localVariables(
+    local!a: fv!item,
+    local!res: a!forEach(items: enumerate(600) + 1, expression: a!localVariables(
+      local!want: floor(fv!item / 60) & "h " & text(mod(fv!item, 60), "00") & "m",
+      local!n: index(rule!SO_cutoffDisplay(cutoffTs: local!a + intervalds(0, fv!item, 0), asOf: local!a), "countdown", ""),
+      local!o: index(rule!zz_p31cutoffOld(cutoffTs: local!a + intervalds(0, fv!item, 0), asOf: local!a), "countdown", ""),
+      a!map(n: if(local!n = local!want, 0, 1), o: if(local!o = local!want, 0, 1))
+    )),
+    a!map(
+      n: sum(a!forEach(items: local!res, expression: fv!item.n)),
+      o: sum(a!forEach(items: local!res, expression: fv!item.o))
+    )
+  )),
+  local!a: index(local!clocks, 2, null),
+  local!e259: index(rule!SO_cutoffDisplay(cutoffTs: local!a + intervalds(2, 59, 0), asOf: local!a), "countdown", ""),
+  local!e259old: index(rule!zz_p31cutoffOld(cutoffTs: local!a + intervalds(2, 59, 0), asOf: local!a), "countdown", ""),
+  local!e25959: index(rule!SO_cutoffDisplay(cutoffTs: local!a + intervalds(2, 59, 59), asOf: local!a), "countdown", ""),
+  local!same: a!forEach(
+    items: {null, now() - intervalds(1,0,0), now() + intervalds(0,30,0), now() + intervalds(1,59,0), now() + intervalds(3,0,0), now() + intervalds(5,0,0), now() + intervalds(30,0,0), now() + intervalds(53,0,0)},
+    expression: a!localVariables(
+      local!o: rule!zz_p31cutoffOld(cutoffTs: fv!item),
+      local!n: rule!SO_cutoffDisplay(cutoffTs: fv!item),
+      local!d: a!forEach(items: {"hasCutoff","countdown","atText","severity","color","hoursRemaining","isPast","insideCriticalWindow","displayHour","dayOffset"}, expression: if(tostring(index(local!o, fv!item, "")) = tostring(index(local!n, fv!item, "")), "", fv!item)),
+      joinarray(local!d, "")
+    )
+  ),
+  local!sameText: joinarray(a!forEach(items: local!same, expression: fv!index & if(fv!item = "", ":same", ":DIFF " & fv!item)), " "),
+  /*MODE*/
+)

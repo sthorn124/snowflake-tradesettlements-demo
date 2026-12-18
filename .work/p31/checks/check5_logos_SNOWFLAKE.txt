@@ -1,0 +1,15 @@
+wl_old_SF.json                                               Snowflake 2  Databricks 0  total 2  error=None
+    Snowflake  Fail reason | and
+    Snowflake  live read | Fail probability
+wl_new_SF.json                                               Snowflake 2  Databricks 0  total 2  error=None
+    Snowflake  Fail reason | and
+    Snowflake  live read | Fail probability
+sup_new_SF.json                                              Snowflake 2  Databricks 0  total 2  error=None
+    Snowflake  ASK ACROSS THE BOOK | Answers computed in Snowflake over all 50,000 trades — nothing copie
+    Snowflake  predicted reasons
+leaves: before 7591, after 7591
+changed 1, removed 0, added 0
+CHG /contents[0]/contents[0]/columns[0]/contents[1]/value/values[1]/text[0]
+    - '  ·  last read 12:52:37  ·  refreshes every 30s'
+    + '  ·  last read 12:52:36  ·  refreshes every 30s'
+grep -c Databricks: wl_new_SF 0, sup_new_SF 0 (the word is in no leaf)

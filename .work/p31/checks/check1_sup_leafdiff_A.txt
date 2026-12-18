@@ -1,0 +1,70 @@
+before diagnostics: {'durationMs': 6316, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+after  diagnostics: {'durationMs': 6372, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+leaves: before 7397, after 7397
+changed 22, removed 0, added 0
+CHG ents[0]/contents[1]/columns[1]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '36.6M'
+    + '·'
+CHG ntents[0]/contents[1]/columns[1]/contents[1]/contents[0]/contents[0]/value/values[0]/color
+    - '#FFFFFF'
+    + '#B4BCC8'
+CHG 0]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[1]/contents[1]/style
+    - '#A8322A'
+    + '#EEF1F5'
+CHG ents[0]/contents[1]/columns[2]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '35.3M'
+    + '36.6M'
+CHG ents[0]/contents[1]/columns[3]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '·'
+    + '35.3M'
+CHG ntents[0]/contents[1]/columns[3]/contents[1]/contents[0]/contents[0]/value/values[0]/color
+    - '#B4BCC8'
+    + '#FFFFFF'
+CHG 0]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[3]/contents[1]/style
+    - '#EEF1F5'
+    + '#A8322A'
+CHG ents[0]/contents[1]/columns[7]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '67.5M'
+    + '·'
+CHG ntents[0]/contents[1]/columns[7]/contents[1]/contents[0]/contents[0]/value/values[0]/color
+    - '#3D2A00'
+    + '#B4BCC8'
+CHG 0]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[7]/contents[1]/style
+    - '#D9A441'
+    + '#EEF1F5'
+CHG ents[0]/contents[1]/columns[8]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '9.7M'
+    + '67.5M'
+CHG ntents[0]/contents[1]/columns[8]/contents[1]/contents[0]/contents[0]/value/values[0]/color
+    - '#6E1A14'
+    + '#3D2A00'
+CHG 0]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[8]/contents[1]/style
+    - '#F3C9C4'
+    + '#D9A441'
+CHG ents[0]/contents[1]/columns[9]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '24.9M'
+    + '9.7M'
+CHG ntents[0]/contents[1]/columns[9]/contents[1]/contents[0]/contents[0]/value/values[0]/color
+    - '#FFFFFF'
+    + '#6E1A14'
+CHG 0]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[9]/contents[1]/style
+    - '#DE7D74'
+    + '#F3C9C4'
+CHG nts[0]/contents[1]/columns[10]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '38.8M'
+    + '24.9M'
+CHG ]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[10]/contents[1]/style
+    - '#A8322A'
+    + '#DE7D74'
+CHG nts[0]/contents[1]/columns[11]/contents[1]/contents[0]/contents[0]/value/values[0]/text[0]
+    - '·'
+    + '38.8M'
+CHG tents[0]/contents[1]/columns[11]/contents[1]/contents[0]/contents[0]/value/values[0]/color
+    - '#B4BCC8'
+    + '#FFFFFF'
+CHG ]/contents[4]/columns[0]/contents[0]/contents[0]/contents[1]/columns[11]/contents[1]/style
+    - '#EEF1F5'
+    + '#A8322A'
+CHG /columns[0]/contents[5]/contents[0]/contents[1]/columns[6]/data[3]/value/values[0]/text[0]
+    - '0h 00m'
+    + '0h 32m'

@@ -1,0 +1,1 @@
+hourIndex truth table, asOf 2026-12-18 17:46:10Z (12:46:10 EST), SO_cutoffDisplay v5 via validateExpression: got 0,0,1,1,2,11,12,null,null,null | wrong (none) | labels for 0,1,2: 12:00,13:00,14:00. Cases: +1s, 17:59:59Z, 18:00:00Z, 18:59:59Z, 19:00:00Z, next 04:59:59Z, next 05:00:00Z, 1s before asOf, 17:00:00Z (past), null.

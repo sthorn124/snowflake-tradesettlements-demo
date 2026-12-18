@@ -1,0 +1,15 @@
+  12:00  ·        fill #EEF1F5 ink #B4BCC8
+  13:00  ·        fill #EEF1F5 ink #B4BCC8
+  14:00  36.6M    fill #A8322A ink #FFFFFF
+  15:00  35.3M    fill #A8322A ink #FFFFFF
+  16:00  ·        fill #EEF1F5 ink #B4BCC8
+  17:00  ·        fill #EEF1F5 ink #B4BCC8
+  18:00  ·        fill #EEF1F5 ink #B4BCC8
+  19:00  ·        fill #EEF1F5 ink #B4BCC8
+  20:00  67.5M    fill #D9A441 ink #3D2A00
+  21:00  9.7M     fill #F3C9C4 ink #6E1A14
+  22:00  24.9M    fill #DE7D74 ink #FFFFFF
+  23:00  38.8M    fill #A8322A ink #FFFFFF
+  under: ■  Predicted fail, unresolved (darker = more)      ■  In remediation      ·     49.6M outside the window: 1 past cutoff, 2 settling later EXPOSURE BY DESK
+  heading: 212.9M USD eq.  at risk, settling by hour
+  value at risk tile: 262.4M  USD eq. Value at risk across 16 open items

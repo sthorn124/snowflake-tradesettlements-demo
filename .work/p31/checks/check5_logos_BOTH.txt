@@ -1,0 +1,19 @@
+== wl_old_A
+wl_old_A.json                                                Snowflake 1  Databricks 2  total 3  error=None
+    Databricks Fail reason | and
+    Databricks live read | Fail probability
+    Snowflake  19.0% | ·  12 mo  ·  High tier
+== wl_new_A
+wl_new_A.json                                                Snowflake 2  Databricks 2  total 4  error=None
+    Databricks Fail reason | and
+    Snowflake  Trades and counterparties are read from Snowflake. Both are read live, never copied here.
+    Databricks live read | Fail probability
+    Snowflake  19.0% | ·  12 mo  ·  High tier
+== sup_old_A
+sup_old_A.json                                               Snowflake 1  Databricks 1  total 2  error=None
+    Snowflake  ASK ACROSS THE BOOK | Answers computed in Snowflake over all 50,000 trades — nothing copie
+    Databricks predicted reasons
+== sup_new_A
+sup_new_A.json                                               Snowflake 1  Databricks 1  total 2  error=None
+    Snowflake  ASK ACROSS THE BOOK | Answers computed in Snowflake over all 50,000 trades — nothing copie
+    Databricks predicted reasons

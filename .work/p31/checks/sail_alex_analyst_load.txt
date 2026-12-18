@@ -1,0 +1,109 @@
+✓ Loaded settlement-ops page hDGI5A
+
+On screen there are 21 actions you can take and 60 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Fri 18 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 12:57:32  ·  refreshes every 30s" <display>
+    "12" <display>
+    "Predicted fails — open\n9 need action · 3 escalated" <display>
+    "242.9M USD eq." <display>
+    "Value at risk\nacross 12 open items" <display>
+    "5" <display>
+    "Inside critical window\ncutoff within 4h · 68.6M USD eq." <display>
+    "6" <display>
+    "Straight-through today\n6 of 8 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  12:55 today  ·  8 trades on your desk" <display>
+    "3 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 6 cleared trades" <display>
+    "➤ Show the 6 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "1\n10.5M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "15:00" <display>
+    "2\n13.1M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "16:00" <display>
+    "1\n20.2M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 6" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 1 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (9)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 02m 14:00, Agent assessing Unassigned | TRD9DEMO01, Buy BAYN GY Equity · Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 45 ▇▇▇▇▇▇▇▇┃▇▇, 3h 03m 16:01, Approve the plan Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☑ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD021300"
+        handle: "☐ NEEDS YOUR ACTION / TRD006739"
+        handle: "☐ NEEDS YOUR ACTION / TRD032042"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD021300" <navigate> — opens a record view
+    "⤴ TRD006739" <navigate> — opens a record view
+    "⤴ TRD032042" <navigate> — opens a record view
+    "showing top 6 by priority     View all 9" <display>
+    "➤ View all 9" <click>
+    "ESCALATED — WITH SUPERVISOR (3)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-3 of 3 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 07:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 15:26 | +1 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  ULVR LN" <display>
+    "1h 02m\nto cutoff · 14:00" <display>
+    "Unilever PLC" <display>
+    "Position\nBUY 28,400 shares" <display>
+    "Counterparty\nBeacon Finance" <display>
+    "Value\n8.3M GBP" <display>
+    "Settles\nFri 18 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 02m <display> = "52%"
+    Broker confirmation lag   1h 59m <display> = "100%"
+    "Does not fit the window — confirmation takes 2.0h against only 1.0h remaining, so the remediation cannot complete before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n75%  ·  Critical tier" <display>
+    "Predicted reason\nOperational error" <display>
+    "Counterparty fail history  \n20.5%  ·  12 mo  ·  High tier" <display>
+    "Not yet scored" <display>
+    "⤴ Assign" <navigate> — opens a related action form
+    "Open case →" <display>
+    "⤴ Open case →" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+independent reader (p30_stripExpected + desk EQ_FLOW), design account, 12:57:53: queue 9 | 12:00 0 | 13:00 0 | 14:00 1 10.5M | 15:00 2 13.1M | 16:00 1 20.2M | 17:00 0 | 18:00 0 | 19:00 0 | 20:00 2 67.5M | 21:00 0 | 22:00 1 24.9M | 23:00 1 27.8M | past 0 | beyond 1

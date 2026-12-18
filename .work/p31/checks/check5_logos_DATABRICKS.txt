@@ -1,0 +1,13 @@
+wl_old_DB.json                                               Snowflake 0  Databricks 2  total 2  error=None
+    Databricks Fail reason | and
+    Databricks live read | Fail probability
+wl_new_DB.json                                               Snowflake 0  Databricks 2  total 2  error=None
+    Databricks Fail reason | and
+    Databricks live read | Fail probability
+sup_new_DB.json                                              Snowflake 0  Databricks 2  total 2  error=None
+    Databricks ASK ACROSS THE BOOK | Answers computed in Databricks over all 50,000 trades — nothing copi
+    Databricks predicted reasons
+leaves: before 7591, after 7591
+changed 0, removed 0, added 0
+grep -c Snowflake wl_new_DB: 0
+grep -c Snowflake sup_new_DB: 0
