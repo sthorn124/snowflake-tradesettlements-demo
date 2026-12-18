@@ -1,0 +1,218 @@
+<!-- PROPOSED by the planning chat 2026-12-18, after Scott's note that the watchlist "reads a
+     little plain and boring compared to the supervisor's". NOT APPROVED: no prompt builds
+     from this file until Scott says so.
+     The watchlist with the same figures and columns as the page today, and five changes:
+     the tiles in the Supervisor page's style, a strip of cutoff hours, bars in the queue's
+     cells, "Next step" in place of Status, and the panel on the right opened on the top row.
+     Rows, tiles and the batch band are from Scott's screenshot of 18 Dec 08:25 (signed in as
+     Sam Supervisor). The strip's values are the Supervisor page's hourly values from the same
+     morning; its case counts are illustrative. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Settlement Watchlist: a sharper queue (proposed)</title>
+<style>
+  :root { --ink:#1B2330; --slate:#454F5C; --muted:#6E7885; --line:#D9DEE5; --pane:#F5F7FA;
+          --link:#2A5F99; --green:#17715B; --amber:#96590A; --red:#A8322A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#F2F4F7; color:var(--ink);
+         font:14px/1.45 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .nav { background:#14213D; color:#fff; padding:14px 22px; display:flex; gap:26px; align-items:center; font-size:13px; letter-spacing:.03em; }
+  .nav b { font-size:20px; letter-spacing:0; } .nav .on { font-weight:700; border-bottom:2px solid #5AA9E6; padding-bottom:3px; }
+  .page { max-width:1440px; margin:0 auto; padding:16px 22px 36px; }
+  .banner { background:#FFF7DB; border:1px solid #E6D28A; border-radius:6px; padding:8px 12px; font-size:12.5px; color:#5B4A12; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0; display:inline; } .h1sub { color:var(--muted); font-size:13.5px; margin-left:10px; }
+  .src { margin:4px 0 12px; font-size:13px; color:var(--muted); } .src b { color:var(--link); }
+  .new { display:inline-block; background:#2322F0; color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.04em; border-radius:9px; padding:1px 8px; margin-left:8px; vertical-align:2px; text-transform:uppercase; }
+
+  /* 1. tiles, the Supervisor page's style */
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .tile { border-radius:8px; padding:12px 18px; border-left:6px solid transparent; }
+  .tile .n { font-size:34px; font-weight:800; line-height:1.05; } .tile .n small { font-size:14px; font-weight:700; margin-left:5px; }
+  .tile .w { font-size:14px; font-weight:700; margin-top:2px; } .tile .s { font-size:12.5px; margin-top:1px; }
+  .tile.a { background:#fff; border:1px solid var(--line); border-left:6px solid #8793A3; } .tile.a .s { color:var(--muted); }
+  .tile.b { background:#E9F0F8; border-left-color:#3E6FA8; } .tile.b .s { color:#3D5876; }
+  .tile.c { background:#FBF0DC; border-left-color:#C07A12; } .tile.c .n { color:#8A5200; } .tile.c .s { color:#7A5A1E; }
+  .tile.d { background:#E3F3EE; border-left-color:var(--green); } .tile.d .n { color:#115C49; } .tile.d .s { color:#2F6B5B; }
+
+  .band { margin-top:14px; background:#EEF2F6; border:1px solid var(--line); border-radius:6px; padding:9px 16px; display:flex; justify-content:space-between; font-size:13.5px; }
+  .band b { font-weight:700; } .band .r span { margin-left:14px; font-weight:700; } .band a { color:var(--link); font-weight:700; margin-left:18px; }
+
+  /* 2. cutoff strip */
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .strip { margin-top:14px; padding:12px 16px 14px; }
+  .hd { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .hd h3 { margin:0; font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--slate); display:inline; }
+  .hd span { font-size:12.5px; color:var(--muted); }
+  .hours { display:grid; grid-template-columns:repeat(12,1fr); gap:6px; }
+  .hr { text-align:center; }
+  .hr .t { font-size:11.5px; color:var(--muted); margin-bottom:3px; } .hr.now .t { color:var(--ink); font-weight:700; }
+  .hr .blk { height:46px; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#EEF1F5; color:#B4BCC8; cursor:pointer; }
+  .hr .blk b { font-size:14px; font-weight:800; line-height:1.1; } .hr .blk i { font-style:normal; font-size:11px; }
+  .u1 { background:#A8322A !important; color:#fff !important; } .u2 { background:#F2C97D !important; color:#3D2A00 !important; } .u3 { background:#DCE5F0 !important; color:#2A4468 !important; }
+
+  /* body: queue and panel */
+  .body { display:grid; grid-template-columns:minmax(0,1fr) 318px; gap:14px; margin-top:14px; align-items:start; }
+  .qh { padding:10px 16px; background:#FAFBFC; border-bottom:1px solid var(--line); border-radius:8px 8px 0 0; font-size:12.5px; color:var(--muted); }
+  .qh b { color:var(--slate); letter-spacing:.04em; } .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--red); margin-right:8px; vertical-align:-1px; }
+  .model { padding:8px 16px 2px; font-size:12.5px; color:var(--slate); } .model b { color:var(--link); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; table-layout:fixed; }
+  td.cp { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sub.wrap { white-space:normal; max-width:none; }
+  th { text-align:left; font-size:12.5px; color:var(--ink); padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:9px 10px; border-bottom:1px solid #EEF1F5; vertical-align:middle; }
+  tr.sel td { background:#EEF4FB; }
+  td.id a { color:var(--link); font-weight:700; text-decoration:none; border-bottom:1px dotted var(--link); }
+  .sub { display:block; font-size:12px; color:var(--muted); font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px; }
+  .buy { color:var(--green); font-size:12px; font-weight:700; margin-right:5px; } .sell { color:var(--slate); font-size:12px; font-weight:700; margin-right:5px; }
+  .tk { font-weight:700; } td.num { text-align:right; white-space:nowrap; font-weight:600; } th.num { text-align:right; }
+  /* 3. bars in the cells */
+  .pct { font-weight:800; color:#B3261E; } .tier { font-size:12px; color:#B3261E; margin-left:4px; }
+  .bar { display:block; height:7px; width:96px; background:#E9EDF2; border-radius:2px; margin-top:4px; position:relative; }
+  .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:2px; background:#A8322A; }
+  .bar.sc i { background:#C07A12; } .bar.sc u { position:absolute; left:80%; top:-3px; bottom:-3px; width:2px; background:var(--ink); }
+  .held { font-weight:700; color:var(--amber); font-size:13px; } .prop { font-weight:700; font-size:13px; } .ns { color:var(--muted); font-weight:700; font-size:13px; }
+  td.cut { white-space:nowrap; } td.cut b { font-weight:800; } td.cut span { display:block; font-size:12px; color:var(--muted); }
+  td.cut.r { background:#FBE7E5; } td.cut.r b { color:#8E1F18; } td.cut.a { background:#FBF0DC; } td.cut.a b { color:#8A5200; }
+  tr.sel td.cut.r { background:#FBE7E5; }
+  /* 4. next step */
+  .st { font-weight:700; font-size:13px; white-space:nowrap; } .st i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+  .st .you { background:var(--red); } .st .wait { background:#B4BCC8; }
+  .foot { padding:9px 16px; background:#FAFBFC; border-radius:0 0 8px 8px; font-size:12.5px; color:var(--slate); } .foot a { color:var(--link); font-weight:700; margin-left:16px; }
+
+  /* 5. the panel, opened on the top row */
+  .rail { padding:14px 16px; }
+  .rail .tick { font-size:16px; font-weight:800; } .chip { float:right; background:#FBE7E5; color:#8E1F18; font-weight:700; font-size:12px; border-radius:4px; padding:2px 8px; }
+  .rail .nm { font-size:12.5px; color:var(--muted); } .rail h4 { margin:14px 0 6px; font-size:11.5px; letter-spacing:.06em; color:var(--slate); text-transform:uppercase; }
+  .kv { display:flex; justify-content:space-between; font-size:12.5px; padding:2px 0; } .kv span { color:var(--muted); } .kv b { font-weight:700; }
+  .verd { font-size:13px; margin-top:6px; } .verd b { color:#B3261E; }
+  .ai { display:inline-block; background:#E7F0F6; color:#3E7396; font-size:11px; font-weight:700; border-radius:3px; padding:0 5px; margin-right:5px; }
+  .open { display:block; margin-top:14px; color:var(--link); font-weight:700; text-decoration:none; }
+  .esc { margin-top:14px; } .esc .dot { background:var(--amber); }
+  .notes { margin-top:18px; font-size:12.5px; color:var(--slate); } .notes b { color:var(--ink); } .notes li { margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="nav"><b>appian</b><span class="on">WATCHLIST</span><span>CASES</span><span>SUPERVISOR</span></div>
+<div class="page">
+  <div class="banner"><b>Proposed, not approved.</b> Same figures and the same columns as the page today. New: the tiles' style, the strip of cutoff hours, bars in the cells, "Next step" in place of Status, and the panel opened on the top row. Each new piece carries a blue tag.</div>
+
+  <h1>Pre-Settlement Watchlist</h1><span class="h1sub">Settlement cycle Fri 18 Dec · T+1</span>
+  <div class="src"><b>Predictions live from Databricks</b> · last read 08:25:15 · refreshes every 30s</div>
+
+  <div class="tiles">
+    <div class="tile a"><div class="n">16</div><div class="w">Predicted fails — open <span class="new">style</span></div><div class="s">12 need action · 4 escalated</div></div>
+    <div class="tile b"><div class="n">262.4M<small>USD eq.</small></div><div class="w">Value at risk</div><div class="s">across 16 open items</div></div>
+    <div class="tile c"><div class="n">6</div><div class="w">Inside critical window</div><div class="s">cutoff within 4h · 61.5M USD eq.</div></div>
+    <div class="tile d"><div class="n">13</div><div class="w">Straight-through today</div><div class="s">13 of 15 in latest batch · no analyst touch</div></div>
+  </div>
+
+  <div class="band"><div><b>Latest scoring batch</b> 06:40 today · 15 trades on your desk</div>
+    <div class="r"><span style="color:#17715B">10 scored low by Databricks</span><span style="color:#17715B">3 released by the agent</span><span style="color:#A8322A">1 needs review</span><span style="color:#A8322A">1 escalated</span><a>Show the 13 cleared trades</a></div></div>
+
+  <div class="card strip">
+    <div class="hd"><div><h3>Your cutoffs — next 12 hours</h3><span class="new">new</span></div><span>pick an hour to show only its cases · pick it again to clear</span></div>
+    <div class="hours">
+      <div class="hr now"><div class="t">08:00</div><div class="blk u1"><b>2</b><i>28.5M</i></div></div>
+      <div class="hr"><div class="t">09:00</div><div class="blk u1"><b>3</b><i>33.0M</i></div></div>
+      <div class="hr"><div class="t">10:00</div><div class="blk"><b>·</b></div></div>
+      <div class="hr"><div class="t">11:00</div><div class="blk"><b>·</b></div></div>
+      <div class="hr"><div class="t">12:00</div><div class="blk"><b>·</b></div></div>
+      <div class="hr"><div class="t">13:00</div><div class="blk u3"><b>1</b><i>52.7M</i></div></div>
+      <div class="hr"><div class="t">14:00</div><div class="blk u3"><b>2</b><i>24.5M</i></div></div>
+      <div class="hr"><div class="t">15:00</div><div class="blk"><b>·</b></div></div>
+      <div class="hr"><div class="t">16:00</div><div class="blk u3"><b>2</b><i>35.9M</i></div></div>
+      <div class="hr"><div class="t">17:00</div><div class="blk u3"><b>2</b><i>27.8M</i></div></div>
+      <div class="hr"><div class="t">18:00</div><div class="blk"><b>·</b></div></div>
+      <div class="hr"><div class="t">19:00</div><div class="blk"><b>·</b></div></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div>
+      <div class="card">
+        <div class="qh"><span class="dot"></span><b>NEEDS YOUR ACTION (12)</b> · sorted by priority</div>
+        <div class="model">◈ <b>Fail reason</b> and <b>Fail risk</b> are model output — computed in Databricks, read live, never copied here.</div>
+        <table>
+          <colgroup><col style="width:10%"><col style="width:16%"><col style="width:12%"><col style="width:9%"><col style="width:11%"><col style="width:15.5%"><col style="width:10%"><col style="width:16.5%"></colgroup>
+          <tr><th>Trade</th><th>Instrument</th><th>Counterparty</th><th class="num">Value</th><th>Fail risk <span class="new">bar</span></th><th>Agent <span class="new">bar</span></th><th>Cutoff <span class="new">tint</span></th><th>Next step <span class="new">new</span></th></tr>
+          <tr class="sel"><td class="id"><a>TRD000774</a></td><td><span class="buy">Buy</span><span class="tk">SSE LN</span><span class="sub">Equity · SSE PLC</span></td><td class="cp">Delta Securities</td><td class="num">1.6M GBP</td>
+            <td><span class="pct">87%</span><span class="tier">Critical</span><span class="bar"><i style="width:87%"></i></span></td>
+            <td><span class="held">Held · 55</span><span class="bar sc"><i style="width:55%"></i><u></u></span></td>
+            <td class="cut r"><b>0h 34m</b><span>09:00</span></td>
+            <td><span class="st"><i class="you"></i>Record how it settled</span><span class="sub">Unassigned</span></td></tr>
+          <tr><td class="id"><a>TRD9DEMO01</a></td><td><span class="buy">Buy</span><span class="tk">BAYN GY</span><span class="sub">Equity · Bayer AG</span></td><td class="cp">Diamond Trust</td><td class="num">18.7M EUR</td>
+            <td><span class="pct">83%</span><span class="tier">Critical</span><span class="bar"><i style="width:83%"></i></span></td>
+            <td><span class="held">Held · 45</span><span class="bar sc"><i style="width:45%"></i><u></u></span></td>
+            <td class="cut a"><b>1h 20m</b><span>09:45</span></td>
+            <td><span class="st"><i class="you"></i>Approve the plan</span><span class="sub">Unassigned</span></td></tr>
+          <tr><td class="id"><a>TRD030857</a></td><td><span class="sell">Sell</span><span class="tk">AAPL US</span><span class="sub">Equity · Apple Inc</span></td><td class="cp">Quartz Bank</td><td class="num">1.3M USD</td>
+            <td><span class="pct">80%</span><span class="tier">Critical</span><span class="bar"><i style="width:80%"></i></span></td>
+            <td><span class="prop">Proposed</span><span class="sub wrap">Chase counterparty for funding</span></td>
+            <td class="cut r"><b>0h 04m</b><span>08:30</span></td>
+            <td><span class="st"><i class="you"></i>Record the disposition</span><span class="sub">Sam Supervisor</span></td></tr>
+          <tr><td class="id"><a>TRD026800</a></td><td><span class="sell">Sell</span><span class="tk">ENGI FP</span><span class="sub">Equity · Engie SA</span></td><td class="cp">Vanguard Prime</td><td class="num">11.8M EUR</td>
+            <td><span class="pct">79%</span><span class="tier">Critical</span><span class="bar"><i style="width:79%"></i></span></td>
+            <td><span class="held">Held · 68</span><span class="bar sc"><i style="width:68%"></i><u></u></span></td>
+            <td class="cut a"><b>1h 04m</b><span>09:30</span></td>
+            <td><span class="st"><i class="you"></i>Record how it settled</span><span class="sub">Alex Analyst</span></td></tr>
+          <tr><td class="id"><a>TRD021300</a></td><td><span class="buy">Buy</span><span class="tk">HSBC 2.962 01/29</span><span class="sub">Bond · HSBC Holdings PLC 2.962% 2029</span></td><td class="cp">Quartz Bank</td><td class="num">11.7M GBP</td>
+            <td><span class="pct">77%</span><span class="tier">Critical</span><span class="bar"><i style="width:77%"></i></span></td>
+            <td><span class="prop">Proposed</span><span class="sub wrap">Treasury funding chase</span></td>
+            <td class="cut"><b>6h 04m</b><span>14:30</span></td>
+            <td><span class="st"><i class="you"></i>Record the disposition</span><span class="sub">Alex Analyst</span></td></tr>
+          <tr><td class="id"><a>TRD022363</a></td><td><span class="sell">Sell</span><span class="tk">BP LN</span><span class="sub">Equity · BP PLC</span></td><td class="cp">Beacon Finance</td><td class="num">5.1M GBP</td>
+            <td><span class="pct">83%</span><span class="tier">Critical</span><span class="bar"><i style="width:83%"></i></span></td>
+            <td><span class="ns">Not yet scored</span><span class="sub">awaiting triage</span></td>
+            <td class="cut"><b>19h 04m</b><span>03:30 +1</span></td>
+            <td><span class="st"><i class="wait"></i>Agent assessing</span><span class="sub">Unassigned</span></td></tr>
+        </table>
+        <div class="foot">showing top 6 by priority <a>View all 12</a></div>
+      </div>
+
+      <div class="card esc">
+        <div class="qh"><span class="dot"></span><b>ESCALATED — WITH SUPERVISOR (4)</b> · raised from your book, no action needed</div>
+        <div class="foot" style="border-radius:0 0 8px 8px">The four rows, with the same bar in Fail risk. Its other columns stay as they are.</div>
+      </div>
+    </div>
+
+    <div class="card rail">
+      <span class="chip">0h 34m · 09:00</span><div class="tick">SSE LN <span class="new">opens filled</span></div>
+      <div class="nm">SSE PLC · Awaiting review</div>
+      <div class="kv" style="margin-top:8px"><span>Position</span><b>Buy 20,100 shares</b></div>
+      <div class="kv"><span>Counterparty</span><b>Delta Securities</b></div>
+      <div class="kv"><span>Value</span><b>1.6M GBP</b></div>
+      <h4>Timing</h4>
+      <div class="kv"><span>Remaining to cutoff</span><b>0h 34m</b></div>
+      <div class="kv"><span>Broker confirmation lag</span><b>3h 29m</b></div>
+      <div class="verd"><b>Does not fit the window</b> — as the panel words it today.</div>
+      <h4>Risk profile ◈ live read</h4>
+      <div class="kv"><span>Fail probability</span><b style="color:#B3261E">87% · Critical tier</b></div>
+      <div class="kv"><span>Predicted reason</span><b>Funding gap</b></div>
+      <div class="kv"><span>Counterparty fail history</span><b>as today</b></div>
+      <h4>Recommended action</h4>
+      <div style="font-weight:700">Treasury funding chase</div>
+      <div style="font-size:12.5px;color:var(--slate)">Auto-release score <b style="color:var(--amber)">55</b>, releases at 80</div>
+      <span class="bar sc" style="width:100%"><i style="width:55%"></i><u></u></span>
+      <div style="margin-top:8px;font-size:12px;color:var(--muted)"><span class="ai">AI</span>SO Triage Agent · the excerpt, as today</div>
+      <a class="open">Open case →</a>
+    </div>
+  </div>
+
+  <div class="notes">
+    <b>What changes, and how each piece is built in Appian</b>
+    <ul>
+      <li><b>Tiles.</b> The tile the Supervisor page already uses. Same four figures, sub-lines and tooltips.</li>
+      <li><b>Cutoff strip.</b> One block per hour for the next twelve: how many of the reader's open cases cut off in that hour, and their value. A block takes the colour of its most urgent case: red inside one hour, amber inside four, blue beyond. Each block is a card with a link. Picking one shows only that hour's cases in the queue; picking it again clears it.</li>
+      <li><b>Bars in the cells.</b> A grid cell holds one component, so each cell stays one text field with the bar drawn on its second line, as every other bar in this app is. Fail risk fills to the percentage. The agent's score fills to the score, with the release gate marked at 80, the bar the case screen uses.</li>
+      <li><b>Cutoff.</b> The cell's background follows the time left: red inside one hour, amber inside four. The countdown updates on the page's 30-second refresh.</li>
+      <li><b>Next step.</b> Replaces Status. The words are a short form of the line on the case screen's next-step strip, from the same rule, with who holds the case under them. A red dot means the case needs the reader; a grey dot means it does not.</li>
+      <li><b>The panel.</b> Opens on the top row, so it is never empty. Its content does not change.</li>
+      <li><b>Unchanged:</b> every figure, the batch band and its list of cleared trades, the order of the queue, the two logos (the line above the queue, and the panel's Risk profile heading).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
