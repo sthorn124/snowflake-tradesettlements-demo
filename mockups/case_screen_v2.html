@@ -1,0 +1,418 @@
+<!-- PROPOSED by the planning chat, 28 Dec 2026. Not approved, not built.
+     Answers Scott's review of the case screen the same day ("a LOT of info ALL over the
+     place ... really hard to digest and figure out what happened in the case and what
+     needs to happen next") and the review session with the CTO's team.
+     A new layout for SO_caseDetail under the next-step strip. Every figure and sentence
+     is one the case already stores or the screen already computes, unless a blue note
+     says it is new. Platform and Appian logos are drawn as coloured dots here; the build
+     keeps the real ones. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case screen, second layout (proposed)</title>
+<style>
+  :root { --ink:#1B2330; --slate:#454F5C; --muted:#6E7885; --line:#D9DEE5; --pane:#F5F7FA;
+          --appian:#2322F0; --btn:#2F669B; --green:#17715B; --amber:#96590A; --red:#B3261E;
+          --sf:#29B5E8; --db:#FF3621; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 24px 60px; background:#D8DDE5; color:var(--ink);
+         font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; }
+  .intro { background:#fff; border-radius:8px; padding:16px 20px; font-size:14px; color:var(--slate); }
+  .intro b { color:var(--ink); } .intro p { margin:0 0 6px; } .intro p:last-child { margin:0; }
+  .ft { margin:34px 0 10px; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#39424F; }
+  .cap { margin:10px 2px 0; font-size:13px; color:var(--slate); max-width:1100px; }
+  .n { display:inline-block; background:#E4EBFF; color:#1B3FBF; border:1px dashed #8FA5EE; border-radius:4px;
+       font-size:11.5px; font-weight:600; padding:1px 7px; line-height:1.5; vertical-align:middle; }
+  a, .lk { color:var(--btn); font-weight:700; text-decoration:none; white-space:nowrap; }
+
+  /* Appian frame */
+  .screen { background:#EEF1F5; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+  .nav { background:#14213A; color:#C9D2E0; font-size:13px; font-weight:600; letter-spacing:.03em; padding:12px 22px; display:flex; gap:26px; }
+  .nav .on { color:#fff; border-bottom:2px solid #6FB1E8; padding-bottom:3px; }
+  .page { padding:14px 20px 22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; }
+
+  /* header row: four cells */
+  .hdr { display:flex; align-items:stretch; padding:14px 18px; gap:0; border-left:4px solid var(--amber); }
+  .hdr .id { flex:2.7; padding-right:18px; }
+  .hdr .t { font-size:17px; font-weight:700; }
+  .side { display:inline-block; width:20px; height:20px; border-radius:4px; background:#E3F3EE; color:#115C49; font-size:12px; text-align:center; line-height:20px; margin-right:8px; vertical-align:2px; }
+  .chips { margin-top:8px; display:flex; gap:6px; align-items:center; }
+  .desk { font-size:12.5px; color:var(--muted); margin-left:6px; }
+  .chip { padding:2px 10px; border-radius:4px; font-size:12.5px; font-weight:700; color:#fff; }
+  .chip.urgent { background:#B3261E; } .chip.await { background:#454F5C; } .chip.rem { background:#96590A; } .chip.done { background:#17715B; }
+  .cell { flex:1; padding:0 18px; border-left:1px solid var(--line); }
+  .cell .l { font-size:12.5px; color:var(--muted); }
+  .cell .v { font-size:18px; font-weight:700; line-height:1.35; }
+  .cell .v small { font-size:13px; font-weight:700; }
+  .cell .s { font-size:12.5px; color:var(--muted); }
+  .red { color:var(--red); } .amber { color:var(--amber); } .green { color:var(--green); }
+
+  /* next-step strip (as built) */
+  .strip { margin-top:10px; padding:14px 16px; }
+  .chev { display:flex; gap:3px; }
+  .chev div { flex:1; padding:9px 8px 9px 22px; font-size:13px; font-weight:700; line-height:1.25; color:#fff; background:#3B55E6;
+              clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); min-height:40px; display:flex; align-items:center; justify-content:center; }
+  .chev div:first-child { clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+  .chev div.now { background:var(--appian); }
+  .chev div.todo { background:#DCDFE4; color:#39424F; }
+  .next { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:15.5px; }
+  .tag { flex:none; padding:3px 10px; border-radius:4px; font-size:12.5px; font-weight:700; }
+  .tag.you { background:#FBE7E5; color:#8E1F18; } .tag.wait { background:#EEF1F5; color:#454F5C; } .tag.ok { background:#E3F3EE; color:#115C49; }
+  .tag.held { background:#FBF0DC; color:#8A5200; } .tag.role { background:#ECECFF; color:#2322F0; }
+  .btn { flex:none; background:var(--btn); color:#fff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:4px; white-space:nowrap; }
+  .btn.sec { background:#fff; color:var(--btn); border:1px solid var(--btn); }
+  .push { margin-left:auto; }
+
+  /* two columns */
+  .cols { display:flex; gap:14px; margin-top:12px; align-items:flex-start; }
+  .main { flex:2; min-width:0; } .rail { flex:1; min-width:0; }
+
+  /* the plan */
+  .plan { border-top:4px solid var(--appian); padding:16px 20px 16px; }
+  .who { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--appian); }
+  .dot.sf { background:var(--sf); } .dot.db { background:var(--db); }
+  .ai { background:#E7F0F6; color:#3E7396; font-weight:700; font-size:11.5px; padding:1px 6px; border-radius:3px; }
+  .who b { color:var(--ink); font-size:14px; }
+  h2 { margin:10px 0 2px; font-size:24px; line-height:1.25; letter-spacing:-.01em; }
+  .lead { font-size:15.5px; color:var(--slate); margin:0 0 14px; }
+  .step { display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:8px; background:#fff; }
+  .num { flex:none; width:28px; height:28px; border-radius:50%; background:var(--appian); color:#fff; font-weight:700; text-align:center; line-height:28px; }
+  .num.done { background:var(--green); }
+  .step .what { flex:1.05; } .step .what b { display:block; font-size:16.5px; } .step .what span { color:var(--slate); }
+  .step .sends { flex:1; border-left:1px solid var(--line); padding-left:14px; font-size:13.5px; color:var(--slate); }
+  .step .sends .k { display:block; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .step .sends b { color:var(--ink); }
+  .money { display:flex; gap:10px; margin:14px 0 14px; }
+  .m { flex:1; border-radius:8px; padding:12px 14px 12px; }
+  .m .l { font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .m .v { font-size:28px; font-weight:700; line-height:1.2; margin-top:2px; }
+  .m .v small { font-size:15px; font-weight:700; }
+  .m .s { font-size:13px; }
+  .m.risk { background:#FBEDEA; } .m.risk .l, .m.risk .s { color:#7A3A32; } .m.risk .v { color:#8E1F18; }
+  .m.cost { background:#E3F3EE; } .m.cost .l, .m.cost .s { color:#2F6B5B; } .m.cost .v { color:#115C49; }
+  .m.keep { background:#E9F0F8; } .m.keep .l, .m.keep .s { color:#3D5876; } .m.keep .v { color:#1F3D63; }
+  .foot { display:flex; align-items:center; gap:18px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:12px; font-size:13.5px; color:var(--slate); }
+  .foot b { color:var(--ink); }
+  .bar10 { display:inline-flex; gap:2px; vertical-align:-1px; margin:0 6px; }
+  .bar10 i { width:9px; height:10px; background:#E1E5EB; border-radius:1px; } .bar10 i.f { background:var(--amber); } .bar10 i.g { width:2px; background:var(--ink); height:14px; margin-top:-2px; }
+
+  /* what the agent checked */
+  .sec { display:flex; align-items:baseline; gap:10px; margin:18px 2px 8px; }
+  .sec h3 { margin:0; font-size:17px; } .sec span { color:var(--muted); font-size:13.5px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ev { padding:13px 16px 12px; }
+  .ev .top { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--muted); }
+  .ev .top b { color:var(--ink); }
+  .ev .q { margin-top:9px; font-size:13px; font-weight:700; color:var(--muted); }
+  .ev .a { font-size:16px; font-weight:700; line-height:1.3; } .ev .a em { font-style:normal; font-size:24px; letter-spacing:-.01em; }
+  .ev .d { color:var(--slate); margin-top:2px; }
+  .ev .from { margin-top:9px; padding-top:8px; border-top:1px solid #ECEFF3; font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; gap:10px; }
+
+  /* right panel */
+  .panel { padding:14px 16px 14px; }
+  .panel h3 { margin:0 0 10px; font-size:17px; }
+  .ev-row { display:flex; gap:9px; padding:7px 0; font-size:13.5px; border-top:1px solid #ECEFF3; }
+  .ev-row:first-of-type { border-top:none; }
+  .ev-row .tm { flex:none; width:38px; color:var(--muted); font-size:12.5px; padding-top:1px; }
+  .ev-row .wh { flex:none; width:38px; text-align:center; font-size:11px; font-weight:700; border-radius:3px; height:19px; line-height:19px; margin-top:1px; }
+  .wh.sys { background:#ECEFF3; color:#4A5462; } .wh.ext { background:#F2EEE6; color:#5F5647; } .wh.agt { background:#E7F0F6; color:#3E7396; } .wh.usr { background:#FBE7E5; color:#8E1F18; }
+  .ev-row .tx { flex:1; } .ev-row.nowrow { background:#FFF7F6; margin:0 -16px; padding:9px 16px; border-top:1px solid #F4D6D2; border-bottom:1px solid #F4D6D2; }
+  .more { margin-top:10px; font-size:13px; }
+  .ask p { margin:0 0 10px; color:var(--slate); }
+  .bubble { border-radius:10px; padding:9px 12px; font-size:13.5px; margin-bottom:8px; }
+  .bubble.q { background:#E9F0F8; margin-left:46px; } .bubble.r { background:var(--pane); margin-right:14px; }
+  .live { border:1px solid var(--line); border-radius:6px; padding:9px 12px; margin-top:8px; font-size:13.5px; }
+  .live .top { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); margin-bottom:2px; }
+  .live .top b { color:var(--ink); } .live .on { margin-left:auto; color:var(--green); font-weight:700; }
+  .input { border:1px solid #B9C1CC; border-radius:6px; padding:8px 12px; color:var(--muted); font-size:13.5px; margin-top:10px; background:#fff; }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  .chat .cbar { padding:11px 16px; border-bottom:1px solid var(--line); font-size:17px; font-weight:700; }
+  .chat .empty { padding:92px 18px 84px; text-align:center; color:var(--slate); }
+  .chat .empty .try { display:inline-block; margin-top:8px; color:var(--muted); font-size:13px; }
+  .chat .input { margin:0 14px 14px; }
+  .chat .body { padding:12px 14px 2px; }
+
+  /* forms */
+  .dlg { background:#fff; border-radius:8px; box-shadow:0 8px 30px rgba(20,33,58,.28); max-width:1040px; margin:0 auto; overflow:hidden; }
+  .dlg .hd { padding:18px 24px 4px; } .dlg .hd h2 { margin:0; font-size:21px; } .dlg .hd .sub { color:var(--muted); font-size:13.5px; }
+  .two { display:flex; gap:14px; padding:14px 24px 6px; align-items:flex-start; }
+  .act { flex:1; background:var(--pane); border-radius:8px; border-top:4px solid var(--appian); padding:14px 16px; }
+  .act .h { display:flex; gap:10px; align-items:center; font-size:15.5px; font-weight:700; }
+  .lab { font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
+  .fld { display:flex; gap:10px; margin-top:8px; } .fld > div { flex:1; }
+  .fld label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:2px; }
+  .inp { border:1px solid #B9C1CC; border-radius:4px; padding:7px 10px; background:#fff; font-size:14px; }
+  .inp.chg { border-color:var(--appian); box-shadow:0 0 0 2px #DADAFF; font-weight:700; }
+  .hint { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .msgbox { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:13.5px; margin-top:6px; }
+  .msgbox p { margin:0 0 7px; } .msgbox p:last-child { margin:0; } .msgbox mark { background:#DADAFF; color:inherit; padding:0 2px; border-radius:2px; }
+  .dbar { display:flex; align-items:center; gap:14px; padding:14px 24px; border-top:1px solid var(--line); margin-top:12px; font-size:13px; color:var(--slate); }
+
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:13.5px; }
+  th, td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); background:var(--pane); }
+  tr:last-child td { border-bottom:none; }
+  .half { display:flex; gap:14px; align-items:flex-start; } .half > div { flex:1; min-width:0; }
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="intro">
+  <p><b>Proposed, 28 Dec 2026. Not approved, not built.</b> A new layout for the case screen. The page now answers three questions in this order: what do I have to do, what is the plan and what does it cost, and what did the agent base it on.</p>
+  <p>Every figure and sentence is one the case already stores. <span class="n">Blue notes</span> are for you and are not built. Logos are drawn as coloured dots here; the build keeps the real ones.</p>
+</div>
+
+<!-- ================= A ================= -->
+<div class="ft">A · The main case when the analyst opens it (prepared on both platforms)</div>
+<div class="screen">
+  <div class="nav"><span class="on">WATCHLIST</span><span>CASES</span><span>SUPERVISOR</span></div>
+  <div class="page">
+
+    <div class="card hdr">
+      <div class="id">
+        <div class="t"><span class="side">B</span>Bayer AG · BUY 340,000 shares · 18.7M EUR</div>
+        <div class="chips"><span class="chip urgent">Urgent</span><span class="chip await">Awaiting review</span><span class="desk">desk EQ_FLOW</span></div>
+      </div>
+      <div class="cell"><div class="l">Counterparty</div><div class="v">Diamond Trust</div><div class="s">the seller</div></div>
+      <div class="cell"><div class="l">Fail probability</div><div class="v red">83% <small>Critical</small></div><div class="s">predicted: insufficient securities</div></div>
+      <div class="cell" style="flex:1.35"><div class="l">Cutoff</div><div class="v amber">3h 01m</div><div class="s">19:04 · confirmation takes 1h 09m, fits</div></div>
+    </div>
+
+    <div class="card strip">
+      <div class="chev">
+        <div>Flagged · 83%</div><div>Seller asked</div><div>Seller replied</div><div>Plan proposed</div>
+        <div class="now">Your approval</div><div class="todo">Stock loan confirms</div><div class="todo">Closed</div>
+      </div>
+      <div class="next"><span class="tag you">Needs you</span>
+        <span><b>Approve the plan.</b> About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings.</span>
+        <span class="btn push">Approve Plan</span></div>
+    </div>
+
+    <div class="cols">
+      <div class="main">
+
+        <div class="card plan">
+          <div class="who"><span class="dot"></span><b>Appian agent</b><span class="ai">AI</span><span>proposed this at 16:00</span>
+            <span class="tag held push">Held for review</span></div>
+          <h2>The plan</h2>
+          <p class="lead">The seller is 100,000 shares short, and we deliver all 340,000 onward tomorrow.</p>
+
+          <div class="step">
+            <div class="num">1</div>
+            <div class="what"><b>Accept the partial delivery</b><span>240,000 of 340,000 shares settle today, 28 Dec.</span></div>
+            <div class="sends"><span class="k">Approving sends</span><b>Our acceptance to Diamond Trust Settlements</b><br>Standard reply · <span class="lk">Read it ›</span></div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div class="what"><b>Borrow the other 100,000</b><span>Covers our delivery to Vertex Holdings on 29 Dec.</span></div>
+            <div class="sends"><span class="k">Approving sends</span><b>A borrow request to Stock Loan Desk</b><br><span class="ai">AI</span> Drafted by the agent · <span class="lk">Read it ›</span></div>
+          </div>
+
+          <div class="money">
+            <div class="m risk"><div class="l">If the onward delivery fails</div><div class="v">~15.2K <small>EUR</small></div><div class="s">penalty, paid by us, at Diamond Trust's usual 8.1 days late</div></div>
+            <div class="m cost"><div class="l">The borrow costs</div><div class="v">~372 <small>EUR</small></div><div class="s">30 bps a year over those 8.1 days</div></div>
+            <div class="m keep"><div class="l">It protects</div><div class="v">18.8M <small>EUR</small></div><div class="s">340,000 shares to Vertex Holdings, 29 Dec</div></div>
+          </div>
+
+          <div class="foot">
+            <span><b>Why it needs you:</b> the plan includes a borrow, which a person approves.</span>
+            <span>Auto-release score <b>40</b><span class="bar10"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i></span>releases at 80</span>
+            <span class="lk push">Read the full assessment ›</span>
+          </div>
+        </div>
+
+        <div class="sec"><h3>What the agent checked</h3><span>four answers, gathered at 16:00, before it proposed the plan</span></div>
+        <div class="grid">
+          <div class="card ev">
+            <div class="top"><span class="dot"></span><b>Appian</b> · Seller's reply <span class="tag role push">Sets the quantities</span></div>
+            <div class="q">What did the seller say?</div>
+            <div class="a"><em>240,000</em> of 340,000 shares will be delivered</div>
+            <div class="d">100,000 short: out on loan, recalled yesterday. Expected back in 1 to 2 days, not firm. The seller asks us to switch our instruction from NPAR to PART.</div>
+            <div class="from"><span>Diamond Trust Settlements' reply, 15:59</span><span class="lk">Read the reply ›</span></div>
+          </div>
+          <div class="card ev">
+            <div class="top"><span class="dot sf"></span><b>Snowflake</b> · Cortex Agent <span class="tag role push">Sizes the risk</span></div>
+            <div class="q">How has this counterparty failed before?</div>
+            <div class="a"><em>228</em> settlement fails</div>
+            <div class="d">87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average.</div>
+            <div class="from"><span>From SETTLEMENT_HISTORY</span><span class="lk">Diamond Trust ›</span></div>
+          </div>
+          <div class="card ev">
+            <div class="top"><span class="dot"></span><b>Appian</b> · Past cases <span class="tag role push">Backs the borrow</span></div>
+            <div class="q">How did cases like this end before?</div>
+            <div class="a"><em>9 of 14</em> past cases were covered by a borrow</div>
+            <div class="d">Those settled on time. The other 5 settled 8.6 days late on average.</div>
+            <div class="from"><span>This desk's closed cases</span><span class="lk">See the 14 cases ›</span></div>
+          </div>
+          <div class="card ev">
+            <div class="top"><span class="dot db"></span><b>Databricks</b> · Genie <span class="tag role push">Why it was flagged</span></div>
+            <div class="q">Why did the model flag this trade?</div>
+            <div class="a"><em>Counterparty risk</em> is the top driver</div>
+            <div class="d">Trade size is second. Scored Critical at 83%.</div>
+            <div class="from"><span>From trade_predictions</span><span class="lk">Prediction TRD9DEMO01 ›</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail">
+        <div class="card panel">
+          <h3>What happened</h3>
+          <div class="ev-row"><span class="tm">15:59</span><span class="wh sys">SYS</span><span class="tx">Case opened. Databricks scored the trade 83% likely to fail.</span></div>
+          <div class="ev-row"><span class="tm">15:59</span><span class="wh sys">SYS</span><span class="tx">We asked Diamond Trust to confirm delivery. Sent automatically. <span class="lk">Read ›</span></span></div>
+          <div class="ev-row"><span class="tm">15:59</span><span class="wh ext">EXT</span><span class="tx">Diamond Trust replied: 240,000 of 340,000 will be delivered, 100,000 short. <span class="lk">Read ›</span></span></div>
+          <div class="ev-row"><span class="tm">16:00</span><span class="wh agt">AI</span><span class="tx">The Appian agent read the reply, checked four sources and proposed the plan.</span></div>
+          <div class="ev-row nowrow"><span class="tm">Now</span><span class="wh usr">YOU</span><span class="tx"><b>Waiting for your approval.</b></span></div>
+          <div class="more"><span class="lk">Full audit trail ›</span></div>
+        </div>
+
+        <div class="card chat" style="margin-top:12px">
+          <div class="cbar">Ask the agent</div>
+          <div class="empty">Ask a follow-up about this case.<br>Snowflake and Databricks answer live.<br><span class="try">Try: Does Diamond Trust's record back up this prediction?</span></div>
+          <div class="input">Your question</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cap"><b>What changed from today.</b> The header drops two cells that repeated something next to them (value, auto-release). The plan card leads with the plan's two steps, each with the message it sends, and puts the three money figures side by side before the approval. The four sources are always open, two per row, each tagged with what it is for. "What happened" moves to the right and is the one timeline on the page. The chat sits under it at a third of the page's width. Prepared on one platform, both platform cards carry that platform's logo and the other platform appears nowhere.</div>
+
+<!-- ================= B ================= -->
+<div class="ft">B · Approve Plan: the analyst can change the agent's draft before it is sent <span class="n">new</span></div>
+<div class="dlg">
+  <div class="hd"><h2>Approve the plan</h2><div class="sub">Bayer AG · BUY 340,000 shares · Diamond Trust · Approving does two things. Each one sends one message.</div></div>
+  <div class="two">
+    <div class="act">
+      <div class="h"><span class="num">1</span>Accept the partial delivery of 240,000</div>
+      <div class="lab">Sends this reply to the seller · standard reply</div>
+      <div class="msgbox">
+        <p><b>To</b> Diamond Trust Settlements</p>
+        <p>Thank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 28 Dec 2026.</p>
+        <p>Please deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="h"><span class="num">2</span>Borrow to cover the onward delivery</div>
+      <div class="fld">
+        <div><label>Shares to borrow</label><div class="inp chg">80,000</div><div class="hint">The agent proposed 100,000. <span class="lk">Reset</span></div></div>
+        <div><label>Needed by</label><div class="inp">29 Dec 2026</div></div>
+      </div>
+      <div class="fld"><div><label>Why you changed it (goes in the audit trail)</label><div class="inp">We already hold 20,000 in inventory</div></div></div>
+      <div class="lab">Sends this request to stock loan · <span class="ai">AI</span> drafted by the agent · you can edit it</div>
+      <div class="msgbox">
+        <p><b>To</b> Stock Loan Desk</p>
+        <p>Borrow <mark>80,000</mark> shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).</p>
+        <p><b>Why</b> Diamond Trust will deliver 240,000 of 340,000 shares and not the other 100,000, which is out on loan and was recalled. We deliver 340,000 shares onward on 29 Dec 2026. <mark>We hold 20,000 in inventory.</mark></p>
+        <p><b>Term</b> Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. It has had 87 fails for insufficient securities, averaging 8.1 days late.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dbar"><span>Both are sent when you approve. The audit trail records your change next to the agent's proposal.</span>
+    <span class="btn sec push">Cancel</span><span class="btn">Approve and send both</span></div>
+</div>
+<div class="cap">Today this dialog is read-only: approve the agent's draft as written, or don't. Here the analyst adds something the agent could not know (shares the desk already holds), and the request updates. The timeline then reads "Alex Analyst approved the plan with one change: borrow 80,000 (the agent proposed 100,000)."</div>
+
+<!-- ================= C ================= -->
+<div class="ft">C · A follow-up question, and doing something with the answer <span class="n">the second button and the draft are new</span></div>
+<div class="half">
+  <div class="card chat">
+    <div class="cbar">Ask the agent</div>
+    <div class="body">
+    <div class="bubble q">Does Diamond Trust's record back up this prediction?</div>
+    <div class="bubble r">Yes. Databricks scored this trade 83% likely to fail, with counterparty risk as the top driver. Snowflake's settlement history agrees: 228 fails, 87 of them for insufficient securities, running 8.1 days late on average.</div>
+    <div class="live"><div class="top"><span class="dot sf"></span><b>Snowflake</b> · Cortex Agent <span class="on">Live · 16:14</span></div>228 settlement fails, 87 for insufficient securities, 8.1 days late on average.</div>
+    <div class="live"><div class="top"><span class="dot db"></span><b>Databricks</b> · Genie <span class="on">Live · 16:14</span></div>Scored Critical at 83%. Counterparty risk is the top driver.</div>
+    <div class="acts"><span class="btn sec">Add to the case notes</span><span class="btn sec">Draft a note to Relationship Management</span></div>
+    </div>
+    <div class="input" style="margin-top:14px">Your question</div>
+  </div>
+  <div class="card panel">
+    <h3>Draft note <span class="n">appears under the chat when the second button is pressed</span></h3>
+    <div class="fld" style="margin-top:0"><div><label>To</label><div class="inp">Relationship Management</div><div class="hint">Chosen by what the answer is about. See the table below.</div></div></div>
+    <div class="fld"><div><label>Subject</label><div class="inp">Diamond Trust: 87 fails for insufficient securities, 8.1 days late on average</div></div></div>
+    <div class="lab"><span class="ai">AI</span> Filled in from the answer · edit before sending</div>
+    <div class="msgbox">
+      <p>Diamond Trust has failed 228 settlements with us, 87 of them for insufficient securities. Those ran 8.1 days late on average.</p>
+      <p>Today it is 100,000 shares short on our purchase of 340,000 Bayer AG, which we deliver onward to Vertex Holdings tomorrow.</p>
+      <p>Please raise it at the next service review.</p>
+    </div>
+    <div class="acts"><span class="btn">Send and log on the case</span><span class="btn sec">Discard</span></div>
+  </div>
+</div>
+<div class="cap">This is the review session's idea of doing something with a chat answer, and the earlier note that the platform's answer should fill out a form and not just be shown. The answer from Snowflake and Databricks becomes a draft with the figures already in it. The analyst edits, sends, and it is logged on the case like every other message.</div>
+<table style="margin-top:10px">
+  <tr><th style="width:38%">What the answer is about</th><th style="width:26%">The draft goes to</th><th>Why that team</th></tr>
+  <tr><td>A counterparty's record of fails</td><td>Relationship Management</td><td>Owns the relationship and raises it at the service review</td></tr>
+  <tr><td>A client delivery at risk (here, Vertex Holdings)</td><td>Client Service</td><td>Warns the client before the delivery fails</td></tr>
+  <tr><td>Our own cash for a purchase</td><td>Treasury Funding Desk</td><td>Moves the cash</td></tr>
+  <tr><td>Whether the counterparty will perform at all</td><td>Credit Risk</td><td>A credit decision, never the desk's</td></tr>
+  <tr><td>A booking or instruction error</td><td>Trade Support for the desk</td><td>Corrects the booking</td></tr>
+</table>
+
+<!-- ================= D ================= -->
+<div class="ft">D · After the approval, and when the case has closed itself</div>
+<div class="half">
+  <div class="card plan" style="flex:2">
+    <div class="who"><span class="dot"></span><b>Appian agent</b><span class="ai">AI</span><span>proposed this at 16:00</span>
+      <span class="tag ok push">Approved by Alex Analyst · 16:12</span></div>
+    <h2>The plan</h2>
+    <p class="lead">The seller is 100,000 shares short, and we deliver all 340,000 onward tomorrow.</p>
+    <div class="step">
+      <div class="num done">✓</div>
+      <div class="what"><b>Accept the partial delivery</b><span>240,000 of 340,000 shares settle today, 28 Dec.</span></div>
+      <div class="sends"><span class="k">Sent 16:12</span><b>Our acceptance to Diamond Trust Settlements</b><br><span class="lk">Read it ›</span></div>
+    </div>
+    <div class="step">
+      <div class="num done">✓</div>
+      <div class="what"><b>Borrow the other 100,000</b><span>Covers our delivery to Vertex Holdings on 29 Dec.</span></div>
+      <div class="sends"><span class="k">Sent 16:12 · confirmed 16:13</span><b>Stock Loan Desk confirmed the borrow</b><br>30 bps a year · <span class="lk">Read both ›</span></div>
+    </div>
+    <div class="money">
+      <div class="m cost"><div class="l">Penalty avoided</div><div class="v">~15.2K <small>EUR</small></div><div class="s">at Diamond Trust's usual 8.1 days late</div></div>
+      <div class="m cost"><div class="l">The borrow cost</div><div class="v">~372 <small>EUR</small></div><div class="s">30 bps a year over those 8.1 days</div></div>
+      <div class="m keep"><div class="l">It protected</div><div class="v">18.8M <small>EUR</small></div><div class="s">340,000 shares to Vertex Holdings, 29 Dec</div></div>
+    </div>
+  </div>
+  <div class="card panel">
+    <h3>What happened</h3>
+    <div class="ev-row"><span class="tm">15:59</span><span class="wh sys">SYS</span><span class="tx">Case opened. Databricks scored the trade 83% likely to fail.</span></div>
+    <div class="ev-row"><span class="tm">15:59</span><span class="wh sys">SYS</span><span class="tx">We asked Diamond Trust to confirm delivery. <span class="lk">Read ›</span></span></div>
+    <div class="ev-row"><span class="tm">15:59</span><span class="wh ext">EXT</span><span class="tx">Diamond Trust replied: 240,000 of 340,000, 100,000 short. <span class="lk">Read ›</span></span></div>
+    <div class="ev-row"><span class="tm">16:00</span><span class="wh agt">AI</span><span class="tx">The Appian agent checked four sources and proposed the plan.</span></div>
+    <div class="ev-row"><span class="tm">16:12</span><span class="wh usr">USR</span><span class="tx">Alex Analyst approved the plan. Two messages went out: our acceptance to Diamond Trust and the borrow request to Stock Loan Desk. <span class="lk">Read both ›</span></span></div>
+    <div class="ev-row"><span class="tm">16:13</span><span class="wh ext">EXT</span><span class="tx">Stock Loan Desk confirmed the borrow. <span class="lk">Read ›</span></span></div>
+    <div class="ev-row"><span class="tm">16:13</span><span class="wh sys">SYS</span><span class="tx">The case closed itself as Settled - Borrow Executed.</span></div>
+  </div>
+</div>
+<div class="cap">This is the answer to "how do the emails differ". Each of the four messages appears once, in order, saying who it went to and what it was for. The plan card shows which step each one belongs to.</div>
+
+<!-- ================= E ================= -->
+<div class="ft">E · The same card on cases that have no plan</div>
+<table>
+  <tr><th style="width:22%">Case</th><th style="width:22%">Card title and tag</th><th>What the card holds</th></tr>
+  <tr><td>Held for review, no messages (most standing cases)</td><td><b>The agent's proposal</b> · Held for your review</td><td>One sentence on why this fix, the proposed fix in place of the two steps, the money figures the case has (expected penalty, who pays), why it was held, and the score against 80. The button on the strip is Record Disposition.</td></tr>
+  <tr><td>Escalated</td><td><b>The agent's proposal</b> · Escalated</td><td>The same, with why it was escalated. Nothing to approve.</td></tr>
+  <tr><td>Released by the agent</td><td><b>The fix</b> · Released by the agent</td><td>The same, with why it was released and the penalty avoided. "What the agent checked" shows the sources that case has, two per row.</td></tr>
+</table>
+
+<!-- ================= F ================= -->
+<div class="ft">F · Where everything on today's screen went</div>
+<table>
+  <tr><th style="width:40%">Today</th><th>In this layout</th></tr>
+  <tr><td>Header: six cells</td><td>Four. "Value at stake" repeated the title. "Auto-release" repeated the agent card. The counterparty is new: the header never said who the trade is with.</td></tr>
+  <tr><td>The strip's sentence: "It accepts the 240,000 shares and borrows the other 100,000."</td><td>"About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings." The plan's steps are now directly under it, so the strip says what it costs and what it protects.</td></tr>
+  <tr><td>Timing card in the side panel</td><td>One line under the cutoff: "confirmation takes 1h 09m, fits".</td></tr>
+  <tr><td>WHAT HAPPENED, four small lines inside the agent card</td><td>The "What happened" panel on the right, carried on through the approval, the confirmation and the close.</td></tr>
+  <tr><td>"Proposed remediation" in the largest type on the page</td><td>The plan's two steps. The rule's wording ("Arrange cover borrow for onward deliveries / accept partial delivery") stays in the full assessment and the audit trail.</td></tr>
+  <tr><td>"What it protects" as two sentences; the borrow's cost shown only after approval</td><td>Three figures side by side, before the approval.</td></tr>
+  <tr><td>The big score and its bar</td><td>One line at the foot of the card. On this case the borrow rule held it, not the score.</td></tr>
+  <tr><td>"What the agent checked", one line behind Show</td><td>Always open, two cards per row, each tagged with what it is for.</td></tr>
+  <tr><td>The chat and its two "Standing by" cards, full width</td><td>In the right panel, a third of the width. The platform cards appear under it when they answer.</td></tr>
+  <tr><td>Activity</td><td>"Full audit trail" under What happened.</td></tr>
+</table>
+
+</div></body></html>
