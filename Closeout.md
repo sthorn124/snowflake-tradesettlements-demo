@@ -1,94 +1,97 @@
-# Closeout — 2026-12-18 — prompts/032: the watchlist grid fits its width; the agent card says what happened and collapses what the agent checked
+# Closeout — 2026-12-28 — prompts/033: the case screen's second layout, split into five interfaces
 
-The session ran in Claude Code, so `credits.py` was not run and this file has no credits line. The session's context was summarized once and the work carried on from the summary.
+The session ran in Claude Code, so `credits.py` was not run and this file has no credits line. The session's context was summarized and the work carried on from the summary.
 
 ## Scope and identity
 
-- **Prompt:** `prompts/032-phase12-case-story-and-grid-fit.md`. `git pull origin main` brought `HEAD` from `6b2de83` to `f5a7edb`.
-- **Dev MCP** as `scott.thorn@appian.com` (`SO Users`, `SO Supervisors`; not `SO Analysts`): every read, write, render, process run and the Prepare. Full-scope reads.
-- **sail:** not used. The prompt asked for no persona reads; Scott tests the screens himself.
-- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path except Appian record types.
-- **Preflight:** plan real; design surface present (20 record types on the application); identity read back; groups as before (`SO Supervisors` 12 members, `SO Analysts` = `alex.analyst`). Plugin 26.9.35 (`20261207-185142`); 26.9.40 is on the App Market, so the site admin updates the plugin before a bundle download is worthwhile. The Appian skill's manifest (`c9dd7748…`) differs from the bundle's composer commit (`09f2e130…`), as before. The repo's appian-supplemental equals the `~/.claude/skills` copy (2026-12-08); the `~/.kiro` copy is older (not synced). The default `~/.sail` holds a `fraud.specialist` session (not touched). NY was Ready on Databricks (loaded 1:47 PM), so the day's re-date had run.
+- **Prompt:** `prompts/033-phase12-case-screen-second-layout.md`. `git pull origin main` brought `HEAD` from `3324471` to `fdcd164`.
+- **Dev MCP** as `scott.thorn@appian.com` (`SO Users`, `SO Supervisors`, `SO Demo Admins`; not `SO Analysts`): every read, write, render, process run and both Prepares. Full-scope reads.
+- **sail:** one liveness check for `alex.analyst`, which answered "Authentication failed" (401). No live session for `alex.analyst`, so the one persona read was skipped; run the login. No other identity stood in.
+- **A subagent** rendered four of the five pieces with `testInterface` and nothing else, as the same design account.
+- **Not used:** the runtime server, Designer, Agent Studio, any delete, any Snowflake or Databricks path except Appian record types.
+- **Preflight:** plan real; design surface present (20 record types on the application); identity read back. Plugin 26.9.35 (`20261207-185142`); 26.9.40 is on the App Market. The bundle's build stamp, the sail pin and the Appian skill's manifest differ from their pins, as in earlier sessions. Every persona sail session was expired; the default `~/.sail` holds an expired session for `fraud.specialist`, not touched.
+- **Read:** appian-supplemental `references/interfaces.md` and the relevant entries of `references/expressions.md`; the pack's `references/interfaces.md`, `references/expression-rules.md` and the start of `layouts/columns-layout-instructions.md`; docs-search for `a!cardLayout`, `a!stampField`, `a!horizontalLine` and `a!agentChatField`.
 
 ## What changed, by object
 
 | Object | Version | What |
 |---|---|---|
-| `SO_analystWatchlist` | 34 → **35** | No `preventWrapping` on the Fail risk cell (both queues) or the Agent cell, so each bar sits on its own line under its number. Every column of both queues on a relative width: Needs your action Trade 4X, Instrument 5X, Counterparty 4X, Value 3X, Fail risk 4X, Agent 4X, Cutoff 3X, Next step 4X; Escalated the same first five, Escalation 8X, Status 3X. |
-| `SO_caseDetail` | 30 → **31**; **32** the description only | WHAT HAPPENED under the agent card's first line (case opened with the platform's score; our request; the seller's reply with the first two sentences of the finding and "Read the exchange"; the agent's proposal), each line timed and left out when its fact is missing. "What the agent checked" is one line, "· N sources · <time> · <sources> · Show", which opens one full-width card per source, each lineage now a muted "Where from:" line. The seller's two boxes, the line "The Appian agent read the reply and built the plan from it." and the rows of panes are gone. |
-| `zz_p32caseOpen` | created and deleted | A throwaway copy of version 31 with the exchange, the evidence and the past cases list open on load, to render those branches. Deleted on Scott's yes in the prompt; read afterwards: 404. |
+| `SO_caseDetail` | 32 → 33 | The reads, a four-cell header, the strip, the Resolution card, and two columns of the five pieces. Same input (`caseId`). 3,167 lines → 755. |
+| `SO_caseScreenFacts` (rule, new, `…_650170`) | 1 | One map of the values two or more pieces show. |
+| `SO_casePlanCard` (new, `…_650200`) | 2 | The agent's plan or proposal, its figures, and the foot with the score. |
+| `SO_caseEvidence` (new, `…_650188`) | 1 | "What the agent checked": one card per source, two per row, and the list of past cases. |
+| `SO_caseStory` (new, `…_650194`) | 1 | "What happened", and the full audit trail behind a link. |
+| `SO_caseChat` (new, `…_650176`) | 1 | "Ask the agent", with a platform card under it once that platform has answered. |
+| `SO_caseMore` (new, `…_650182`) | 1 | The three lower cards behind "Show". |
+| `SO_planForCase` | 4 → 5 (6 the description) | New outputs: the lead, the two steps' words, the three figures, and the strip's figures. Earlier outputs unchanged. |
+| `SO_caseNextStep` | 4 → 5 (6 the description) | On a plan awaiting approval the detail reads "About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings." |
 
-Both objects were generated by `.work/gen/p32_patch.py` from the live sources read at the start (`.work/p32/live_*.sail`); the deployed copies are `.work/p32/SO_*.sail`.
+Frames B and C of the mockup were not built. Nothing was deleted. No process model, record type or agent changed.
 
-**Why the grid scrolled.** Each bar cell put its bar after a line break in a rich text field with `preventWrapping`, which keeps each cell to one unbroken line, and a fixed-width column is at least as wide as its longest word. The seven fixed columns came to about 1,024 px before the Instrument column, against roughly 1,000 px of grid at 1,440 with the preview panel open. Relative widths share the grid's width. The pixel figures are estimates: the docs give none.
+## How it works
+
+- **The page:** header row; next-step strip; the Resolution card on a resolved case; then two columns, the left twice the right. Left: plan card, evidence, "More on this trade". Right: "What happened", the chat.
+- **The header** has four cells: identity with "desk <desk>"; the counterparty with "the seller" or "the buyer"; fail probability with "predicted: <reason>"; the cutoff, and on an open case "<time> · confirmation takes <lag>, fits" or "does not fit". The Predicted reason, Value at stake and Auto-release cells and the Timing card are gone.
+- **Who reads what:** `SO_caseDetail` reads the case, its events, notes, messages and the page clock, and passes them to `SO_caseScreenFacts`. Each piece takes the map that rule returns. No piece queries any of those five, so nothing goes stale on an open page. Each piece with a closed section takes an optional `openAll`, which opens it on load for a test.
+- **Generated:** `.work/gen/p33_build.py` writes the six interfaces and the facts rule from the templates in `.work/p33/tpl/` and the version-32 source. It places each old definition in the one piece that reads it, or in the facts rule when two do, and refuses an undefined, doubled or unused local.
+- Every word each piece shows is in `project.md`, "The case screen".
 
 ## Verified (design account, full scope)
 
-- **Readbacks:** both stored sources equal the generated files byte for byte.
-- **Renders, all with `diagnostics.error` null:** the watchlist (widths as listed; `preventWrapping` false on every bar cell, true on Trade and Cutoff); the case screen on SO-485 and SO-44 (DATABRICKS run) and SO-490 (BOTH run); the open branches through the throwaway copy on SO-485, SO-486, SO-490 and SO-491.
-- **What the main case reads (SO-490, BOTH):** "14:25 Case opened. Databricks scored the trade 83% likely to fail (Critical)." / "14:25 We asked Diamond Trust Settlements to confirm delivery. Sent automatically when the case opened." / "14:25 Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan, recalled yesterday.  → Read the exchange" / "14:26 The Appian agent read the reply and proposed the plan below."; then "What the agent checked · 4 sources · 18 Dec 14:26 · Seller's reply · 14 past cases · [Snowflake logo] Cortex Agent · [Databricks logo] Genie · Show".
-- **DATABRICKS mode:** the word "Snowflake" appears nowhere in the three case-screen renders of that run.
-- **Prepare on both:** run 99 (process 268492005, pressed 19:24:32Z), Ready at 19:27:27Z: "Ready to present on Snowflake and Databricks. Loaded today at 2:24 PM by Scott Thorn." SO-490 Pending Analyst 0.55, SO-491 Escalated 0.30, SO-492/493/494 Resolved - Straight Through 0.90 each, all triaged BOTH.
+- **All nine sources read back byte for byte equal** to the files in `.work/p33/`.
+- **`SO_caseNextStep`:** truth table of 14 rows passes; the control with one wrong expectation fails.
+- **Each piece rendered once on the main case (SO-510) with its closed sections open, no error.** The plan card's three figures: **~15.2K EUR** ("penalty, paid by us, at Diamond Trust's usual 8.1 days late"), **~372 EUR** ("30 bps a year over those 8.1 days"), **18.8M EUR** ("340,000 shares to Vertex Holdings, 29 Dec"). The evidence showed four cards and "4 answers, gathered at 17:04, before it proposed the plan". "What happened" had four rows and ended "Now · YOU · Waiting for your approval."
+- **The page rendered on three cases, no error:** the main case (SO-510), a standing held case (SO-44: "The agent's proposal", "Treasury funding chase", "confirmation takes 3h 29m, does not fit") and a released case (SO-512: "The fix", "PENALTY AVOIDED ~630 EUR", "The Appian agent released it. No analyst touched it.").
+- **NY is prepared on both:** run 104, "Ready to present on Snowflake and Databricks. Loaded today at 5:31 PM by Scott Thorn." Main case SO-515, escalation SO-516, released SO-517, SO-518 and SO-519.
 
 ## Not verified, and why
 
-- **Anything a browser shows**, by the prompt: Scott tests it himself. The list is below and in `TODO.md`.
-- **SNOWFLAKE mode's case screen:** no case was triaged on Snowflake this session. Its card is the same card as Databricks', the other branch of one `if`.
-- **No persona reads, no before-and-after comparisons, no logo counts**, by the prompt.
+- **The persona read as `alex.analyst`:** no live sail session. What he sees for the three figures is not known; the figures above are the design account's.
+- **Everything after an approval** (the "Approved by" tag, "SENT", "CONFIRMED", the later rows of "What happened", the resolved labels on a plan): no case was approved and the prompt's budget has no such render. These branches were saved and never evaluated.
+- **An escalated case, an unscored case, a Snowflake-only or Databricks-only case:** not rendered, by the budget.
+- **The chat answering, every click, and all geometry:** browser only.
 
 ## Browser checklist for Scott
 
-NY is prepared on both (run 99, loaded 2:24 PM ET; Ready ends about an hour after the load). As `alex.analyst`:
+In `TODO.md`, "Browser checks of `prompts/033`". As `alex.analyst`, on run 104 (press Prepare using both first if the console no longer says Ready):
 
-**Watchlist** (it opens with the top row selected, so the preview panel is open)
-1. Neither queue scrolls sideways at your width.
-2. Every Fail risk cell reads "83%  Critical" on the first line and the ten-cell bar whole on the second, in both queues. Every held Agent cell reads "Held · N" with the score bar and its gate mark whole on the second line. Nothing ends in "…" and no bar breaks across lines.
-3. The trade id is whole on one line ("TRD9DEMO01"). No header breaks mid-word ("Counterparty", "Instrument", "Next step"). The Escalated queue's first five columns line up with Needs your action's.
-4. The Cutoff cell: say whether the countdown and the time sit on one line or two. That cell keeps the `preventWrapping` it has had since before `prompts/030`; the prompt left it.
-
-**Main case SO-490 (TRD9DEMO01)**
-
-5. Under "Appian agent · AI · SO Triage Agent · 18 Dec 14:26 · Held for review", WHAT HAPPENED shows the four timed lines above, in your time zone, and reads as the case's story.
-6. "Read the exchange" opens our request, then the reply, under the reply's line ("Settlement Operations → Diamond Trust Settlements · 14:25", the subject in bold, the body). "Hide the exchange" closes them.
-7. "What the agent checked · 4 sources · … · Show" is on one line. "Show" opens four full-width cards stacked (Seller's reply, Past cases, Snowflake · Cortex Agent, Databricks · Genie), each with one muted "Where from:" line. "See the 14 cases" opens the list under them, and "Hide" closes the cards and the list.
-
-**Other cases**
-
-8. SO-491: WHAT HAPPENED has two lines ("Case opened. Databricks scored the trade 81% likely to fail (Critical)." and "The Appian agent assessed the case and proposed the fix below."). The line reads "3 sources · 18 Dec 14:26 · 8 past cases · Cortex Agent · Genie".
-9. A standing case (SO-44): WHAT HAPPENED holds the agent's line alone (standing cases have no Case Created event), and there is no "What the agent checked" line.
-10. If you prepare using Snowflake or Databricks: the main case's one platform card holds its two findings side by side, and the other platform's name and logo are nowhere on the page.
-
-Also in the same pass: approve the plan from the strip and let it close by itself (check 0 of `prompts/027`). WHAT HAPPENED should stay as it was.
+1. The main case fits your width with nothing cut off and no sideways scroll; the plan card's three figures sit side by side; the two columns end about level.
+2. Every "Read", "Read it", "Show", "See the 14 cases" and "Full audit trail" link opens and closes its section.
+3. The chat answers a suggested question, and a Snowflake card and a Databricks card appear under it afterwards, not before.
+4. Approve Plan: the tag turns to "Approved by Alex Analyst · hh:mm", both steps read "SENT hh:mm", and about 45 seconds later the confirmation and the close arrive without a refresh.
+5. A standing held case, the escalated case (also as `sam.supervisor`), a released case and a New case read sensibly.
+6. A Snowflake-only Prepare shows no Databricks name or logo anywhere on the case screen.
 
 ## Deviations from the prompt
 
-- **The plan sentence asks for a plan as well as a reply.** A reply on a case with no plan reads "The Appian agent assessed the case and proposed the fix below.", so the line never points at a plan the card does not show. Every demo main case has both.
-- **A reply with no stored finding reads "<sender> replied."** No case is in that state.
-- **The past cases list closes with the evidence**, so "Hide" never leaves it open alone.
-- **"Where from:" drops the word "table" and the table's logo** (the prompt's template has "<table>"; the card header carries the logo).
-- **The Escalated queue moved to relative widths too.** Its Fail risk was NARROW, too narrow for the bar on its own line, and widening it would have pushed the fixed widths past the grid. Its first five columns match Needs your action's.
-- **The case screen's description was rewritten** (version 32); it described the old panes.
+- **A sixth object, the rule `SO_caseScreenFacts`.** The prompt names five interfaces; the rule is how each piece is passed what it needs without five calls of twenty inputs.
+- **Clickable questions were not built.** `a!agentChatField` refuses `suggestedQuestions`. The clickable questions built on NY before are on `a!dataFabricChatField` (`CPO_leadPortfolioDashboard`), the records chat, which runs no agent. The questions stayed in the welcome text. A ruling is in `TODO.md`.
+- **The list of past cases lives at the foot of `SO_caseEvidence`,** not as a separate item of the page; it opens in the same place.
+- **The lead says "all" only when the onward quantity is at least the trade's.**
+- **On a resolved case with a plan the first figure's line drops "penalty, paid by us,".**
+- **"EACH DAY LATE" shows "~161 GBP",** without "/ day". Fixing it after the first render cost one page render beyond the budget.
+- **Four piece renders went through a subagent,** to keep their trees out of the session's context.
 
 ## Findings
 
-- **The Needs your action Cutoff cell has the same shape the bar cells had:** a line break inside a `preventWrapping` field. Left as the prompt said; check 4 above.
+- **NY is on Appian 26.12 and refuses `round(` and `todecimal(`** in new expressions; `round_26r11` and `todecimal_26r9` work. The live sources had already been rewritten by the site's upgrade, so the session built from them and not from the repo's older copies.
+- **A description-only `updateExpressionRule` returns the whole expression** unless `expressionFilePath` is passed.
 
 ## Promotion candidates
 
-Promotion candidates: 1 new, staged at gate 1 (a grid whose fixed widths and longest words add up past its width scrolls sideways; relative widths do not; trigger: Scott's checks 1 to 3); 1 staged carried (the Sub-Process node as `internal.38`, trigger not fired); none promoted. Checkpoint current through this session's log entry.
+Promotion candidates: 2 new, both staged at gate 1 in `BUILD_LOG.md` (the 26.12 versioned function names; `a!agentChatField` takes no suggested questions); 2 staged carried, neither trigger fired; none promoted. The promotion checkpoint is current through this session's entry.
 
 ## TODO changes
 
-- **Added:** "Browser checks of `prompts/032`".
-- **Closed:** "The watchlist grid scrolls sideways, and the case screen's agent card shows too much at once".
-- **Annotated:** the browser checks of `prompts/027` (last check replaced by checks 5 to 7 here) and of `prompts/030` (check 1 replaced by checks 1 to 3 here).
+- **Added:** "Browser checks of `prompts/033`"; "The persona read of `prompts/033` is owed"; "Clickable suggested questions in the case screen's chat: a ruling is needed"; a Done line for `prompts/033`.
+- **Annotated:** "Browser checks of `prompts/032`" (its case-screen checks are replaced); the review-session item (frames A, D and E built).
 
 ## BUILD_PLAN.md changes
 
-- `prompts/032` marked ✅ 2026-12-18, with a new open sub-item for Scott's browser checks.
+- `prompts/033` marked done, with Scott's browser checks and the owed persona read under it.
+- Added: frame B (`prompts/034`, not written), frame C (`prompts/035`, not written), and the ruling on clickable questions.
 
 ## project.md changes
 
-- Working style: a new entry, "The watchlist grid fits its width", and pointers on the sharper queue's Cells line.
-- The agent card: a new entry, "The agent card says what happened, and what the agent checked is one line", with superseded markers on the seller's pane, where the past cases pane sits, and the evidence heading and lineage boxes.
-- Files in this repo: `.work/p32/` and `.work/gen/p32_patch.py`.
+- "THE AGENT CARD" is rewritten as "THE CASE SCREEN": the page, who reads what, the header's four cells, and each of the five pieces word for word. The lines on what triage stores, `SO_decisionReason`, `SO_fixReason`, the chat agents and the process nodes are kept.
+- Lines made untrue elsewhere were changed: the rail type rule's exceptions, the Resolution card's place, the Timing card, the Approve Plan action's card lines, the strip's sentence and facts, where the logos are, and the `mockups/` line.

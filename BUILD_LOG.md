@@ -8124,3 +8124,96 @@ TODO changes:
 - **Annotated:** "Browser checks of `prompts/027`" (its last check is replaced by checks 5 to 7 of `prompts/032`) and "Browser checks of `prompts/030`" (its check 1 is replaced by checks 1 to 3 of `prompts/032`).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-28 — Phase 12 session 26: the case screen's second layout, split into five interfaces (`prompts/033`, Claude Code)
+
+**The case screen was rebuilt to frames A, D and E of `mockups/case_screen_v2.html` and split.** `SO_caseDetail` 32 → 33 keeps the reads, the header row (now four cells), the strip and the Resolution card, and calls five new interfaces in two columns: `SO_casePlanCard`, `SO_caseEvidence` and `SO_caseMore` on the left, `SO_caseStory` and `SO_caseChat` on the right. A new rule, `SO_caseScreenFacts`, works out the values the pieces share. `SO_planForCase` and `SO_caseNextStep` 4 → 5 (6 changed only the description). Frames B and C were not built. By the prompt, no before-and-after comparison, logo count or throwaway copy was made.
+
+**Scope.**
+- **Dev MCP:** every read, write, render, process run and both Prepares went through it as `scott.thorn@appian.com`, a member of `SO Users`, `SO Supervisors` and `SO Demo Admins` and not of `SO Analysts`, so its reads are full scope.
+- **sail:** one liveness check, `sail --data-dir ~/.sail-alex.analyst pages settlement-ops`, answered "Authentication failed" (status 401). No live session for `alex.analyst`, so the prompt's one persona read was skipped. No other identity was used in its place. The default `~/.sail` holds an expired session for another account (`fraud.specialist`); reported at preflight and not touched.
+- **A subagent** rendered four of the five pieces. It was told to call `testInterface` and nothing else, and its report says it made those four calls and no other Appian call. It ran in this session, as the same design account.
+- **Not used:** the runtime server; Designer; Agent Studio; any Snowflake or Databricks path except Appian record types; any delete.
+- **Claude Code:** the session ran there, and `credits.py` was not run. The session's context was summarized and the work carried on from the summary.
+- **The prompt:** `prompts/033-phase12-case-screen-second-layout.md` (banked by the planning chat in `fdcd164`). `git pull origin main` at the start brought `HEAD` from `3324471` to `fdcd164`.
+- **Read:** appian-supplemental `references/interfaces.md` (whole) and `references/expressions.md` (every headline; `sail/site-26r9-versioned-functions`, `sail/rule-query-stale-in-page` and `sail/component-in-local-saves-nothing` in full); the pack's `references/interfaces.md` and `references/expression-rules.md` (whole) and the first part of `references/layouts/columns-layout-instructions.md`. Not read: the pack's `interface-generation-checklist.md`, its card and side-by-side layout files and `rich-text-instructions.md`; docs-search was asked instead for the parameters of `a!cardLayout`, `a!stampField`, `a!horizontalLine` and `a!agentChatField` (26.12 pages).
+
+**Preflight.** Plan real. Design surface present (`listRecordTypes` on the application: 20 types). `getDevMcpVersionInfo`: plugin and server 26.9.35, build `20261207-185142`; 26.9.40 is on the App Market. The registered bundle's build stamp differs from the pin in `reference/toolchain.md` §1 (`20260930-110421`), the sail pin differs, and the Appian skill's manifest (`c9dd7748…`) differs from the bundle's composer commit (`09f2e130…`): drift, as in earlier sessions, reported and not acted on. The repo's `appian-supplemental` equals the installed `~/.claude/skills` copy (version 2026-12-08). Every persona sail session was expired. The per-session ritual ran inside the first Prepare.
+
+### What changed, by object
+| Object | UUID | Version | What |
+|---|---|---|---|
+| `SO_caseDetail` (interface) | `_a-0000f057-1da8-8000-9c4b-011c48011c48_564319` | 32 → 33 | The reads, the four-cell header, the strip, the Resolution card, two columns of the five pieces. Input unchanged (`caseId`). 3,167 lines → 755. |
+| `SO_caseScreenFacts` (rule, new) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650170` | 1 | One map of the 65 values two or more pieces show. Inputs `caseId`, `rowsGiven`, `caseRow`, `events`, `notes`, `messages`, `clock`. |
+| `SO_casePlanCard` (interface, new) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650200` | 2 | The plan or proposal card. Version 2 splits the daily figure. |
+| `SO_caseEvidence` (interface, new) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650188` | 1 | "What the agent checked", one card per source, and the list of past cases. |
+| `SO_caseStory` (interface, new) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650194` | 1 | "What happened" and the full audit trail. |
+| `SO_caseChat` (interface, new) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650176` | 1 | "Ask the agent" and the platform cards under it. |
+| `SO_caseMore` (interface, new) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650182` | 1 | The three lower cards behind "Show". |
+| `SO_planForCase` (rule) | `_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642504` | 4 → 5, 6 the description | New outputs for the plan card and the strip; every earlier output unchanged. |
+| `SO_caseNextStep` (rule) | `_a-0000f0e1-8be8-8000-9c6f-011c48011c48_645719` | 4 → 5, 6 the description | APPROVE_PLAN's detail is the money sentence when the screen passes its three figures. |
+
+The five pieces take `caseId`, `ctx` (Map) and, except the chat, `openAll` (Boolean). All six new objects are in the application with its default security. What each piece shows, word for word, is in `project.md` ("The case screen").
+
+### How it is built
+- **One generator, `.work/gen/p33_build.py`.** It reads the version-32 source (`.work/p33/live_SO_caseDetail.sail`, 236 top-level definitions) and one template per interface (`.work/p33/tpl/*.sailt`). A template holds the piece's new code and names line ranges of the old source to copy unchanged (the strip, the Resolution card, the three lower cards, the list of past cases, the Activity list, the chat's platform card). The generator puts each old definition where it is read: in the one piece that reads it, in `SO_caseScreenFacts` when two or more do, nowhere when nothing does (ten were dropped). It refuses an undefined, doubled or unused local, an unbalanced bracket, and the function names this site no longer takes.
+- **Why a facts rule, which the prompt does not name.** The prompt says a piece runs no query for anything that changes while the page is open, and that `SO_caseDetail` passes each piece what it needs. The pieces need about 65 derived values between them (the plan, the next step, the cutoff reading, the activity list, the findings' parts). Passing them one by one would be five calls of twenty-odd inputs each; working them out in `SO_caseDetail` would leave it as long as before. So `SO_caseDetail` keeps the five refreshing reads and hands them to one rule, which returns one map, and each piece takes the map. With `rowsGiven` true the rule runs none of those four queries. With it empty the rule reads them itself, which is what lets a piece render alone under `testInterface`; no page calls it that way.
+- **`SO_planForCase`** gained `lead`, `step1Title`, `step1Line`, `step1Sends`, `step2Title`, `step2Line`, `step2Sends`, `figRisk`, `figCost`, `figProtect` (each label, labelResolved, amount, currency, line, lineResolved, or null), `borrowCostText`, `onwardValueText`, `client` and `feeBps`. Hand-edited at `.work/p33/SO_planForCase.sail`.
+- **`SO_caseNextStep`**: with `facts.borrowCostText`, `facts.onwardValueText` and `facts.client` all filled, APPROVE_PLAN's detail is "About <borrow cost> of borrow cost protects our <onward value> delivery to <client>."; otherwise the sentence of before. Truth table `.work/gen/p33_nextStepTable.sailt`: the twelve rows of `prompts/030`, a row with the three facts and a row with the client missing.
+
+### Verified (as the design account, full scope)
+- **Stored equals generated.** All nine sources were fetched back and compared byte for byte with the files in `.work/p33/`: equal.
+- **`SO_planForCase` version 5 on SO-510** (through `validateExpression`): lead "The seller is 100,000 shares short, and we deliver all 340,000 onward on 29 Dec."; step 1 "Accept the partial delivery" / "240,000 of 340,000 shares settle on 28 Dec 2026." / "Our acceptance to Diamond Trust Settlements"; step 2 "Borrow the other 100,000" / "Covers our delivery to Vertex Holdings on 29 Dec 2026." / "A borrow request to Stock Loan Desk"; figures ~15.2K EUR, ~372 EUR, 18.8M EUR; `borrowCostText` "372 EUR", `onwardValueText` "18.8M EUR", `client` "Vertex Holdings", `feeBps` 30; `planLine1` unchanged.
+- **`SO_caseNextStep` version 5:** "ALL 14 ROWS PASS", and the control with one expectation wrong returned false.
+- **Each piece rendered once on SO-510 with `openAll` true, `diagnostics.error` null** (the chat has no closed section and no `openAll`):
+  - `SO_casePlanCard`: "The plan", the lead, both steps with "APPROVING SENDS" and both messages open (the acceptance to Diamond Trust Settlements, the note to Stock Loan Desk with "Drafted by SO Triage Agent · 28 Dec 17:04"), the three figures, "Why held: The plan includes a borrow, which a person approves.", "Auto-release score 40", four of ten cells filled and the gate mark after the eighth, "releases at 80", and the full assessment open.
+  - `SO_caseEvidence`: "What the agent checked", "4 answers, gathered at 17:04, before it proposed the plan"; four cards in two rows (Appian · Seller's reply, "Sets the quantities"; Snowflake · Cortex Agent, "Sizes the risk", "228 settlement fails", "From SETTLEMENT_HISTORY", a record link to Diamond Trust; Appian · Past cases, "Backs the borrow", "9 of 14"; Databricks · Genie, "Why it was flagged", "From trade_predictions", a record link "Prediction TRD9DEMO01"); the request and the reply open in the seller's card; the list of 14 past cases open under the cards.
+  - `SO_caseStory`: four rows (SYS "Case opened. Databricks scored the trade 83% likely to fail."; SYS "We asked Diamond Trust Settlements to confirm delivery. Sent automatically."; EXT "Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan and recalled yesterday."; AI "The Appian agent read the reply, checked four sources and proposed the plan."), both messages open under their rows, "Now · YOU · Waiting for your approval.", and the audit trail open with its four entries.
+  - `SO_caseChat`: one chat field on `SO_AskAgentBoth`, title "Ask the agent", height SHORT_PLUS, the welcome text with four questions, the context line; no platform card (none has answered).
+  - `SO_caseMore`: the line with "Hide", and the three cards as they were (TRADE & COUNTERPARTY, EXPOSURE IF FAIL, DIAMOND TRUST — RECENT SETTLEMENT FAILS with five rows).
+- **`SO_caseDetail` rendered on three cases of run 103, `diagnostics.error` null** (4.5, 3.8 and 3.4 s server time):
+  - **SO-510, the main case:** header "Bayer AG · BUY 340,000 shares · 18.7M EUR", Urgent, Awaiting review, "desk EQ_FLOW"; "Diamond Trust", "the seller"; "83% Critical", "predicted: insufficient securities"; "2h 40m", "20:08 · confirmation takes 1h 09m, fits". Strip: "Needs you", "Approve the plan.", "About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings." Then the plan card, the evidence, "More on this trade", "What happened" ending "Waiting for your approval.", the chat.
+  - **SO-44, a standing held case:** "the seller", "predicted: funding gap", "20:00 · confirmation takes 3h 29m, does not fit"; "The agent's proposal", "We are short the cash to pay for this trade.", "Treasury funding chase", "IF IT FAILS ~1.2K GBP", "paid by us, at 7.2 days late, this counterparty's average", "EACH DAY LATE"; no "Why" line and no evidence (it stores neither); "What happened" with the agent's row and "Now · YOU · Waiting for you to record the disposition."
+  - **SO-512, released by the agent:** "the buyer", "Resolved", "cutoff 29 Dec 02:03"; strip "Closed", "The agent released it at 17:04."; the Resolution card as before; "The fix", "Correct & resubmit", "PENALTY AVOIDED ~630 EUR" in green; "Why released: Nothing in the case facts counted against this fix."; three evidence cards ("3 answers", "Track record"); "What happened" ending "The Appian agent released it. No analyst touched it." and no "Now" row.
+- **After the one fix** (below) the page was rendered once more on SO-44: "EACH DAY LATE", "~161" with " GBP" small beside it.
+- **NY is prepared on both.** Run 103 at the start (SO-510 to SO-514). Run 104 at the end: "Ready to present on Snowflake and Databricks. Loaded today at 5:31 PM by Scott Thorn."; SO-515 (main, Pending Analyst, 0.60), SO-516 (Escalated, 0.25), SO-517, SO-518 and SO-519 (released, 0.92, 0.90, 0.90), all BOTH.
+
+### Not verified, and why
+- **The persona read:** no live session for `alex.analyst`; run the login. Everything above is the design account's view, which is full scope and a supervisor's. In `TODO.md`.
+- **After approval:** the "Approved by" tag, the checks, "SENT hh:mm", "Waiting for Stock Loan Desk", "CONFIRMED hh:mm", rows 6 to 8 of "What happened" and the resolved figure labels on a plan. No case of the run was approved, and the prompt's budget has no such render. These branches were saved and never evaluated. Scott's check 4.
+- **An escalated case, an unscored case, and a case triaged in SNOWFLAKE or DATABRICKS mode:** not rendered, by the budget. Scott's checks 5 and 6.
+- **The chat answering, and its platform cards:** `testInterface` cannot hold a conversation. Scott's check 3.
+- **Every link's click:** a render shows a section open or closed, not the click. Scott's check 2.
+- **Geometry:** whether the columns end level, the figures sit side by side, a row wraps or anything is cut off. Scott's check 1.
+- **Whether the page keeps up by itself** after an approval. Scott's check 4.
+
+### Deviations
+- **A sixth new object, `SO_caseScreenFacts`.** The prompt names five interfaces. The rule is how "passes each piece what it needs" was done (How it is built, above).
+- **The list of past cases is in `SO_caseEvidence`,** at its foot, not a separate item between the evidence and `SO_caseMore`. It opens in the same place on the page. Its toggle is the past-cases card's link, and a link in one interface cannot set a variable in another.
+- **Clickable questions were not built.** Tried: `suggestedQuestions` with `a!suggestedQuestion` on `a!agentChatField`, refused by the object validator ("Unrecognized Keyword (3 instances) … suggestedQuestions"); the 26.12 docs page lists no such parameter. Looked for a working example on NY (`listObjects`, interfaces named or described with "chat", 22 found; three read): `CPO_leadPortfolioDashboard` has clickable questions on `a!dataFabricChatField`, which answers from record types and runs no agent; `IDS_InvestmentManagementAgreementSummary` uses `a!agentChatField` with a welcome message only; `VO_AgentChat` is `a!chatField` over `a!callLanguageModel`. So the questions stayed in the welcome text, as the prompt allows. A ruling is in `TODO.md`.
+- **The lead says "all" only when the onward quantity is at least the trade's.** The prompt's sentence has "all" always. With no onward delivery the lead ends at "short." and step 2 reads "Covers what we deliver onward."
+- **On a resolved case with a plan the first figure's line drops "penalty, paid by us,"** and reads "at <counterparty>'s usual <N> days late": under "PENALTY AVOIDED" nobody paid.
+- **"EACH DAY LATE" shows the amount and its currency** ("~161 GBP"), not `SO_penaltyAccrual`'s "~161 GBP / day": the label says it. The first render had the whole string at LARGE_PLUS; version 2 of the card splits it. That cost one page render beyond the prompt's budget.
+- **Row 1 of "What happened" names no risk tier,** as the prompt words it; the version-32 line had "(Critical)".
+- **A case a person closed whose event names nobody** reads "Closed as <disposition>." with a SYS chip. No case in the data is in that state.
+- **Before approval "Read it" shows the message as `SO_planForCase` composes it;** after approval, the stored message. The words are the same rule's.
+- **`SO_caseChat` has no `openAll`:** it has no closed section.
+- **`openAll` does not open the audit trail's own "Read message" items.** The list was moved unchanged, with its own toggle.
+- **Four piece renders went through a subagent** so that their trees stayed out of the session's context. The plan card's render and the four page renders were read by the session.
+
+### Findings
+- **NY is on Appian 26.12, and it refuses `round(` and `todecimal(`** ("The function 'round' is unavailable."). `round_26r11` and `todecimal_26r9` work, and the live sources already use them: the site rewrote them at its upgrade, which is why the live `SO_caseDetail` and `SO_caseNextStep` differed from the repo's last deployed copies in function names only. The session built from the live sources. New code here uses the versioned names.
+- **The columns' render tree carries nothing about height.** The plan card's three figures are three cards in three columns, and a longer line in one makes it taller than its neighbours (appian-supplemental: columns do not level card heights). In Scott's check 1.
+- **A description-only `updateExpressionRule` returns the whole expression** unless `expressionFilePath` is passed. Two such calls put two full rule sources into the session's context.
+
+### Promotion candidates (staging)
+- **STAGED, gate 1 (one site, one upgrade): on a site upgraded to 26.12 the unversioned `round` and `todecimal` are refused in new expressions, and stored expressions read back with `round_26r11` and `todecimal_26r9`.** It extends `sail/site-26r9-versioned-functions`, which names the 26.9 set. Working form: before writing an expression on a site, read one deployed rule back and use the function names it carries. **Trigger:** the next session on any site whose live sources carry a `_26rN` suffix this entry does not list.
+- **STAGED, gate 1 (one observation): `a!agentChatField` takes no suggested questions.** The object validator refuses `suggestedQuestions` on it (26.12), while `a!dataFabricChatField` and `a!recordsChatField` take it. A request for "clickable questions in the agent chat" is a request to change the component. **Trigger:** the next build that is asked for suggested questions on an agent chat.
+
+Promotion candidates: 2 new (staged, above); 2 staged carried (the grid's fixed widths adding up past its width, from `prompts/032`; the Sub-Process node as `internal.38`): neither trigger fired; none promoted.
+
+TODO changes:
+- **Added:** "Browser checks of `prompts/033`" (six checks); "The persona read of `prompts/033` is owed"; "Clickable suggested questions in the case screen's chat: a ruling is needed"; a Done line for `prompts/033`.
+- **Annotated:** "Browser checks of `prompts/032`" (its case-screen checks 5 to 8 are replaced by the checks of `prompts/033`); "Feedback from a review session with the CTO's team" (frames A, D and E built).
+
+**Promotion checkpoint: current through this entry.**
