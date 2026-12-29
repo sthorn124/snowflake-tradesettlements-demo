@@ -1,7 +1,5 @@
 # 036 · Phase 12 · A chat answer becomes a note
 
-**DRAFT, 2026-12-28, revised 2026-12-29 against the close-outs of `prompts/034b` and `prompts/035`. Do not run yet.** Two things come first: Scott agrees the design (the three calls listed in `TODO.md`), and he applies `agent/ask-agents-note.md` in Agent Studio.
-
 Run this after `prompts/035` has closed out. Start from the objects as that session left them.
 
 Scott approved frame C of `mockups/case_screen_v2.html` on 2026-12-28 ("yea, let's build it all"). Today a chat answer on the case screen can only be read. This prompt lets the analyst do two things with it:
@@ -11,9 +9,9 @@ Scott approved frame C of `mockups/case_screen_v2.html` on 2026-12-28 ("yea, let
 
 The chat's suggested questions stay as text (Scott's ruling of 2026-12-28).
 
-## What Scott does first
+## What Scott did first
 
-He adds four outputs to each of the three chat agents, from `agent/ask-agents-note.md`: `question`, `noteTopic`, `noteSubject` and `noteBody`. The Dev MCP cannot read an agent's outputs, so this session cannot check them. Say so in the close-out.
+On 2026-12-29 he said he had made the agent changes: four outputs on each of the three chat agents, from `agent/ask-agents-note.md` (`question`, `noteTopic`, `noteSubject` and `noteBody`), and its section at the end of each agent's instructions. The Dev MCP cannot read an agent's outputs, so this session cannot check them. Say so in the close-out.
 
 ## How to work
 
@@ -120,7 +118,12 @@ As the design account unless a persona is named. This list is the whole budget.
 5. **Personas, through sail.** If a session is not live, say so and skip.
    - As `alex.analyst`: the escalated case shows the row, and "Read" opens the note. Then try once to send a question to the chat. If sail cannot drive the chat, say so and stop.
    - As `sam.supervisor`: the same case shows the row.
-6. **Prepare using both,** so the test note is gone and Scott has a fresh run. Confirm the console reads Ready.
+6. **What the earlier prompts left to a browser, and sail can do.** As `alex.analyst` through sail, on the main case, before the Prepare. One interaction each.
+   - **The links open and close:** "Read it" on each plan half; "Show the detail", then "Read the reply", "See the <N> cases" and "Read the agent's written assessment"; "Full audit trail". Each shows its content.
+   - **The dialog:** type 80,000. The borrow half's title, the subject and the "Borrow" line follow, and "Why you changed it" shows. Then "Reset to the agent's draft": the quantity is the agent's again and the reason field is gone. Then type one more than the agent's quantity: the field reads "Enter a whole number from 1 to <the agent's quantity>."
+   - **An approval that edits only the wording:** change the "Why" line, leave the quantity, give a reason and approve. On a fresh read, the event starts "Plan approved with the borrow request edited:", "What happened" reads "<Name> approved the plan and edited the borrow request.", and the borrow half reads "<Name> edited the borrow request." with the reason. After 60 seconds the Resolution card reads "Accepted with a change." with no "Borrowed" sentence.
+   - In `TODO.md`, strike the browser checks of `prompts/034`, `prompts/034b` and `prompts/035` that these cover.
+7. **Prepare using both,** so the test note and the approval are gone and Scott has a fresh run. Confirm the console reads Ready.
 
 **What this session cannot test:** a real chat answer filling the outputs, and the clicks that follow it. Those are Scott's.
 
