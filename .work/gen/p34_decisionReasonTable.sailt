@@ -1,0 +1,28 @@
+/* prompts/034 check 1: SO_decisionReason's truth table, one row per line of Part 1's table
+   (the two unchanged hold sentences and both window wordings each get a row). Run through
+   validateExpression: it validates clean when every row holds and fails with "Invalid index (0)"
+   when one does not. The control is this file with /*WANT4*/ replaced by a wrong sentence. */
+a!localVariables(
+  local!rows: {
+    a!map(n: "held, borrow", want: "A plan that includes a borrow always needs a person, whatever the score.",
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "insufficient_securities", agentEscalate: false, confidence: 0.9, stDisposition: "Settled - Borrow Executed", cutoffFuture: true, lagHrs: 1.15, hoursRemaining: 3, scoreReason: "The agent's own sentence.")),
+    a!map(n: "held, under the gate", want: "A score under 80 goes to a person.",
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "funding_gap", agentEscalate: false, confidence: 0.6, stDisposition: "Settled - Funding Received", cutoffFuture: true, lagHrs: 1, hoursRemaining: 5, scoreReason: "The agent's own sentence.")),
+    a!map(n: "held, at the gate, no code", want: "This fail reason has no straight-through disposition.",
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "something_else", agentEscalate: false, confidence: 0.9, stDisposition: null, cutoffFuture: true, lagHrs: 1, hoursRemaining: 5, scoreReason: "The agent's own sentence.")),
+    a!map(n: "held, at the gate, cutoff passed", want: "The cutoff has already passed.",
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "operational_error", agentEscalate: false, confidence: 0.9, stDisposition: "Settled - Corrected", cutoffFuture: false, lagHrs: 0, hoursRemaining: -1, scoreReason: "The agent's own sentence.")),
+    a!map(n: "released", want: /*WANT4*/"A score of 80 or more releases on its own."/*END4*/,
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "operational_error", agentEscalate: false, confidence: 0.9, stDisposition: "Settled - Corrected", cutoffFuture: true, lagHrs: 1, hoursRemaining: 9, scoreReason: "The agent's own sentence.")),
+    a!map(n: "escalated, window gone", want: "Confirmation takes 3.5h and 2.0h were left to cutoff.",
+      got: rule!SO_decisionReason(windowBreached: true, failReason: "funding_gap", agentEscalate: false, confidence: 0.3, stDisposition: "Settled - Funding Received", cutoffFuture: true, lagHrs: 3.5, hoursRemaining: 2, scoreReason: "The agent's own sentence.")),
+    a!map(n: "escalated, window gone, past cutoff", want: "Confirmation takes 3.5h and the cutoff was already 1.0h past.",
+      got: rule!SO_decisionReason(windowBreached: true, failReason: "funding_gap", agentEscalate: false, confidence: 0.3, stDisposition: "Settled - Funding Received", cutoffFuture: false, lagHrs: 3.5, hoursRemaining: -1, scoreReason: "The agent's own sentence.")),
+    a!map(n: "escalated, counterparty default", want: "A counterparty default is a credit decision and is never auto-released.",
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "counterparty_default", agentEscalate: false, confidence: 0.95, stDisposition: null, cutoffFuture: true, lagHrs: 1, hoursRemaining: 9, scoreReason: "The agent's own sentence.")),
+    a!map(n: "escalated, the agent's flag", want: "The agent flagged this case for the supervisor.",
+      got: rule!SO_decisionReason(windowBreached: false, failReason: "funding_gap", agentEscalate: true, confidence: 0.9, stDisposition: "Settled - Funding Received", cutoffFuture: true, lagHrs: 1, hoursRemaining: 9, scoreReason: "The agent's own sentence."))
+  },
+  local!bad: a!forEach(local!rows, if(tostring(fv!item.got) = fv!item.want, 0, 1)),
+  index({"ok"}, if(sum(local!bad) = 0, 1, 0))
+)

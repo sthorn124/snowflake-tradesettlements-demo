@@ -1,0 +1,29 @@
+prompts/034 checks 2 and 5, read through validateExpression (.work/gen/p34_runread.sailt), design account (scott.thorn@appian.com, SO Supervisors).
+
+Check 2. Run 105, prepared on both at 00:26:16 UTC 2026-12-29 (7:26 PM EST 2026-12-28). State READY.
+SO-520 story 01 Pending Analyst 0.50 BOTH
+  scoreReason:    A high-risk counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the next two settlement cycles.
+  decisionReason: A plan that includes a borrow always needs a person, whatever the score.
+SO-521 story 02 Escalated 0.30 BOTH
+  scoreReason:    A counterparty at high risk tier with a historical fail rate well above average, and a tight window.
+  decisionReason: Confirmation takes 26.0h and 2.4h were left to cutoff.
+SO-522 story 03 Resolved - Straight Through 0.92 BOTH
+  scoreReason:    Nothing in the case facts counted against this fix.
+  decisionReason: A score of 80 or more releases on its own.
+SO-523 story 11 Resolved - Straight Through 0.90 BOTH
+  scoreReason:    Nothing in the case facts counted against this fix.
+  decisionReason: A score of 80 or more releases on its own.
+SO-524 story 15 Resolved - Straight Through 0.92 BOTH
+  scoreReason:    Nothing in the case facts counted against this fix.
+  decisionReason: A score of 80 or more releases on its own.
+
+Check 5. Run 106, prepared on both at 00:32:53 UTC. State READY: "Ready to present on Snowflake and Databricks. Loaded today at 7:33 PM by Scott Thorn."
+SO-525 story 01 Pending Analyst 0.55 BOTH
+  scoreReason:    A high-risk counterparty with an elevated historical fail rate, and an onward delivery of this instrument in the coming settlement cycles.
+  decisionReason: A plan that includes a borrow always needs a person, whatever the score.
+SO-526 story 02 Escalated 0.20 BOTH
+  scoreReason:    A tight window, a high-risk counterparty with an elevated historical fail rate, and a confirmation lag longer than the time left.
+  decisionReason: Confirmation takes 26.0h and 2.4h were left to cutoff.
+SO-527 story 03 Resolved - Straight Through 0.92 BOTH; SO-528 story 11 0.90; SO-529 story 15 0.90
+  scoreReason:    Nothing in the case facts counted against this fix.
+  decisionReason: A score of 80 or more releases on its own.

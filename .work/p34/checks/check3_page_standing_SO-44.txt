@@ -1,0 +1,63 @@
+diagnostics: {'durationMs': 8696, 'error': None, 'timedOut': False, 'truncated': False}
+'B' ['#17715B', 'SMALL', ['STRONG']]
+'  SSE PLC' ['#1B2330', 'STANDARD', ['STRONG']]
+'  ·  BUY 20,100 shares  ·  1.6M GBP' ['#1B2330', 'STANDARD', ['STRONG']]
+'Urgent' ['#B3261E']
+'Awaiting review' ['#454F5C']
+'desk FX_DESK' ['#6E7885', 'SMALL']
+'Counterparty' ['#6E7885', 'SMALL']
+'Delta Securities' ['#1B2330', 'STANDARD', ['STRONG']]
+'the seller' ['#6E7885', 'SMALL']
+'Fail probability' ['#6E7885', 'SMALL']
+'87%' ['#B3261E', 'MEDIUM', ['STRONG']]
+'  Critical' ['#B3261E', 'SMALL', ['STRONG']]
+'predicted: funding gap' ['#6E7885', 'SMALL']
+"  (tooltip) Live from Databricks: the model's fail probability for this trade, and the fail reason this case was opened with." 
+'Cutoff' ['#6E7885', 'SMALL']
+'2h 30m' ['#96590A', 'MEDIUM', ['STRONG']]
+'22:00 · confirmation takes 3h 29m, does not fit' ['#6E7885', 'SMALL']
+'NEEDS YOU' ['#8E1F18', 'SMALL', ['STRONG']]
+'Record how this was settled.' ['#1B2330', 'LARGE', ['STRONG']]
+"\nThe form opens with the agent's proposal filled in." ['#454F5C', 'MEDIUM']
+'  (tooltip) Record Disposition - Record how the settlement risk cleared. Available until the case is resolved; still available on an escalated case, which a supervisor clos' 
+'Trade Settlement AI Agent' ['#1B2330', 'LARGE', ['STRONG']]
+'assessed this case 28 Dec 18:30' ['#6E7885', 'SMALL']
+"THE AGENT'S CONFIDENCE IN THIS FIX" ['#6E7885', 'SMALL', ['STRONG']]
+'55' ['#96590A', 'LARGE_PLUS', ['STRONG']]
+' of 100' ['#454F5C', 'STANDARD', ['STRONG']]
+   [bar of 11 glyphs]
+'releases on its own at 80' ['#6E7885', 'SMALL']
+"APPIAN'S RULE" ['#7A5A1E', 'SMALL', ['STRONG']]
+'Held for your review' ['#6B3F00', 'MEDIUM_PLUS', ['STRONG']]
+"The agent's proposal" ['#1B2330', 'LARGE', ['STRONG']]
+'\nWe are short the cash to pay for this trade.' ['#454F5C', 'STANDARD']
+'Treasury funding chase' ['#1B2330', 'MEDIUM', ['STRONG']]
+'IF IT FAILS' ['#7A3A32', 'SMALL', ['STRONG']]
+'~1.2K' ['#8E1F18', 'LARGE_PLUS', ['STRONG']]
+' GBP' ['#8E1F18', 'SMALL', ['STRONG']]
+"\npaid by us, at 7.2 days late, this counterparty's average" ['#7A3A32', 'SMALL']
+'EACH DAY LATE' ['#454F5C', 'SMALL', ['STRONG']]
+'~161' ['#1B2330', 'LARGE_PLUS', ['STRONG']]
+' GBP' ['#1B2330', 'SMALL', ['STRONG']]
+'\nCSDR-style accrual' ['#454F5C', 'SMALL']
+'What happened' ['#1B2330', 'MEDIUM', ['STRONG']]
+'18:30' ['#6E7885', 'SMALL']
+'AI' ['#E7F0F6', '#3E7396']
+'The Trade Settlement AI Agent assessed the case and proposed the fix.' ['#1B2330', 'STANDARD']
+'Now' ['#6E7885', 'SMALL']
+'YOU' ['#FBE7E5', '#8E1F18']
+'Waiting for you to record the disposition.' ['#1B2330', 'STANDARD', ['STRONG']]
+---
+Trade details on page: True
+chat title: Ask the Trade Settlement AI Agent | heights: ['MEDIUM'] | chat showBorder false: True
+steps: "Flagged · 87%","Agent assessed","Your decision","Closed"
+active: 3
+record action labels/aligns: ['START', 'END'] False True
+pane fill #FDF1EF 1
+pane fill #F3F5F8 0
+pane fill #E9F6F1 0
+pane bar #B3261E 1
+pane bar #8793A3 0
+pane bar #17715B 0
+strings naming Snowflake 10
+strings naming Databricks 1

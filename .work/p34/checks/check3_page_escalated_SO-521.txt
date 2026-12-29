@@ -1,0 +1,87 @@
+diagnostics: {'durationMs': 7002, 'error': None, 'timedOut': False, 'truncated': False}
+'B' ['#17715B', 'SMALL', ['STRONG']]
+'  British American Tobacco PLC' ['#1B2330', 'STANDARD', ['STRONG']]
+'  ·  BUY 640,000 shares  ·  19.6M GBP' ['#1B2330', 'STANDARD', ['STRONG']]
+'Urgent' ['#B3261E']
+'Escalated' ['#B3261E']
+'desk EQ_FLOW' ['#6E7885', 'SMALL']
+'Counterparty' ['#6E7885', 'SMALL']
+'Horizon Securities' ['#1B2330', 'STANDARD', ['STRONG']]
+'the seller' ['#6E7885', 'SMALL']
+'Fail probability' ['#6E7885', 'SMALL']
+'81%' ['#B3261E', 'MEDIUM', ['STRONG']]
+'  Critical' ['#B3261E', 'SMALL', ['STRONG']]
+'predicted: funding gap' ['#6E7885', 'SMALL']
+"  (tooltip) Live from Databricks: the model's fail probability for this trade, and the fail reason this case was opened with." 
+'Cutoff' ['#6E7885', 'SMALL']
+'2h 27m' ['#96590A', 'MEDIUM', ['STRONG']]
+'21:56 · confirmation takes 26h 04m, does not fit' ['#6E7885', 'SMALL']
+'NEEDS YOU' ['#8E1F18', 'SMALL', ['STRONG']]
+'Decide this escalation.' ['#1B2330', 'LARGE', ['STRONG']]
+'Trade Settlement AI Agent' ['#1B2330', 'LARGE', ['STRONG']]
+'assessed this case 28 Dec 19:27' ['#6E7885', 'SMALL']
+"THE AGENT'S CONFIDENCE IN THIS FIX" ['#6E7885', 'SMALL', ['STRONG']]
+'30' ['#B3261E', 'LARGE_PLUS', ['STRONG']]
+' of 100' ['#454F5C', 'STANDARD', ['STRONG']]
+   [bar of 11 glyphs]
+'releases on its own at 80' ['#6E7885', 'SMALL']
+'Why this score: ' ['#1B2330', 'STANDARD', ['STRONG']]
+'A counterparty at high risk tier with a historical fail rate well above average, and a tight window.' ['#454F5C', 'STANDARD']
+"APPIAN'S RULE" ['#7A3A32', 'SMALL', ['STRONG']]
+'Escalated to the supervisor' ['#8E1F18', 'MEDIUM_PLUS', ['STRONG']]
+'\nConfirmation takes 26.0h and 2.4h were left to cutoff.' ['#7A3A32', 'STANDARD']
+"The agent's proposal" ['#1B2330', 'LARGE', ['STRONG']]
+'\nWe are short the cash to pay for this trade.' ['#454F5C', 'STANDARD']
+'Treasury funding chase' ['#1B2330', 'MEDIUM', ['STRONG']]
+'IF IT FAILS' ['#7A3A32', 'SMALL', ['STRONG']]
+'~14.0K' ['#8E1F18', 'LARGE_PLUS', ['STRONG']]
+' GBP' ['#8E1F18', 'SMALL', ['STRONG']]
+"\npaid by us, at 7.1 days late, this counterparty's average" ['#7A3A32', 'SMALL']
+'EACH DAY LATE' ['#454F5C', 'SMALL', ['STRONG']]
+'~2.0K' ['#1B2330', 'LARGE_PLUS', ['STRONG']]
+' GBP' ['#1B2330', 'SMALL', ['STRONG']]
+'\nCSDR-style accrual' ['#454F5C', 'SMALL']
+'WHAT THE SCORE AND THE FIX ARE BASED ON' ['#6E7885', 'SMALL', ['STRONG']]
+'   3 answers, gathered at 19:27' ['#6E7885', 'SMALL']
+' Snowflake' ['#1B2330', 'SMALL', ['STRONG']]
+' · Cortex Agent' ['#6E7885', 'SMALL']
+'227\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'settlement fails' ['#1B2330', 'STANDARD', ['STRONG']]
+'Sizes the risk' ['#ECECFF', '#2322F0']
+' Appian' ['#1B2330', 'SMALL', ['STRONG']]
+' · Past cases' ['#6E7885', 'SMALL']
+'6 of 8\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'past cases were funded.' ['#1B2330', 'STANDARD', ['STRONG']]
+'Track record' ['#ECECFF', '#2322F0']
+' Databricks' ['#1B2330', 'SMALL', ['STRONG']]
+' · Genie' ['#6E7885', 'SMALL']
+'Counterparty risk\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'is the top driver' ['#1B2330', 'STANDARD', ['STRONG']]
+'Why it was flagged' ['#ECECFF', '#2322F0']
+'What happened' ['#1B2330', 'MEDIUM', ['STRONG']]
+'19:26' ['#6E7885', 'SMALL']
+'SYS' ['#ECEFF3', '#4A5462']
+'Case opened. Databricks scored the trade 81% likely to fail.' ['#1B2330', 'STANDARD']
+'19:27' ['#6E7885', 'SMALL']
+'AI' ['#E7F0F6', '#3E7396']
+'The Trade Settlement AI Agent assessed the case and proposed the fix.' ['#1B2330', 'STANDARD']
+'19:27' ['#6E7885', 'SMALL']
+'AI' ['#E7F0F6', '#3E7396']
+'Escalated to the supervisor. Confirmation takes 26.0h and 2.4h were left to cutoff.' ['#1B2330', 'STANDARD']
+'Now' ['#6E7885', 'SMALL']
+'YOU' ['#FBE7E5', '#8E1F18']
+'Waiting for your decision.' ['#1B2330', 'STANDARD', ['STRONG']]
+---
+Trade details on page: True
+chat title: Ask the Trade Settlement AI Agent | heights: ['MEDIUM'] | chat showBorder false: True
+steps: "Flagged · 81%","Agent assessed","With the supervisor","Closed"
+active: 3
+record action labels/aligns: ['END'] False False
+pane fill #FDF1EF 1
+pane fill #F3F5F8 0
+pane fill #E9F6F1 0
+pane bar #B3261E 1
+pane bar #8793A3 0
+pane bar #17715B 0
+strings naming Snowflake 13
+strings naming Databricks 5
