@@ -1,0 +1,88 @@
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "5414fcbd4ef07e13a895a5254bf2d37b" = "TRD000774 — SSE LN  ·  Case SO-44"  (removed)
+  - "Assign"  (removed)
+  - "Escalate"  (removed)
+  - "Add Comment"  (removed)
+  - "➤ TRD000774 — SSE LN  ·  Case SO-44 / Read the agent's written assessment"  (removed)
+  - "➤ TRD000774 — SSE LN  ·  Case SO-44 / Full audit trail"  (removed)
+  + "➤ Hide the written assessment"  (added)
+  + "df31fa6a5943a71bf70704dc7d4d7ecb" = "TRD000774 is a buy of 20,100 SSE PLC shares at 1.6M GBP notional, predicted to fail on a funding gap at 87% probability. Broker confirmation lag is 3.5 hours against roughly 3.5 hours remaining to cutoff — the confirmation would land with almost no margin, so a treasury chase cannot be relied on to complete. Delta Securities is high risk tier at a 20.5% twelve-month fail rate against a 9.2% average. Treasury funding chase is the right remediation, but on this timing it needs a human now."  (added)
+  + "➤ Full audit trail"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [4c5980ed6d451876b0e6e92dbf9d4abe]
+      text: Read the agent's written assessment -> Hide the written assessment
+    IconWidget [f945122efac8630d1b6b4639f28b7b90]
+      icon: angle-down -> angle-up
+  Everything currently on screen is listed below.
+
+On screen there are 16 actions you can take and 51 read-only values:
+    "B  SSE PLC  ·  BUY 20,100 shares  ·  1.6M GBP" <display>
+    "⤴ SSE PLC" <navigate> — opens a record view
+    "desk FX_DESK" <display>
+    "Counterparty\nDelta Securities\nthe seller" <display>
+    "Fail probability\n87%  Critical\npredicted: funding gap" <display>
+    "Cutoff\n2h 16m\n14:00 · confirmation takes 3h 29m, does not fit" <display>
+    "NEEDS YOU\nRecord how this was settled.\nThe form opens with the agent's proposal filled in." <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 29 Dec 10:30" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "55 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "APPIAN'S RULE\nHeld for your review" <display>
+    "The agent's proposal\nWe are short the cash to pay for this trade." <display>
+    "Treasury funding chase" <display>
+    "IF IT FAILS\n~1.2K GBP\npaid by us, at 7.2 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~161 GBP\nCSDR-style accrual" <display>
+    "Hide the written assessment" <display>
+    "➤ Hide the written assessment" <click>
+    "TRD000774 is a buy of 20,100 SSE PLC shares at 1.6M GBP notional, predicted to fail on a funding gap at 87% probability. Broker confirmation lag is 3.5 hours against roughly 3.5 hours remaining to cutoff — the confirmation would land with almost no margin, so a treasury chase cannot be relied on to complete. Delta Securities is high risk tier at a 20.5% twelve-month fail rate against a 9.2% average. Treasury funding chase is the right remediation, but on this timing it needs a human now." <display>
+    "What happened" <display>
+    "10:30" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "Now" <display>
+    "Waiting for you to record the disposition." <display>
+    "Full audit trail" <display>
+    "➤ Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nMon 28 Dec" <display>
+    "Settles\nTue 29 Dec  T+1" <display>
+    "Desk\nFX_DESK" <display>
+    "Broker confirmation lag\n3h 29m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nGB0001ABC9A9" <display>
+    "Settles at\nCREST" <display>
+    "Matched\nYes" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nDelta Securities" <display>
+    "⤴ Delta Securities" <navigate> — opens a record view
+    "Region\nNorth America" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n20.5%" <display>
+    "Ops contact\nDelta Securities Settlements\n+1 212 728 6082" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~161 GBP / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~1.2K GBP\nat 7.2 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "Delta Securities' 67 past fails for this reason accrued about 104.2K USD eq. in penalties." <display>
+    "DELTA SECURITIES — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Tue 1 Jul, TRD005008, JNJ US, Counterparty default, 3.1M USD | Sun 15 Jun, TRD001756, STW AU, Insufficient securities, 2.7M AUD | +3 more on this page" [READONLY]
+    "⤴ TRD005008" <navigate> — opens a record view
+    "⤴ TRD001756" <navigate> — opens a record view
+    "⤴ TRD031659" <navigate> — opens a record view
+    "⤴ TRD027483" <navigate> — opens a record view
+    "⤴ TRD036667" <navigate> — opens a record view
+    "5 most recent · 0 of 5 on funding gap — a different pattern from this case" <display>
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

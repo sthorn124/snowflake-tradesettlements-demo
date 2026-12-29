@@ -1,0 +1,8 @@
+✓ Followed "Prediction TRD9DEMO01" → record view: Prediction TRD9DEMO01
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 2 actions you can take and 1 read-only value:
+    "TRD9DEMO01" <display>
+    "⤴ Summary" <navigate> — opens a record view
+    "⤴ Related Actions" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

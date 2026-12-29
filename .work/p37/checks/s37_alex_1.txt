@@ -1,0 +1,62 @@
+✓ Followed "TRD030639" → record view: TRD030639
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 18 actions you can take and 39 read-only values:
+    "TRD030639 — ULVR LN  ·  Case SO-37" <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "⤴ Assign" <navigate> — opens a related action form
+    "⤴ Escalate" <navigate> — opens a related action form
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "B  Unilever PLC  ·  BUY 28,400 shares  ·  8.3M GBP" <display>
+    "⤴ Unilever PLC" <navigate> — opens a record view
+    "desk EQ_FLOW" <display>
+    "Counterparty\nBeacon Finance\nthe seller" <display>
+    "Fail probability\n75%  Critical\npredicted: operational error" <display>
+    "Cutoff\n1h 16m\n13:00 · confirmation takes 1h 59m, does not fit" <display>
+    "IN PROGRESS\nThe agent is assessing this case." <display>
+    "Fail Prevention AI Agent" <display>
+    "Not yet scored\nTriage has not run on this case yet." <display>
+    "What happened" <display>
+    "Now" <display>
+    "The agent is assessing the case." <display>
+    "Full audit trail" <display>
+    "➤ TRD030639 — ULVR LN  ·  Case SO-37 / Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nMon 28 Dec" <display>
+    "Settles\nTue 29 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n1h 59m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nGB000218E3C0" <display>
+    "Settles at\nCREST" <display>
+    "Matched\nYes" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nBeacon Finance" <display>
+    "⤴ Beacon Finance" <navigate> — opens a record view
+    "Region\nNorth America" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n20.5%" <display>
+    "Ops contact\nBeacon Finance Settlements\n+1 212 079 1026" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~825 GBP / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~6.3K GBP\nat 7.7 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "BEACON FINANCE — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Tue 1 Jul, TRD016681, T US, Counterparty default, 4.8M USD | Mon 30 Jun, TRD009850, LQD US, Operational error, 1.6M USD | +3 more on this page" [READONLY]
+    "⤴ TRD016681" <navigate> — opens a record view
+    "⤴ TRD009850" <navigate> — opens a record view
+    "⤴ TRD041016" <navigate> — opens a record view
+    "⤴ TRD025877" <navigate> — opens a record view
+    "⤴ TRD013344" <navigate> — opens a record view
+    "5 most recent · 1 of 5 on operational error — consistent with the predicted reason on this case\n3 of 5 are booked on other desks — their dates and reasons are shown, their instrument and value are not yours to read." <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

@@ -8631,3 +8631,125 @@ TODO changes:
 - **Added:** "Browser checks of `prompts/036`" (Scott's eight steps and one of the session's, on run 111, with what the session read); "Things `prompts/036` left that nobody has ruled on or measured" (six).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-29 — Phase 12 session 31: the open persona checks, through sail (`prompts/037`, Claude Code)
+
+**The 14 checks of `prompts/037` ran. Thirteen passed in full. Check 11 passed except one step: Assign is not offered on an escalated case, so the assignment was not made.** The session built nothing and changed no Appian object. It read published pages through sail as `alex.analyst` and as `sam.supervisor`, made three writes on one run's demo cases (a comment, an approval, a disposition), prepared four times (both, Snowflake, Databricks, both) and rendered the main case twice as the design account. NY is prepared on both, run 115, loaded 11:53 AM ET (16:53 UTC), read Ready at 11:55 AM ET.
+
+**Scope.**
+- **Dev MCP,** as `scott.thorn@appian.com`: the four Prepares (`SO_prepareRun` through `testProcessModel`), the run-state reads (through `validateExpression`, no object created), three `getProcessInstance` reads and two `testInterface` renders of `SO_caseDetail`. Group readback at preflight, direct members: `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors` and three users; `SO Analysts` holds `alex.analyst` alone; `SO Supervisors` holds 12 users, `sam.supervisor` and the design account among them, and no group; `SO Demo Admins` holds 10 users. So its reads are full scope.
+- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`; `SO Analysts`, desk EQ_FLOW; live at preflight): checks 1 to 5, 9, and his halves of 12 and 13. **Two writes,** both on SO-555 (run 112): Add Comment, process 54114, and Approve Plan, process 54116. The Dev MCP read `initiator` `alex.analyst` on both.
+- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`; `SO Supervisors`; live at preflight; the Supervisor page resolves for this session and not for `alex.analyst`'s): checks 6, 7, 8, 10, 11 and his halves of 12 and 13. **One write,** on SO-556 (run 112): Record Disposition, process 268492750, `initiator` `sam.supervisor`.
+- **No write touched a standing case.** On SO-44 the Record Disposition form was opened and left with `sail back`. SO-37 was read only.
+- The default `~/.sail` holds an expired session for another account (`fraud.specialist`); reported and not touched. The start-up report's own sail check failed as in earlier sessions (standing TODO item); both personas were checked by hand with `sail --data-dir ~/.sail-<persona> pages settlement-ops`.
+- **Not used:** the runtime server (its tools are registered in this client and were never called); Designer; Agent Studio; any Snowflake or Databricks path except Appian record types; any delete; any throwaway object; any subagent.
+- **Claude Code:** the session ran there, and `credits.py` was not run.
+- **The prompt:** `prompts/037-phase12-open-checks-through-sail.md`. `git pull origin main` at the start: fast-forward `a271f1e..a5a4694`.
+- **Read:** appian-supplemental `SKILL.md` (version 2026-12-08); the pack's `SKILL.md` and `references/site-testing.md` (manifest `09f2e130…`); sail's help for `load`, `interact`, `navigate` and `open`. No object family was written, so no other reference was read.
+
+**Preflight.** Plan real. Design surface present (`listRecordTypes` on the application returned its 20 types; the tool count was not taken). `getDevMcpVersionInfo`: plugin and server 26.9.35, build `20261207-185142`, against the pin `20260930-110421` in `reference/toolchain.md` §1: drift, as in earlier sessions, reported and not acted on; the tool says the App Market has 26.9.40. The pack's manifest equals the plugin's `composerCommit`. sail 26.9.35. The repo's `appian-supplemental` equals the copy installed for Claude Code (2026-12-08); the start-up report compared the Kiro copy, which is older (2026-11-20.2). At the start NY read "Not ready. The hero case passed its cutoff at 3:42 AM. Prepare the demo again." (run 111). Per-session ritual: the first Prepare re-dates the standing cases.
+
+### What changed, by object
+Nothing. No design object was created, changed or deleted.
+
+**Data.** Four Prepares, each through `SO_prepareRun` with run name DEMO:
+
+| Run | Mode | Pressed (UTC) | State read | Cases |
+|---|---|---|---|---|
+| 112 | BOTH | 16:37:44 | RUNNING at 11:39:47 ET with four of five cases triaged; not read again. The watchlist at 11:40:17 read "3 released by the agent · 1 needs review · 1 escalated" | SO-555 to SO-559 |
+| 113 | SNOWFLAKE | 16:47:02 | READY at 11:48:59 ET: "Ready to present on Snowflake. Loaded today at 11:47 AM by Scott Thorn." | SO-560 to SO-564 |
+| 114 | DATABRICKS | 16:49:48 | READY at 11:51:55 ET: "Ready to present on Databricks. Loaded today at 11:49 AM by Scott Thorn." | SO-565 to SO-569 |
+| 115 | BOTH | 16:53:15 | READY at 11:55:20 ET: "Ready to present on Snowflake and Databricks. Loaded today at 11:53 AM by Scott Thorn." | SO-570 Pending Analyst (main), SO-571 Escalated, SO-572, SO-573, SO-574 Resolved - Straight Through |
+
+On run 112: one comment and one approval on SO-555 (which then closed itself), one disposition on SO-556. Run 113's Prepare deleted those cases. Each state was read through `SO_demoRunState`, not the console page.
+
+### Verified
+Each line names the account. The printed sail outputs are in `.work/p37/checks/`.
+
+**Both mode, run 112.**
+1. **The watchlist, as `alex.analyst` via sail: passed.**
+   - It opened with the top row selected (`☑ … / TRD030639`) and the panel on ULVR LN.
+   - With the main case's row selected the panel read "Held for review / Confidence 55 of 100, releases on its own at 80".
+   - Picking the 14:00 block ("3 / 33.3M"): "NEEDS YOUR ACTION (3 of 9) · cutoff in the 14:00 hour" with "Clear", three rows, and no "View all" line. Picking it again: "NEEDS YOUR ACTION (9) · sorted by priority" and "View all 9". Two of the three rows' cutoffs were read on run 112 (14:43, 14:30); all three on run 115 (14:58, 14:30, 14:15).
+   - Tooltips, from sail's stored page data. The line above the grid: "Fail reason and fail risk are model output, computed in Databricks. Trades and counterparties are read from Snowflake. Both are read live." The Value at risk tile: "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here." followed by the conversion-basis note (Findings).
+2. **The main case SO-555 before any approval, as `alex.analyst` via sail: passed.**
+   - Exposure card: "Each day this trade settles late / ~1.9K EUR / day / CSDR-style penalty, paid by the seller", the figure `#1B2330` and the line `#6E7885`; "If we then deliver late to Vertex Holdings / ~15.2K EUR / paid by us, at 8.1 days late, this counterparty's average"; "Onward deliveries / 1 onward sell next 2 cycles — may cascade".
+   - No line holding "past fails" was on his page.
+   - With the detail open, "Diamond Trust" opened the record view "Diamond Trust" and "Prediction TRD9DEMO01" opened the record view "Prediction TRD9DEMO01". On each, sail listed the title and the tabs Summary and Related Actions, and nothing else (Findings).
+   - Add Comment with one line (process 54114). On a fresh load "Full audit trail" opened with "Note 29 Dec 11:42 · Alex Analyst / Called Diamond Trust Settlements; they confirm the recall is in progress." first, and "Comment Added" nowhere on the page.
+3. **The released case SO-557 (TRD9DEMO03), as `alex.analyst` via sail: passed.** Opened from the cleared-trades list. Pane: "CLOSED / The agent released it at 11:39. / No analyst touched it.", no action in it. Agent's card: "Released with no analyst", "A score of 80 or more releases on its own.", title "The fix". Resolution card: "Resolved by / Fail Prevention AI Agent" and "… Released by the agent without analyst review." Trade details: "~63 EUR / day" and "CSDR-style penalty, paid by us", both `#96590A`.
+4. **The escalated case SO-556 (TRD9DEMO02), as `alex.analyst` via sail: passed.** "NOTHING NEEDED FROM YOU / With the supervisor.", and no action in the pane. His header offers Record Disposition and Add Comment.
+5. **Standing case SO-37, as `alex.analyst` via sail: passed.** "IN PROGRESS / The agent is assessing this case."; "Not yet scored / Triage has not run on this case yet."
+6. **The main case, as `sam.supervisor` via sail: passed.** Under the onward deliveries: "Diamond Trust's 87 past fails for this reason accrued about 214.8K USD eq. in penalties."
+7. **Standing case SO-44, as `sam.supervisor` via sail: passed.**
+   - Pane: "NEEDS YOU / Record how this was settled. / The form opens with the agent's proposal filled in." The stored page data holds a record-action widget for Record Disposition in the pane; sail's list prints the name once, for the header's.
+   - Agent's card: "APPIAN'S RULE / Held for your review" with nothing under it; no "Why this score"; title "The agent's proposal"; no evidence heading. "Read the agent's written assessment" opened the assessment ("TRD000774 is a buy of 20,100 SSE PLC shares …") and the link read "Hide the written assessment".
+   - Record Disposition opened with "Filled in from the agent's proposal. Change either if the outcome was different.", Disposition "Settled - Funding Received" and the note "Carried out as the agent proposed: Treasury funding chase." Left with `sail back`; nothing submitted.
+8. **The Supervisor page's tooltips, as `sam.supervisor` via sail, from the stored page data: passed,** each word for word as the prompt gives it: the green card (189 cases, then the conversion-basis note), the fails prevented card (25, 3.4, 7.9, $23.4K), the straight-through card, and "Value at risk is Snowflake-sourced notional, converted at indicative static rates." on the EXPOSURE BY DESK heading's field. Before the close the page read "$214.3K", "53% of the ~$403.8K …", "189", "of 214 cases closed · 25 settled late", "64%", "136 of 214 cases closed with no analyst", "▲ 11 points in four weeks …".
+9. **The approval, as `alex.analyst` via sail: passed.** Approve Plan opened on the agent's draft (100000; "The agent proposed 100,000."); "Approve and send both" was pressed with nothing changed (process 54116, `SO_approvePlanCase` 15.0, started 16:44:37 UTC, ended 16:45:28, 50.9 s; its four optional parameters null). A fresh read at 16:45:49, 71 s after the submit: "CLOSED / Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed. / Under Alex Analyst's approval. Penalty avoided: about 15.2K EUR."; Resolution card "Resolved by / Alex Analyst" and "… Accepted as proposed."; the close note "… the borrow of 100,000 shares, under the plan approved at 11:44."
+10. **The Supervisor page after that close, as `sam.supervisor` via sail: passed.** "$230.7K" and "57% of the ~$403.8K this book loses to fails in a month"; "190" and "of 215 cases closed · 25 settled late"; "63%" and "136 of 215 cases closed with no analyst"; 58, 61, 65, 68; "▲ 10 points in four weeks · gate held at 80 throughout". The prompt calls these computed and never read; `project.md` has "230.7K" and "136 of 215" as read on 2026-12-18, on the page as it then was.
+11. **The escalated case SO-556, as `sam.supervisor` via sail: passed except the assignment.**
+    - Pane: "NEEDS YOU / Decide this escalation.", and no record-action widget in the page outside the header.
+    - **The header lists Record Disposition and Add Comment. Assign is not there, so the assignment was not made and "Assigned to Alex Analyst" was not read** (Findings).
+    - Record Disposition from the header opened empty: no top line, no disposition, no note. "Settled - Funding Received" and a note were submitted (process 268492750).
+    - Fresh read: pane "CLOSED / Sam Supervisor recorded Settled - Funding Received at 11:46."; Resolution card "Resolved by / Sam Supervisor", "… Accepted as proposed.", and the note under his name; Cutoff cell "Resolved / cutoff 29 Dec 14:08"; the header's chips hold "Resolved · analyst" alone, where open case SO-44 holds "Urgent" and "Awaiting review".
+
+**Snowflake only, run 113.**
+12. **Passed.**
+    - As `alex.analyst` via sail, main case SO-560 with the detail and the written assessment open: no "Databricks" and no "Genie" in sail's stored page data, concise or full, any case of letters. Evidence heading "… 4 answers, gathered at 11:48"; both platform cards "Snowflake · Cortex Agent". The assessment has a sentence beginning "Cortex:" and none beginning "Genie:".
+    - The watchlist as `alex.analyst` and the Supervisor page as `sam.supervisor`: no "Databricks" in either page's stored data.
+    - One render of `SO_caseDetail` for case 560 as the design account (no error, 4.8 s): five logos, all captioned "Live from Snowflake"; "Live from Databricks", "databricks" and "genie" nowhere in the render.
+
+**Databricks only, run 114.**
+13. **Passed.**
+    - The watchlist with every row listed. As `alex.analyst`: 9 rows and 3 escalations, "8 trades on your desk"; the 12 trades are the ten standing cases on EQ_FLOW that are open and the two open demo cases. As `sam.supervisor`: 12 and 4, "15 trades on your desk"; his 16 add TRD000774 and TRD030857 (FX_DESK), TRD028734 (CREDIT) and TRD022363 (ETF_MM). Desks from `.work/standing-cases.md`; the grid has no desk column.
+    - As `alex.analyst`, main case SO-565 with the detail and the assessment open: no "Snowflake" and no "Cortex" in the stored page data. Both platform cards "Databricks · Genie". The assessment: "Genie: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, which is its most common reason."
+    - As `sam.supervisor`, escalated case SO-566's assessment: "Genie: Horizon Securities has 227 settlement fails in total, 70 for funding gap, and that is not its most common reason." The Supervisor page: no "Snowflake" in its stored data.
+    - One render of `SO_caseDetail` for case 565 as the design account (no error, 5.0 s): five logos, all captioned "Live from Databricks"; "Live from Snowflake", "snowflake" and "cortex" nowhere.
+
+**Last.**
+14. **Prepare using both: passed.** Run 115, the table above. Ready ends about 65 minutes after a load, so at about 12:58 PM ET.
+
+### Not verified, and why
+- **The assignment of check 11** and the entry "Assigned to Alex Analyst": the action is not offered on an escalated case. No other case of the run could take it (one closed, three released), and a standing case is not to be written.
+- **What the counterparty's and the prediction's record pages show under their titles.** sail listed the title and two tabs. Whether the pages are empty or sail did not read their content is not known. `browser-walkthrough.md`, I1.
+- **Run 112 read as Ready.** Its state was read once, as RUNNING, with the fifth case in triage. The watchlist 30 seconds later showed all five cases in their lanes.
+- **The console page.** No session account may open it as a persona, and the prompt allows two renders only. Every state is `SO_demoRunState`'s.
+- **Geometry, logos as drawn, a page changing by itself, the chat:** Scott's walkthrough, as the prompt says. sail's list of the main case's page holds no chat field (second session to read this).
+- **The 14:00 block's third row on run 112** (read on run 115 instead).
+
+### Deviations
+- **Check 11's order:** with no Assign, the disposition was recorded without an assignment before it.
+- **Check 2's comment was added before the detail was reopened,** after a fresh reload: the header's actions had left sail's list once the page had been interacted with (Findings).
+- **Check 13's "every row is on EQ_FLOW"** was read from the trade ids against `.work/standing-cases.md`, because the grid shows no desk.
+- **Checks 12 and 13 searched for "Genie" and "Cortex" as well as the platform's name** on every page read, not only the main case.
+- **Three extra sail interactions after check 14,** on run 115 as `alex.analyst`: the 14:00 block picked and cleared, to read the third row's cutoff. No write.
+- **The first Prepare's state was not waited on to Ready** (above).
+
+### Findings
+- **Assign is not offered on an escalated case.** As `sam.supervisor`, SO-556's header listed Record Disposition and Add Comment. The action's own tooltip, read on the watchlist's panel: "Assign - Assign this case to an analyst. Offered while the case is still awaiting a person: New, in triage, or awaiting review." So a supervisor cannot assign an escalation from its screen. Not read: SO-45, which is In Remediation and held by Sam Supervisor, and which `project.md` (Known data artifacts) calls "a ready-made reason to open the Assign action"; by the tooltip's words Assign is not offered there either.
+- **The counterparty and prediction record pages list only their title through sail** (above).
+- **The Value at risk tile's tooltip in both mode says "computed in Snowflake over the trade and prediction data".** In both mode the predictions are read from Databricks. The figure is Snowflake notional, so the platform named is the figure's. The words are the same on the watchlist and the Supervisor page.
+- **`alex.analyst` is offered Record Disposition on an escalated case.** The action's tooltip says an escalated case is one "which a supervisor closes out". Not pressed.
+- **sail: a row's handle on a grid that opens with a row selected answered "Nothing changed"; deselecting the selected row first, then selecting, worked.** This is the failing form tried first, as the staged candidate's trigger asked.
+- **sail: after one interaction on a record view, the header's related actions are no longer navigation targets** ("no navigation target matches "Add Comment""; the change list of another page printed "Assign (removed)", "Escalate (removed)", "Add Comment (removed)"). `sail reload <site> --fresh` brings them back, and discards what was opened.
+- **sail prints two navigation targets of the same name once in its list.** Two "Diamond Trust" links and the pane's and the header's Record Disposition each showed as one line; the error text of a failed `navigate` listed "Diamond Trust" twice. The stored page data holds both.
+- **sail's stored page data holds tooltips:** on a rich text field, on a card, and on a record action. All six the prompt asked for were there, so none moved to the walkthrough.
+- **A link is named "➤ <record title> / <text>" before the first interaction on a record view and "➤ <text>" after it;** same-text links are "⌗ DynamicLink N". As session 30 found.
+
+### Promotion candidates (staging)
+- **[TRIGGER FIRED, RULED 2026-12-29: MEASURED, RE-STAGED AT GATE 5] The sail grid selection** (staged session 27, re-staged session 29: "the next sail read of a second row, with the second row's handle tried first on purpose"). This session tried the second row's handle first and got "Nothing changed — the server accepted the interaction and no value moved"; deselecting the selected row's `☑` handle and then selecting the other row worked, on the same page in the same minute. With 2026-09-24 and session 27 that is three failures of the first form and four successes of the second, one pair of them a control. Gates 1 to 4 hold. **Gate 5 is open:** sail's `interact --help` says a grid handle is passed as the target and says nothing of a selected row; no other page was looked up. **Not promoted by this session also because the skill's source of truth is the Kiro workspace** (`project.md`, Files). **New trigger:** the session that next edits appian-supplemental in the workspace.
+- **[TRIGGER FIRED, RE-STAGED 2026-12-29] sail names a link by text only while the text is unique** (staged session 30; trigger: the next sail session on a page with two links of the same text). Seen again on the case screen, same behaviour, no control. Second session, still gate 1. **New trigger:** a session that needs one of two same-text links and presses by number on purpose after opening the other.
+- **[TRIGGER FIRED, RE-STAGED 2026-12-29] sail does not list `a!agentChatField`** (staged session 30; trigger: the next page with an agent chat read through sail). The main case's list held no chat component again (26.9.35). Second observation, same build. **New trigger:** the next sail build.
+- **STAGED, gate 1 (two pages, one session): after an interaction on a record view, sail drops the record header's related actions from its navigation targets; `reload --fresh` restores them.** Working form: follow a header action straight after a load or a fresh reload, before any link on the page is pressed. **Trigger:** the next sail session that follows a header action after an interaction.
+- **STAGED, gate 1 (two pairs, one session): sail's "On screen" list prints same-named navigation targets once.** Working form: read the stored page data to count them. Not measured: which of the two `navigate` follows. **Trigger:** the next page where two same-named targets lead to different places.
+- **STAGED, gate 1 (two pages, one session): sail's stored page data (`<site>-ui-concise.yaml`) holds `tooltip` values,** which its printed list does not show. It extends `reference/toolchain.md` §12 on what the YAML carries. **Trigger:** the next tooltip check through sail, with one tooltip also read in a browser.
+
+Promotion candidates: 3 new (staged, above); 3 carried candidates' triggers fired (the grid selection, ruled and re-staged at gate 5; same-text links and the chat field, re-staged); 10 staged carried with no trigger fired (sail validating a form before it submits, not exercised: every submit was valid; text against a list; `testInterface` taking a Map input; the validation-group and character-limit render; `updateInterface` echoing the expression without a file path; the 26.12 versioned function names; `a!agentChatField` taking no suggested questions; the grid's fixed widths adding up past its width; the Sub-Process node as `internal.38`; the card-group amendment): none promoted.
+
+TODO changes:
+- **Closed:** "Run `prompts/037`: the open persona checks, through sail" (✅ 2026-12-29; every check ran, one step of check 11 could not).
+- **Added:** "Assign is not offered on an escalated case" (check 11's failure); "The Value at risk tile's tooltip in both mode names Snowflake for the prediction data"; "What the counterparty and prediction record pages show" (pointer to `browser-walkthrough.md` I1).
+- **Changed:** "Scott's browser walkthrough": 66 steps with I1, and the load it starts from.
+
+**Promotion checkpoint: current through this entry.**

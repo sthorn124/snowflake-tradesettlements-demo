@@ -1,144 +1,125 @@
-# Closeout — 2026-12-29 — prompts/036: a chat answer on the case screen becomes a note
+# Closeout — 2026-12-29 — prompts/037: the open persona checks, through sail
 
-`prompts/036` is on NY. Under a chat answer on the case screen there are two buttons: "Add to the case notes", and "Draft a note to <team>", which opens an editable draft with "Send and log on the case". All seven checks in the prompt passed. NY is prepared on both and read Ready (run 111, loaded 12:37 AM ET on 2026-12-29).
+All 14 checks of `prompts/037` ran. **Thirteen passed in full. Check 11 passed except one step: Assign is not offered on an escalated case, so the assignment could not be made.** The session built nothing and changed no Appian object.
 
-**Two things no session could check, and both are Scott's:**
-- **Nobody has seen a button under a real answer, or a click on one.** A session cannot make the chat answer: `testInterface` holds no conversation, and sail does not list the chat field among a page's components (tried once as `alex.analyst`). The session tested the wording rule, the process, and the chat's card with a stand-in answer.
-- **The four outputs on the three chat agents** (`question`, `noteTopic`, `noteSubject`, `noteBody`, from `agent/ask-agents-note.md`). Scott said on 2026-12-29 that he had made the agent changes. The Dev MCP does not return an agent's outputs, so this session did not check them. If no button shows under a real answer, they are the first thing to look at.
+**NY is prepared on both: run 115, loaded 11:53 AM ET (16:53 UTC), read Ready at 11:55 AM ET.** The console stops reading Ready about 65 minutes after a load, so at about 12:58 PM ET. Scott's walkthrough starts with a Prepare of its own (A3).
 
-The session ran in Claude Code. `credits.py` was not run, so there is no credits or elapsed-time line. The context was summarized once and the work carried on from the summary.
+The session ran in Claude Code. `credits.py` was not run, so there is no credits or elapsed-time line.
+
+## The checks, one line each
+
+Each was read through sail as the persona named, unless it says otherwise. Checks 1 to 11 ran on run 112 (both mode).
+
+| # | Check | Result |
+|---|---|---|
+| 1 | The watchlist, `alex.analyst` | **Passed.** Opened on the top row with the panel filled. Held row's panel: "Confidence 55 of 100, releases on its own at 80". The 14:00 block: "NEEDS YOUR ACTION (3 of 9) · cutoff in the 14:00 hour", "Clear", three rows; picked again, the whole queue. Both tooltips read from sail's stored page data; the Value at risk tile names Snowflake |
+| 2 | The main case before approval, `alex.analyst` | **Passed.** The exposure card's three items word for word, "paid by the seller" in plain ink. No "past fails" line. Both evidence links opened their record. One comment added: the audit trail shows "Note … Alex Analyst" with the text and no "Comment Added" |
+| 3 | The released case (TRD9DEMO03), `alex.analyst` | **Passed.** "CLOSED / The agent released it at 11:39. / No analyst touched it.", no button; "Released with no analyst", "A score of 80 or more releases on its own.", "The fix"; resolved by Fail Prevention AI Agent, "Released by the agent without analyst review."; "paid by us" in `#96590A` |
+| 4 | The escalated case (TRD9DEMO02), `alex.analyst` | **Passed.** "NOTHING NEEDED FROM YOU / With the supervisor.", no button in the pane |
+| 5 | Standing case SO-37, `alex.analyst` | **Passed.** "The agent is assessing this case."; "Not yet scored / Triage has not run on this case yet." |
+| 6 | The main case, `sam.supervisor` | **Passed.** "Diamond Trust's 87 past fails for this reason accrued about 214.8K USD eq. in penalties." |
+| 7 | Standing case SO-44, `sam.supervisor` | **Passed.** "Record how this was settled." with the Record Disposition button in the pane; "Held for your review" with nothing under it, no "Why this score", "The agent's proposal", no evidence row; the assessment opened; Record Disposition opened filled in, with its top line. Closed without submitting |
+| 8 | The Supervisor page's four tooltips, `sam.supervisor` | **Passed,** each word for word |
+| 9 | Approve Plan unchanged, `alex.analyst` | **Passed.** A fresh read 71 s after the submit: closed, "Accepted as proposed." |
+| 10 | The Supervisor page after that close, `sam.supervisor` | **Passed.** "$230.7K", "57% of the ~$403.8K this book loses to fails in a month"; "190", "of 215 cases closed · 25 settled late"; "63%", "136 of 215 cases closed with no analyst"; 58, 61, 65, 68; "▲ 10 points in four weeks · gate held at 80 throughout" |
+| 11 | The escalated case, `sam.supervisor` | **Passed except the assignment.** "NEEDS YOU / Decide this escalation.", no button in the pane. **The header lists Record Disposition and Add Comment; Assign is not there.** Record Disposition opened empty; "Settled - Funding Received" and a note were submitted. Fresh read: resolved by Sam Supervisor, "Accepted as proposed.", the note; Cutoff "Resolved / cutoff 29 Dec 14:08"; no priority chip |
+| 12 | Snowflake only (run 113) | **Passed.** Main case with the detail and assessment open (`alex.analyst`): no "Databricks", no "Genie"; "4 answers"; no "Genie:" sentence. Watchlist (`alex.analyst`) and Supervisor page (`sam.supervisor`): no "Databricks". Design-account render: five logos, all "Live from Snowflake" |
+| 13 | Databricks only (run 114) | **Passed.** `alex.analyst`'s 12 rows are all EQ_FLOW; `sam.supervisor`'s 16 add FX_DESK, CREDIT and ETF_MM. Main case (`alex.analyst`): no "Snowflake", no "Cortex"; "Genie: … 228 settlement fails in total, 87 for insufficient securities". Escalated case (`sam.supervisor`): "Genie: … 227 settlement fails in total, 70 for funding gap". Supervisor page: no "Snowflake". Design-account render: five logos, all "Live from Databricks" |
+| 14 | Prepare using both | **Passed.** Run 115: "Ready to present on Snowflake and Databricks. Loaded today at 11:53 AM by Scott Thorn." |
+
+No check was skipped, and none moved to the walkthrough because a tooltip could not be read: sail's stored page data held all six.
+
+## The one failure
+
+**Check 11, the assignment.** The prompt says: "Assign it to `alex.analyst`: the audit trail gains "Assigned to Alex Analyst"". As `sam.supervisor` on the escalated case SO-556 the header offered Record Disposition and Add Comment only. The action's tooltip, read on the watchlist's panel: "Assign - Assign this case to an analyst. Offered while the case is still awaiting a person: New, in triage, or awaiting review." So the screen does not offer Assign on an escalated case, and nothing was fixed.
+
+Nothing else of the run could take the assignment (the main case was closed, three were released), and the prompt forbids a write on a standing case.
 
 ## Scope and identity
 
-- **Dev MCP**, as `scott.thorn@appian.com`: every read, write, render, process start and both Prepares. Group readback at preflight: `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Analysts` holds `alex.analyst` alone; `SO Supervisors` holds 12 users, `sam.supervisor` and the design account among them; `SO Demo Admins` holds 10 users. Its reads are full scope.
-- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live; `SO Analysts`, desk EQ_FLOW): read the escalated case SO-546 and opened the note on it; tried the chat once; on the main case SO-545 opened and closed every link, drove the Approve Plan dialog, and submitted one approval. The process it started (268492718) read back with `initiator` `alex.analyst`. Then two fresh reads of SO-545.
-- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`, live): one read of SO-546.
-- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, any throwaway object. One subagent made four `testInterface` calls and reported what the renders held; it wrote nothing.
-- **Preflight:** plan real; 20 record types listed; plugin and server 26.9.35, build `20261207-185142` against the pin `20260930-110421` (drift, reported and not acted on; the App Market has 26.9.40); sail 26.9.35; the repo's `appian-supplemental` equals the installed copy (2026-12-08). The start-up report's own sail check failed as before (standing TODO item); both personas were checked by hand. The default `~/.sail` holds an expired session for another account, not touched.
-- **`git pull origin main`** at the start: fast-forward `3d32423..db2629b`.
+- **Dev MCP,** as `scott.thorn@appian.com`: four Prepares, the run-state reads (through `validateExpression`, no object created), three `getProcessInstance` reads, two `testInterface` renders of `SO_caseDetail`. Group readback at preflight: `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Analysts` holds `alex.analyst` alone; `SO Supervisors` holds 12 users, `sam.supervisor` and the design account among them; `SO Demo Admins` holds 10 users. Its reads are full scope.
+- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live; `SO Analysts`, desk EQ_FLOW): checks 1 to 5 and 9, and his halves of 12 and 13.
+- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`, live; `SO Supervisors`): checks 6, 7, 8, 10 and 11, and his halves of 12 and 13.
+- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, any throwaway object, any subagent.
+- **Preflight:** plan real; 20 record types listed; plugin and server 26.9.35, build `20261207-185142` against the pin `20260930-110421` (drift, reported and not acted on; the App Market has 26.9.40); sail 26.9.35; the repo's `appian-supplemental` equals the copy installed for Claude Code (2026-12-08). The start-up report's own sail check failed as before (standing TODO item); both personas were checked by hand. The default `~/.sail` holds an expired session for another account, not touched.
+- **`git pull origin main`** at the start: fast-forward `a271f1e..a5a4694`.
 
-## What changed, by object
+## What changed
 
-Versions from readback. Four objects were created; nothing was deleted.
+**No design object was created, changed or deleted.**
 
-| Object | Version | What |
-|---|---|---|
-| `SO_chatNoteTexts` (new, `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650393`) | 1 | The case note, the team from the agent's topic, the draft's subject and body. No query |
-| `SO_sendNoteCase` (new, `0001f0f0-17ee-8000-31eb-7f0000014e7a`) | 1.0 | Refuses, or stores one `SO Case Message` of kind `TEAM_NOTE`; returns `ok` and `message` |
-| `SO_PM_SEND_NOTE_CASE` (new, `…_650400`) | 1 | Constant → `SO_sendNoteCase` |
-| `SO_PM_ADD_COMMENT_CASE` (new, `…_650406`) | 1 | Constant → `SO_addCommentCase`, which did not change |
-| `SO_caseChat` | 2 → 3 | Saves the four new outputs; the two buttons; the draft; inputs `signal` and `testAnswer` |
-| `SO_caseStory` | 5 → 7 | One row per note sent to another team (7 is the description) |
-| `SO_caseDetail` | 37 → 39 | A counter the chat changes, so notes and messages re-read (39 is the description) |
-| `SO_caseScreenFacts` | 4 → 6 | Also returns `qty` and `messages` (6 is the description) |
+**Three writes by the personas, all on run 112's demo cases, which run 113's Prepare deleted:**
 
-- The five sources read back equal to `.work/p36/`. `SO_casePlanCard`, `SO_caseEvidence` and `SO_caseMore` came out of the generator equal to `prompts/035`'s and were not saved.
-- `SO_sendNoteCase`'s security, read back: administrator `SO Administrators`; viewer `SO Users`, `SO Supervisors`, `SO Analysts`, as `SO_approvePlanCase`.
-- The `SO Case Message` record type, `SO_addCommentCase`, `SO_approvePlanCase` and the three chat agents were not changed by this session.
+| Write | Case | Process | `initiator`, read through the Dev MCP |
+|---|---|---|---|
+| Add Comment | SO-555 (main) | 54114 | `alex.analyst` |
+| Approve Plan, unchanged | SO-555 (main) | 54116 (`SO_approvePlanCase` 15.0; 50.9 s from start to the close) | `alex.analyst` |
+| Record Disposition | SO-556 (escalated) | 268492750 | `sam.supervisor` |
 
-## How it works
+The assignment was not made. No standing case was written: on SO-44 the form was opened and left with `sail back`.
 
-- **The chat agent** hands back, beside its findings, the person's question, a topic (one of five, or NONE), a subject and one or two sentences with the figures.
-- **`SO_chatNoteTexts`** turns those into the two texts.
-  - The case note: 'Asked the Fail Prevention AI Agent: "<question>"', then one line per platform that answered.
-  - The team, from the topic: COUNTERPARTY_RECORD → Relationship Management; CLIENT_DELIVERY → Client Service; OUR_FUNDING → Treasury Funding Desk; COUNTERPARTY_CREDIT → Credit Risk; BOOKING_ERROR → Trade Support (<desk>). NONE, an unknown topic or no sentences: no team, and only the first button shows.
-  - The draft's body: the agent's sentences; a line about the case composed by Appian from the page's values, with the plan's lead when the case has a plan; the team's standard request.
-- **"Add to the case notes"** starts the existing `SO_addCommentCase` with the case note, so it is a comment under the person's name. The button is then disabled until the next answer, and a line reads "Added to the case notes at <hh:mm>."
-- **"Draft a note to <team>"** opens the draft: To and why that team, a Subject field, the body, "Send and log on the case" and "Discard".
-- **Send** starts `SO_sendNoteCase` and waits for it. The process refuses a missing case, a team not in the table, an empty subject or body, a subject over 255 characters and a body over 4,000, and then writes nothing. Otherwise it stores one message: `TEAM_NOTE`, sent, from "Settlement Operations", to the team, by the person. No status change, no event, no reply. On success the draft closes and a line reads "Sent to <team> at <hh:mm> and logged on the case."; otherwise the draft stays open with "The note was not sent." and the process's sentence.
-- **The page** re-reads its notes and messages when the chat changes a counter after an add or a send. "What happened" gains a row, "<Person> sent a note to <team>." with "Read"; the audit trail lists the message and the note.
-- The case screen is generated by `.work/gen/p36_build.py` from the templates in `.work/p36/tpl/`. The next change to the case screen starts from `.work/p36/`.
+**Four Prepares** (`SO_prepareRun`, run name DEMO), each state read through `SO_demoRunState`, not the console page:
 
-## Verified
+| Run | Mode | Pressed (UTC) | Read | Cases |
+|---|---|---|---|---|
+| 112 | BOTH | 16:37:44 | RUNNING once, with four of five cases triaged; the watchlist 30 s later showed all five in their lanes | SO-555 to SO-559 |
+| 113 | SNOWFLAKE | 16:47:02 | READY, "Ready to present on Snowflake. …" | SO-560 to SO-564 |
+| 114 | DATABRICKS | 16:49:48 | READY, "Ready to present on Databricks. …" | SO-565 to SO-569 |
+| 115 | BOTH | 16:53:15 | READY at 11:55:20 AM ET | SO-570 Pending Analyst (main), SO-571 Escalated, SO-572 to SO-574 Resolved - Straight Through |
 
-As the design account unless a persona is named. Printed results are in `.work/p36/checks/`.
-
-1. **`SO_chatNoteTexts`:** a truth table of 15 rows through `validateExpression`, all pass; a control with one expectation wrong failed (`1:P 2:F`).
-2. **`SO_sendNoteCase` on the escalated case SO-546:**
-   - a valid note stored and read back field by field (id 170: `TEAM_NOTE`, SENT, to Relationship Management, the subject, three paragraphs, `sentBy` the design account);
-   - an unknown team, a body of three spaces and a body of 4,001 characters each answered `ok` false with its sentence, and the case still held one `TEAM_NOTE`;
-   - a case id that does not exist answered "Case SO-999999 was not found.", with the write never run;
-   - `SO_addCommentCase` with a case note stored a comment under the design account's name.
-3. **`SO_caseChat` with a stand-in answer, three renders, no error:** two buttons, the second "Draft a note to Relationship Management"; with the draft open, the To line, "Owns the relationship and raises it at the service review.", the subject and three paragraphs; with topic NONE, "Add to the case notes" alone.
-4. **The page on SO-546:** no error; "What happened" holds "00:31 USR Scott Thorn sent a note to Relationship Management." with "Read". `SO_caseStory` with everything open: the note under its row, and the audit trail lists "Note · Scott Thorn" and "Message sent · Scott Thorn · To Relationship Management: <subject>".
-5. **Personas through sail:** as `alex.analyst` the row shows and "Read" opened the note; the chat cannot be driven through sail. As `sam.supervisor` the row shows.
-6. **As `alex.analyst` through sail on the main case SO-545:**
-   - every link opened its content and closed again: "Read it" on both plan halves, "Show the detail", "Read the reply", "See the 14 cases", "Read the agent's written assessment", "Full audit trail";
-   - the dialog: 80,000 changed the second line, the subject and the "Borrow" line and showed "Why you changed it"; Reset put 100,000 back and removed the reason field; 100,001 read "Enter a whole number from 1 to 100,000.";
-   - an approval that changed only the "Why" line, with a reason: the event starts "Plan approved with the borrow request edited:", "What happened" reads "Alex Analyst approved the plan and edited the borrow request.", the borrow half reads "Alex Analyst edited the borrow request." with the reason, and 72 seconds after the start the case had closed itself and the Resolution card read "Accepted with a change." with no "Borrowed" sentence.
-7. **Prepare using both:** run 111, READY, "Ready to present on Snowflake and Databricks. Loaded today at 12:37 AM by Scott Thorn." Main case SO-550, escalation SO-551, released SO-552 to SO-554. Read through `SO_demoRunState`, not from the console page. The test note and the approval went with run 110's cases.
-
-## Not verified
-
-- A real chat answer, and every click after it: both buttons, both confirmation lines, both failure lines, Discard, a second answer clearing the draft. The two process starts in the buttons were accepted when saved and have never run from the screen.
-- The four outputs on the chat agents.
-- The page showing a note without a refresh: nothing clicked a button, so nothing changed the counter.
-- The draft's required check and character limits in a browser. The render showed neither on the two fields. The process refuses an empty subject or body and a long body whatever the fields do.
-- A persona starting either process from the chat: every start was the design account's.
-- A note sent between two steps of "What happened"; a note to Trade Support; the chat in a one-platform mode.
-- Geometry: the buttons and the draft inside the chat's card.
-- An open page updating itself after the approval of check 6: both reads were fresh fetches.
-- The new run's cases (SO-550 to SO-554) were not rendered.
-
-## Browser checklist (Scott)
-
-NY is prepared on both, run 111, loaded 12:37 AM ET. **The main case's cutoff is about three hours after that load, so by morning the console will not say "Ready to present": press Prepare using both first. The case ids will change.** As `alex.analyst`, on the main case, in both mode:
-
-1. Ask "Does Diamond Trust's record back up this prediction?". Under the two platform boxes, two buttons appear: "Add to the case notes" and "Draft a note to Relationship Management". If none shows, check the four outputs on `SO_AskAgentBoth`.
-2. "Add to the case notes": "Added to the case notes at <time>." appears, the button greys out, and "Full audit trail" shows a Note under Alex's name with the question and both answers.
-3. "Draft a note to Relationship Management": the draft opens with a subject and three paragraphs, and the figures match the answer.
-4. Edit a sentence and press "Send and log on the case": the draft closes, "Sent to Relationship Management at <time> and logged on the case." appears, and "What happened" gains "Alex Analyst sent a note to Relationship Management." without a refresh. "Read" shows the note as edited.
-5. "Discard" closes a draft and writes nothing.
-6. Ask "How unusual is this trade?": only "Add to the case notes" shows.
-7. Ask a second question after sending: the buttons come back for the new answer, and both confirmation lines are gone.
-8. The buttons and the draft fit inside the chat's card, with nothing cut off.
-9. Clear the subject or the body and press Send: the field asks for it and nothing is sent.
-
-Still open from earlier prompts (`TODO.md`): all eight checks of `prompts/034b`; of `prompts/034`, the chat inside its card, Trade details, the other cases and a Snowflake-only run; of `prompts/035`, the dialog's two cards side by side, the change on the case screen, the close on an open page, a fresh case approved as written and the watchlist's panel.
-
-## Deviations from the prompt
-
-- A limit of 255 characters on the subject, in the process and on the field. The prompt limits the body only.
-- Wordings the prompt does not give: "The note was not added."; "A note was sent to <team>." where a message names no sender; "The note names no team."; "The note could not be stored. <error>".
-- The case note is cut at 4,000 characters with " …".
-- `SO_chatNoteTexts` also returns `answered`, `request` and `teams`; a second constant, `SO_PM_ADD_COMMENT_CASE`; `SO_caseScreenFacts` returns two more values.
-- Check 1's control is two rows, not the whole table.
-- In check 6 one press landed on another link, because sail renumbers unnamed links. Every link in the prompt's list was still opened and closed.
-- The pack's `references/process-models.md` was not read before the process model was created; the model was built from `SO_addCommentCase` and `SO_approvePlanCase` as read from NY.
-- Two Prepares: the first before the checks, because the run at the start was loaded before that day.
-
-## Rulings needed (Scott)
-
-- The session's wordings and the 255-character subject limit, above.
-- The reason-only event text, "Plan approved with the borrow request edited: …", carried from `prompts/035`. It ran on NY for the first time in check 6.
-- Whether "i made the agent changes" covered the four outputs on all three agents. Step 1 of the checklist answers it.
+**Repo:** `.work/p37/checks/` holds the printed sail outputs (the renders were not kept).
 
 ## Findings
 
-- `=` between one text and a list of text gives one Boolean and compares the text with the whole list written as text: `"a" = {"a", "b"}` is false, `"a; b" = {"a", "b"}` is true, and `1 = {1, 2}` is `true; false`. `contains(list, text)` does what was meant. This is the cause of a defect session 29 found and could not explain.
-- sail does not list an agent chat field among a page's components.
-- sail names a link by its text only while the text is unique on the page; the numbers of the unnamed ones move.
-- `testInterface` took a Map input as a JSON object.
-- A field in a validation group renders `required` false in `testInterface`'s tree.
+- **Assign is not offered on an escalated case** (above). Not read: standing case SO-45, which is In Remediation and held by Sam Supervisor. `project.md` calls it "a ready-made reason to open the Assign action from the supervisor's own screen"; by the tooltip's words Assign is not offered on it either.
+- **The two record pages behind the evidence links.** "Diamond Trust" and "Prediction TRD9DEMO01" each opened a record view. sail listed its title and the tabs Summary and Related Actions, and nothing else. Whether the pages are empty or sail did not read their content is not known: walkthrough step I1.
+- **The Value at risk tile's tooltip in both mode:** "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here." The figure is Snowflake notional, so the check passed. In both mode the predictions are read from Databricks.
+- **`alex.analyst` is offered Record Disposition on an escalated case.** The action's tooltip says an escalated case is one "which a supervisor closes out". Not pressed.
+- **sail, four things:** a second row's handle on a grid that opens with a row selected answers "Nothing changed" until the selected row is deselected first; after one interaction on a record view the header's actions are no longer navigation targets until `reload --fresh`; two navigation targets of the same name print once in its list; its stored page data holds tooltips, which the printed list does not show.
+
+## Not verified
+
+- The assignment and "Assigned to Alex Analyst".
+- What the two record pages show under their titles (I1).
+- Run 112 read as Ready.
+- The console page itself.
+- Everything in `browser-walkthrough.md`: layout, logos as drawn, a page changing by itself, the chat. sail's list of the main case's page holds no chat field.
+
+## Deviations
+
+- Check 11: the disposition was recorded with no assignment before it.
+- Check 2: the comment was added after a fresh reload and before the detail was reopened, because the header's actions had left sail's list.
+- Check 13: "every row is on EQ_FLOW" was read from the trade ids against `.work/standing-cases.md`; the grid has no desk column.
+- Checks 12 and 13 also searched for "Genie" and "Cortex" on every page read.
+- Three sail interactions after check 14, on run 115 as `alex.analyst`: the 14:00 block picked and cleared, to read its third row's cutoff (14:58, 14:30, 14:15). No write.
+
+## Scott's browser checklist
+
+`browser-walkthrough.md`, Parts A to H, and one step this session added:
+
+- **I1.** As `alex.analyst`, on the main case with "Show the detail" open (C8): press "Diamond Trust" on the Snowflake card, go back, then press "Prediction TRD9DEMO01" on the Databricks card. Say what each record page shows under its title.
+
+## Rulings needed
+
+1. **Assign on an escalated case:** leave it as it is and change the talk track for SO-45, or offer Assign on Escalated and In Remediation cases.
+2. **The Value at risk tooltip's words in both mode:** "over the trade and prediction data".
 
 ## Promotion candidates
 
-5 new (4 staged, 1 discarded); 1 carried candidate's trigger fired and was ruled and re-staged at gate 5 (a text compared with a list: measured with controls, not promoted here because the skill's source of truth is the Kiro workspace and no docs page was looked up); 8 staged carried; none promoted. Details in `BUILD_LOG.md`, 2026-12-29 session 30. Promotion checkpoint: current through that entry.
+3 new, all staged at gate 1: sail dropping the header's actions after an interaction; sail printing same-named navigation targets once; sail's stored page data holding tooltips. 3 carried candidates' triggers fired: the sail grid selection (the failing form tried first, then the working form: measured, re-staged at gate 5); same-text links and the chat field (seen again, re-staged). 10 staged carried with no trigger fired. None promoted: the skill's source of truth is the Kiro workspace.
 
 ## TODO changes
 
-- **Closed:** "`prompts/036`, a chat answer becomes a note: three design calls".
-- **Struck as covered by check 6 through sail:** the links in "Browser checks of `prompts/034` that `prompts/034b` did not replace"; items 2, 3 and 4 of "Browser checks of `prompts/035`". No check of `prompts/034b` was covered: all eight are geometry or an open page updating itself.
-- **Changed:** "Three things `prompts/035` left" (the reason-only event text has now run); "Four outputs on each chat agent" (`prompts/036` ran on Scott's word; no session can check them).
-- **Added:** "Browser checks of `prompts/036`"; "Things `prompts/036` left that nobody has ruled on or measured" (six).
+- **Closed:** "Run `prompts/037`: the open persona checks, through sail".
+- **Added:** "Assign is not offered on an escalated case"; "The Value at risk tile's tooltip in both mode says the prediction data is Snowflake's"; "What the counterparty and prediction record pages show".
+- **Changed:** "Scott's browser walkthrough": 66 steps with I1, and the load it starts from.
 
 ## BUILD_PLAN changes
 
-- Phase 12, Frame C: ✅ 2026-12-29, with two open sub-items (Scott's browser checks of `prompts/036`; the things it left unruled or unmeasured).
-- The open browser-check lines of `prompts/034` and `prompts/035` mark what check 6 covered.
+`prompts/037` ticked (2026-12-29), with two open lines under it: the walkthrough, and the three items the checks left.
 
-## Files
+## Other records
 
-- `.work/p36/`: the six interfaces, `SO_caseScreenFacts` and `SO_chatNoteTexts` as deployed, the templates, and `checks/`.
-- `.work/gen/p36_build.py`, `p36_chatNoteTable.sailt`, `p36_noteRead.sailt`; `.work/pm_SO_sendNoteCase.md`.
-- `.kiro/steering/project.md`: the `SO Case Message` entry, a new entry "A chat answer becomes a note", and the case screen's entries for `SO_caseChat`, `SO_caseStory`, the page's refresh and the generator, changed in place.
+- `BUILD_LOG.md`: session 31 appended; promotion checkpoint current through it.
+- `browser-walkthrough.md`: I1 added under Part I; nothing else changed.
+- `project.md`, Files in this repo: one line for `browser-walkthrough.md`, with the fact about Assign.

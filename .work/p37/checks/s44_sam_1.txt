@@ -1,0 +1,75 @@
+✓ Followed "TRD000774" → record view: TRD000774
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 19 actions you can take and 51 read-only values:
+    "TRD000774 — SSE LN  ·  Case SO-44" <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "⤴ Assign" <navigate> — opens a related action form
+    "⤴ Escalate" <navigate> — opens a related action form
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "B  SSE PLC  ·  BUY 20,100 shares  ·  1.6M GBP" <display>
+    "⤴ SSE PLC" <navigate> — opens a record view
+    "desk FX_DESK" <display>
+    "Counterparty\nDelta Securities\nthe seller" <display>
+    "Fail probability\n87%  Critical\npredicted: funding gap" <display>
+    "Cutoff\n2h 16m\n14:00 · confirmation takes 3h 29m, does not fit" <display>
+    "NEEDS YOU\nRecord how this was settled.\nThe form opens with the agent's proposal filled in." <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 29 Dec 10:30" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "55 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "APPIAN'S RULE\nHeld for your review" <display>
+    "The agent's proposal\nWe are short the cash to pay for this trade." <display>
+    "Treasury funding chase" <display>
+    "IF IT FAILS\n~1.2K GBP\npaid by us, at 7.2 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~161 GBP\nCSDR-style accrual" <display>
+    "Read the agent's written assessment" <display>
+    "➤ TRD000774 — SSE LN  ·  Case SO-44 / Read the agent's written assessment" <click>
+    "What happened" <display>
+    "10:30" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "Now" <display>
+    "Waiting for you to record the disposition." <display>
+    "Full audit trail" <display>
+    "➤ TRD000774 — SSE LN  ·  Case SO-44 / Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nMon 28 Dec" <display>
+    "Settles\nTue 29 Dec  T+1" <display>
+    "Desk\nFX_DESK" <display>
+    "Broker confirmation lag\n3h 29m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nGB0001ABC9A9" <display>
+    "Settles at\nCREST" <display>
+    "Matched\nYes" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nDelta Securities" <display>
+    "⤴ Delta Securities" <navigate> — opens a record view
+    "Region\nNorth America" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n20.5%" <display>
+    "Ops contact\nDelta Securities Settlements\n+1 212 728 6082" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~161 GBP / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~1.2K GBP\nat 7.2 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "Delta Securities' 67 past fails for this reason accrued about 104.2K USD eq. in penalties." <display>
+    "DELTA SECURITIES — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Tue 1 Jul, TRD005008, JNJ US, Counterparty default, 3.1M USD | Sun 15 Jun, TRD001756, STW AU, Insufficient securities, 2.7M AUD | +3 more on this page" [READONLY]
+    "⤴ TRD005008" <navigate> — opens a record view
+    "⤴ TRD001756" <navigate> — opens a record view
+    "⤴ TRD031659" <navigate> — opens a record view
+    "⤴ TRD027483" <navigate> — opens a record view
+    "⤴ TRD036667" <navigate> — opens a record view
+    "5 most recent · 0 of 5 on funding gap — a different pattern from this case" <display>
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)
