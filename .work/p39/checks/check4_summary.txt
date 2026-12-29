@@ -1,0 +1,15 @@
+
+check 4, as alex.analyst, standing case SO-36 (TRD026800), 22:27:47Z
+✓ Followed "TRD026800" → record view: TRD026800
+    "TRD026800 — ENGI FP  ·  Case SO-36" <display>
+items that open a record view: 0
+stored page data: RecordLink 0; trade ids in the grid: TRD003842 TRD014105 TRD021939 TRD026800 TRD034225 TRD040289 
+error lines: 0
+6:    "TRD026800 — ENGI FP  ·  Case SO-36" <display>
+11:    "S  Engie SA  ·  SELL 42,900 shares  ·  11.8M EUR" <display>
+13:    "Counterparty\nVanguard Prime\nthe buyer" <display>
+27:    "Read the agent's written assessment" <display>
+28:    "➤ TRD026800 — ENGI FP  ·  Case SO-36 / Read the agent's written assessment" <click>
+37:    "➤ TRD026800 — ENGI FP  ·  Case SO-36 / Full audit trail" <click>
+57:    "Name\nVanguard Prime" <display>
+61:    "Ops contact\nVanguard Prime Settlements\n+1 212 018 7294" <display>

@@ -1,0 +1,17 @@
+check 3, as sam.supervisor, SO-581 (TRD9DEMO02) with the detail open, 22:27:39Z
+✓ Interacted with settlement-ops
+items that open a record view: 0
+stored page data: RecordLink 0; trade ids in the grid: TRD001667 TRD003473 TRD016391 TRD030810 TRD048339 
+error lines: 0
+1:$ sail --data-dir ~/.sail-sam.supervisor interact settlement-ops ➤ TRD9DEMO02 — BATS LN  ·  Case SO-581 / Show the detail   (as sam.supervisor via sail, 2026-12-29T22:27:39Z)
+5:  - "6ef5da277cc97f3baa1c341d0206c235" = "TRD9DEMO02 — BATS LN  ·  Case SO-581"  (removed)
+8:  - "➤ TRD9DEMO02 — BATS LN  ·  Case SO-581 / Show the detail"  (removed)
+12:  - "fa508aa7b61a4c008671ae878c2e895f" = "227\nsettlement fails for Horizon Securities"  (removed)
+15:  - "➤ TRD9DEMO02 — BATS LN  ·  Case SO-581 / Full audit trail"  (removed)
+24:  + "7d5be21968b8639c210382b796b81cb9" = "From SETTLEMENT_HISTORY"  (added)
+27:  + "9512eb2108d58a1d4844cb235051f692" = "From trade_predictions"  (added)
+39:    "B  British American Tobacco PLC  ·  BUY 640,000 shares  ·  19.6M GBP" <display>
+44:    "NEEDS YOU\nDecide this escalation." <display>
+66:    "From SETTLEMENT_HISTORY" <display>
+69:    "From trade_predictions" <display>
+102:    "Name\nHorizon Securities" <display>

@@ -1,0 +1,7 @@
+sail's stored page data for the main case as it opens (as alex.analyst), 22:27:03Z
+trade ids of the recent fails grid: TRD005628 TRD022509 TRD030691 TRD038941 TRD040796 
+RecordLink components: 0
+link types present:
+  18 DynamicLink
+   5 RelatedActionLink
+ 151 link

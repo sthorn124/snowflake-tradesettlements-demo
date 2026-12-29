@@ -1,0 +1,109 @@
+$ sail --data-dir ~/.sail-sam.supervisor load settlement-ops Watchlist --fresh   (as sam.supervisor via sail, 2026-12-29T22:27:23Z)
+✓ Loaded settlement-ops page hDGI5A
+
+On screen there are 21 actions you can take and 60 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Tue 29 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 17:27:23  ·  refreshes every 30s" <display>
+    "16" <display>
+    "Predicted fails — open\n12 need action · 4 escalated" <display>
+    "262.4M USD eq." <display>
+    "Value at risk\nacross 16 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "13" <display>
+    "Straight-through today\n13 of 15 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  17:24 today  ·  15 trades on your desk" <display>
+    "10 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 13 cleared trades" <display>
+    "➤ Show the 13 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "2\n11.8M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "20:00" <display>
+    "4\n35.3M" <display>
+    "➤ 4" <click>
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "·" <display>
+    "23:00" <display>
+    "·" <display>
+    "00:00" <display>
+    "·" <display>
+    "01:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "02:00" <display>
+    "·" <display>
+    "03:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "04:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 2 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (12)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 32m 19:00, Agent assessing Unassigned | TRD000774, Buy SSE LN Equity · SSE PLC, Delta Securities, 1.6M GBP, 87% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 55 ▇▇▇▇▇▇▇▇┃▇▇, 2h 32m 20:00, Record how it settled Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☑ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD000774"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD030857"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD022363"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD000774" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD030857" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD022363" <navigate> — opens a record view
+    "showing top 6 by priority     View all 12" <display>
+    "➤ View all 12" <click>
+    "ESCALATED — WITH SUPERVISOR (4)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 12:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 19:55 | +2 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  ULVR LN" <display>
+    "1h 32m\nto cutoff · 19:00" <display>
+    "Unilever PLC" <display>
+    "Position\nBUY 28,400 shares" <display>
+    "Counterparty\nBeacon Finance" <display>
+    "Value\n8.3M GBP" <display>
+    "Settles\nTue 29 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 32m <display> = "78%"
+    Broker confirmation lag   1h 59m <display> = "100%"
+    "Does not fit the window — confirmation takes 2.0h against only 1.5h remaining, so the remediation cannot complete before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n75%  ·  Critical tier" <display>
+    "Predicted reason\nOperational error" <display>
+    "Counterparty fail history  \n20.5%  ·  12 mo  ·  High tier" <display>
+    "Not yet scored" <display>
+    "⤴ Assign" <navigate> — opens a related action form
+    "Open case →" <display>
+    "⤴ Open case →" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

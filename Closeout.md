@@ -1,102 +1,91 @@
-# Closeout — 2026-12-29 — prompts/038: rulings and wording from the sail checks
+# Closeout — 2026-12-29 — prompts/039: the case screen links to no blank page
 
-All four parts of `prompts/038` are done and **all seven checks passed**. Three screens and one record action changed on NY. Check 6 found that **the two record pages behind the case screen's evidence links are blank under their titles**; nothing was fixed, and what the links should open is a ruling for Scott.
+`prompts/039` ran on Scott's ruling, "Remove the links", and **all four checks passed**. Five record links on the case screen are now plain text, so nothing on that screen opens a blank record page. No record page was built, and the eight trade-data record types are as they were.
 
-**One thing the prompt said not to do, and the session did:** the prompt says to stop if an object on NY does not equal its repo copy. Two did not (the watchlist and the Supervisor page), only in the site's own versioned function names, and the session went on. The detail is under Deviations.
+**NY is prepared on both: run 117, loaded 5:24 PM ET (22:24 UTC), read Ready at 5:28 PM ET.** The console stops reading Ready about 65 minutes after a load, so at about 6:29 PM ET. Scott's pass starts with a Prepare of its own.
 
-**NY is prepared on both: run 116, loaded 3:48 PM ET (20:48 UTC), read Ready at 3:56 PM ET.** The console stops reading Ready about 65 minutes after a load, so at about 4:53 PM ET. The main case of that run, SO-575, is assigned to Alex Analyst (check 3). Scott's walkthrough starts with a Prepare of its own, which clears it.
-
-The session ran in Claude Code. `credits.py` was not run, so there is no credits or elapsed-time line.
+This is the same Claude Code session that ran `prompts/038` earlier today. That work was closed out and pushed at `558621b`, and the planning chat accepted it (`TODO.md`); its record is `BUILD_LOG.md` session 32. This file covers what came after. `credits.py` was not run, so there is no credits or elapsed-time line.
 
 ## What changed on NY
 
 | Object | Version | Change |
 |---|---|---|
-| `SO Settlement Case`, action **Record Disposition** (`9201002c-3c53-4792-bda6-cba2fbf77975`) | record type 39 → 40 | Its security expression only. On an Escalated case it is offered to members of `SO Supervisors`, by `a!isUserMemberOfGroup(username: loggedInUser(), groups: cons!SO_SUPERVISORS_GROUP)`, the test `SO_caseNextStep` uses. Every other status is as before. Name, form, process, description unchanged. The other four actions were not touched |
-| `SO_analystWatchlist` | 35 → 36 | The Value at risk tile's tooltip in BOTH mode starts "Live from Snowflake: the value of the trades Databricks flagged, read from Snowflake's trade data, not copied here." The one-platform sentences are unchanged. No logo added or moved |
-| `SO_supervisorCommand` | 26 → 27 | The same |
-| `SO_caseChat` | 3 → 4 | The welcome's fail-rate question gives a name ending in s the apostrophe alone: "How does Horizon Securities' settlement fail rate compare with the rest of the book?" Its description names the new generator |
+| `SO_caseDetail` | 39 → 40 | Header row, first cell: the instrument's name is text. Same words, bold, in the cell's ink |
+| `SO_caseEvidence` | 6 → 7 | Open detail, the counterparty-history card and the risk-drivers card: the linked name on the right is gone, and "From <table>" stands alone. Appian's two cards keep their links, which open in place |
+| `SO_caseMore` | 3 → 4 | TRADE & COUNTERPARTY: the counterparty's name is text, bold, in the card's ink (`#1B2330`; it was the link blue). Recent fails grid: each trade id is text in the grid's ink |
 
-**Not changed:** the case screen's other five interfaces and `SO_caseScreenFacts` (the generator's output for each equals `.work/p36/`'s), `SO_kpiCard`, `SO_caseNextStep`, every process model. Nothing was created and nothing deleted.
+The record-type locals nothing reads any more are gone from the three (`dr_rt_instrument`, `dr_rt_counterparty`, `dr_rt_trade`, `hRt`, `dRt`, `tradeIdVal`, and `cptyId` from the evidence piece). Each description says what changed.
 
-**Data:** one Prepare on both (process 268492818; run record 116; cases SO-575 Pending Analyst, SO-576 Escalated, SO-577 to SO-579 Resolved - Straight Through). One write on it: Assign on SO-575 as `alex.analyst` (process 54202). No standing case was written.
+**Not changed:** `SO_casePlanCard`, `SO_caseStory`, `SO_caseChat` and `SO_caseScreenFacts` (the generator's output for each equals the deployed copy); every record type; the links to a case on the watchlist, its preview panel and the Supervisor page.
+
+**Data:** one Prepare on both (process 536926035; run record 117; cases SO-580 Pending Analyst, SO-581 Escalated, SO-582 to SO-584 Resolved - Straight Through). The personas only read. Nothing was deleted and no throwaway object was created.
 
 ## The checks
 
-Each line names the account. The printed outputs are in `.work/p38/checks/`.
+The printed outputs are in `.work/p39/checks/`.
 
 | # | Check | Result |
 |---|---|---|
-| 1 | Readback, design account | **Passed.** `listRecordTypeActions` returns the expression as sent. `validateDesignObjects` on the record type: no error, no warning. Before the save, the truth table with each persona's username: Escalated false for `alex.analyst`, true for `sam.supervisor`; both resolved statuses false for both; every other status, and no status, true for both |
-| 2 | Who is offered Record Disposition, through sail | **Passed, all four.** `alex.analyst` on the escalated case SO-576: Add Comment alone, pane "NOTHING NEEDED FROM YOU / With the supervisor." `sam.supervisor` on the same case: Record Disposition and Add Comment, pane "NEEDS YOU / Decide this escalation." `alex.analyst` on the main case SO-575: Record Disposition, Assign, Escalate, Add Comment, and Approve Plan in the pane. `alex.analyst` on standing case SO-38 (in remediation): Record Disposition, Escalate, Add Comment; not pressed |
-| 3 | Assign, `alex.analyst` through sail, on the main case | **Passed.** The picker offered "Alex Analyst" for "Alex"; submitted (process 54202; the Dev MCP read `initiator` `alex.analyst`). After a reload the audit trail opens with "Assigned   29 Dec 15:52  ·  Alex Analyst / Assigned to Alex Analyst" |
-| 4 | The tooltip in both mode, from sail's stored page data | **Passed.** The watchlist as `alex.analyst` and the Supervisor page as `sam.supervisor` both read the new sentence, then the conversion-basis note. Logos as before: watchlist 2 Snowflake and 2 Databricks, Supervisor 1 and 1. The one-platform sentences are shown unchanged by the two sources' diffs; no one-platform Prepare was run, as the prompt says |
-| 5 | The apostrophe, one render of the escalated case as the design account | **Passed.** The welcome reads "Does Horizon Securities' record back up this prediction?" and "How does Horizon Securities' settlement fail rate compare with the rest of the book?" "Securities's" is nowhere in the render |
-| 6 | The two record pages, `alex.analyst` through sail | **Read: both are blank under their titles.** Below |
-| 7 | The generator | **Passed.** Six of the seven generated sources equal `.work/p36/`'s byte for byte; only `SO_caseChat` differs, in its comment and the one expression |
+| 1 | The generator | **Passed.** `SO_casePlanCard`, `SO_caseStory`, `SO_caseScreenFacts` equal `.work/p36/`'s and `SO_caseChat` equals `.work/p38/`'s, byte for byte. The three diffs against the sources read from NY hold only the five link sites, the dropped locals, the comments beside them and each header's generator line. The six pieces together hold no `a!recordLink(`. Each saved expression, written back by the tool, equalled the generated source |
+| 2 | `alex.analyst` via sail, the main case SO-580 (TRD9DEMO01) | **Passed.** As it opens: no item opens a record view (seven did before); sail's stored page data holds 18 dynamic links, 5 related-action links and no record link. "Bayer AG", "Diamond Trust" and the five trade ids (TRD005628, TRD022509, TRD030691, TRD038941, TRD040796) are on the page as text. With "Show the detail" pressed: still none; the platform cards read "From SETTLEMENT_HISTORY" and "From trade_predictions". "Read the reply" and "See the 14 cases" each opened in place and turned to "Hide …" |
+| 3 | `sam.supervisor` via sail, the escalated case SO-581 (TRD9DEMO02), detail open | **Passed.** No item opens a record view, no record link in the stored page data, no error. The instrument's name, "Horizon Securities", five trade ids and both "From …" lines are on the page |
+| 4 | `alex.analyst` via sail, standing case SO-36 (TRD026800) | **Passed.** No item opens a record view, no record link in the stored page data, no error. "Engie SA", "Vanguard Prime" and six trade ids are on the page |
 
-## The finding: blank record pages
+**Before the change,** NY's three pieces each equalled the repo copy byte for byte, so the prompt's exception for versioned function names was not needed.
 
-On the main case, with the evidence detail open, "Diamond Trust" opened a record view that holds its title and the tabs Summary and Related Actions, and nothing else. "Prediction TRD9DEMO01" opened one titled "TRD9DEMO01" with the same two tabs and nothing else. sail's stored page data for those pages holds only the record header, so sail read all there is.
+## How it was done
 
-The cause, read from the record types: the Summary view of `SO Counterparty`, `SO Databricks Counterparty`, `SO Trade Predictions` and `SO Databricks Trade Prediction` is the default one with an empty interface. `SO Trade`, `SO Instrument` and their Databricks twins store the same, so the header's instrument link and the Trade details card's links most likely open blank pages too; those were not opened.
-
-**Until this is ruled, do not follow a record link off the case screen in front of a client.**
-
-## Deviations
-
-- **The stop rule.** The prompt: read each object from NY before changing it and confirm it equals the repo copy; "If it does not, stop and say so." NY's `SO_analystWatchlist` and `SO_supervisorCommand` differed from `.work/p32/` and `.work/p31/` in 42 and 75 lines. Every one is `a!forEach(` stored as `a!forEach_26r10(` or `round(` stored as `round_26r11(`; with those two names put back, each file equals its repo copy. That is the site's 26.12 rewrite of stored expressions, which sessions 27 to 29 met on other objects, and not anyone's edit. The session went on and started Part 2 from the live sources, because a save from the repo copies would have carried a plain `round(`, which this site refuses. The live sources are kept as `.work/p38/live_*`, and `TODO.md` has an item so the next session starts from `.work/p38/`.
-- **Reading order.** The interface family's reference files (appian-supplemental's and the pack's) were not read before the three interface saves. Each change is one string expression. The supplemental's entry headlines were searched afterwards: none is about a tooltip's text, a chat's welcome text or `updateInterface`.
-- Check 4 also counted the logos in the stored page data of both pages.
-- Check 6 read four more record types' views than the two the prompt names.
-- The record action's update passed no `versionId`; the three interface updates passed theirs.
+- The case screen is generated. `.work/gen/p39_build.py` is a copy of `p38_build.py` pointed at `.work/p39/`, with the templates copied to `.work/p39/tpl/`.
+- Three of the links are in templates (`SO_caseDetail.sailt`, `SO_caseEvidence.sailt`) and changed there.
+- The two in `SO_caseMore` are carried from the version-32 source by line number, so the script changes them after the template is expanded: four exact blocks, each of which must be found once. It then refuses any piece that still holds `a!recordLink`.
+- The docs page for the rich text item says a null `link` shows plain text, so each item kept its colour, size and weight with the two link parameters removed.
 
 ## Scope and identity
 
-- **Dev MCP,** as `scott.thorn@appian.com`. Group readback at preflight, direct members: `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors` and three users; `SO Analysts` holds `alex.analyst` alone; `SO Supervisors` holds 12 users, `sam.supervisor` and the design account among them; `SO Demo Admins` holds 10 users. Its reads are full scope.
-- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live; `SO Analysts`, desk EQ_FLOW): his parts of checks 2 and 4, and checks 3 and 6. One write, the assignment.
-- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`, live; `SO Supervisors`): his parts of checks 2 and 4. No write.
-- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, any throwaway object, any subagent.
-- **Preflight:** plan real; 20 record types listed (the tool count was not taken); plugin and server 26.9.35, build `20261207-185142` against the pin `20260930-110421` (drift, reported and not acted on; the App Market has 26.9.40); sail 26.9.35; the repo's `appian-supplemental` equals the copy installed for Claude Code (2026-12-08). The default `~/.sail` holds an expired session for another account; not touched. At the start NY read "Not ready. The hero case passed its cutoff at 2:58 PM." (run 115), so the session prepared on both.
-- **Docs read before Part 1:** Record Action Security and `a!isUserMemberOfGroup`, 26.12 pages.
-- **`git pull origin main`** at the start: fast-forward `58398fa..eee60d7`.
+- **The ruling:** Scott, in chat, to the question "What should the case screen's record links open?": "Remove the links / Take the record links off the case screen; the names stay as plain text". The planning chat had pushed `prompts/039` for that answer; it came in with `git pull --ff-only` (`558621b..76d2fa9`).
+- **Dev MCP,** as `scott.thorn@appian.com`, member of `SO Supervisors`: three reads, three saves, one Prepare, the run-state reads.
+- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live; `SO Analysts`, desk EQ_FLOW): checks 2 and 4.
+- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`, live; `SO Supervisors`): check 3.
+- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, any throwaway object, any `testInterface` render, any subagent.
+- **Read before the saves:** appian-supplemental `references/interfaces.md` and the pack's `references/interfaces.md`, both whole; the Rich Text Item docs page (26.12).
 
 ## Not verified
 
-- The tooltip's sentence in Snowflake-only and Databricks-only mode on a page: shown from the diffs, as the prompt asks.
-- The status-to-action table's rows for New, in triage and the two resolved statuses as a persona on a page this session: they are the stored expressions and the truth table.
-- Record Disposition in the watchlist's preview panel on an escalated row.
-- What the trade's and the instrument's record pages show: stored empty like the four read, not opened.
-- The Dev MCP's tool count.
-- Everything in `browser-walkthrough.md`: layout, logos as drawn, a page changing by itself, the chat's answers.
+- How the plain names look: the instrument's name in the header, the counterparty's name, the Trade column, and the foot of the two platform cards with the name gone. Scott's step 3.
+- A resolved case, and a case from a Snowflake-only or Databricks-only run. The five places are on every case and do not depend on status or mode.
+- No `testInterface` render was run, as the prompt says.
+
+## Deviations
+
+- The pack's rich-text and side-by-side reference files, which appian-supplemental names for such an edit, were not read. The docs page for the rich text item was. The change removes components and adds no parameter.
+- Each of the three descriptions was updated; the prompt does not ask for it. All three named an earlier generator and two described the links.
+- The first sail interact on the main case named its case id (SO-580) before the id was read. sail matched it, and the page's title confirms it.
 
 ## Scott's browser checklist
 
-`browser-walkthrough.md`: the ten-step pass at its top. Part I is now empty: I1 and I2 were run through sail and are struck.
-
-One thing to see while there, from Part 1: as `alex.analyst` on the escalated demo case, the header shows Add Comment and no Record Disposition; as `sam.supervisor`, both.
+`browser-walkthrough.md`, "The pass", unchanged. One more look in step 3: the instrument's name in the header, and the foot of the Snowflake and Databricks evidence cards, read cleanly as plain text and nothing is out of line.
 
 ## Rulings needed
 
-1. **What the case screen's record links should open.** Today each opens a record page that is blank under its title. The choices: build a Summary view for the record types the links reach, or take the links off the screen.
+None.
 
 ## Promotion candidates
 
-2 new, both staged at gate 1: `updateRecordTypeAction`'s answer carries the expression in the server's internal form, so it is not a readback; a record view whose interface is empty opens with no error as the header alone. 1 carried candidate's trigger fired and was re-staged: the 26.12 versioned function names (`a!forEach_26r10` is new to it, and a plain `a!forEach(` was accepted in a new save while `round(` is refused). 3 carried sail candidates were seen again with no trigger fired. None promoted. The installed skill did not change.
+0 new. 2 carried sail candidates seen again with no trigger fired. The candidate on an empty record view (staged in session 32) stays staged: this session linked to no record type. None promoted. The installed skill did not change.
 
 ## TODO changes
 
-- **Closed (✅ 2026-12-29):** "Run `prompts/038`"; "Assign is not offered on an escalated case"; "The Value at risk tile's tooltip in both mode says the prediction data is Snowflake's"; "An analyst is offered Record Disposition on an escalated case"; "What the counterparty and prediction record pages show"; "The chat's third suggested question writes "Horizon Securities's""; "`SO Administrators` is a member of `SO Users`".
-- **Added:** "The record pages behind the case screen's links are blank under their titles" (Scott to rule); "NY's watchlist and Supervisor page read back with two more versioned function names than the repo copies held" (start from `.work/p38/`).
-- **Changed:** "Scott's browser walkthrough": I1 and I2 struck, and a warning about the evidence links.
+- **Closed (✅ 2026-12-29):** "Run `prompts/039`: the case screen links to no blank page"; "The record pages behind the case screen's links are blank under their titles".
+- **Changed:** "Scott's browser walkthrough": `prompts/039` ran, and one more look in step 3.
+- **Added:** none.
 
 ## BUILD_PLAN changes
 
-`prompts/038` ticked (2026-12-29), with two open lines under it: Scott's browser pass, and the ruling on the blank record pages.
+Under `prompts/038`: the ruling on the record pages is ticked (2026-12-29), with what `prompts/039` did. Scott's browser pass stays open.
 
 ## Other records
 
-- `BUILD_LOG.md`: session 32 appended; the re-staged candidate's old entry carries its marker; promotion checkpoint current through session 32.
-- `.kiro/steering/project.md`: the Security groups parameter (`SO Administrators` is also a member of `SO Users`); the SO-45 talk track; the table of which status offers which action; the BOTH-mode tooltip sentence; the blank record pages; the apostrophe; the generator pointer (`.work/p38/tpl/`, `.work/gen/p38_build.py`); the Files lines for `.work/` and `browser-walkthrough.md`.
-- `browser-walkthrough.md`: I1 and I2 struck with what was read.
-- `.work/p38/` and `.work/gen/p38_build.py`, `.work/gen/p38_tooltip_patch.py`: the deployed sources, the live sources they replaced, the templates and the checks' printed results.
+- `BUILD_LOG.md`: session 33 appended; promotion checkpoint current through it.
+- `.kiro/steering/project.md`: the header row's first cell; the evidence table's Link column (none for the two platform cards); the sentence on the record pages (no link on the case screen opens a trade-data record page; the eight Summary views are empty; a link to one is added only together with a page for it); `SO_caseMore`'s name and Trade column; the generator pointer (`.work/p39/tpl/`, `.work/gen/p39_build.py`); the Files lines.
+- `browser-walkthrough.md`: the note under I1 says the links were taken off.
+- `.work/p39/` and `.work/gen/p39_build.py`: the three deployed sources, the three live sources read before the change, the templates, the generator's inputs and the checks' printed results.

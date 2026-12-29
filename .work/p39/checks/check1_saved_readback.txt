@@ -1,0 +1,3 @@
+SO_caseDetail: saved expression equals the generated source
+SO_caseEvidence: saved expression equals the generated source
+SO_caseMore: saved expression equals the generated source
