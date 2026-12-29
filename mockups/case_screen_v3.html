@@ -1,5 +1,6 @@
-<!-- PROPOSED by the planning chat 2026-12-28, after Scott's browser review of the case screen
-     that prompts/033 built ("this is meaningful progress", then his changes). Not approved yet.
+<!-- APPROVED by Scott 2026-12-28 ("yes to 1, 3, and 4. compact row is good for 2.").
+     prompts/034 builds it. Proposed the same day by the planning chat, after Scott's browser
+     review of the case screen that prompts/033 built ("this is meaningful progress").
      A rearrangement of that screen. Every figure and sentence is one the screen already shows,
      unless a blue note says it is new. Platform and Appian logos are drawn as coloured dots
      here; the build keeps the real ones. mockups/case_screen_v2.html is the layout this
@@ -9,7 +10,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case screen, third layout (proposed)</title>
+<title>Case screen, third layout</title>
 <style>
   :root { --ink:#1B2330; --slate:#454F5C; --muted:#6E7885; --line:#D9DEE5; --pane:#F5F7FA;
           --appian:#2322F0; --btn:#2F669B; --green:#17715B; --amber:#96590A; --red:#B3261E;
@@ -196,7 +197,7 @@
 <body><div class="wrap">
 
 <div class="intro">
-  <p><b>Proposed, 28 Dec 2026.</b> The case screen after your review. The same content, rearranged: progress on top, the action in its own pane, the agent's card rebuilt around its two outputs, the evidence shortened to one row, the chat and its sources in one card, and the trade's details in a full-width band.</p>
+  <p><b>Approved by Scott, 28 Dec 2026.</b> The case screen after your review. The same content, rearranged: progress on top, the action in its own pane, the agent's card rebuilt around its two outputs, the evidence shortened to one row, the chat and its sources in one card, and the trade's details in a full-width band.</p>
   <p>Every figure and sentence is one the screen already shows. <span class="n">Blue notes</span> are for you and are not built. Logos are drawn as coloured dots here; the build keeps the real ones.</p>
 </div>
 
@@ -254,7 +255,7 @@
                     <div class="gate">releases on its own at 80</div>
                   </span>
                 </div>
-                <div class="why"><b>What lowered it:</b> A high-risk counterparty and an unusually large trade.</div>
+                <div class="why"><b>Why this score:</b> A high-risk counterparty and an unusually large trade.</div>
               </div>
               <div class="rule">
                 <div class="dk">Appian's rule</div>
@@ -262,7 +263,7 @@
                 <div class="s">A plan that includes a borrow always needs a person, whatever the score.</div>
               </div>
             </div>
-            <div style="margin-top:6px"><span class="n">new: the word "confidence" where the screen says "auto-release score" today, and the agent's own sentence on what lowered it</span></div>
+            <div style="margin-top:6px"><span class="n">new: the word "confidence" where the screen says "auto-release score" today, and the agent's own sentence on its score</span></div>
           </div>
 
           <div class="part">
@@ -453,15 +454,15 @@
   <div style="flex:1.25">
     <table class="note">
       <tr><th>Case</th><th>The agent's confidence</th><th>Appian's rule</th></tr>
-      <tr><td><b>Plan with a borrow</b><br>the main case</td><td>60, and what lowered it</td><td><b>Held for your approval.</b> A plan that includes a borrow always needs a person, whatever the score.</td></tr>
-      <tr><td><b>Held, no borrow</b></td><td>Under 80, and what lowered it</td><td><b>Held for your review.</b> A score under 80 goes to a person.</td></tr>
+      <tr><td><b>Plan with a borrow</b><br>the main case</td><td>60, and why this score</td><td><b>Held for your approval.</b> A plan that includes a borrow always needs a person, whatever the score.</td></tr>
+      <tr><td><b>Held, no borrow</b></td><td>Under 80, and why this score</td><td><b>Held for your review.</b> A score under 80 goes to a person.</td></tr>
       <tr><td><b>Released</b></td><td>80 or more, in green. "Nothing in the case facts counted against this fix."</td><td><b>Released with no analyst.</b> A score of 80 or more releases on its own.</td></tr>
-      <tr><td><b>Escalated, window gone</b></td><td>The score, and what lowered it</td><td><b>Escalated to the supervisor.</b> Confirmation takes 3.5h and 2.5h were left to cutoff.</td></tr>
-      <tr><td><b>Escalated, counterparty default</b></td><td>The score, and what lowered it</td><td><b>Escalated to the supervisor.</b> A counterparty default is a credit decision and is never released on its own.</td></tr>
+      <tr><td><b>Escalated, window gone</b></td><td>The score, and why this score</td><td><b>Escalated to the supervisor.</b> Confirmation takes 3.5h and 2.5h were left to cutoff.</td></tr>
+      <tr><td><b>Escalated, counterparty default</b></td><td>The score, and why this score</td><td><b>Escalated to the supervisor.</b> A counterparty default is a credit decision and is never released on its own.</td></tr>
       <tr><td><b>After a person has acted</b></td><td colspan="2">Both halves turn grey, as the score does today. The rule half reads "Approved by Alex Analyst · 18:40".</td></tr>
       <tr><td><b>Older standing cases</b></td><td>The score and the bar. They store no sentence.</td><td>The lane, with no sentence.</td></tr>
     </table>
-    <div class="cap">The rule sentences are the ones the screen shows today after "Why held", "Why released" and "Why escalated". The agent's sentence on what lowered its score is returned by the agent today, and on a case with a borrow it is not kept. Keeping it is one new field on the case.</div>
+    <div class="cap">The rule sentences are the ones the screen shows today after "Why held", "Why released" and "Why escalated". The agent's sentence on its score is returned by the agent today, and on a case with a borrow it is not kept. Keeping it is one new field on the case.</div>
   </div>
 </div>
 
