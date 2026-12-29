@@ -1,0 +1,10 @@
+check 1: SO_stockLoanNoteText (version 1) through validateExpression, design account, 2026-12-28
+table .work/gen/p35_noteTextTable.sailt, 16 rows:
+  1:P 2:P 3:P 4:P 5:P 6:P 7:P 8:P 9:P 10:P 11:P 12:P 13:P 14:P 15:P 16:P
+rows: 1 no optional input (body equals the agent's note, exact); 2 the four lines; 3 a changed quantity;
+4 the agent's quantity given back; 5 quantity written without separators; 6 line not starting with the quantity;
+7 100 not found at the front of "100,000"; 8 a bond worded as face; 9 edited wording; 10 the agent's words given back;
+11 a line break typed into a line; 12 a reason (fifth line); 13 a reason alone; 14 a note that is not four lines;
+15 the same with a changed quantity; 16 no note.
+control: rows 1 and 2 of the same table with row 2's expected labels made wrong ("...Term" & "x"):
+  1:P 2:F

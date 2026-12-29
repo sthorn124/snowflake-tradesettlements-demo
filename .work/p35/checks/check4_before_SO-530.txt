@@ -1,0 +1,11 @@
+read at 2026-12-28 23:34:13 GMT, case 530
+status=Pending Analyst
+shortQuantity=100000
+approvedBorrowQuantity=
+approvalReason=
+messages=2
+  MSG 156 DELIVERY_REQUEST 23:09:30 | Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026 | Diamond Trust Settlements, //  // Please confirm that you will deliver in full on the trade below. //  // We buy from you: 340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017) // Value: 18,700,000.00 EUR // Settling: 29 Dec 2026 at Clearstream (CBF) // Our reference: TRD9DEMO01 //  // If you cannot deliver in full, tell us how many you can deliver and when you expect the rest. //  // Settlement Operations
+  MSG 157 SELLER_REPLY 23:09:30 | RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026 | Hi, on your BAYN GY purchase settling today: we can deliver 240k of the 340k. The other 100k is out on loan. We recalled it yesterday and expect it back in 1 to 2 days, but I can't give you a firm date. Your instruction is NPAR, so as it stands nothing settles today. Can you switch it to PART so the 240k goes? We'll deliver the balance as soon as the recall lands. Thanks, Wei Ling, Diamond Trust Settlements
+events=2
+  EVT type 1 23:09:28  | Case created from feed for trade TRD9DEMO01 (insufficient securities, desk EQ_FLOW)
+  EVT type 2 23:10:30  | Held for analyst review: auto-release score 55, releases at 80 — proposed Arrange cover borrow for onward deliveries / accept partial delivery; held because the plan includes a borrow, which a person approves.

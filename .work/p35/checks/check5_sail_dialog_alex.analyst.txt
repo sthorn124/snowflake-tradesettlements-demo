@@ -1,0 +1,154 @@
+Check 5, the dialog driven through sail as alex.analyst (--data-dir ~/.sail-alex.analyst), 2026-12-28 23:35 to 23:36 ET, case SO-530.
+
+== 1. navigate "⤴ Approve Plan": the dialog as it opens
+✓ Followed "Approve Plan" → related action: Approve Plan
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 4 actions you can take and 25 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-530" <display>
+    "Approving does two things. Each one sends one message." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026." <display>
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026" <display>
+    "Borrow" <display>
+    "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Needed by" <display>
+    "30 Dec 2026." <display>
+    "Term" <display>
+    "Term" <text> = "Diamond Trust expects the recall back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 settlement fails for insufficient securities, running 8.1 days late on average." [REQUIRED]
+    "Both are sent when you approve and logged under your name. A change is recorded beside the agent's proposal. The case closes itself when Stock Loan Desk confirms the borrow." <display>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: ~/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+
+== 2. interact "Shares to borrow" 80000
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "62b7e56a279f66013f972578c6bc72fd" = "Borrow"  (removed)
+  - "a93e861ab0a8c67f11cad760ac52d84f" = "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (removed)
+  + "➤ Approve the plan / Reset to the agent's draft"  (added)
+  + "c9d4e1ef0b29616f867eeac64dda773b" = "Borrow"  (added)
+  + "b7d1c4bf83755c4a07e8bda65609ef78" = "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (added)
+  + "Why you changed it"  (added)
+  values (3 component(s), 3 propert(ies)):
+    RichTextItem [e503a9d27eed717cd89f556bcef47480]
+      text: Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026. -> Borrow 80,000 shares to cover the onward delivery on 30 Dec 2026.
+    Shares to borrow
+      value: 100000 -> 80000
+    RichTextItem [09135a85335954b60b6ce282ed0f3bee]
+      text: Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026 -> Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026
+  Everything currently on screen is listed below.
+
+On screen there are 6 actions you can take and 25 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-530" <display>
+    "Approving does two things. Each one sends one message." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 80,000 shares to cover the onward delivery on 30 Dec 2026." <display>
+    "Shares to borrow" <text> = "80000" [REQUIRED]
+    "The agent proposed 100,000.   Reset to the agent's draft" <display>
+    "➤ Approve the plan / Reset to the agent's draft" <click>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026" <display>
+    "Borrow" <display>
+    "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Needed by" <display>
+    "30 Dec 2026." <display>
+    "Term" <display>
+    "Term" <text> = "Diamond Trust expects the recall back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 settlement fails for insufficient securities, running 8.1 days late on average." [REQUIRED]
+    "Why you changed it" <text> [REQUIRED]
+    "Both are sent when you approve and logged under your name. A change is recorded beside the agent's proposal. The case closes itself when Stock Loan Desk confirms the borrow." <display>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: ~/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+
+== 3. interact "Approve and send both" with no reason typed
+error: "Approve and send both" was not sent: it validates the form before it submits, and a browser stops it here and sends nothing, because of:
+    "Why you changed it" — required, and empty
+  Fill the empty ones in the same command, before the button:
+    sail interact settlement-ops "Why you changed it" "<value>" "Approve and send both"
+  The form is working as designed. Sent anyway, the server would run the button as these fields stand and say nothing: a submit's validation is the browser's own.
+  If a field named here is not one the browser would stop at, --no-validate sends it regardless.
+
+== 4. interact "Why you changed it" "We already hold 20,000 in inventory"
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  + "e7cbdca2a12af4b5974ca41739103b8f" = "Note from Alex Analyst"  (added)
+  + "1e6c0d30492715f688775f2e40c89304" = "We already hold 20,000 in inventory"  (added)
+  values (1 component(s), 1 propert(ies)):
+    Why you changed it
+      value: (empty) -> We already hold 20,000 in inventory
+  Everything currently on screen is listed below.
+
+On screen there are 6 actions you can take and 27 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-530" <display>
+    "Approving does two things. Each one sends one message." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 80,000 shares to cover the onward delivery on 30 Dec 2026." <display>
+    "Shares to borrow" <text> = "80000" [REQUIRED]
+    "The agent proposed 100,000.   Reset to the agent's draft" <display>
+    "➤ Approve the plan / Reset to the agent's draft" <click>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026" <display>
+    "Borrow" <display>
+    "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Needed by" <display>
+    "30 Dec 2026." <display>
+    "Term" <display>
+    "Term" <text> = "Diamond Trust expects the recall back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 settlement fails for insufficient securities, running 8.1 days late on average." [REQUIRED]
+    "Note from Alex Analyst" <display>
+    "We already hold 20,000 in inventory" <display>
+    "Why you changed it" <text> = "We already hold 20,000 in inventory" [REQUIRED]
+    "Both are sent when you approve and logged under your name. A change is recorded beside the agent's proposal. The case closes itself when Stock Loan Desk confirms the borrow." <display>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: ~/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+
+== 5. interact "Approve and send both" (04:36:07 UTC start, 04:36:13 UTC returned)
+✓ Submitted related action: Approve Plan (process 536925908) — returned to record view: TRD9DEMO01.
+  Note: the page below is as it was before the form opened, and process 536925908 may not have finished;
+  run "sail reload settlement-ops" to fetch this page as the server has it now.
+

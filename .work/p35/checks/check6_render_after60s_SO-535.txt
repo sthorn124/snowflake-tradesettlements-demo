@@ -1,0 +1,230 @@
+diagnostics: {"durationMs": 4832, "resultType": "ContentLayout", "error": null, "timedOut": false, "truncated": false}
+B
+  Bayer AG
+  ·  BUY 340,000 shares  ·  18.7M EUR
+Resolved · analyst
+desk EQ_FLOW
+Counterparty
+Diamond Trust
+the seller
+Fail probability
+83%
+  Critical
+predicted: insufficient securities
+Cutoff
+Resolved
+cutoff 29 Dec 02:42
+CLOSED
+Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.
+
+Under Scott Thorn's approval. Penalty avoided: about 15.2K EUR.
+RESOLUTION
+Disposition
+Settled - Borrow Executed
+Resolved by
+Scott Thorn
+Resolved
+28 Dec 23:40
+Against cutoff
+Resolved 3h 02m before cutoff
+Penalties avoided (est.)
+~15.2K EUR
+
+at 8.1 days late, this counterparty's average
+Agent's proposal
+Agent proposed Arrange cover borrow for onward deliveries / accept partial delivery at confidence 50 of 100; 80 or more releases on its own.
+ Accepted as proposed.
+Note
+Scott Thorn
+Closed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 23:39.
+Fail Prevention AI Agent
+assessed this case 28 Dec 23:38
+THE AGENT'S CONFIDENCE IN THIS PLAN
+50
+ of 100
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+┃
+▇
+▇
+releases on its own at 80
+Why this score: 
+A high-risk counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the coming settlement cycles.
+APPIAN'S RULE
+Approved by Scott Thorn · 23:39
+
+A plan that includes a borrow always needs a person, whatever the score.
+The plan
+
+The seller is 100,000 shares short, and we deliver all 340,000 onward on 30 Dec.
+Accept the partial delivery
+240,000 of 340,000 shares settle on 29 Dec.
+SENT 23:39
+Our acceptance to Diamond Trust Settlements
+Standard reply · 
+Read it
++
+Borrow the other 100,000
+Covers delivery to Vertex Holdings on 30 Dec.
+SENT 23:39 · CONFIRMED 23:40
+Stock Loan Desk confirmed the borrow
+30 bps a year · 
+Read both
+PENALTY AVOIDED
+~15.2K
+ EUR
+
+at Diamond Trust's usual 8.1 days late
+THE BORROW COST
+~372
+ EUR
+
+100,000 shares at 30 bps a year,
+over those 8.1 days
+IT PROTECTED
+18.8M
+ EUR
+
+340,000 shares to Vertex Holdings, 30 Dec
+WHAT THE SCORE AND THE PLAN ARE BASED ON
+   4 answers, gathered at 23:38
+Show the detail 
+ Appian
+ · Seller's reply
+240,000
+
+of 340,000 shares will be delivered
+Sets the quantities
+ Appian
+ · Past cases
+9 of 14
+
+past cases were covered by a borrow.
+Backs the borrow
+ Snowflake
+ · Cortex Agent
+228
+
+settlement fails for Diamond Trust
+Sizes the risk
+ Snowflake
+ · Cortex Agent
+Counterparty risk
+
+is the top driver
+Why it was flagged
+What happened
+23:38
+SYS
+Case opened. Snowflake scored the trade 83% likely to fail.
+23:38
+SYS
+We asked Diamond Trust Settlements to confirm delivery. Sent automatically.
+Read
+23:38
+EXT
+Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan, recalled yesterday.
+Read
+23:38
+AI
+The Fail Prevention AI Agent read the reply, checked three sources and proposed the plan.
+23:39
+USR
+Scott Thorn approved the plan. Two messages went out: our acceptance to Diamond Trust Settlements and the borrow request to Stock Loan Desk.
+Read both
+23:40
+EXT
+Stock Loan Desk confirmed the borrow.
+Read
+23:40
+SYS
+The case closed itself as Settled - Borrow Executed.
+Full audit trail 
+Trade details
+TRADE & COUNTERPARTY
+ live read
+TRADE
+Trade date
+Mon 28 Dec
+Settles
+Tue 29 Dec
+  T+1
+Desk
+EQ_FLOW
+Broker confirmation lag
+1h 09m
+SETTLEMENT
+ISIN
+DE000BAY0017
+Settles at
+Clearstream (CBF)
+Matched
+Yes
+  ·  28 Dec 13:12
+Asset class
+Equity
+COUNTERPARTY
+Name
+Diamond Trust
+Region
+APAC
+Risk tier
+High
+12-mo fail rate 
+19.9%
+Ops contact
+Diamond Trust Settlements
+
++65 1844 9393
+EXPOSURE IF FAIL
+Each day this trade settles late
+~1.9K EUR / day
+CSDR-style penalty, paid by the seller
+If we then deliver late to Vertex Holdings
+~15.2K EUR
+paid by us, at 8.1 days late, this counterparty's average
+Onward deliveries
+1 onward sell next 2 cycles — may cascade
+Diamond Trust's 87 past fails for this reason accrued about 214.8K USD eq. in penalties.
+DIAMOND TRUST — RECENT SETTLEMENT FAILS
+ live read
+Sun 6 Jul
+Thu 19 Jun
+Wed 18 Jun
+Thu 5 Jun
+Thu 22 May
+TRD040796
+TRD022509
+TRD030691
+TRD005628
+TRD038941
+ALV GY
+BAYERN 1.768 09/29
+UKT 1.71 01/37
+PHILIP 4.412 06/29
+BMW 4.23 11/27
+Operational error
+Insufficient securities
+Insufficient securities
+Insufficient securities
+Insufficient securities
+26.9M EUR
+8.3M EUR
+3.3M GBP
+9.0M JPY
+24.2M EUR
+5 most recent · 
+4 of 5 on insufficient securities
+ — consistent with the predicted reason on this case
+
+Check 6. Prepare using Snowflake: SO_prepareRun process 536925910 (run row 108), started 04:37:39 UTC; read Ready at 23:39:25 ET, "Ready to present on Snowflake. Loaded today at 11:37 PM by Scott Thorn."
+Cases of the run: SO-535 (01) Pending Analyst 0.50 SNOWFLAKE short 100000; SO-536 (02) Escalated 0.20; SO-537, SO-538, SO-539 Resolved - Straight Through 0.90.
+Before approval (check6_render_before_SO-535.txt): error null; "4 answers, gathered at 23:38" over one row of 4 cards (Appian · Seller's reply, Appian · Past cases, Snowflake · Cortex Agent twice); "one approval does both" shows; the string "databricks" occurs 0 times in the whole render, any case.
+Approval as written: testProcessModel on SO_approvePlanCase, inputs caseId 535 only (design account), process 54062, COMPLETED in 51.3 s; pv!borrowQuantity, noteWhy, noteTerm, changeReason all null; plan.quantityChanged false; eventText "Plan approved: accept partial delivery of 240,000 shares and borrow 100,000 shares for the onward delivery on 30 Dec 2026. Sent to Stock Loan Desk and Diamond Trust Settlements."
+After (this file): rendered after the process ended, more than 60 s after its start; error null.

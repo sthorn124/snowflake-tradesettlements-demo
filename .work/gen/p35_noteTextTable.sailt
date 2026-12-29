@@ -1,0 +1,94 @@
+/* prompts/035 check 1: the truth table of SO_stockLoanNoteText. Run through
+   validateExpression; the text comes back in the index error (appian-supplemental
+   validateExpression/index-error-reads-text): one "n:P" or "n:F" per row. No
+   object is created. The control is the same table with the CONTROL marker in row 2
+   replaced by  & "x"  (a wrong expectation), which must print 2:F. */
+a!localVariables(
+  local!nl: char(10),
+  local!b: "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).",
+  local!n: "Borrow: " & local!b & local!nl & "Why: The seller is short." & local!nl & "Needed by: 30 Dec 2026." & local!nl & "Term: Open, 1 to 2 days.",
+  local!a: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity"),
+  local!q: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", borrowQuantity: 80000),
+  local!qSame: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", borrowQuantity: 100000),
+  local!plain: rule!SO_stockLoanNoteText(
+    agentNote: "Borrow: 100000 shares of X." & local!nl & "Why: w" & local!nl & "Needed by: d" & local!nl & "Term: t",
+    agentQuantity: 100000, assetClass: "equity", borrowQuantity: 80000),
+  local!noLead: rule!SO_stockLoanNoteText(
+    agentNote: "Borrow: Bayer AG shares." & local!nl & "Why: w" & local!nl & "Needed by: d" & local!nl & "Term: t",
+    agentQuantity: 100000, assetClass: "equity", borrowQuantity: 80000),
+  local!prefix: rule!SO_stockLoanNoteText(
+    agentNote: "Borrow: 100,000 shares." & local!nl & "Why: w" & local!nl & "Needed by: d" & local!nl & "Term: t",
+    agentQuantity: 100, assetClass: "equity", borrowQuantity: 80),
+  local!bond: rule!SO_stockLoanNoteText(
+    agentNote: "Borrow: Some bonds." & local!nl & "Why: w" & local!nl & "Needed by: d" & local!nl & "Term: t",
+    agentQuantity: 5000000, assetClass: "bond", borrowQuantity: 4000000),
+  local!w: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", noteWhy: "We deliver onward tomorrow.", noteTerm: ""),
+  local!wSame: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", noteWhy: "The seller is short.", noteTerm: "Open, 1 to 2 days."),
+  local!wNl: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", noteTerm: "Two days" & local!nl & "at most."),
+  local!r: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", borrowQuantity: 80000,
+    changeReason: " We already hold 20,000 in inventory ", approverName: "Alex Analyst"),
+  local!rOnly: rule!SO_stockLoanNoteText(agentNote: local!n, agentQuantity: 100000, assetClass: "equity", changeReason: "Checked with the desk"),
+  local!free: "Please borrow 100,000 shares of Bayer AG for us.",
+  local!u: rule!SO_stockLoanNoteText(agentNote: local!free, agentQuantity: 100000, assetClass: "equity"),
+  local!uq: rule!SO_stockLoanNoteText(agentNote: local!free, agentQuantity: 100000, assetClass: "equity", borrowQuantity: 80000, noteWhy: "ignored"),
+  local!nul: rule!SO_stockLoanNoteText(agentNote: null, agentQuantity: null, assetClass: null),
+  local!t: {
+    /* 1 no optional input: the body is the agent's note, character for character */
+    and(exact(local!a.body, local!n), local!a.parsed, not(local!a.changed), count(local!a.lines) = 4, local!a.borrowQuantity = 100000),
+    /* 2 the four lines: labels, values, which are editable */
+    and(
+      exact(joinarray(local!a.lines.label, "|"), "Borrow|Why|Needed by|Term"/*CONTROL*/),
+      exact(local!a.lines[1].value, local!b),
+      exact(local!a.lines[3].value, "30 Dec 2026."),
+      exact(joinarray(a!forEach(local!a.lines, if(fv!item.editable, "E", "R")), ""), "RERE")
+    ),
+    /* 3 a changed quantity */
+    and(
+      local!q.quantityChanged, not(local!q.wordingChanged), local!q.changed, local!q.borrowQuantity = 80000,
+      exact(local!q.lines[1].value, "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."),
+      exact(local!q.body, "Borrow: 80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." & local!nl & "Why: The seller is short." & local!nl & "Needed by: 30 Dec 2026." & local!nl & "Term: Open, 1 to 2 days.")
+    ),
+    /* 4 the agent's own quantity given back: nothing changed */
+    and(not(local!qSame.changed), exact(local!qSame.body, local!n)),
+    /* 5 the agent wrote the quantity without separators */
+    exact(local!plain.lines[1].value, "80,000 shares of X."),
+    /* 6 the line does not start with the quantity */
+    exact(local!noLead.lines[1].value, "80,000 shares. Bayer AG shares."),
+    /* 7 100 is not found at the front of "100,000" */
+    exact(local!prefix.lines[1].value, "80 shares. 100,000 shares."),
+    /* 8 a bond is worded as face */
+    exact(local!bond.lines[1].value, "4,000,000 face. Some bonds."),
+    /* 9 edited wording: Why given, Term empty */
+    and(
+      local!w.wordingChanged, not(local!w.quantityChanged), local!w.changed,
+      exact(local!w.lines[2].value, "We deliver onward tomorrow."),
+      exact(local!w.lines[4].value, "Open, 1 to 2 days."),
+      exact(local!w.body, "Borrow: " & local!b & local!nl & "Why: We deliver onward tomorrow." & local!nl & "Needed by: 30 Dec 2026." & local!nl & "Term: Open, 1 to 2 days.")
+    ),
+    /* 10 the agent's own words given back: nothing changed */
+    and(not(local!wSame.changed), exact(local!wSame.body, local!n)),
+    /* 11 a line break typed into a line is a space */
+    and(local!wNl.wordingChanged, exact(local!wNl.lines[4].value, "Two days at most."), count(split(local!wNl.body, local!nl)) = 4),
+    /* 12 a reason: the fifth line, trimmed, read-only */
+    and(
+      count(local!r.lines) = 5,
+      exact(local!r.lines[5].label, "Note from Alex Analyst"),
+      exact(local!r.lines[5].value, "We already hold 20,000 in inventory"),
+      not(local!r.lines[5].editable),
+      exact(right(local!r.body, len(local!nl & "Note from Alex Analyst: We already hold 20,000 in inventory")), local!nl & "Note from Alex Analyst: We already hold 20,000 in inventory"),
+      exact(left(local!r.body, 14), "Borrow: 80,000")
+    ),
+    /* 13 a reason with nothing else: the line is added, changed stays false, no name given */
+    and(count(local!rOnly.lines) = 5, not(local!rOnly.changed), exact(local!rOnly.lines[5].label, "Note from the analyst"), not(exact(local!rOnly.body, local!n))),
+    /* 14 a note that is not four lines */
+    and(not(local!u.parsed), count(local!u.lines) = 1, not(local!u.lines[1].editable), exact(local!u.body, local!free), not(local!u.changed)),
+    /* 15 ... with a changed quantity */
+    and(
+      not(local!uq.parsed), local!uq.quantityChanged, not(local!uq.wordingChanged), count(local!uq.lines) = 2,
+      exact(local!uq.body, local!free & local!nl & "Borrow changed to: 80,000 shares")
+    ),
+    /* 16 no note at all */
+    and(not(local!nul.parsed), not(local!nul.changed), local!nul.body = "")
+  },
+  index({ "ok" }, joinarray(a!forEach(local!t, fv!index & ":" & if(fv!item, "P", "F")), " "))
+)

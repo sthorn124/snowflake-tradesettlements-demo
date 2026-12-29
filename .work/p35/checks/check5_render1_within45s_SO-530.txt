@@ -1,0 +1,204 @@
+diagnostics: {"durationMs": 6244, "resultType": "ContentLayout", "error": null, "timedOut": false, "truncated": false}
+B
+  Bayer AG
+  ·  BUY 340,000 shares  ·  18.7M EUR
+Urgent
+In remediation
+desk EQ_FLOW
+Counterparty
+Diamond Trust
+the seller
+Fail probability
+83%
+  Critical
+predicted: insufficient securities
+Cutoff
+2h 38m
+02:14 +1 · confirmation takes 1h 09m, fits
+NOTHING NEEDED FROM YOU
+Waiting for Stock Loan Desk to confirm the borrow.
+
+This page updates itself.
+Fail Prevention AI Agent
+assessed this case 28 Dec 23:10
+THE AGENT'S CONFIDENCE IN THIS PLAN
+55
+ of 100
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+┃
+▇
+▇
+releases on its own at 80
+Why this score: 
+A high-risk counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the next two cycles.
+APPIAN'S RULE
+Approved by Alex Analyst · 23:36
+
+A plan that includes a borrow always needs a person, whatever the score.
+The plan
+
+The seller is 100,000 shares short, and we deliver all 340,000 onward on 30 Dec.
+Accept the partial delivery
+240,000 of 340,000 shares settle on 29 Dec.
+SENT 23:36
+Our acceptance to Diamond Trust Settlements
+Standard reply · 
+Read it
++
+Borrow 80,000 of the 100,000 short
+Covers delivery to Vertex Holdings on 30 Dec.
+USR
+Alex Analyst changed the agent's draft: borrow 80,000, not 100,000.
+“We already hold 20,000 in inventory”
+SENT 23:36
+A borrow request to Stock Loan Desk
+Waiting for Stock Loan Desk · 
+Read it
+IF THE ONWARD DELIVERY FAILS
+~15.2K
+ EUR
+
+penalty, paid by us, at Diamond Trust's usual 8.1 days late
+THE BORROW COSTS
+~298
+ EUR
+
+80,000 shares at 30 bps a year,
+over those 8.1 days
+IT PROTECTS
+18.8M
+ EUR
+
+340,000 shares to Vertex Holdings, 30 Dec
+WHAT THE SCORE AND THE PLAN ARE BASED ON
+   4 answers, gathered at 23:10
+Show the detail 
+ Appian
+ · Seller's reply
+240,000
+
+of 340,000 shares will be delivered
+Sets the quantities
+ Appian
+ · Past cases
+9 of 14
+
+past cases were covered by a borrow.
+Backs the borrow
+ Snowflake
+ · Cortex Agent
+228
+
+settlement fails for Diamond Trust
+Sizes the risk
+ Databricks
+ · Genie
+Counterparty risk
+
+is the top driver
+Why it was flagged
+What happened
+23:09
+SYS
+Case opened. Databricks scored the trade 83% likely to fail.
+23:09
+SYS
+We asked Diamond Trust Settlements to confirm delivery. Sent automatically.
+Read
+23:09
+EXT
+Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan and recalled yesterday.
+Read
+23:10
+AI
+The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan.
+23:36
+USR
+Alex Analyst approved the plan with one change: borrow 80,000 shares (the agent proposed 100,000). Two messages went out: our acceptance to Diamond Trust Settlements and the borrow request to Stock Loan Desk.
+Read both
+Now
+Waiting for Stock Loan Desk.
+Full audit trail 
+Trade details
+TRADE & COUNTERPARTY
+ live read
+TRADE
+Trade date
+Mon 28 Dec
+Settles
+Tue 29 Dec
+  T+1
+Desk
+EQ_FLOW
+Broker confirmation lag
+1h 09m
+SETTLEMENT
+ISIN
+DE000BAY0017
+Settles at
+Clearstream (CBF)
+Matched
+Yes
+  ·  28 Dec 13:12
+Asset class
+Equity
+COUNTERPARTY
+Name
+Diamond Trust
+Region
+APAC
+Risk tier
+High
+12-mo fail rate 
+19.9%
+Ops contact
+Diamond Trust Settlements
+
++65 1844 9393
+EXPOSURE IF FAIL
+Each day this trade settles late
+~1.9K EUR / day
+CSDR-style penalty, paid by the seller
+If we then deliver late to Vertex Holdings
+~15.2K EUR
+paid by us, at 8.1 days late, this counterparty's average
+Onward deliveries
+1 onward sell next 2 cycles — may cascade
+Diamond Trust's 87 past fails for this reason accrued about 214.8K USD eq. in penalties.
+DIAMOND TRUST — RECENT SETTLEMENT FAILS
+ live read
+Sun 6 Jul
+Thu 19 Jun
+Wed 18 Jun
+Thu 5 Jun
+Thu 22 May
+TRD040796
+TRD022509
+TRD030691
+TRD005628
+TRD038941
+ALV GY
+BAYERN 1.768 09/29
+UKT 1.71 01/37
+PHILIP 4.412 06/29
+BMW 4.23 11/27
+Operational error
+Insufficient securities
+Insufficient securities
+Insufficient securities
+Insufficient securities
+26.9M EUR
+8.3M EUR
+3.3M GBP
+9.0M JPY
+24.2M EUR
+5 most recent · 
+4 of 5 on insufficient securities
+ — consistent with the predicted reason on this case

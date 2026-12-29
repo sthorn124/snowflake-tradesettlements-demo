@@ -1,0 +1,24 @@
+Check 3. SO_approvePlanCaseForm version 4, testInterface, caseId 530 (design account), 2026-12-28 23:33 ET.
+diagnostics: error null, durationMs 2190, resultType ContentLayout, not truncated.
+Words read from the render, in order:
+  title: Approve the plan
+  Bayer AG · BUY 340,000 shares · Diamond Trust · SO-530
+  Approving does two things. Each one sends one message.
+  LEFT  Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026.
+        SENDS THIS REPLY TO THE SELLER | tags External, Standard reply
+        To Diamond Trust Settlements | Subject RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026
+        body as before (… Please deliver the remaining 100,000 shares …)
+  RIGHT Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026.
+        integer field "Shares to borrow", value 100000, required, requiredMessage "Enter a whole number from 1 to 100,000."
+        The agent proposed 100,000.          (no "Reset to the agent's draft": nothing differs)
+        SENDS THIS REQUEST TO STOCK LOAN | tags Internal, AI | Drafted by Fail Prevention AI Agent · you can edit it
+        To Stock Loan Desk | Subject Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026
+        Borrow     100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).   (read-only)
+        Why        paragraph field, required, opens on the agent's words ("Diamond Trust will deliver 240,000 of the 340,000 shares …")
+        Needed by  30 Dec 2026.   (read-only)
+        Term       paragraph field, required, opens on the agent's words ("Diamond Trust expects the recall back in 1 to 2 days …")
+        ("Why you changed it" not rendered: nothing differs)
+  foot: Both are sent when you approve and logged under your name. A change is recorded beside the agent's proposal. The case closes itself when Stock Loan Desk confirms the borrow.
+  button: Approve and send both (submit, enabled)
+No number stamp on either card.
+Not read from this render: the states after a change (the reason field, the Reset link, the fifth note line). Those are in check 5's sail run or Scott's browser check.

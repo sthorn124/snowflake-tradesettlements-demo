@@ -1,14 +1,15 @@
-# SO_approvePlanCase — outline (as deployed 2026-12-18, version 10.0)
+# SO_approvePlanCase — outline (as deployed 2026-12-28, version 15.0)
 
-Version 1.0 was built 2026-12-16 (`prompts/017`). 2026-12-17 (`prompts/020` Part 3): nodes 10, 11 and 12 after node 9, the wait for Stock Loan Desk's reply. 2026-12-18 (`prompts/026` Part 1): nodes 13 and 14 after node 12, so Stock Loan Desk's confirmation closes the case. 2026-12-18 (`prompts/027` Part 0, version 10.0): node 10 waits 45 seconds, so the close lands between the case screen's re-reads.
+Version 1.0 was built 2026-12-16 (`prompts/017`). 2026-12-17 (`prompts/020` Part 3): nodes 10, 11 and 12 after node 9, the wait for Stock Loan Desk's reply. 2026-12-18 (`prompts/026` Part 1): nodes 13 and 14 after node 12, so Stock Loan Desk's confirmation closes the case. 2026-12-18 (`prompts/027` Part 0, version 10.0): node 10 waits 45 seconds, so the close lands between the case screen's re-reads. 2026-12-28 (`prompts/035`, version 15.0 as `getProcessInstance` gives it): four optional parameters, the analyst's changes to the agent's draft; node 3 builds the plan with them, node 4 also refuses a quantity out of range, node 7 stores what was approved; the start form maps the four.
 
 Process model `0001f0df-c244-8000-3159-7f0000014e7a` (Designer id 8865), built for `prompts/017` as `SO_recordDispositionCase` is: the same folder (`5f7c8683-5e88-4782-b217-7978c6321f0e`), alert group (`SO Administrators`) and security. Start form `SO_approvePlanCaseForm` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642510`). Started by the record action "Approve Plan" (`eaa1f446-5db9-4d24-9199-a0bb713629f2`, key `approvePlanCase`) on `SO Settlement Case`.
 
 Security, read back: administrator `SO Administrators`; viewer `SO Users`, `SO Supervisors`, `SO Analysts`.
 
 ## Process variables
-- `caseId` (Integer, parameter)
-- `plan` (Map): `SO_planForCase(caseId)`
+- `caseId` (Integer, parameter, required)
+- `borrowQuantity` (Integer), `noteWhy`, `noteTerm`, `changeReason` (Text): parameters, all optional (`prompts/035`). What the analyst changed in the agent's draft; a start with none of them approves the draft as written. The start form sends a value only when it was changed
+- `plan` (Map): `SO_planForCase(caseId, borrowQuantity, noteWhy, noteTerm, changeReason, approverName)`
 - `caseStatus` (Text): the case's stored status, read in node 3
 - `errMsgs`, `errMsgsMsg`, `errCase`, `errCaseMsg`: each write's error flag and message
 
@@ -16,11 +17,11 @@ Security, read back: administrator `SO Administrators`; viewer `SO Users`, `SO S
 | # | Type | Name | What it does |
 |---|---|---|---|
 | 1 | Start | Start | |
-| 3 | Script task | Read the case and its plan | `pv!plan` from `SO_planForCase`; `pv!caseStatus` from a query of the case |
-| 4 | XOR | Plan to approve? | Status "Pending Analyst" and the plan not empty → 5; otherwise → End. Nothing is written on the No path |
+| 3 | Script task | Read the case and its plan | `pv!plan` from `SO_planForCase` with the four parameters and `approverName`, the initiator's first and last name from the user directory; `pv!caseStatus` from a query of the case |
+| 4 | XOR | Plan to approve? | Status "Pending Analyst", the plan not empty and, when `pv!borrowQuantity` is given, it is from 1 to the plan's `agentQuantity` (the stored short quantity) → 5; otherwise → End. Nothing is written on the No path |
 | 5 | Write Records (`SO Case Message`) | Write the two messages | `STOCK_LOAN_NOTE` and `SELLER_CONFIRMATION`, `SENT`, from "Settlement Operations", to / subject / body from the plan, `sentOn` now(), `sentBy` pp!initiator |
 | 6 | XOR | Sent, and case still there? | The write succeeded and the case still exists → 7; otherwise → End |
-| 7 | Write Records (`SO Settlement Case`) | Set status In Remediation | The case id and `status` only; nothing else on the case changes |
+| 7 | Write Records (`SO Settlement Case`) | Set status In Remediation | The case id, `status`, `approvedBorrowQuantity` (the plan's `borrowQuantity`, also when it is the agent's) and `approvalReason` (the plan's `changeReason`, null when none). Nothing else on the case changes; `shortQuantity` and `stockLoanNote` keep the agent's proposal |
 | 8 | XOR | Writes succeeded? | → 9, otherwise → End |
 | 9 | Write Records (event) | Write Plan Approved Event | Event type 8 "Plan Approved", user pp!initiator, comment = the plan's `eventText`. Its flow to node 10 is **not** chained (label "then wait for the desk's reply"), so the page returns once the event is written |
 | 10 | Timer (`event.timer`, reads back "Intermediate Consuming Event") | Wait for Stock Loan Desk | From `prompts/027` (2026-12-18): Delay until `now() + intervalds(0, 0, 45)`, 45 seconds; the timer docs give Delay until with that expression for a delay under a minute. Until then: Delay for 1 minute, measured 60.81, 60.79 and 60.05 s from its start to its completion (2026-12-17). Only this node changed in `prompts/027`. Measured on process 536925100 (2026-12-18, initiator `alex.analyst`, SO-420): timer 06:11:49.51 to 06:12:34.54, 45.03 s |
@@ -31,6 +32,8 @@ Security, read back: administrator `SO Administrators`; viewer `SO Users`, `SO S
 | 2 | End | End | Terminate event (`createProcessModel` refuses a model whose end node does not terminate) |
 
 ## Measured
+- 2026-12-28 (`prompts/035`), approval with a change as `alex.analyst` through sail on SO-530 (process 536925908, initiator `alex.analyst`, model 15.0): the dialog sent `borrowQuantity` 80000 and `changeReason` "We already hold 20,000 in inventory", and `noteWhy` and `noteTerm` empty. Start 04:36:10.21 UTC, end 04:37:04.27 (54.06 s). The note's subject read "Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026" and its body ended "Note from Alex Analyst: We already hold 20,000 in inventory"; the case stored 80000 and the reason; the reply read "Covered. 80,000 BAYN GY borrowed …"; the close note "… the borrow of 80,000 shares, under the plan approved at 23:36."
+- Guard, 2026-12-28, design account on SO-530 while it was Pending Analyst: `borrowQuantity` 0 (268492697) and 100001 (268492698) both completed with `pv!errMsgs` null; status, messages (2) and events (2) the same before and after.
 - 2026-12-18 (`prompts/027`), as `alex.analyst` through sail on SO-420 (process 536925100, initiator `alex.analyst`, model 10.0, America/New_York): process start 06:11:48.25 UTC; Plan Approved event done 06:11:49.50; timer 06:11:49.51 → 06:12:34.54 (45.03 s); reply written 06:12:35.59 (47.3 s after the start); node 13 06:12:36.29; node 14 06:12:36.42 → 06:12:39.13, process complete (50.9 s). A fresh read at 06:12:18 (30 s) read "Waiting for Stock Loan Desk to confirm the borrow."; one at 06:12:55 (67 s) read "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed."
 - 2026-12-18 (`prompts/026`), as `alex.analyst` through sail on SO-385 (process 268491855, initiator `alex.analyst`, model 9.0, time zone America/New_York): Plan Approved event 05:13:22.48 UTC; timer 05:13:22.49 → 05:14:23.20 (60.71 s); reply 05:14:23.90; node 13 05:14:24.55; node 14 05:14:24.75 → 05:14:27.80. Press to close 66.8 s. The case: Resolved - Analyst, "Settled - Borrow Executed", `resolvedOn` 00:14:27 EST; one note by `alex.analyst` "Closed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 00:13."; one Disposition Recorded event under `alex.analyst` at 00:14:28.
 - Guard, 2026-12-18: escalated during the wait (SO-390, 268491864): node 13 → End, the case stayed Escalated with no disposition and no close note. Disposition recorded by hand during the wait (SO-395, 536925060, "Settled - Partial Release"): node 13 → End, not overwritten, one Disposition Recorded event. Prepare during the wait (SO-400, 268491874): node 11 → End, nodes 12, 13 and 14 never started.

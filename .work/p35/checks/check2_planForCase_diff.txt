@@ -1,0 +1,5 @@
+outputs before: 32; after: 40; of the before outputs, equal: 31, different: 1
+  DIFF usual 
+    before {"v":{"counterpartyId":"CP0023","failReason":"insufficient_securities","basis":"COUNTERPARTY","days":8.114942528735632,"daysDisplay":"8.1","count":87.0,"bookCount":null,"totalUsd":214801.06959228992,"totalWithheld":false,"line":"at 8.1 days late, this counterparty's average"}} 
+    after  {"v":{"counterpartyId":"CP0023","failReason":"insufficient_securities","basis":"COUNTERPARTY","days":8.114942528735632,"daysDisplay":"8.1","count":87.0,"bookCount":null,"totalUsd":214801.06959228995,"totalWithheld":false,"line":"at 8.1 days late, this counterparty's average"}}
+new outputs: borrowQuantity, agentQuantity, quantityChanged, changeReason, noteLines, borrowQuantityText, borrowQuantityNum, agentQuantityNum

@@ -1,0 +1,10 @@
+Check 7. Prepare on both: SO_prepareRun process 536925913 (run row 109), started 04:41:01 UTC 2026-12-29 (11:41 PM ET 28 Dec), design account.
+Read at 23:43:46 ET: MODE BOTH, STATE READY, "Ready to present on Snowflake and Databricks. Loaded today at 11:41 PM by Scott Thorn."
+Cases: SO-540 (01) Pending Analyst 0.45 BOTH short 100000, no approved quantity; SO-541 (02) Escalated 0.20; SO-542 (03), SO-543 (11), SO-544 (15) Resolved - Straight Through 0.90.
+
+The watchlist as alex.analyst via sail (--data-dir ~/.sail-alex.analyst), one load:
+  sail load settlement-ops --fresh        -> the page opens on the top row (TRD030639, ULVR LN), whose panel reads "Not yet scored"
+  sail interact "☑ NEEDS YOUR ACTION / TRD030639"    (deselect; a second row's handle does not take while one is selected)
+  sail interact "☐ NEEDS YOUR ACTION / TRD9DEMO01"   -> the panel for BAYN GY:
+      "Held for review\nConfidence 45 of 100, releases on its own at 80"
+No string on the page says "Auto-release score". The grid's Agent cell still reads "Held · 45" (unchanged, by the prompt).
