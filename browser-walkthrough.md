@@ -111,3 +111,4 @@ The main case is now closed, so the figures are the after-close ones.
 Checks that session could not run through sail go here, numbered I1 onward.
 
 - **I1.** As `alex.analyst`, on the main case with "Show the detail" open (C8): press "Diamond Trust" on the Snowflake card, go back, then press "Prediction TRD9DEMO01" on the Databricks card. Each opens a record page. Say what each page shows under its title. Through sail both showed the title and the tabs Summary and Related Actions, and nothing else. *(037, check 2)*
+- **I2.** As `alex.analyst`, on the main case, after C9 and before the chat: press Assign in the header, pick Alex Analyst and submit. "Full audit trail" gains "Assigned to Alex Analyst". *(007; `prompts/037` check 11 put this on an escalated case, where Assign is not offered by design)*
