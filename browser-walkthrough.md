@@ -4,20 +4,20 @@ Written 2026-12-29 by the planning chat; shortened the same day on Scott's word 
 
 **The pass below is all there is to do.** It covers each screen once and the two things nobody has seen: a button under a real chat answer, and the page changing by itself after an approval. The lettered parts under it are a reference for what each screen should look like, and `TODO.md`'s struck items point at them. Read them only when something looks off.
 
-Words, values, links, forms and submits are not here. `prompts/037` and `prompts/038` checked those through sail as each persona.
+Words, values, links, forms and submits are not here. `prompts/037`, `prompts/038` and `prompts/039` checked those through sail as each persona.
 
 ## The pass
 
 Use the browser width you present at. Report by step number, and only what looks wrong.
 
-1. **Console, your own account.** Press "Prepare the demo using both" and wait for "Ready to present on Snowflake and Databricks." Steps 2 to 8 use this load, and Ready lasts about 65 minutes.
-2. **Watchlist, as `alex.analyst`.** Look at the whole page. Say anything that is cut off, wraps badly, sits out of line or scrolls sideways. Then leave it alone for a minute: the countdowns go down.
-3. **Main case (TRD9DEMO01), as `alex.analyst`.** Look at it from top to bottom, then press "Show the detail". Same question as step 2.
+1. **Console, your own account.** If it does not read "Ready to present on Snowflake and Databricks.", press "Prepare the demo using both" and wait for it. Steps 2 to 8 use this load, and Ready lasts about 65 minutes.
+2. **Watchlist, as `alex.analyst`.** Look at the whole page. Say anything that is cut off, wraps badly, sits out of line or scrolls sideways. Leave it alone for a minute: the countdowns go down. Then press "Show the 6 cleared trades", open the top one (a case the agent released) and look at that page the same way.
+3. **Main case (TRD9DEMO01), as `alex.analyst`.** Look at it from top to bottom, then press "Show the detail". Same question as step 2. Two places changed in `prompts/039`: the instrument's name in the header, and the foot of the Snowflake and Databricks evidence cards ("From <table>" alone). Both are plain text now and should sit cleanly.
 4. **The chat.** Ask "Does Diamond Trust's record back up this prediction?" An answer shows. Under it, inside the chat's card, are a Snowflake box, a Databricks box and two buttons. **If no button shows, stop and tell me.**
 5. **The note.** Press "Add to the case notes". Then press "Draft a note to Relationship Management", change a sentence and send. "What happened" gains "Alex Analyst sent a note to Relationship Management." without a refresh.
 6. **A second question.** Ask "How unusual is this trade?" An answer shows in the chat, with one button under it.
 7. **The approval.** Press Approve Plan, set 80,000, give a reason and approve. Do not touch the page. The pane turns grey, then green within about a minute, and the Resolution card reads "Accepted with a change. Borrowed 80,000, not 100,000." The chat still shows your questions.
-8. **Supervisor page, as `sam.supervisor`.** Look at the whole page. Same question as step 2. Press "Whose fails run the longest?": it answers.
+8. **Supervisor page, as `sam.supervisor`.** Look at the whole page. Same question as step 2. Press "Whose fails run the longest?": it answers (Atlas Securities, about 9 days). Then open the escalated case (TRD9DEMO02) from the grid at the foot and look at it: the pane reads "Decide this escalation." with a Record Disposition button under it.
 
 Only if you will present in that mode:
 
