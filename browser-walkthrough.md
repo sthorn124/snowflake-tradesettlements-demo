@@ -1,15 +1,34 @@
 # Browser walkthrough (Scott)
 
-Written 2026-12-29 by the planning chat. It replaces every open browser check in `TODO.md` (prompts 007 to 036, the two gate passes and the loose console and chip items). Each step ends with the item it came from.
+Written 2026-12-29 by the planning chat; shortened the same day on Scott's word ("67 steps dude? wtf?"). It replaces every open browser check in `TODO.md`.
 
-**What is here:** only what a person has to see. That is layout, logos, a page changing by itself, and the chat. Words, values, links, forms and submits are checked by `prompts/037` through sail, as each persona.
+**The pass below is all there is to do.** It covers each screen once and the two things nobody has seen: a button under a real chat answer, and the page changing by itself after an approval. The lettered parts under it are a reference for what each screen should look like, and `TODO.md`'s struck items point at them. Read them only when something looks off.
 
-**How to use it**
+Words, values, links, forms and submits are not here. `prompts/037` and `prompts/038` checked those through sail as each persona.
 
-- Run it after `prompts/037` has closed out, never while a build session is running.
-- Use the browser width you present at.
-- Report by step number, and only what differs.
-- Parts B to E use one load. The console stops saying Ready about 65 minutes after a load, so start B straight after A4.
+## The pass
+
+Use the browser width you present at. Report by step number, and only what looks wrong.
+
+1. **Console, your own account.** Press "Prepare the demo using both" and wait for "Ready to present on Snowflake and Databricks." Steps 2 to 8 use this load, and Ready lasts about 65 minutes.
+2. **Watchlist, as `alex.analyst`.** Look at the whole page. Say anything that is cut off, wraps badly, sits out of line or scrolls sideways. Then leave it alone for a minute: the countdowns go down.
+3. **Main case (TRD9DEMO01), as `alex.analyst`.** Look at it from top to bottom, then press "Show the detail". Same question as step 2.
+4. **The chat.** Ask "Does Diamond Trust's record back up this prediction?" An answer shows. Under it, inside the chat's card, are a Snowflake box, a Databricks box and two buttons. **If no button shows, stop and tell me.**
+5. **The note.** Press "Add to the case notes". Then press "Draft a note to Relationship Management", change a sentence and send. "What happened" gains "Alex Analyst sent a note to Relationship Management." without a refresh.
+6. **A second question.** Ask "How unusual is this trade?" An answer shows in the chat, with one button under it.
+7. **The approval.** Press Approve Plan, set 80,000, give a reason and approve. Do not touch the page. The pane turns grey, then green within about a minute, and the Resolution card reads "Accepted with a change. Borrowed 80,000, not 100,000." The chat still shows your questions.
+8. **Supervisor page, as `sam.supervisor`.** Look at the whole page. Same question as step 2. Press "Whose fails run the longest?": it answers.
+
+Only if you will present in that mode:
+
+9. **Snowflake only.** Prepare using Snowflake. The watchlist and the main case show no Databricks logo. Ask the main case's chat one question: it answers.
+10. **Databricks only.** Prepare using Databricks. The watchlist and the main case show no Snowflake logo. Ask the main case's chat one question. On the Supervisor page ask Genie "What is the overall settlement fail rate?": 12.83 percent, 6,416 of 50,000. Then prepare using both.
+
+**What the pass leaves out,** all small and all in the reference: the console's own looks (A1 to A4), Discard and an empty subject on the draft (C13, C14), a question asked after a send (C16), the audit trail's entry (C12), the escalated case's chat (E11), and the looks in Designer and Agent Studio (H1 to H3).
+
+---
+
+# Reference: what each screen should look like
 
 ## Part A · Console, your own account
 
@@ -108,7 +127,5 @@ The main case is now closed, so the figures are the after-close ones.
 
 ## Part I · Added by `prompts/037`
 
-Checks that session could not run through sail go here, numbered I1 onward.
-
-- **I1.** As `alex.analyst`, on the main case with "Show the detail" open (C8): press "Diamond Trust" on the Snowflake card, go back, then press "Prediction TRD9DEMO01" on the Databricks card. Each opens a record page. Say what each page shows under its title. Through sail both showed the title and the tabs Summary and Related Actions, and nothing else. *(037, check 2)*
-- **I2.** As `alex.analyst`, on the main case, after C9 and before the chat: press Assign in the header, pick Alex Analyst and submit. "Full audit trail" gains "Assigned to Alex Analyst". *(007; `prompts/037` check 11 put this on an escalated case, where Assign is not offered by design)*
+- **I1.** What the two record pages behind the evidence links show ("Diamond Trust", "Prediction TRD9DEMO01"). `prompts/038` check 6 reads them. It stays here only if that check cannot tell.
+- **I2.** "Assigned to Alex Analyst" in the audit trail after an Assign on the main case. `prompts/038` check 3 runs it through sail.
