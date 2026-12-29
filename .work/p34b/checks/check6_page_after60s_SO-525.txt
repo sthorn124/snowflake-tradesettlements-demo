@@ -1,0 +1,45 @@
+check 6: SO_caseDetail (version 35) on SO-525, design account, testInterface, called after 04:08:19 UTC (70 s after the approval); process 536925899 completed 04:08:02 UTC (53.1 s), initiator alex.analyst
+diagnostics: {'durationMs': 8008, 'error': None, 'timedOut': False, 'truncated': False}
+name in the card header (LARGE): True
+sentences naming it: ['The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan.']
+chat title: ['Ask the Fail Prevention AI Agent']
+strings holding the name: 3
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+pane: tag 'CLOSED' fill #E9F6F1 bar #17715B
+   pane item 1: richText(marginBelow NONE): CLOSED / Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed. / Under Alex Analyst's approval. Penalty avoide
+   the lines sit inside a side-by-side: False
+   record action fields in the pane: 0
+   align values inside the pane: []
+score row: the two boxes split under key 'columns' of a columnsLayout(2 columns)
+   widths ['2X', '1X'] | alignVertical TOP | stackWhen ['PHONE'] | marginBelow STANDARD
+   left fill #F5F7FA | right fill #E3F3EE
+   bar: 11 glyphs in one field, preventWrapping False, then ['releases on its own at 80']
+   left box: ["THE AGENT'S CONFIDENCE IN THIS PLAN", '55', 'of 100', 'releases on its own at 80', 'Why this score:', 'A high-risk counterparty with an elevated historical fail rate, and an onward delivery of this instrument in the coming settlement cycles.']
+   right box: ["APPIAN'S RULE", 'Approved by Alex Analyst · 23:07', 'A plan that includes a borrow always needs a person, whatever the score.']
+evidence row 1: 4 column(s)
+   Appian · Seller's reply      240,000 | of 340,000 shares will be delivered | Sets the quantities
+   Appian · Past cases          9 of 14 | past cases were covered by a borrow. | Backs the borrow
+   Snowflake · Cortex Agent     228 | settlement fails for Diamond Trust | Sizes the risk
+   Databricks · Genie           Counterparty risk | is the top driver | Why it was flagged
+-- lines
+5:'Resolved · analyst' ['#17715B']
+16:'Resolved' ['#17715B', 'STANDARD', ['STRONG']]
+19:'Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.' ['#1B2330', 'LARGE', ['STRONG']]
+20:"\nUnder Alex Analyst's approval. Penalty avoided: about 15.2K EUR." ['#454F5C', 'MEDIUM']
+22:'Disposition' ['#6E7885', 'SMALL']
+24:'Resolved by' ['#6E7885', 'SMALL']
+26:'Resolved' ['#6E7885', 'SMALL']
+29:'Resolved 0h 29m after cutoff' ['#B3261E', 'STANDARD', ['STRONG']]
+38:'Closed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 23:07.' ['#1B2330', 'STANDARD']
+49:'Approved by Alex Analyst · 23:07' ['#115C49', 'MEDIUM_PLUS', ['STRONG']]
+57:'SENT 23:07' ['#17715B', 'SMALL', ['STRONG']]
+65:'SENT 23:07 · CONFIRMED 23:07' ['#17715B', 'SMALL', ['STRONG']]
+66:'Stock Loan Desk confirmed the borrow' ['#1B2330', 'STANDARD', ['STRONG']]
+67:'30 bps a year · ' ['#6E7885', 'SMALL']
+69:'PENALTY AVOIDED' ['#2F6B5B', 'SMALL', ['STRONG']]
+73:'THE BORROW COST' ['#2F6B5B', 'SMALL', ['STRONG']]
+76:'\n100,000 shares at 30 bps a year,\nover those 8.1 days' ['#2F6B5B', 'SMALL']
+77:'IT PROTECTED' ['#3D5876', 'SMALL', ['STRONG']]
+122:'Alex Analyst approved the plan. Two messages went out: our acceptance to Diamond Trust Settlements and the borrow request to Stock Loan Desk.' ['#1B2330', 'STANDARD']
+127:'Stock Loan Desk confirmed the borrow.' ['#1B2330', 'STANDARD']
+132:'The case closed itself as Settled - Borrow Executed.' ['#1B2330', 'STANDARD']

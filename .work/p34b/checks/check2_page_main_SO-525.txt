@@ -1,0 +1,146 @@
+check 2: SO_caseDetail on SO-525 (main case, run loaded 2026-12-28 19:33 ET), design account, testInterface, SO_caseDetail version 35
+diagnostics: {'durationMs': 4362, 'error': None, 'timedOut': False, 'truncated': False}
+name in the card header (LARGE): True
+sentences naming it: ['The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan.']
+chat title: ['Ask the Fail Prevention AI Agent']
+strings holding the name: 3
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+pane: tag 'NEEDS YOU' fill #FDF1EF bar #B3261E
+   pane item 1: richText(marginBelow STANDARD): NEEDS YOU / Approve the plan. / About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings.
+   pane item 2: recordActionField[Approve Plan]
+   the lines sit inside a side-by-side: False
+   record action fields in the pane: 1; after the lines: True
+   align values inside the pane: ['START']
+score row: the two boxes split under key 'columns' of a columnsLayout(2 columns)
+   widths ['2X', '1X'] | alignVertical TOP | stackWhen ['PHONE'] | marginBelow STANDARD
+   left fill #F5F7FA | right fill #FBF0DC
+   bar: 11 glyphs in one field, preventWrapping False, then ['releases on its own at 80']
+   left box: ["THE AGENT'S CONFIDENCE IN THIS PLAN", '55', 'of 100', 'releases on its own at 80', 'Why this score:', 'A high-risk counterparty with an elevated historical fail rate, and an onward delivery of this instrument in the coming settlement cycles.']
+   right box: ["APPIAN'S RULE", 'Held for your approval', 'A plan that includes a borrow always needs a person, whatever the score.']
+evidence row 1: 4 column(s)
+   Appian · Seller's reply      240,000 | of 340,000 shares will be delivered | Sets the quantities
+   Appian · Past cases          9 of 14 | past cases were covered by a borrow. | Backs the borrow
+   Snowflake · Cortex Agent     228 | settlement fails for Diamond Trust | Sizes the risk
+   Databricks · Genie           Counterparty risk | is the top driver | Why it was flagged
+
+---- the page's words, top to the end of What happened (p34_pageRead.py) ----
+diagnostics: {'durationMs': 4362, 'error': None, 'timedOut': False, 'truncated': False}
+'B' ['#17715B', 'SMALL', ['STRONG']]
+'  Bayer AG' ['#1B2330', 'STANDARD', ['STRONG']]
+'  ·  BUY 340,000 shares  ·  18.7M EUR' ['#1B2330', 'STANDARD', ['STRONG']]
+'Urgent' ['#B3261E']
+'Awaiting review' ['#454F5C']
+'desk EQ_FLOW' ['#6E7885', 'SMALL']
+'Counterparty' ['#6E7885', 'SMALL']
+'Diamond Trust' ['#1B2330', 'STANDARD', ['STRONG']]
+'the seller' ['#6E7885', 'SMALL']
+'Fail probability' ['#6E7885', 'SMALL']
+'83%' ['#B3261E', 'MEDIUM', ['STRONG']]
+'  Critical' ['#B3261E', 'SMALL', ['STRONG']]
+'predicted: insufficient securities' ['#6E7885', 'SMALL']
+"  (tooltip) Live from Databricks: the model's fail probability for this trade, and the fail reason this case was opened with." 
+'Cutoff' ['#6E7885', 'SMALL']
+'Past cutoff' ['#B3261E', 'STANDARD', ['STRONG']]
+'missed 22:38' ['#6E7885', 'SMALL']
+'NEEDS YOU' ['#8E1F18', 'SMALL', ['STRONG']]
+'Approve the plan.' ['#1B2330', 'LARGE', ['STRONG']]
+'\nAbout 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings.' ['#454F5C', 'MEDIUM']
+'  (tooltip) Approve Plan - Approve the plan on a case whose seller is short: accept the partial delivery and borrow the rest for the onward delivery. Sends the note to the ' 
+'Fail Prevention AI Agent' ['#1B2330', 'LARGE', ['STRONG']]
+'assessed this case 28 Dec 19:34' ['#6E7885', 'SMALL']
+"THE AGENT'S CONFIDENCE IN THIS PLAN" ['#6E7885', 'SMALL', ['STRONG']]
+'55' ['#96590A', 'LARGE_PLUS', ['STRONG']]
+' of 100' ['#454F5C', 'STANDARD', ['STRONG']]
+   [bar of 11 glyphs]
+'releases on its own at 80' ['#6E7885', 'SMALL']
+'Why this score: ' ['#1B2330', 'STANDARD', ['STRONG']]
+'A high-risk counterparty with an elevated historical fail rate, and an onward delivery of this instrument in the coming settlement cycles.' ['#454F5C', 'STANDARD']
+"APPIAN'S RULE" ['#7A5A1E', 'SMALL', ['STRONG']]
+'Held for your approval' ['#6B3F00', 'MEDIUM_PLUS', ['STRONG']]
+'\nA plan that includes a borrow always needs a person, whatever the score.' ['#6B4E16', 'STANDARD']
+'The plan' ['#1B2330', 'LARGE', ['STRONG']]
+'   one approval does both' ['#2322F0', 'MEDIUM', ['STRONG']]
+'\nThe seller is 100,000 shares short, and we deliver all 340,000 onward on 30 Dec.' ['#454F5C', 'STANDARD']
+'Accept the partial delivery' ['#1B2330', 'MEDIUM', ['STRONG']]
+'240,000 of 340,000 shares settle on 29 Dec.' ['#454F5C', 'STANDARD']
+'APPROVING SENDS' ['#6E7885', 'SMALL', ['STRONG']]
+'Our acceptance to Diamond Trust Settlements' ['#1B2330', 'STANDARD', ['STRONG']]
+'Standard reply · ' ['#6E7885', 'SMALL']
+'Read it' ['SMALL', ['STRONG']]
+'+' ['#2322F0', 'LARGE', ['STRONG']]
+'Borrow the other 100,000' ['#1B2330', 'MEDIUM', ['STRONG']]
+'Covers delivery to Vertex Holdings on 30 Dec.' ['#454F5C', 'STANDARD']
+'APPROVING SENDS' ['#6E7885', 'SMALL', ['STRONG']]
+'A borrow request to Stock Loan Desk' ['#1B2330', 'STANDARD', ['STRONG']]
+'AI' ['#E7F0F6', '#3E7396']
+'Drafted by the agent · ' ['#6E7885', 'SMALL']
+'Read it' ['SMALL', ['STRONG']]
+'Both messages go out the moment you approve.' ['#6E7885', 'SMALL']
+'IF THE ONWARD DELIVERY FAILS' ['#7A3A32', 'SMALL', ['STRONG']]
+'~15.2K' ['#8E1F18', 'LARGE_PLUS', ['STRONG']]
+' EUR' ['#8E1F18', 'SMALL', ['STRONG']]
+"\npenalty, paid by us, at Diamond Trust's usual 8.1 days late" ['#7A3A32', 'SMALL']
+'THE BORROW COSTS' ['#2F6B5B', 'SMALL', ['STRONG']]
+'~372' ['#115C49', 'LARGE_PLUS', ['STRONG']]
+' EUR' ['#115C49', 'SMALL', ['STRONG']]
+'\n100,000 shares at 30 bps a year,\nover those 8.1 days' ['#2F6B5B', 'SMALL']
+'IT PROTECTS' ['#3D5876', 'SMALL', ['STRONG']]
+'18.8M' ['#1F3D63', 'LARGE_PLUS', ['STRONG']]
+' EUR' ['#1F3D63', 'SMALL', ['STRONG']]
+'\n340,000 shares to Vertex Holdings, 30 Dec' ['#3D5876', 'SMALL']
+'WHAT THE SCORE AND THE PLAN ARE BASED ON' ['#6E7885', 'SMALL', ['STRONG']]
+'   4 answers, gathered at 19:34' ['#6E7885', 'SMALL']
+' Appian' ['#1B2330', 'SMALL', ['STRONG']]
+" · Seller's reply" ['#6E7885', 'SMALL']
+'240,000\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'of 340,000 shares will be delivered' ['#1B2330', 'STANDARD', ['STRONG']]
+'Sets the quantities' ['#ECECFF', '#2322F0']
+' Appian' ['#1B2330', 'SMALL', ['STRONG']]
+' · Past cases' ['#6E7885', 'SMALL']
+'9 of 14\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'past cases were covered by a borrow.' ['#1B2330', 'STANDARD', ['STRONG']]
+'Backs the borrow' ['#ECECFF', '#2322F0']
+' Snowflake' ['#1B2330', 'SMALL', ['STRONG']]
+' · Cortex Agent' ['#6E7885', 'SMALL']
+'228\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'settlement fails for Diamond Trust' ['#1B2330', 'STANDARD', ['STRONG']]
+'Sizes the risk' ['#ECECFF', '#2322F0']
+' Databricks' ['#1B2330', 'SMALL', ['STRONG']]
+' · Genie' ['#6E7885', 'SMALL']
+'Counterparty risk\n' ['#1B2330', 'MEDIUM_PLUS', ['STRONG']]
+'is the top driver' ['#1B2330', 'STANDARD', ['STRONG']]
+'Why it was flagged' ['#ECECFF', '#2322F0']
+'What happened' ['#1B2330', 'MEDIUM', ['STRONG']]
+'19:33' ['#6E7885', 'SMALL']
+'SYS' ['#ECEFF3', '#4A5462']
+'Case opened. Databricks scored the trade 83% likely to fail.' ['#1B2330', 'STANDARD']
+'19:33' ['#6E7885', 'SMALL']
+'SYS' ['#ECEFF3', '#4A5462']
+'We asked Diamond Trust Settlements to confirm delivery. Sent automatically.' ['#1B2330', 'STANDARD']
+'  ' 
+'Read' ['STANDARD', ['STRONG']]
+'19:33' ['#6E7885', 'SMALL']
+'EXT' ['#F2EEE6', '#5F5647']
+'Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan and recalled yesterday.' ['#1B2330', 'STANDARD']
+'  ' 
+'Read' ['STANDARD', ['STRONG']]
+'19:34' ['#6E7885', 'SMALL']
+'AI' ['#E7F0F6', '#3E7396']
+'The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan.' ['#1B2330', 'STANDARD']
+'Now' ['#6E7885', 'SMALL']
+'YOU' ['#FBE7E5', '#8E1F18']
+'Waiting for your approval.' ['#1B2330', 'STANDARD', ['STRONG']]
+---
+Trade details on page: True
+chat title: Ask the Fail Prevention AI Agent | heights: ['MEDIUM'] | chat showBorder false: True
+steps: "Flagged · 83%","Seller asked","Seller replied","Plan proposed","Your approval","Stock loan confirms","Closed"
+active: 5
+record action labels/aligns: ['START', 'END'] True False
+pane fill #FDF1EF 1
+pane fill #F3F5F8 0
+pane fill #E9F6F1 0
+pane bar #B3261E 2
+pane bar #8793A3 0
+pane bar #17715B 0
+strings naming Snowflake 12
+strings naming Databricks 5

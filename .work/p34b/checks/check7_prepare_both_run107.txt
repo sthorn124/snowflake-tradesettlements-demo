@@ -1,0 +1,8 @@
+check 7: Prepare using both, design account (scott.thorn@appian.com)
+SO_prepareRun 0000f0b2-3422-8000-2c92-7f0000014e7a through testProcessModel, runName DEMO, dataMode BOTH:
+  process 268492693, COMPLETED, ok true, run record 107, pressed 2026-12-29 04:08:49.570 UTC (11:08 PM local, 2026-12-28)
+  message: "OK started run=DEMO. The demo is being prepared in the background: about two minutes."
+  state before the press: STORY_OUT_OF_PLACE (the main case had just been approved and closed in check 6)
+Read at about 04:11:00 UTC through validateExpression (SO_demoRunState, SO_dataMode, the DEMO cases):
+  MODE BOTH STATE READY | Ready to present on Snowflake and Databricks. Loaded today at 11:09 PM by Scott Thorn.
+  SO-530 01 Pending Analyst 0.55 BOTH | SO-531 02 Escalated 0.30 BOTH | SO-532 03 Resolved - Straight Through 0.92 BOTH | SO-533 11 Resolved - Straight Through 0.90 BOTH | SO-534 15 Resolved - Straight Through 0.90 BOTH

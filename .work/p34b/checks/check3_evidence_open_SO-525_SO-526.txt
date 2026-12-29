@@ -1,0 +1,17 @@
+check 3: SO_caseEvidence (version 4) with openAll true, design account, testInterface
+== main case SO-525
+diagnostics: {'durationMs': 6267, 'error': None, 'timedOut': False, 'truncated': False}
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+evidence row 1: 2 column(s)
+   Appian · Seller's reply      Sets the quantities | What did the seller say? | 240,000 | of 340,000 shares will be delivered | 100,000 short: out on loan and recalled yesterday. Expected back in 1 to 
+   Appian · Past cases          Backs the borrow | How did cases like this end before? | 9 of 14 | past cases were covered by a borrow. | Those settled on time. The other 5 settled 8.6 days late on aver
+evidence row 2: 2 column(s)
+   Snowflake · Cortex Agent     Sizes the risk | How has this counterparty failed before? | 228 | settlement fails for Diamond Trust | 87 for insufficient securities, Diamond Trust's most common reason.
+   Databricks · Genie           Why it was flagged | Why did the model flag this trade? | Counterparty risk | is the top driver | Trade size is second. Scored Critical at 83%. | From trade_predictions
+== escalated case SO-526
+diagnostics: {'durationMs': 5315, 'error': None, 'timedOut': False, 'truncated': False}
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+evidence row 1: 3 column(s)
+   Appian · Past cases          Track record | How did cases like this end before? | 6 of 8 | past cases were funded. | Those settled on time. The other 2 settled 2.5 days late on average. | This desk's
+   Snowflake · Cortex Agent     Sizes the risk | How has this counterparty failed before? | 227 | settlement fails for Horizon Securities | 70 for funding gap. Those ran 7.1 days late on average. | From
+   Databricks · Genie           Why it was flagged | Why did the model flag this trade? | Counterparty risk | is the top driver | Slow confirmation is second. Scored Critical at 81%. | From trade_predic

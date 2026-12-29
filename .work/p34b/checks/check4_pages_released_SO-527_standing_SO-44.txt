@@ -1,0 +1,43 @@
+check 4: SO_caseDetail (version 35), design account, testInterface
+== released demo case SO-527
+diagnostics: {'durationMs': 5483, 'error': None, 'timedOut': False, 'truncated': False}
+name in the card header (LARGE): True
+sentences naming it: ['The Fail Prevention AI Agent assessed the case and proposed the fix.', 'The Fail Prevention AI Agent released it. No analyst touched it.']
+chat title: ['Ask the Fail Prevention AI Agent']
+strings holding the name: 5
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+pane: tag 'CLOSED' fill #E9F6F1 bar #17715B
+   pane item 1: richText(marginBelow NONE): CLOSED / The agent released it at 19:34. / No analyst touched it.
+   the lines sit inside a side-by-side: False
+   record action fields in the pane: 0
+   align values inside the pane: []
+score row: the two boxes split under key 'columns' of a columnsLayout(2 columns)
+   widths ['2X', '1X'] | alignVertical TOP | stackWhen ['PHONE'] | marginBelow STANDARD
+   left fill #F5F7FA | right fill #E3F3EE
+   bar: 11 glyphs in one field, preventWrapping False, then ['releases on its own at 80']
+   left box: ["THE AGENT'S CONFIDENCE IN THIS FIX", '92', 'of 100', 'releases on its own at 80', 'Why this score:', 'Nothing in the case facts counted against this fix.']
+   right box: ["APPIAN'S RULE", 'Released with no analyst', 'A score of 80 or more releases on its own.']
+evidence row 1: 3 column(s)
+   Appian · Past cases          9 of 9 | past cases were corrected and resubmitted. | Track record
+   Snowflake · Cortex Agent     49 | settlement fails for Rosewood Trust | Sizes the risk
+   Databricks · Genie           Counterparty risk | is the top driver | Why it was flagged
+== held standing case SO-44
+diagnostics: {'durationMs': 5893, 'error': None, 'timedOut': False, 'truncated': False}
+name in the card header (LARGE): True
+sentences naming it: ['The Fail Prevention AI Agent assessed the case and proposed the fix.']
+chat title: ['Ask the Fail Prevention AI Agent']
+strings holding the name: 3
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+pane: tag 'NEEDS YOU' fill #FDF1EF bar #B3261E
+   pane item 1: richText(marginBelow STANDARD): NEEDS YOU / Record how this was settled. / The form opens with the agent's proposal filled in.
+   pane item 2: recordActionField[Record Disposition]
+   the lines sit inside a side-by-side: False
+   record action fields in the pane: 1; after the lines: True
+   align values inside the pane: ['START']
+score row: the two boxes split under key 'columns' of a columnsLayout(2 columns)
+   widths ['2X', '1X'] | alignVertical TOP | stackWhen ['PHONE'] | marginBelow STANDARD
+   left fill #F5F7FA | right fill #FBF0DC
+   bar: 11 glyphs in one field, preventWrapping False, then ['releases on its own at 80']
+   left box: ["THE AGENT'S CONFIDENCE IN THIS FIX", '55', 'of 100', 'releases on its own at 80']
+   right box: ["APPIAN'S RULE", 'Held for your review']
+evidence: no card on this render

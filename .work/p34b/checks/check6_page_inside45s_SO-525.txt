@@ -1,0 +1,23 @@
+check 6: SO_caseDetail (version 35) on SO-525, design account, testInterface, returned by 04:07:14 UTC; approval process 536925899 started 04:07:08.87 UTC (initiator alex.analyst)
+diagnostics: {'durationMs': 4523, 'error': None, 'timedOut': False, 'truncated': False}
+name in the card header (LARGE): True
+sentences naming it: ['The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan.']
+chat title: ['Ask the Fail Prevention AI Agent']
+strings holding the name: 3
+old name 'Trade Settlement AI Agent' anywhere in the render: False
+pane: tag 'NOTHING NEEDED FROM YOU' fill #F3F5F8 bar #8793A3
+   pane item 1: richText(marginBelow NONE): NOTHING NEEDED FROM YOU / Waiting for Stock Loan Desk to confirm the borrow. / This page updates itself.
+   the lines sit inside a side-by-side: False
+   record action fields in the pane: 0
+   align values inside the pane: []
+score row: the two boxes split under key 'columns' of a columnsLayout(2 columns)
+   widths ['2X', '1X'] | alignVertical TOP | stackWhen ['PHONE'] | marginBelow STANDARD
+   left fill #F5F7FA | right fill #E3F3EE
+   bar: 11 glyphs in one field, preventWrapping False, then ['releases on its own at 80']
+   left box: ["THE AGENT'S CONFIDENCE IN THIS PLAN", '55', 'of 100', 'releases on its own at 80', 'Why this score:', 'A high-risk counterparty with an elevated historical fail rate, and an onward delivery of this instrument in the coming settlement cycles.']
+   right box: ["APPIAN'S RULE", 'Approved by Alex Analyst · 23:07', 'A plan that includes a borrow always needs a person, whatever the score.']
+evidence row 1: 4 column(s)
+   Appian · Seller's reply      240,000 | of 340,000 shares will be delivered | Sets the quantities
+   Appian · Past cases          9 of 14 | past cases were covered by a borrow. | Backs the borrow
+   Snowflake · Cortex Agent     228 | settlement fails for Diamond Trust | Sizes the risk
+   Databricks · Genie           Counterparty risk | is the top driver | Why it was flagged

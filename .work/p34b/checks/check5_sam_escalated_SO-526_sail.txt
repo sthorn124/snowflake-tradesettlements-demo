@@ -1,0 +1,97 @@
+check 5, as sam.supervisor via sail (~/.sail-sam.supervisor): site page list, watchlist -> TRD9DEMO02 (SO-526)
+3 page(s) in settlement-ops:
+ *  Watchlist (hDGI5A)
+    Cases (rYAMeQ)
+  → Supervisor (KcBgbw)
+  * = default page   → = currently loaded
+  Switch with "sail load settlement-ops <page>".
+== load
+1:✓ Loaded settlement-ops page hDGI5A
+75:    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 14:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · past cutoff, Escalated cutoff 22:03 | +2 more on this page" [READONLY]
+84:    "⤴ TRD9DEMO02" <navigate> — opens a record view
+== navigate TRD9DEMO02
+✓ Followed "TRD9DEMO02" → record view: TRD9DEMO02
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 17 actions you can take and 63 read-only values:
+    "TRD9DEMO02 — BATS LN  ·  Case SO-526" <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "B  British American Tobacco PLC  ·  BUY 640,000 shares  ·  19.6M GBP" <display>
+    "⤴ British American Tobacco PLC" <navigate> — opens a record view
+    "desk EQ_FLOW" <display>
+    "Counterparty\nHorizon Securities\nthe seller" <display>
+    "Fail probability\n81%  Critical\npredicted: funding gap" <display>
+    "Cutoff\nPast cutoff\nmissed 22:03" <display>
+    "NEEDS YOU\nDecide this escalation." <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 28 Dec 19:34" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "20 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "Why this score: A tight window, a high-risk counterparty with an elevated historical fail rate, and a confirmation lag longer than the time left." <display>
+    "APPIAN'S RULE\nEscalated to the supervisor\nConfirmation takes 26.0h and 2.4h were left to cutoff." <display>
+    "The agent's proposal\nWe are short the cash to pay for this trade." <display>
+    "Treasury funding chase" <display>
+    "IF IT FAILS\n~14.0K GBP\npaid by us, at 7.1 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~2.0K GBP\nCSDR-style accrual" <display>
+    "WHAT THE SCORE AND THE FIX ARE BASED ON   3 answers, gathered at 19:34" <display>
+    "Show the detail" <display>
+    "➤ TRD9DEMO02 — BATS LN  ·  Case SO-526 / Show the detail" <click>
+    "Appian · Past cases" <display>
+    "6 of 8\npast cases were funded." <display>
+    "Snowflake · Cortex Agent" <display>
+    "227\nsettlement fails for Horizon Securities" <display>
+    "Databricks · Genie" <display>
+    "Counterparty risk\nis the top driver" <display>
+    "What happened" <display>
+    "19:33" <display>
+    "Case opened. Databricks scored the trade 81% likely to fail." <display>
+    "19:34" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "19:34" <display>
+    "Escalated to the supervisor. Confirmation takes 26.0h and 2.4h were left to cutoff." <display>
+    "Now" <display>
+    "Waiting for your decision." <display>
+    "Full audit trail" <display>
+    "➤ TRD9DEMO02 — BATS LN  ·  Case SO-526 / Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nSun 27 Dec" <display>
+    "Settles\nMon 28 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n26h 04m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nGB00074FF679" <display>
+    "Settles at\nCREST" <display>
+    "Matched\nYes  ·  28 Dec 13:37" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nHorizon Securities" <display>
+    "⤴ Horizon Securities" <navigate> — opens a record view
+    "Region\nAPAC" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n19.0%" <display>
+    "Ops contact\nHorizon Securities Settlements\n+65 9380 9405" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~2.0K GBP / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~14.0K GBP\nat 7.1 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "Horizon Securities' 70 past fails for this reason accrued about 118.4K USD eq. in penalties." <display>
+    "HORIZON SECURITIES — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Thu 26 Jun, TRD016391, PWLB 3.855 01/27, Insufficient securities, 6.2M GBP | Tue 24 Jun, TRD048339, ENGI FP, Operational error, 1.7M EUR | +3 more on this page" [READONLY]
+    "⤴ TRD016391" <navigate> — opens a record view
+    "⤴ TRD048339" <navigate> — opens a record view
+    "⤴ TRD030810" <navigate> — opens a record view
+    "⤴ TRD001667" <navigate> — opens a record view
+    "⤴ TRD003473" <navigate> — opens a record view
+    "5 most recent · 2 of 5 on funding gap — consistent with the predicted reason on this case" <display>
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

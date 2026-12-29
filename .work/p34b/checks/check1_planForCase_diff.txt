@@ -1,0 +1,15 @@
+check 1: SO_planForCase on SO-525 (main case of the loaded run), design account, testRule; version 6 before, version 7 after
+outputs before: 64, after: 64, same keys: True
+CHANGED step1Line
+   before: '240,000 of 340,000 shares settle on 29 Dec 2026.'
+   after:  '240,000 of 340,000 shares settle on 29 Dec.'
+CHANGED step2Line
+   before: 'Covers our delivery to Vertex Holdings on 30 Dec 2026.'
+   after:  'Covers delivery to Vertex Holdings on 30 Dec.'
+CHANGED figCost.line
+   before: '30 bps a year over those 8.1 days'
+   after:  '100,000 shares at 30 bps a year,\nover those 8.1 days'
+CHANGED figCost.lineResolved
+   before: '30 bps a year over those 8.1 days'
+   after:  '100,000 shares at 30 bps a year,\nover those 8.1 days'
+4 outputs changed; 60 equal

@@ -1,136 +1,107 @@
-# Closeout — 2026-12-28 — prompts/034: the case screen's third layout, the agent's own sentence stored, one name for the agent
+# Closeout — 2026-12-28 — prompts/034b: layout fixes to the case screen from Scott's browser review, and the agent is "Fail Prevention AI Agent"
 
-The case screen on NY is the third layout, `mockups/case_screen_v3.html`. All six checks in the prompt passed. NY is prepared on both and Ready (run 106, loaded 7:33 PM ET; main case SO-525). What is left is Scott's browser checklist, one ruling on the word "confidence" on the watchlist, and three small things a session noticed and did not change.
+The six layout fixes of `prompts/034b` are on NY, and the agent's name on every screen is "Fail Prevention AI Agent". All seven checks in the prompt passed. NY is prepared on both and read Ready (run 107, loaded 11:09 PM ET; main case SO-530). What is left is Scott's browser checklist: a session sees parameters and words, never a shape. `prompts/035` was not started.
 
-The session ran in Claude Code. `credits.py` was not run, so there is no credits or elapsed-time line. The context was summarized twice and the work carried on from the summaries.
+The session ran in Claude Code. `credits.py` was not run, so there is no credits or elapsed-time line. The context was summarized once and the work carried on from the summary.
 
 ## Scope and identity
 
-- **Dev MCP**, as `scott.thorn@appian.com` (member of `SO Users`, `SO Supervisors`, `SO Demo Admins`; not `SO Analysts`; read back at preflight): every read, write, render and both Prepares. Its reads are full scope.
-- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live; `SO Analysts`, desk EQ_FLOW): read the watchlist and the main case, opened and submitted Approve Plan on SO-520. One write. The process it started (268492686) read back with `initiator` `alex.analyst`.
-- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, `sam.supervisor`'s session.
-- **Prompt:** `prompts/034-phase12-case-screen-third-layout.md`. `git pull origin main` brought `HEAD` from `df61e9f` to `6d18f34`.
-- **Preflight:** plan real; design surface present; plugin 26.9.35 build `20261207-185142` against the pin `20260930-110421` (drift, reported, not acted on); the repo's `appian-supplemental` equals the installed copy; `alex.analyst` and `sam.supervisor` live in sail; the default `~/.sail` holds an expired `fraud.specialist` session, not touched.
+- **Dev MCP**, as `scott.thorn@appian.com`: every read, write, render, process read and the Prepare. Read back at close-out: a member of `SO Supervisors` (so its reads are full scope); `sam.supervisor` is a member and `alex.analyst` is not. The full group readback of the preflight (nesting, `SO Demo Admins`) was not made this session.
+- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live; `SO Analysts`, desk EQ_FLOW): read the watchlist and the main case SO-525, opened the Approve Plan dialog and submitted it. One write. The process it started (536925899) read back with `initiator` `alex.analyst`.
+- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`, live): listed the site's pages, read the watchlist and the escalated case SO-526. No write.
+- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, a subagent.
+- **Prompt:** `prompts/034b-phase12-case-screen-layout-fixes.md`, run message "Agent name: Fail Prevention AI Agent". `git pull origin main` brought `HEAD` from `69a936d` to `ad96d0d`.
+- **Preflight:** plan real; design surface present; plugin 26.9.35, build `20261207-185142`, against the pin `20260930-110421` (drift, reported, not acted on; the tool says the App Market has 26.9.40); the repo's `appian-supplemental` equals the installed copy (2026-12-08); both persona sessions live; the default `~/.sail` holds an expired `fraud.specialist` session, not touched. Data mode BOTH. A Prepare had run that day (run 106).
+- **Read before the layout edits:** appian-supplemental `SKILL.md` and `references/interfaces.md`; the pack's `SKILL.md`, `columns-layout-instructions.md` and `sidebyside-layout-instructions.md`; the 26.12 docs for `a!recordActionField`, `a!columnsLayout`, `a!columnLayout`, Card Group Layout and `a!richTextDisplayField`. Not read: the supplemental's `references/expressions.md`, the pack's `card-layout-instructions.md` and `interface-generation-checklist.md`.
 
 ## What changed on NY
 
-Versions are from readback at close-out.
+Versions are from readback at close-out. Nothing was created or deleted.
 
 | Object | Version | What |
 |---|---|---|
-| `SO Settlement Case` | 36 → 37 | New field `scoreReason` (EXTRA_LONG_TEXT) |
-| `SO_triageCase` | 80.0 → 83.0 | Lane writes 20, 30 and 40 store `scoreReason`. Nodes 16, 17 and 18 read back unchanged |
-| `SO_decisionReason` | 2 → 3 | Returns Appian's rule on every case |
-| `SO_AGENT_DISPLAY_NAME` | new, 1 | Text constant, "Trade Settlement AI Agent" |
-| `SO_caseScreenFacts` | 1 → 2 | Also hands out `scoreReason` |
-| `SO_caseDetail` | 33 → 34 | The page order, the action pane, the Resolution card's sentence |
-| `SO_casePlanCard` | 2 → 4 | The agent's card (4 is an input description only) |
-| `SO_caseEvidence` | 1 → 3 | The compact row and "Show the detail" (3 is input descriptions only) |
-| `SO_caseStory` | 1 → 3 | The name in its three sentences (3 is the description only) |
-| `SO_caseChat` | 1 → 2 | The chat and its platform boxes in one card |
-| `SO_caseMore` | 1 → 3 | "Trade details", always open (3 is an input description only) |
-| `SO_approvePlanCaseForm` | 2 → 3 | "Drafted by" and the name constant |
-| `SO_watchlistPreviewRail` | 20 → 21 | The panel's AI line reads the name constant |
+| `SO_AGENT_DISPLAY_NAME` | 1 → 2 | "Fail Prevention AI Agent" (it was "Trade Settlement AI Agent") |
+| `SO_planForCase` | 6 → 7 | The two step lines without a year; the borrow-cost tile's line as two lines |
+| `SO_caseEvidence` | 3 → 4 | Appian's cards first; open rows; the counterparty on the history headline |
+| `SO_casePlanCard` | 4 → 5 | The score row as two columns |
+| `SO_caseDetail` | 34 → 35 | The action pane's button under its sentence |
 
-Not changed: `SO_planForCase`, `SO_caseNextStep`, node 43's event text, the agents, the watchlist, the record actions.
+The four sources read back equal to `.work/p34b/`. `SO_caseStory`, `SO_caseChat`, `SO_caseMore` and `SO_caseScreenFacts` were not saved: the new generator wrote them equal to `prompts/034`'s, and they show the new name because they read the constant.
+
+Data: one approval on SO-525 as `alex.analyst`, then a Prepare using both, which replaced run 106 with run 107.
 
 ## How the screen reads now
 
-Top to bottom, on the main case:
-
-1. **The chevrons**, alone in their card.
-2. **The header row**, as before.
-3. **The action pane.** Pale red with a red bar on its left while the case needs you, grey while it does not, green once closed. "NEEDS YOU", "Approve the plan.", "About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings.", and the Approve Plan button directly beside those lines.
-4. **The Resolution card**, on a resolved case: "Agent proposed … at confidence N of 100; 80 or more releases on its own."
-5. **Two columns.**
-   - Left, the agent's card: the Appian logo and "Trade Settlement AI Agent", with "assessed this case <date time>". Then two cards side by side: the agent's confidence ("50 of 100", the bar, "releases on its own at 80", "Why this score: …") and Appian's rule ("Held for your approval", "A plan that includes a borrow always needs a person, whatever the score."). Then "The plan · one approval does both", its two halves side by side with a "+" between, the three figures, and the evidence as one row of four small cards with "Show the detail".
-   - Right: "What happened", then the chat, "Ask the Trade Settlement AI Agent", with its platform boxes inside the same card once a platform has answered.
-6. **Trade details**, full width and always open. The exposure card says which delivery each penalty is on: "Each day this trade settles late … paid by the seller", then "If we then deliver late to Vertex Holdings … paid by us".
-
-**Two stored sentences, two authors.** `scoreReason` is the agent's own sentence on its score. `decisionReason` is Appian's rule for the lane. The agent's card shows one under each heading.
-
-The six interfaces are generated by `.work/gen/p34_build.py` from `.work/p34/tpl/`. The deployed sources are in `.work/p34/`.
+- **The name.** "Fail Prevention AI Agent" in the agent card's header, in the sentences of "What happened", in the chat's title ("Ask the Fail Prevention AI Agent") and in the dialog ("Drafted by Fail Prevention AI Agent"). Stored event text and the past cases' "SO Triage Agent" are unchanged.
+- **The action pane.** The three lines, then the button as the pane's last item, aligned to the start: Approve Plan or Record Disposition, the same field for both. A pane with no action is the three lines alone.
+- **The score row.** An `a!columnsLayout` of two columns, 2X and 1X, tops aligned, stacked on a phone. Left: the label; one row with the score and, beside it, the bar with "releases on its own at 80" under it; then "Why this score: …" across the box. Right: "APPIAN'S RULE", the headline, the sentence. It is columns because a card group's cards stop at a maximum width and left the right of the card empty. Columns do not level the two boxes' heights.
+- **The plan's halves.** "240,000 of 340,000 shares settle on 29 Dec." and "Covers delivery to Vertex Holdings on 30 Dec." The dialog, the messages and the event text keep "29 Dec 2026".
+- **The borrow-cost tile.** "~372 EUR", then "100,000 shares at 30 bps a year," and under it "over those 8.1 days", before and after the case is resolved.
+- **The evidence.** Closed and open, in the order seller's reply, past cases, counterparty history, risk drivers. Open: four cards are two rows of two (Appian's, then the platforms'); three or two are one row. The history card reads "228" and "settlement fails for Diamond Trust"; the stored finding is unchanged.
 
 ## Checks
 
+All as the design account unless a persona is named. One evaluation or render each. Printed results: `.work/p34b/checks/`.
+
 | # | Check | Result |
 |---|---|---|
-| 1 | `SO_decisionReason` truth table, nine rows, through `validateExpression` | Passed. The control with one expectation wrong failed |
-| 2 | Prepare on both (run 105), one read of the five demo cases' two sentences | Ready. All five store both (table below) |
-| 3 | Six renders as the design account | No error on any: the agent's card with every section open and Trade details on the main case; the page on the main case, released SO-522, escalated SO-521 and standing SO-44 |
-| 4 | After approval, through sail as `alex.analyst` | Two renders, no error (table below) |
-| 5 | Prepare on both again (run 106) | Ready, fresh main case SO-525 |
-| 6 | Persona read as `alex.analyst` through sail | The main case showed the action pane with Approve Plan, the name, the score row and the four tiles. The watchlist's panel read "Trade Settlement AI Agent · 19:27" |
+| 1 | `SO_planForCase` on the main case, before (6) and after (7) | 64 outputs; 4 changed as Parts 4 and 5 say; 60 equal |
+| 2 | The page on the main case SO-525 | No error. The name in the header, the story and the chat's title, the old name nowhere. The pane's record action field after the lines, no side-by-side. The score row a columns layout of two (2X, 1X). The closed row in the new order with "settlement fails for Diamond Trust" |
+| 3 | `SO_caseEvidence`, detail open | SO-525: two rows of two in the new order. SO-526 (escalated): three cards in one row. No error on either |
+| 4 | The page on a released case (SO-527) and a held standing case (SO-44) | No error on either. SO-527: a green pane with no button. SO-44: the lines, then Record Disposition |
+| 5 | Personas through sail | As `alex.analyst`: the main case shows the name; Approve Plan opened the dialog (not submitted there). As `sam.supervisor`: the escalated case opened and shows the name |
+| 6 | After approval, as `alex.analyst` through sail (process 536925899, 53.1 s) | About 5 s after: no error, grey pane "Waiting for Stock Loan Desk to confirm the borrow.", no button. 70 s after: no error, green pane "…the case closed itself as Settled - Borrow Executed.", no button, "Approved by Alex Analyst · 23:07", the tile's two lines under "THE BORROW COST" |
+| 7 | Prepare using both | Run 107, pressed 11:08 PM ET. Read through `SO_demoRunState` about two minutes later: "Ready to present on Snowflake and Databricks. Loaded today at 11:09 PM by Scott Thorn." SO-530 Pending Analyst (main), SO-531 Escalated, SO-532 to SO-534 released |
 
-**Check 2, the stored sentences (run 105):**
-
-| Case | Status, score | `scoreReason` | `decisionReason` |
-|---|---|---|---|
-| SO-520 (main) | Pending Analyst, 0.50 | "A high-risk counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the next two settlement cycles." | "A plan that includes a borrow always needs a person, whatever the score." |
-| SO-521 | Escalated, 0.30 | "A counterparty at high risk tier with a historical fail rate well above average, and a tight window." | "Confirmation takes 26.0h and 2.4h were left to cutoff." |
-| SO-522, 523, 524 | Released, 0.92, 0.90, 0.92 | "Nothing in the case facts counted against this fix." | "A score of 80 or more releases on its own." |
-
-**Check 4, after the approval** (process started 00:31:26 UTC, completed 50.0 s later, `initiator` `alex.analyst`):
-
-| | 4 seconds after | 68 seconds after |
-|---|---|---|
-| Action pane | Grey: "NOTHING NEEDED FROM YOU", "Waiting for Stock Loan Desk to confirm the borrow.", "This page updates itself." | Green: "CLOSED", "Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.", "Under Alex Analyst's approval. Penalty avoided: about 15.2K EUR." |
-| Right score card | Green: "Approved by Alex Analyst · 19:31" and the rule's sentence | The same |
-| Plan card 1 | "SENT 19:31" | "SENT 19:31" |
-| Plan card 2 | "SENT 19:31", "Waiting for Stock Loan Desk · Read it" | "SENT 19:31 · CONFIRMED 19:32", "Stock Loan Desk confirmed the borrow" |
-
-At close-out the eight interfaces and two rules were read back and were byte-equal to `.work/p34/`. The printed results of the checks are in `.work/p34/checks/`.
+Check 7 read the state through the rule the console reads, not the console page.
 
 ## Not verified
 
-- **Geometry and paint**, everywhere: nothing a session reads carries widths, heights or wrapping.
-- **A chat answer** and the platform boxes under it.
-- **The open page updating itself** after an approval. The two timed renders were fresh evaluations.
-- **States no check rendered:** a Snowflake-only or Databricks-only run; a standing case with status New; a case a person resolved without an approval; the page as `sam.supervisor`.
-- **The second Prepare's main case (SO-525) as a persona.** The persona read was made on run 105's main case, which had to be opened as `alex.analyst` to approve it.
+- **Geometry, all of it:** where the button sits, whether the two boxes fill the card and end about level, the bar on one line, each plan line on one line, the tiles' heights, the name on one line. Scott's checklist, below.
+- **The open page updating itself** after an approval: the two renders were fresh evaluations.
+- **The new run's cases** (SO-530 to SO-534) were not rendered; checks 1 to 6 ran on run 106, as the prompt says.
+- **A phone or narrow window; a one-platform run; a case a person resolved without an approval; a standing New case; Record Disposition's dialog opened from the pane.**
 
 ## Scott's browser checklist
 
-In `TODO.md` as "Browser checks of `prompts/034`", with the expected words. NY is prepared on both (run 106; main case SO-525, escalation SO-526, released SO-527, SO-528, SO-529). If the console no longer says "Ready to present", press Prepare using both first.
+As `alex.analyst`, on the main case (TRD9DEMO01) of run 107. **Its cutoff is about three hours after the 11:09 PM load, so if the console no longer says "Ready to present", press Prepare using both first.** The full wording is in `TODO.md`.
 
-1. Main case as Alex: the action pane stands out and its button sits beside the sentence. Nothing is cut off or scrolls sideways.
-2. The agent's card: the logo and name read clearly; the two score cards sit side by side; the plan's two halves sit side by side with the "+" between them.
-3. "Show the detail" opens the four cards and the written assessment, and "Hide the detail" brings the row back.
-4. Ask a question: the answer is not cut off, and the platform boxes appear inside the chat's card.
-5. Approve Plan: the pane turns grey, then green about 45 seconds later, without a refresh.
-6. Trade details at the foot: three cards, and the exposure card names which delivery each penalty is on.
-7. A released case, the escalated case and a standing held case each read sensibly. SO-44 is on FX_DESK, so open it as `sam.supervisor`.
-8. Prepared on Snowflake only: no Databricks name or logo anywhere on the case.
+1. The Approve Plan button sits under the pane's sentence at the left edge, and nothing floats.
+2. The confidence box and the rule box together fill the card's width. The bar is on one line. Their bottoms are within about a line of each other.
+3. Under "The plan", each half's line is one line, and the two halves are the same height.
+4. The three tiles each have two lines of small text and are the same height.
+5. The closed evidence row reads Appian, Appian, Snowflake, Databricks. "settlement fails for Diamond Trust" takes two lines.
+6. "Show the detail": the two Appian cards share the first row, and Snowflake and Databricks share the second.
+7. The agent's name fits on one line in the card's header and in the chat's title.
+8. After Approve Plan: the pane turns grey and then green by itself, and the score row reads "Approved by Alex Analyst".
 
-## Rulings needed
-
-1. **"Confidence" on the watchlist.** The case screen's agent card and Resolution card say "confidence N of 100". The watchlist's Agent cell, its preview panel and the event text the processes write still say "auto-release score N, releases at 80", by the prompt. One case now shows both words. Changing the event text leaves earlier entries as they are.
-2. **"N answers" in a one-platform run** counts one fewer than the cards shown. The count gives one for the platform, and the screen shows a history card and a drivers card. It was so before this layout.
-3. **"one approval does both"** stays beside "The plan" after the approval and on the closed case.
-4. **Two settlement dates on an evening load.** A Prepare pressed after 7 PM Eastern loads on the next UTC date. On run 105 the plan read "settle on 29 Dec 2026" while Trade details read "Settles Mon 28 Dec". Trade details is now always open, so both are in view.
+Five checks of `prompts/034` that this prompt did not replace are still owed and are a second item in `TODO.md`: the Read links, a chat answer, Trade details, the other cases, a Snowflake-only run.
 
 ## Deviations from the prompt
 
-- **Four whole interface sources entered the conversation.** Four `updateInterface` calls that changed only a description or input descriptions were sent without a file path, and each response carried the stored source.
-- **Three input descriptions were updated**, which the prompt did not ask for. The layout had made them untrue.
-- **The lane expressions were compared by reading**, not byte for byte, before the field was added.
-- **Details the prompt did not give:** the pane's border colours (the mockup's); a closed evidence card's leading figure on its own line; the chat heading's time as `hh:mm`.
+- **The bar has no `preventWrapping`.** The prompt asks for its eleven glyphs on one line. The docs say not to use `preventWrapping` in a side-by-side with a `MINIMIZE` item, and it cuts text off with an ellipsis when it does not fit. The bar is one paragraph in the wider box, so one line is by width: check 2 of the browser list. If it breaks, say so and it is a one-line change.
+- **The space above the pane's button** (a standard margin under the lines) is not in the prompt.
+- **The descriptions** of `SO_planForCase` and the three interfaces were updated with the change.
+- **The full group readback** of the preflight was not made.
+
+## Findings
+
+- **`prompts/034` built the score row as a card group against an entry the supplemental skill already holds** (`sail/cardgroup-levels-heights`: a few narrow cards do not fill a wide row; use columns). The mockup asked for two boxes of equal height, and only a card group levels heights.
+- **The 26.12 docs now state the limit** (Card Group Layout, `fillContainer`: cards that cannot fill the container at their maximum width "render at their fixed width. The remaining space stays empty").
+- **As `sam.supervisor` the escalated case's red pane has no button:** the rule gives that state no action, and Record Disposition is in the header. It was so before this session.
 
 ## Promotion candidates
 
-2 found, both staged at gate 1; none promoted. 4 staged candidates carried, no trigger fired.
+Promotion candidates: 1 new, staged; 6 staged carried; none promoted.
 
-- `updateInterface` echoes the stored expression whenever the call carries no `expressionFilePath`, also for a description-only or inputs-only change.
-- Through sail, a grid that opens with a row selected does not take a second row's handle until the selected row is deselected.
+- **New, staged:** an amendment to `sail/cardgroup-levels-heights`: the two-card case seen on 26.9.35, the 26.12 docs citation, and weighted columns as the working form. The widths are Scott's observation, not a session's measurement. Trigger: his browser check 2.
 
 ## Records
 
-- **`project.md`:** "THE CASE SCREEN" rewritten for the third layout; "THE NEXT-STEP STRIP" rewritten as "THE CHEVRONS AND THE ACTION PANE"; the display rule on "confidence"; what `decisionReason` holds and the new field; the name constant; the type exceptions; the resolved-case and money lines that named the old cards; the mockup list.
-- **`BUILD_PLAN.md`:** `prompts/034` marked done with three open sub-items (the browser checks, the ruling, the three noticed things). The browser checks of `prompts/033` are marked superseded, and its owed persona read is closed by this session's.
-- **`BUILD_LOG.md`:** session 27 appended; promotion checkpoint current through it.
-- **`.work/pm_SO_triageCase.md`:** versions 81.0 to 83.0.
+- **`project.md`:** the case screen's entries changed in place: the name, the pane's button, the score row and why it is columns, the two step lines, the cost line, the evidence's order and headline, the generator and `.work/p34b/`.
+- **`BUILD_LOG.md`:** session 28, with the promotion checkpoint current through it.
+- **`BUILD_PLAN.md`:** the `prompts/034b` item marked done, with its browser checks under it; the checks of `prompts/034` struck and the five still owed listed.
+- **`TODO.md`:** see the line below.
+- **Files:** `.work/gen/p34b_build.py`, `.work/gen/p34b_pageCheck.py`, `.work/p34b/` (sources, templates, the four live sources read before the change, `checks/`). `prompts/035` starts from `.work/p34b/`.
 
-TODO changes:
-- **Closed:** "The case screen's third layout".
-- **Superseded:** "Browser checks of `prompts/033`".
-- **Added:** "Browser checks of `prompts/034`"; "Does the watchlist say "confidence" too?"; "Three things on the third layout that a session noticed and did not change".
+TODO changes: closed "Scott's browser review of the third layout: `prompts/034b`"; struck "Browser checks of `prompts/034`"; added "Browser checks of `prompts/034b`" (eight checks, run 107) and "Browser checks of `prompts/034` that `prompts/034b` did not replace" (five checks).
