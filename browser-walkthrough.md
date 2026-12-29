@@ -127,5 +127,5 @@ The main case is now closed, so the figures are the after-close ones.
 
 ## Part I · Added by `prompts/037`
 
-- **I1.** What the two record pages behind the evidence links show ("Diamond Trust", "Prediction TRD9DEMO01"). `prompts/038` check 6 reads them. It stays here only if that check cannot tell.
-- **I2.** "Assigned to Alex Analyst" in the audit trail after an Assign on the main case. `prompts/038` check 3 runs it through sail.
+- ~~**I1.** What the two record pages behind the evidence links show ("Diamond Trust", "Prediction TRD9DEMO01").~~ **Struck 2026-12-29:** `prompts/038` check 6 read both through sail as `alex.analyst`. Each page holds its title and the tabs Summary and Related Actions, and nothing under them: the record types' Summary view has an empty interface. Do not follow those two links in front of a client until the `TODO.md` item on them is ruled.
+- ~~**I2.** "Assigned to Alex Analyst" in the audit trail after an Assign on the main case.~~ **Struck 2026-12-29:** `prompts/038` check 3 ran it through sail as `alex.analyst` on SO-575 (process 54202): "Full audit trail" gained "Assigned 29 Dec 15:52 · Alex Analyst / Assigned to Alex Analyst".

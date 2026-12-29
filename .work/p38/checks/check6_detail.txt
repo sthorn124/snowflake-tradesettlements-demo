@@ -1,0 +1,156 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ➤ Show the detail   (as alex.analyst via sail, 2026-12-29T20:53:01Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Show the detail"  (removed)
+  - "bca1d335067922962c89fa3a626c68f5" = "Appian · Seller's reply"  (removed)
+  - "c9493b361e6fd051a98eb9409840f0f1" = "240,000\nof 340,000 shares will be delivered"  (removed)
+  - "33a2ff7a324201a3136311284dc54fd7" = "Appian · Past cases"  (removed)
+  - "51381ee872f6f8435ddaf92a125c8e2b" = "9 of 14\npast cases were covered by a borrow."  (removed)
+  - "ba678d7eb210c19571f267770bfb8424" = "Snowflake · Cortex Agent"  (removed)
+  - "b85268321dfc8ba15e405f6eca30e557" = "228\nsettlement fails for Diamond Trust"  (removed)
+  - "9bb1712fc7f4aa8d5c0663ce9b2c1885" = "Databricks · Genie"  (removed)
+  - "f3b7350e7e958750200657240593799c" = "Counterparty risk\nis the top driver"  (removed)
+  + "➤ Hide the detail"  (added)
+  + "bcd8b3b6a997f88fb9de7abdbe4dd670" = "Appian · Seller's reply"  (added)
+  + "ea92814fcb36344079670bcd9f55c1e1" = "What did the seller say?\n240,000 of 340,000 shares will be delivered\n100,000 short: out on loan and recalled yesterday. Expected in 1 to 2 days, not firm. The seller asks us to switch our instruction from NPAR to PART."  (added)
+  + "845abe5f496e5767df7ee02456587c03" = "Diamond Trust Settlements' reply, 15:49"  (added)
+  + "aa127ac59e61166247bebecf12e16e0f" = "Read the reply"  (added)
+  + "➤ Read the reply"  (added)
+  + "f102306fa8f332c44f7fc53179e665db" = "Appian · Past cases"  (added)
+  + "27b7cf18b87739a51305f0462618670c" = "How did cases like this end before?\n9 of 14 past cases were covered by a borrow.\nThose settled on time. The other 5 settled 8.6 days late on average."  (added)
+  + "e18b4879c2597f76deef17d039267daf" = "This desk's closed cases"  (added)
+  + "29eec2e64e651e926cbb06365c17ecc9" = "See the 14 cases"  (added)
+  + "➤ See the 14 cases"  (added)
+  + "cc5e428e5c5df63077dbc2cc3401dfab" = "Snowflake · Cortex Agent"  (added)
+  + "6c27862f5c929077f097f7d38982c571" = "How has this counterparty failed before?\n228 settlement fails for Diamond Trust\n87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average."  (added)
+  + "d8b863afff8b74d2c5aa44a4a883300c" = "From SETTLEMENT_HISTORY"  (added)
+  + "59989a37593628d8427b1cdd82141b18" = "Diamond Trust"  (added)
+  + "666373f4f2136f71d82ca444122388a5" = "Databricks · Genie"  (added)
+  + "ac5860e74e56b06cc8425b5f65c8c15a" = "Why did the model flag this trade?\nCounterparty risk is the top driver\nTrade size is second. Scored Critical at 83%."  (added)
+  + "cabd93afed3df48b819bb0e18d81dda4" = "From trade_predictions"  (added)
+  + "c74e623eb2c6d2e548a21ecdb9d1f2d6" = "Prediction TRD9DEMO01"  (added)
+  + "Prediction TRD9DEMO01"  (added)
+  + "f11c69de2956931b4e36d12716e688e2" = "Read the agent's written assessment"  (added)
+  + "➤ Read the agent's written assessment"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [6e25fe44e6171fc0d00f7d532dbdc054]
+      text: Show the detail -> Hide the detail
+    IconWidget [9213f8599a6b88e2fca3c78f4fd21fc5]
+      icon: angle-down -> angle-up
+  Everything currently on screen is listed below.
+
+On screen there are 26 actions you can take and 86 read-only values:
+    "B  Bayer AG  ·  BUY 340,000 shares  ·  18.7M EUR" <display>
+    "⤴ Bayer AG" <navigate> — opens a record view
+    "desk EQ_FLOW" <display>
+    "Counterparty\nDiamond Trust\nthe seller" <display>
+    "Fail probability\n83%  Critical\npredicted: insufficient securities" <display>
+    "Cutoff\n3h 01m\n18:53 · confirmation takes 1h 09m, fits" <display>
+    "NEEDS YOU\nApprove the plan.\nAbout 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings." <display>
+    "⤴ Approve Plan" <navigate> — opens a related action form
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 29 Dec 15:50" <display>
+    "THE AGENT'S CONFIDENCE IN THIS PLAN" <display>
+    "45 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "Why this score: A high-risk counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the next two cycles." <display>
+    "APPIAN'S RULE\nHeld for your approval\nA plan that includes a borrow always needs a person, whatever the score." <display>
+    "The plan   one approval does both\nThe seller is 100,000 shares short, and we deliver all 340,000 onward on 30 Dec." <display>
+    "Accept the partial delivery\n240,000 of 340,000 shares settle on 29 Dec." <display>
+    "APPROVING SENDS\nOur acceptance to Diamond Trust Settlements\nStandard reply · Read it" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "+" <display>
+    "Borrow the other 100,000\nCovers delivery to Vertex Holdings on 30 Dec." <display>
+    "APPROVING SENDS\nA borrow request to Stock Loan Desk" <display>
+    "Drafted by the agent · Read it" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "Both messages go out the moment you approve." <display>
+    "IF THE ONWARD DELIVERY FAILS\n~15.2K EUR\npenalty, paid by us, at Diamond Trust's usual 8.1 days late" <display>
+    "THE BORROW COSTS\n~372 EUR\n100,000 shares at 30 bps a year,\nover those 8.1 days" <display>
+    "IT PROTECTS\n18.8M EUR\n340,000 shares to Vertex Holdings, 30 Dec" <display>
+    "WHAT THE SCORE AND THE PLAN ARE BASED ON   4 answers, gathered at 15:50" <display>
+    "Hide the detail" <display>
+    "➤ Hide the detail" <click>
+    "Appian · Seller's reply" <display>
+    "What did the seller say?\n240,000 of 340,000 shares will be delivered\n100,000 short: out on loan and recalled yesterday. Expected in 1 to 2 days, not firm. The seller asks us to switch our instruction from NPAR to PART." <display>
+    "Diamond Trust Settlements' reply, 15:49" <display>
+    "Read the reply" <display>
+    "➤ Read the reply" <click>
+    "Appian · Past cases" <display>
+    "How did cases like this end before?\n9 of 14 past cases were covered by a borrow.\nThose settled on time. The other 5 settled 8.6 days late on average." <display>
+    "This desk's closed cases" <display>
+    "See the 14 cases" <display>
+    "➤ See the 14 cases" <click>
+    "Snowflake · Cortex Agent" <display>
+    "How has this counterparty failed before?\n228 settlement fails for Diamond Trust\n87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average." <display>
+    "From SETTLEMENT_HISTORY" <display>
+    "Diamond Trust" <display>
+    "⤴ Diamond Trust" <navigate> — opens a record view
+    "Databricks · Genie" <display>
+    "Why did the model flag this trade?\nCounterparty risk is the top driver\nTrade size is second. Scored Critical at 83%." <display>
+    "From trade_predictions" <display>
+    "Prediction TRD9DEMO01" <display>
+    "⤴ Prediction TRD9DEMO01" <navigate> — opens a record view
+    "Read the agent's written assessment" <display>
+    "➤ Read the agent's written assessment" <click>
+    "What happened" <display>
+    "15:48" <display>
+    "Case opened. Databricks scored the trade 83% likely to fail." <display>
+    "15:49" <display>
+    "We asked Diamond Trust Settlements to confirm delivery. Sent automatically.  Read" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "15:49" <display>
+    "Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan and recalled yesterday.  Read" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "15:50" <display>
+    "The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan." <display>
+    "Now" <display>
+    "Waiting for your approval." <display>
+    "Hide the audit trail" <display>
+    "➤ Hide the audit trail" <click>
+    "Assigned   29 Dec 15:52  ·  Alex Analyst\nAssigned to Alex Analyst" <display>
+    "Agent Triage Complete   29 Dec 15:50\nHeld for analyst review: auto-release score 45, releases at 80 — proposed Arrange cover borrow for onward deliveries / accept partial delivery; held because the plan includes a borrow, which a person approves." <display>
+    "Message received   29 Dec 15:49\nFrom Diamond Trust Settlements: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message" <display>
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Message sent   29 Dec 15:49\nTo Diamond Trust Settlements: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message" <display>
+    "⌗ DynamicLink 6" <click> — DynamicLink, unnamed by the app
+    "Case Created   29 Dec 15:48\nCase created from feed for trade TRD9DEMO01 (insufficient securities, desk EQ_FLOW)" <display>
+    "⌗ DynamicLink 7" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 8" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 9" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 10" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 11" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nMon 28 Dec" <display>
+    "Settles\nTue 29 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n1h 09m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nDE000BAY0017" <display>
+    "Settles at\nClearstream (CBF)" <display>
+    "Matched\nYes  ·  28 Dec 13:12" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nDiamond Trust" <display>
+    "Region\nAPAC" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n19.9%" <display>
+    "Ops contact\nDiamond Trust Settlements\n+65 1844 9393" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~1.9K EUR / day\nCSDR-style penalty, paid by the seller" <display>
+    "If we then deliver late to Vertex Holdings\n~15.2K EUR\npaid by us, at 8.1 days late, this counterparty's average" <display>
+    "Onward deliveries\n1 onward sell next 2 cycles — may cascade" <display>
+    "DIAMOND TRUST — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Sun 6 Jul, TRD040796, Other desk, Operational error, — | Thu 19 Jun, TRD022509, Other desk, Insufficient securities, — | +3 more on this page" [READONLY]
+    "⤴ TRD040796" <navigate> — opens a record view
+    "⤴ TRD022509" <navigate> — opens a record view
+    "⤴ TRD030691" <navigate> — opens a record view
+    "⤴ TRD005628" <navigate> — opens a record view
+    "⤴ TRD038941" <navigate> — opens a record view
+    "5 most recent · 4 of 5 on insufficient securities — consistent with the predicted reason on this case\n5 of 5 are booked on other desks — their dates and reasons are shown, their instrument and value are not yours to read." <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

@@ -1,0 +1,20 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ▸ Alex Analyst   (as alex.analyst via sail, 2026-12-29T20:52:28Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "▸ Alex Analyst" on "Assign to"  (removed)
+  + "✕ Alex Analyst" on "Assign to"  (added)
+  values (1 component(s), 2 propert(ies)):
+    Assign to
+      hasNoValue: true -> false
+      selectedTokensHint: No values selected. Start typing to search. -> 1 value selected. Use arrow keys to navigate. To add new value, start typing to search.
+  Everything currently on screen is listed below.
+
+On screen there are 3 actions you can take and 1 read-only value:
+    "Case" <text> = "SO-575" [READONLY]
+    "Assign to" <search> [REQUIRED]
+        handle: "✕ Alex Analyst"
+    "Assign" <click>
+  [Assign Case]
+    "Assign Case" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

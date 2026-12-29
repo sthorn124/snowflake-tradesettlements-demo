@@ -1,0 +1,38 @@
+Check 1, 2026-12-29, as the design account (scott.thorn@appian.com, member of SO Supervisors) through the Dev MCP.
+
+updateRecordTypeAction on SO Settlement Case (09405a10-06c7-4368-9d5e-41a148dffd15), action Record Disposition
+(9201002c-3c53-4792-bda6-cba2fbf77975): record type version 39 -> 40. Only visibilityExpr was sent.
+
+listRecordTypeActions afterwards, the action as stored (securityMode EXPRESSION; name, key, process model, description,
+icon, dialog and context unchanged):
+
+=a!localVariables(
+  local!status: rv!record['recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status'],
+  /* prompts/038 (2026-12-29): on an Escalated case the action is offered to
+     members of SO Supervisors only, the membership test SO_caseNextStep uses.
+     Every other status as before: offered until the case is resolved. */
+  or(
+    a!isNullOrEmpty(local!status),
+    and(
+      not(contains({"Resolved - Straight Through", "Resolved - Analyst"}, local!status)),
+      or(
+        a!defaultValue(local!status, "") <> "Escalated",
+        a!isUserMemberOfGroup(username: loggedInUser(), groups: cons!SO_SUPERVISORS_GROUP)
+      )
+    )
+  )
+)
+
+Before (version 39): or(a!isNullOrEmpty(local!status), not(contains({"Resolved - Straight Through", "Resolved - Analyst"}, local!status)))
+
+The other four actions read back as before: Assign (New, Agent Triage, Pending Analyst), Escalate (not Escalated, not
+resolved), Add Comment (true()), Approve Plan (Pending Analyst with a short quantity above 0 and a stock-loan note).
+
+validateDesignObjects on the record type: check hasErrors false, hasWarnings false (41 checks run). Lint, three MEDIUM
+findings, all standing: no event name for adding comments; search fields not configured; no search placeholder.
+
+The expression's truth table, run before the save through validateExpression (no object created), with the user
+written in place of loggedInUser(): alex.analyst ; sam.supervisor
+  (null)=true; true | ""=true; true | New=true; true | Agent Triage=true; true | Pending Analyst=true; true |
+  In Remediation=true; true | Escalated=false; true | Resolved - Straight Through=false; false | Resolved - Analyst=false; false
+cons!SO_SUPERVISORS_GROUP is group 1461, SO Supervisors; alex.analyst is not a member, sam.supervisor is.

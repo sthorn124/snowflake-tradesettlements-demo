@@ -1,0 +1,10 @@
+testInterface SO_caseDetail caseId 576 (escalated demo case, run 116, both), as the design account
+diagnostics: {'durationMs': 3275, 'resultType': 'ContentLayout', 'error': None, 'timedOut': False, 'truncated': False}
+occurrences of "Securities's": 0
+occurrences of "Horizon Securities' settlement fail rate": 1
+--- welcomeMessage
+Ask your own question, or try one of these:
+Does Horizon Securities' record back up this prediction?
+How unusual is this trade?
+How does Horizon Securities' settlement fail rate compare with the rest of the book?
+What are the most common fail reasons for Equity trades?

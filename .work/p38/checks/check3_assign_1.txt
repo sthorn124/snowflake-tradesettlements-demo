@@ -1,0 +1,11 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops Assign   (as alex.analyst via sail, 2026-12-29T20:52:19Z)
+✓ Followed "Assign" → related action: Assign
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 3 actions you can take and 1 read-only value:
+    "Case" <text> = "SO-575" [READONLY]
+    "Assign to" <search> [REQUIRED]
+    "Assign" <click>
+  [Assign Case]
+    "Assign Case" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

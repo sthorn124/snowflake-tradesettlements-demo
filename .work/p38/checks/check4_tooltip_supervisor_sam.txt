@@ -1,0 +1,4 @@
+as sam.supervisor via sail, Supervisor page, run 116 (both), stored page data settlement-ops-ui-concise.yaml, 20:53:57Z
+1204:                        tooltip: 'Live from Snowflake: the value of the trades Databricks flagged, read from Snowflake''s trade data, not copied here.  Cross-currency total: nothing in the source data carries an FX rate. Converted at indicative static rates (SO_fxToUsd) for aggregation only — not a market feed, not a rate of record.'
+2830:                                          '#v': Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced.
+captions: Snowflake 1, Databricks 1

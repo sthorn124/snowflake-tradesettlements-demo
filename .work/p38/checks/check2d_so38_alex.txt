@@ -1,0 +1,76 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops TRD021300   (as alex.analyst via sail, 2026-12-29T20:54:01Z)
+✓ Followed "TRD021300" → record view: TRD021300
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 18 actions you can take and 52 read-only values:
+    "TRD021300 — HSBC 2.962 01/29  ·  Case SO-38" <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "⤴ Escalate" <navigate> — opens a related action form
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "B  HSBC Holdings PLC 2.962% 2029  ·  BUY 11,586,000 face  ·  11.7M GBP" <display>
+    "⤴ HSBC Holdings PLC 2.962% 2029" <navigate> — opens a record view
+    "desk EQ_FLOW" <display>
+    "Counterparty\nQuartz Bank\nthe seller" <display>
+    "Fail probability\n77%  Critical\npredicted: funding gap" <display>
+    "Cutoff\n7h 35m\n23:30 · confirmation takes 5h 11m, fits" <display>
+    "NEEDS YOU\nRecord the disposition when it settles." <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 29 Dec 14:30" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "74 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "APPIAN'S RULE\nHeld for your review" <display>
+    "The agent's proposal\nWe are short the cash to pay for this trade." <display>
+    "Treasury funding chase" <display>
+    "IF IT FAILS\n~923 GBP\npaid by us, at 7.9 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~117 GBP\nCSDR-style accrual" <display>
+    "Read the agent's written assessment" <display>
+    "➤ TRD021300 — HSBC 2.962 01/29  ·  Case SO-38 / Read the agent's written assessment" <click>
+    "What happened" <display>
+    "14:15" <display>
+    "Case opened. Databricks scored the trade 77% likely to fail." <display>
+    "14:30" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "Now" <display>
+    "Waiting for you to record the disposition." <display>
+    "Full audit trail" <display>
+    "➤ TRD021300 — HSBC 2.962 01/29  ·  Case SO-38 / Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nMon 28 Dec" <display>
+    "Settles\nTue 29 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n5h 11m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nGB000603ADB3" <display>
+    "Settles at\nEuroclear Bank" <display>
+    "Matched\nYes" <display>
+    "Asset class\nBond" <display>
+    "COUNTERPARTY" <display>
+    "Name\nQuartz Bank" <display>
+    "⤴ Quartz Bank" <navigate> — opens a record view
+    "Region\nNorth America" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n19.0%" <display>
+    "Ops contact\nQuartz Bank Settlements\n+1 212 714 3414" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~117 GBP / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~923 GBP\nat 7.9 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "QUARTZ BANK — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Tue 8 Jul, TRD027419, Other desk, Counterparty default, — | Fri 4 Jul, TRD026265, PHIA NA, Operational error, 28.1M EUR | +3 more on this page" [READONLY]
+    "⤴ TRD027419" <navigate> — opens a record view
+    "⤴ TRD026265" <navigate> — opens a record view
+    "⤴ TRD021200" <navigate> — opens a record view
+    "⤴ TRD023049" <navigate> — opens a record view
+    "⤴ TRD016000" <navigate> — opens a record view
+    "5 most recent · 1 of 5 on funding gap — consistent with the predicted reason on this case\n2 of 5 are booked on other desks — their dates and reasons are shown, their instrument and value are not yours to read." <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

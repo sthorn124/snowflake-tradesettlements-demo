@@ -1,0 +1,11 @@
+as alex.analyst via sail, watchlist, run 116 (both), stored page data settlement-ops-ui-concise.yaml, 20:51:42Z
+232-                                        - '#t': string
+233-                                          '#v': across 12 open items
+234-                            padding: LESS
+235-                        decorativeBarColor: '#3E6FA8'
+236-                        decorativeBarPosition: START
+237-                        shape: SEMI_ROUNDED
+238-                        showBorder: false
+239-                        style: '#E9F0F8'
+240:                        tooltip: 'Live from Snowflake: the value of the trades Databricks flagged, read from Snowflake''s trade data, not copied here.  Cross-currency total: nothing in the source data carries an FX rate. Converted at indicative static rates (SO_fxToUsd) for aggregation only — not a market feed, not a rate of record.'
+captions: Snowflake 2, Databricks 2

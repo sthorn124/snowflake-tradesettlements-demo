@@ -1,0 +1,8 @@
+$ sail --data-dir ~/.sail-alex.analyst back settlement-ops   (as alex.analyst via sail, 2026-12-29T20:53:32Z)
+✓ Returned to record view: Diamond Trust
+
+On screen there are 2 actions you can take and 1 read-only value:
+    "Diamond Trust" <display>
+    "⤴ Summary" <navigate> — opens a record view
+    "⤴ Related Actions" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

@@ -1,0 +1,60 @@
+'#t': ContentLayout
+_dirty: "false"
+contents:
+  - '#t': ContentLayout
+    contents:
+      - '#t': BreadcrumbLayout
+        activeLocation:
+          '#t': "Null"
+      - '#t': SectionLayout2
+        contents:
+          - '#t': ColumnArrayLayout
+            columns:
+              - contents:
+                  - '#t': Heading
+                    fontWeight: SEMI_BOLD
+                    headingTag: H1
+                    marginBelow: NONE
+                    size: LARGE
+                    testLabel: heading-Diamond Trust
+                    text: Diamond Trust
+              - contents:
+                  - '#t': ButtonLayout2
+                    _cId: f50d4dafb27b3a4583d0f0f992b48c96
+                    align: END
+                    allowWrap: false
+                    marginBelow: NONE
+                width: MINIMIZE
+            minHeight: BUTTON_SMALL
+        errorLabel: This section contains errors
+        label: ""
+      - '#t': SectionLayout2
+        contents:
+          - '#t': TabButtonGroup
+            border: NONE
+            showNoDefault: true
+            style: BUTTON
+            tabWidth: STANDARD
+            tabs:
+              - isDefault: true
+                label: Summary
+                link:
+                  '#t': RecordLink
+                navigate:
+                  - ⤴ Summary
+                testLabel: Summary_tab
+              - isDefault: false
+                label: Related Actions
+                link:
+                  '#t': RecordLink
+                navigate:
+                  - ⤴ Related Actions
+                testLabel: Related Actions_tab
+            value: 1
+        isRecordHeaderTabs: "true"
+        label: ""
+    padding: NONE_ON_BOTTOM
+isFixedRecordHeader: "false"
+isRecordHeaderWithDividerLine: "true"
+isTopLevelRecordHeaderComponent: "true"
+padding: NONE

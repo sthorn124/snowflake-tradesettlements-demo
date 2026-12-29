@@ -1,0 +1,15 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops Assign to Alex   (as alex.analyst via sail, 2026-12-29T20:52:24Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  + "▸ Alex Analyst" on "Assign to"  (added)
+  Everything currently on screen is listed below.
+
+On screen there are 3 actions you can take and 1 read-only value:
+    "Case" <text> = "SO-575" [READONLY]
+    "Assign to" <search> [REQUIRED]
+        handle: "▸ Alex Analyst"
+    "Assign" <click>
+  [Assign Case]
+    "Assign Case" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

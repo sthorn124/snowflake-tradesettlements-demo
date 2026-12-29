@@ -1,0 +1,4 @@
+$ sail --data-dir ~/.sail-alex.analyst reload settlement-ops   (as alex.analyst via sail, 2026-12-29T20:52:54Z)
+error: settlement-ops is on record view: TRD9DEMO01 with 1 interaction made; reloading would fetch it anew and discard that.
+  To read it as it stands:  sail show settlement-ops
+  To reload anyway:         sail reload settlement-ops --fresh

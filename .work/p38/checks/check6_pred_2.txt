@@ -1,0 +1,9 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops Summary   (as alex.analyst via sail, 2026-12-29T20:53:37Z)
+✓ Followed "Summary" → record view: Summary
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 2 actions you can take and 1 read-only value:
+    "TRD9DEMO01" <display>
+    "⤴ Summary" <navigate> — opens a record view
+    "⤴ Related Actions" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

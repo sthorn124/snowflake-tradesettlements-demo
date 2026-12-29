@@ -1,0 +1,39 @@
+Check 4, the one-platform sentences: diff of each live source (read from NY 2026-12-29) against the saved source.
+
+== SO_analystWatchlist 35 -> 36
+1020a1021,1023
+>             /* prompts/038 (2026-12-29): in BOTH mode the predictions are
+>                Databricks' and the trades Snowflake's, so the first sentence
+>                says so. The one-platform sentences are unchanged. */
+1022,1024c1025,1031
+<               local!snowTrade,
+<               "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.",
+<               "Live from Databricks — computed in Databricks over the trade and prediction data, not copied here."
+---
+>               local!dataMode = "BOTH",
+>               "Live from Snowflake: the value of the trades Databricks flagged, read from Snowflake's trade data, not copied here.",
+>               if(
+>                 local!snowTrade,
+>                 "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.",
+>                 "Live from Databricks — computed in Databricks over the trade and prediction data, not copied here."
+>               )
+
+== SO_supervisorCommand 26 -> 27
+963a964,966
+>             /* prompts/038 (2026-12-29): in BOTH mode the predictions are
+>                Databricks' and the trades Snowflake's, so the first sentence
+>                says so. The one-platform sentences are unchanged. */
+965,967c968,974
+<               local!snowTrade,
+<               "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.",
+<               "Live from Databricks — computed in Databricks over the trade and prediction data, not copied here."
+---
+>               local!dataMode = "BOTH",
+>               "Live from Snowflake: the value of the trades Databricks flagged, read from Snowflake's trade data, not copied here.",
+>               if(
+>                 local!snowTrade,
+>                 "Live from Snowflake — computed in Snowflake over the trade and prediction data, not copied here.",
+>                 "Live from Databricks — computed in Databricks over the trade and prediction data, not copied here."
+>               )
+
+Saved sources read back equal to these files (updateInterface wrote the saved expression back; cmp equal).
