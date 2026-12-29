@@ -1,0 +1,29 @@
+prompts/036 check 3 — SO_caseChat (version 3) alone through testInterface, three renders with testAnswer, design account, 2026-12-29 00:32 ET, case SO-545 (run 110, BOTH). Read by a helper agent from the three results; every result diagnostics.error null, not truncated, about 3.6 s.
+
+Render 1 — noteTopic COUNTERPARTY_RECORD, openDraft false
+  Heading "WHERE THE LAST ANSWER CAME FROM · 00:32". Two boxes: "Snowflake · Cortex Agent" Live ("Counterparty history" / "228" / " settlement fails" / "87 of them for insufficient securities, 8.1 days late on average.", "LINEAGE · asked of the Cortex agent"); "Databricks · Genie" Live ("Risk drivers" / "Counterparty Risk" / " is the top driver" / "It adds 0.5395 to the score.", "LINEAGE · asked of Genie").
+  One button array (align START), two buttons: "Add to the case notes" (OUTLINE, SMALL, not disabled, loading indicator on); "Draft a note to Relationship Management" (OUTLINE, SMALL, not disabled).
+  No "DRAFT NOTE" card. No confirmation or failure line.
+  One agent chat field, title "Ask the Fail Prevention AI Agent" (agent 23fc8111-f54c-493b-9641-c112a0c945d6, SO_AskAgentBoth), placeholder "Your question", welcome text with the four questions as before.
+
+Render 2 — the same with openDraft true
+  Outer buttons: "Add to the case notes" not disabled; "Draft a note to Relationship Management" disabled.
+  "DRAFT NOTE" card (white, border #D9DEE5) under the buttons, in order:
+    "DRAFT NOTE"
+    "To" / "Relationship Management" / "Owns the relationship and raises it at the service review."
+    Text field "Subject" = "Diamond Trust: 87 fails for insufficient securities, 8.1 days late on average" (validation group SO_NOTE, required message "A note needs a subject.")
+    Tag "AI" and "Filled in from the answer · edit before sending"
+    Paragraph field (label "Note", collapsed; height TALL; validation group SO_NOTE; required message "A note needs a body."), three paragraphs with a blank line between:
+      Diamond Trust has failed 228 settlements with us, 87 of them for insufficient securities. Those ran 8.1 days late on average.
+
+      This came up on case SO-545: our purchase of 340,000 shares of Bayer AG from Diamond Trust, flagged 83% likely to fail for insufficient securities. The seller is 100,000 shares short, and we deliver all 340,000 onward on 30 Dec.
+
+      Please raise it at the next service review.
+    Buttons: "Send and log on the case" (SOLID, SMALL, validate true, validation group SO_NOTE, loading indicator on); "Discard" (OUTLINE, SMALL).
+  The render reports required false and characterLimit null on both fields. The source sets required true and limits 255 and 4000. A field in a validation group is checked only when a button of that group is pressed, and prompts/035 saw the same on the Approve Plan dialog's limits. So neither the required check nor the limits are measured here.
+
+Render 3 — "How unusual is this trade?", databricksFinding "none", noteTopic NONE
+  One box only: "Snowflake · Cortex Agent" Live, the finding shown whole: "Trade size: 18.7M EUR. It is larger than 96% of this desk's equity trades." No Databricks box and no "No answer".
+  One button: "Add to the case notes". No "Draft a note" button. No "DRAFT NOTE" card.
+
+testInterface took the Map input testAnswer as a JSON object on all three calls.

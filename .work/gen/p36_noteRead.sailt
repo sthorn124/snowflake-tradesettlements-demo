@@ -1,0 +1,43 @@
+/* prompts/036: one case's messages and the notes people wrote, as compact text.
+   Run through validateExpression (the text comes back in the index error); no
+   object is created. Replace CASEID. A body's line breaks print as " // ". */
+a!localVariables(
+  local!id: CASEID,
+  local!m: a!queryRecordType(
+    recordType: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message',
+    fields: { 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{3a6a6446-83cf-46f1-b0ba-a0171a3c9393}id', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{228f2c0c-b661-4434-90b6-e336a2799012}kind', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{0e49b6d4-9544-4570-bd0b-d6dafdf1bba9}direction', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{435119be-9af6-4966-908a-9472258fd8ce}fromName', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{a54ffed1-ddaf-4902-9acd-b6a48bffddcc}toName', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{ca0e8d61-e3ce-4744-abd8-16c61522a6e9}subject', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{de6c4c58-e67d-4f16-93ed-2ba73d5eee34}body', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{32b22b05-6a06-405d-afff-fc1f708d568f}sentOn', 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{8ea08e97-92f7-4e41-9eb4-a6506cee4cc9}sentBy' },
+    filters: a!queryFilter(field: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{86a3b683-5d9e-430b-993f-798716dbcbae}caseId', operator: "=", value: local!id),
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50, sort: a!sortInfo(field: 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{3a6a6446-83cf-46f1-b0ba-a0171a3c9393}id', ascending: true))
+  ).data,
+  local!n: a!queryRecordType(
+    recordType: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment',
+    fields: { 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText', 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author' },
+    filters: a!queryLogicalExpression(operator: "AND", filters: {
+      a!queryFilter(field: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{387260a3-561d-4cd3-9df7-d65a5cc775b6}caseId', operator: "=", value: local!id),
+      a!queryFilter(field: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author', operator: "not null")
+    }),
+    pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 50, sort: a!sortInfo(field: 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', ascending: true))
+  ).data,
+  local!kinds: a!forEach(items: local!m, expression: tostring(index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{228f2c0c-b661-4434-90b6-e336a2799012}kind', "")),
+  index({ "ok" },
+    "case " & local!id & " messages=" & count(local!m) & " [" & joinarray(local!kinds, ",") & "] TEAM_NOTE=" & count(wherecontains("TEAM_NOTE", touniformstring(local!kinds)))
+    & " || " & joinarray(a!forEach(items: local!m, expression: if(
+      tostring(index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{228f2c0c-b661-4434-90b6-e336a2799012}kind', "")) = "TEAM_NOTE",
+      "id=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{3a6a6446-83cf-46f1-b0ba-a0171a3c9393}id', "")
+        & " kind=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{228f2c0c-b661-4434-90b6-e336a2799012}kind', "")
+        & " direction=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{0e49b6d4-9544-4570-bd0b-d6dafdf1bba9}direction', "")
+        & " from=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{435119be-9af6-4966-908a-9472258fd8ce}fromName', "")
+        & " to=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{a54ffed1-ddaf-4902-9acd-b6a48bffddcc}toName', "")
+        & " subject=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{ca0e8d61-e3ce-4744-abd8-16c61522a6e9}subject', "")
+        & " body=" & substitute(tostring(index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{de6c4c58-e67d-4f16-93ed-2ba73d5eee34}body', "")), char(10), " // ")
+        & " sentOn=" & text(index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{32b22b05-6a06-405d-afff-fc1f708d568f}sentOn', null), "yyyy-mm-dd hh:mm:ss")
+        & " sentBy=" & index(fv!item, 'recordType!{b6398ba8-04e3-46c6-8cd1-45f5733920f0}SO Case Message.fields.{8ea08e97-92f7-4e41-9eb4-a6506cee4cc9}sentBy', ""),
+      {}
+    )), " ## ")
+    & " || notes=" & count(local!n) & " " & joinarray(a!forEach(items: local!n, expression:
+      "author=" & index(fv!item, 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{ffa2f4eb-64b5-4a09-9f05-85fcd3f24d04}author', "")
+      & " at=" & text(index(fv!item, 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{4143f703-c044-40d9-a2fd-927d6a67795d}createdOn', null), "yyyy-mm-dd hh:mm:ss")
+      & " text=" & substitute(tostring(index(fv!item, 'recordType!{c8cdbb02-1f27-4a90-933b-752f65b0f617}SO Case Comment.fields.{2bb72559-6a2b-4624-b156-efc8237287ce}commentText', "")), char(10), " // ")
+    ), " ## ")
+  )
+)

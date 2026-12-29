@@ -1,0 +1,116 @@
+/* prompts/036 check 1: the truth table of SO_chatNoteTexts. Run through
+   validateExpression; the text comes back in the index error (appian-supplemental
+   validateExpression/index-error-reads-text): one "n:P" or "n:F" per row. No
+   object is created. The control is rows 1 and 2 with the CONTROL marker in row 2
+   replaced by  & "x"  (a wrong expectation), which must print 2:F. A rule cannot
+   be called with no argument at all, so row 15 passes one null. */
+a!localVariables(
+  local!nl: char(10),
+  local!agent: "Fail Prevention AI Agent",
+  local!q: "How many settlement fails has Diamond Trust had?",
+  local!sf: "Counterparty history: 228 settlement fails. 87 for insufficient securities.",
+  local!db: "Risk drivers: Counterparty Risk is the top driver. It adds 0.5395.",
+  local!subj: "Diamond Trust: 228 fails, 87 for insufficient securities",
+  local!body: "Diamond Trust has failed 228 settlements with us, 87 of them for insufficient securities.",
+  local!caseLine: "This came up on case SO-1: our purchase of 340,000 shares of Bayer AG from Diamond Trust, flagged 87% likely to fail for insufficient securities.",
+  local!lead: "The seller is 100,000 short, and we deliver all 340,000 onward on 30 Dec.",
+  local!cr: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf, databricksFinding: local!db,
+    noteTopic: "COUNTERPARTY_RECORD", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine, planLead: local!lead),
+  local!cd: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf, databricksFinding: local!db,
+    noteTopic: "CLIENT_DELIVERY", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!fu: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "OUR_FUNDING", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine, planLead: ""),
+  local!cc: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "COUNTERPARTY_CREDIT", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!be: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "BOOKING_ERROR", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!beNoDesk: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "BOOKING_ERROR", noteSubject: local!subj, noteBody: local!body, caseLine: local!caseLine),
+  local!none: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf, databricksFinding: local!db,
+    noteTopic: "NONE", noteSubject: "none", noteBody: "none", desk: "EQ_FLOW", caseLine: local!caseLine, planLead: local!lead),
+  local!other: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "MARKET_COLOUR", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!bodyNone: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "COUNTERPARTY_RECORD", noteSubject: local!subj, noteBody: "None.", desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!noSubj: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: local!sf,
+    noteTopic: "counterparty_record", noteSubject: "none", noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!onePlat: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: "Unavailable.", databricksFinding: local!db,
+    noteTopic: "NONE", noteSubject: "none", noteBody: "none"),
+  local!noPlat: rule!SO_chatNoteTexts(agentName: local!agent, question: local!q, snowflakeFinding: "none", databricksFinding: "",
+    noteTopic: "COUNTERPARTY_RECORD", noteSubject: local!subj, noteBody: local!body, desk: "EQ_FLOW", caseLine: local!caseLine),
+  local!noQ: rule!SO_chatNoteTexts(agentName: local!agent, question: null, snowflakeFinding: local!sf, noteTopic: "NONE"),
+  local!lines: rule!SO_chatNoteTexts(agentName: local!agent, question: char(34) & local!q & char(34),
+    snowflakeFinding: "Counterparty history: 228 settlement fails." & local!nl & "Days late: 8.1 on average." & local!nl, noteTopic: "NONE"),
+  local!nul: rule!SO_chatNoteTexts(agentName: null),
+  local!asked: "Asked the Fail Prevention AI Agent: " & char(34) & local!q & char(34),
+  local!t: {
+    /* 1 COUNTERPARTY_RECORD, with a plan lead, both platforms: every word */
+    and(
+      local!cr.answered,
+      exact(local!cr.caseNote, local!asked & local!nl & "Snowflake: " & local!sf & local!nl & "Databricks: " & local!db),
+      exact(local!cr.team, "Relationship Management"),
+      exact(local!cr.teamWhy, "Owns the relationship and raises it at the service review."),
+      exact(local!cr.subject, local!subj),
+      exact(local!cr.body, local!body & local!nl & local!nl & local!caseLine & " " & local!lead & local!nl & local!nl & "Please raise it at the next service review.")
+    ),
+    /* 2 CLIENT_DELIVERY, no plan lead: the second paragraph is the case line alone */
+    and(
+      exact(local!cd.team, "Client Service"/*CONTROL*/),
+      exact(local!cd.teamWhy, "Warns the client before the delivery fails."),
+      exact(local!cd.body, local!body & local!nl & local!nl & local!caseLine & local!nl & local!nl & "Please let the client know before the delivery date."),
+      count(split(local!cd.body, local!nl & local!nl)) = 3
+    ),
+    /* 3 OUR_FUNDING, an empty plan lead, one platform */
+    and(
+      exact(local!fu.team, "Treasury Funding Desk"),
+      exact(local!fu.teamWhy, "Moves the cash."),
+      exact(local!fu.request, "Please confirm the cash will be in place before cutoff."),
+      exact(local!fu.body, local!body & local!nl & local!nl & local!caseLine & local!nl & local!nl & "Please confirm the cash will be in place before cutoff."),
+      exact(local!fu.caseNote, local!asked & local!nl & "Snowflake: " & local!sf)
+    ),
+    /* 4 COUNTERPARTY_CREDIT */
+    and(
+      exact(local!cc.team, "Credit Risk"),
+      exact(local!cc.teamWhy, "A credit decision, never the desk's."),
+      exact(right(local!cc.body, len("Please advise whether we keep settling with this counterparty.")), "Please advise whether we keep settling with this counterparty.")
+    ),
+    /* 5 BOOKING_ERROR names the desk */
+    and(
+      exact(local!be.team, "Trade Support (EQ_FLOW)"),
+      exact(local!be.teamWhy, "Corrects the booking."),
+      exact(local!be.request, "Please check the booking and correct it."),
+      exact(joinarray(local!be.teams, "|"), "Relationship Management|Client Service|Treasury Funding Desk|Credit Risk|Trade Support (EQ_FLOW)")
+    ),
+    /* 6 ... and with no desk it is Trade Support alone */
+    exact(local!beNoDesk.team, "Trade Support"),
+    /* 7 NONE: no team, subject or body; the case note is still there */
+    and(
+      a!isNullOrEmpty(local!none.team), a!isNullOrEmpty(local!none.teamWhy), a!isNullOrEmpty(local!none.subject), a!isNullOrEmpty(local!none.body),
+      local!none.answered, exact(local!none.caseNote, local!cr.caseNote)
+    ),
+    /* 8 a topic that is not in the table */
+    and(a!isNullOrEmpty(local!other.team), a!isNullOrEmpty(local!other.subject), a!isNullOrEmpty(local!other.body), local!other.answered),
+    /* 9 a body of "none" with a topic that is in the table */
+    and(a!isNullOrEmpty(local!bodyNone.team), a!isNullOrEmpty(local!bodyNone.teamWhy), a!isNullOrEmpty(local!bodyNone.subject), a!isNullOrEmpty(local!bodyNone.body)),
+    /* 10 a missing subject, and the topic in lower case */
+    and(
+      exact(local!noSubj.team, "Relationship Management"),
+      exact(local!noSubj.subject, "Relationship Management: a question from Settlement Operations")
+    ),
+    /* 11 one platform answering: the other, "Unavailable.", has no line */
+    and(
+      local!onePlat.answered,
+      exact(local!onePlat.caseNote, local!asked & local!nl & "Databricks: " & local!db),
+      count(split(local!onePlat.caseNote, local!nl)) = 2
+    ),
+    /* 12 no platform answering: no case note */
+    and(not(local!noPlat.answered), a!isNullOrEmpty(local!noPlat.caseNote)),
+    /* 13 no question */
+    exact(local!noQ.caseNote, "From the Fail Prevention AI Agent:" & local!nl & "Snowflake: " & local!sf),
+    /* 14 a finding of several lines is one line; a question in quotation marks keeps one pair */
+    exact(local!lines.caseNote, local!asked & local!nl & "Snowflake: Counterparty history: 228 settlement fails. Days late: 8.1 on average."),
+    /* 15 nothing given */
+    and(not(local!nul.answered), a!isNullOrEmpty(local!nul.caseNote), a!isNullOrEmpty(local!nul.team), a!isNullOrEmpty(local!nul.body), count(local!nul.teams) = 5)
+  },
+  index({ "ok" }, joinarray(a!forEach(local!t, fv!index & ":" & if(fv!item, "P", "F")), " "))
+)

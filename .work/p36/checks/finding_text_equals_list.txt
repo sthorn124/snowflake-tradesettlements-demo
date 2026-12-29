@@ -1,0 +1,20 @@
+A finding checked while closing out prompts/036 (2026-12-29, design account, validateExpression, no object). It rules the candidate staged in BUILD_LOG session 29 ("or(<text> = {<list>}) returned false where the text equalled one member").
+
+Run 1:  A: or(right("abc.", 1) = {".", "!", "?"})            false
+        B: or("." = {".", "!", "?"})                         false
+        C: or(right("abc", 1) = {".", "!", "?"})             false
+        D: tostring(right("abc.", 1) = {".", "!", "?"})      false   (one Boolean, not a list)
+        E: or(right(trim("Diamond Trust is short. "), 1) = {".", "!", "?"})   false
+        F: contains({".", "!", "?"}, right("abc.", 1))       true
+Run 2:  T1: "a" = {"a", "b"}                 false
+        T2: {"a", "b"} = "a"                 false
+        T3: "a" = {"a"}                      true
+        N1: 1 = {1, 2}                       true; false   (a list, one result per member)
+        N2: {1, 2} = 1                       true; false
+        T4: touniformstring({"a", "b"}) = "a"    false
+        T5: a!forEach(items: {"a", "b"}, expression: fv!item = "a")   true; false
+        T6: "a; b" = {"a", "b"}              true
+        T7: "." = {".", "!"}                 false
+        T8: "a" = {"a", "!"}                 false
+
+Reading: = between one text and a list of text gives one Boolean, and it compares the text with the whole list written as text ("a; b"). It does not compare the text with each member. Integers do compare member by member. Working forms for "is this text one of these": contains(<list>, <text>), or a!forEach with fv!item = <text>.

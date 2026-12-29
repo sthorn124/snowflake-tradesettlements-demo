@@ -1,0 +1,220 @@
+prompts/036 check 6 — as alex.analyst through sail, the Approve Plan dialog on SO-545, 2026-12-29 00:34 to 00:35 ET.
+
+######## B. The dialog as it opens
+✓ Followed "Approve Plan" → related action: Approve Plan
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 4 actions you can take and 25 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-545" <display>
+    "Approving does two things. Each one sends one message." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026." <display>
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026" <display>
+    "Borrow" <display>
+    "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Needed by" <display>
+    "30 Dec 2026." <display>
+    "Term" <display>
+    "Term" <text> = "Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Both are sent when you approve and logged under your name. A change is recorded beside the agent's proposal. The case closes itself when Stock Loan Desk confirms the borrow." <display>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+
+######## C. 80,000; Reset; one more than the agent's quantity
+=== interact Shares to borrow 80000
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "f930a732181997d189022ad1d42e1195" = "Borrow"  (removed)
+  - "3e75a44fc32257a78318b786f845fcf2" = "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (removed)
+  + "➤ Approve the plan / Reset to the agent's draft"  (added)
+  + "5034b640818e15bcdc35bb92fc7e646c" = "Borrow"  (added)
+  + "f04dff3339b97642a3b9f0c280534af0" = "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (added)
+  + "Why you changed it"  (added)
+  values (3 component(s), 3 propert(ies)):
+    RichTextItem [75bee8fd6a92f247f356586c908e024b]
+      text: Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026. -> Borrow 80,000 shares to cover the onward delivery on 30 Dec 2026.
+    Shares to borrow
+      value: 100000 -> 80000
+    RichTextItem [bd42d01d2ab9a342ecc4c80c343e0f1f]
+      text: Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026 -> Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026
+  Everything currently on screen is listed below.
+
+--- fields and actions now:
+  + "Why you changed it"  (added)
+    "Shares to borrow" <text> = "80000" [REQUIRED]
+    "The agent proposed 100,000.   Reset to the agent's draft" <display>
+    "➤ Approve the plan / Reset to the agent's draft" <click>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Term" <text> = "Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Why you changed it" <text> [REQUIRED]
+    "Approve and send both" <click>
+=== interact ➤ Approve the plan / Reset to the agent's draft
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Approve the plan / Reset to the agent's draft"  (removed)
+  - "5034b640818e15bcdc35bb92fc7e646c" = "Borrow"  (removed)
+  - "f04dff3339b97642a3b9f0c280534af0" = "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (removed)
+  - "Why you changed it"  (removed)
+  + "f930a732181997d189022ad1d42e1195" = "Borrow"  (added)
+  + "3e75a44fc32257a78318b786f845fcf2" = "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (added)
+  values (3 component(s), 3 propert(ies)):
+    RichTextItem [75bee8fd6a92f247f356586c908e024b]
+      text: Borrow 80,000 shares to cover the onward delivery on 30 Dec 2026. -> Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026.
+    Shares to borrow
+      value: 80000 -> 100000
+    RichTextItem [bd42d01d2ab9a342ecc4c80c343e0f1f]
+      text: Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026 -> Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026
+  Everything currently on screen is listed below.
+
+--- fields and actions now:
+  - "Why you changed it"  (removed)
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Term" <text> = "Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Approve and send both" <click>
+=== interact Shares to borrow 100001
+exit 0
+✓ Interacted with settlement-ops
+
+  ⚠ Enter a whole number from 1 to 100,000.
+
+changed: the whole page re-rendered (a structural change).
+  + "➤ Approve the plan / Reset to the agent's draft"  (added)
+  + "Why you changed it"  (added)
+  values (1 component(s), 2 propert(ies)):
+    Shares to borrow
+      value: 100000 -> 100001
+      validations: (empty) -> [Enter a whole number from 1 to 100\,000.]
+  Everything currently on screen is listed below.
+
+--- fields and actions now:
+  ⚠ Enter a whole number from 1 to 100,000.
+  + "Why you changed it"  (added)
+      validations: (empty) -> [Enter a whole number from 1 to 100\,000.]
+    "Shares to borrow" <text> = "100001" [REQUIRED INVALID]
+    "The agent proposed 100,000.   Reset to the agent's draft" <display>
+    "➤ Approve the plan / Reset to the agent's draft" <click>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Term" <text> = "Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Why you changed it" <text> [REQUIRED]
+    "Approve and send both" <click>
+
+######## D. An approval that edits only the wording: Reset, change Why, give a reason, approve
+=== interact ➤ Approve the plan / Reset to the agent's draft
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Approve the plan / Reset to the agent's draft"  (removed)
+  - "Why you changed it"  (removed)
+  values (1 component(s), 2 propert(ies)):
+    Shares to borrow
+      value: 100001 -> 100000
+      validations: [Enter a whole number from 1 to 100\,000.] -> (empty)
+  Everything currently on screen is listed below.
+
+--- fields and actions now:
+  - "Why you changed it"  (removed)
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026." [REQUIRED]
+    "Term" <text> = "Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Approve and send both" <click>
+=== interact Why Diamond Trust will deliver 240,000 of the 340,000 shares and not the other 100,000, which are out on loan. Our client Vertex Holdings takes all 340,000 on 30 Dec 2026.
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "017e8a255287d649c3d6b7cfdb679387" = "Why"  (removed)
+  + "➤ Approve the plan / Reset to the agent's draft"  (added)
+  + "1b95e2784cf325267144d84fc3ffcad5" = "Why"  (added)
+  + "Why you changed it"  (added)
+  Everything currently on screen is listed below.
+
+--- fields and actions now:
+  + "Why you changed it"  (added)
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000.   Reset to the agent's draft" <display>
+    "➤ Approve the plan / Reset to the agent's draft" <click>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares and not the other 100,000, which are out on loan. Our client Vertex Holdings takes all 340,000 on 30 Dec 2026." [REQUIRED]
+    "Term" <text> = "Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Why you changed it" <text> [REQUIRED]
+    "Approve and send both" <click>
+=== interact "Why you changed it" "Named the client so Stock Loan can see who is waiting."
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  + "6fe6589a9925f14c78cbd3c9af1ce5b0" = "Note from Alex Analyst"  (added)
+  + "724c5bb4f712307d351342fedc49c076" = "Named the client so Stock Loan can see who is waiting."  (added)
+  values (1 component(s), 1 propert(ies)):
+    Why you changed it
+      value: (empty) -> Named the client so Stock Loan can see who is waiting.
+  Everything currently on screen is listed below.
+
+=== interact "Approve and send both"
+✓ Submitted related action: Approve Plan (process 268492718) — returned to record view: 00545.
+  Note: the page below is as it was before the form opened, and process 268492718 may not have finished;
+  run "sail reload settlement-ops" to fetch this page as the server has it now.
+
+Process 268492718 (getProcessInstance, Dev MCP, design account): SO_approvePlanCase 15.0, initiator alex.analyst, started 2026-12-29 05:35:18 UTC; pv borrowQuantity null, noteWhy the edited sentence, noteTerm null, changeReason "Named the client so Stock Loan can see who is waiting."; plan.quantityChanged false; plan.eventText "Plan approved with the borrow request edited: accept partial delivery of 240,000 shares and borrow 100,000 shares for the onward delivery on 30 Dec 2026. Reason: Named the client so Stock Loan can see who is waiting. Sent to Stock Loan Desk and Diamond Trust Settlements."; plan.note.body ends "Note from Alex Analyst: Named the client so Stock Loan can see who is waiting."
+
+######## E. Fresh read at 05:35:25 UTC (load cases --fresh, navigate 00545), 7 s after the start
+15:    "NOTHING NEEDED FROM YOU\nWaiting for Stock Loan Desk to confirm the borrow.\nThis page updates itself." <display>
+23:    "The plan\nThe seller is 100,000 shares short, and we deliver all 340,000 onward on 30 Dec." <display>
+25:    "SENT 00:35\nOur acceptance to Diamond Trust Settlements\nStandard reply · Read it" <display>
+28:    "Borrow the other 100,000\nCovers delivery to Vertex Holdings on 30 Dec." <display>
+29:    "Alex Analyst edited the borrow request.\n“Named the client so Stock Loan can see who is waiting.”" <display>
+30:    "SENT 00:35\nA borrow request to Stock Loan Desk" <display>
+31:    "Waiting for Stock Loan Desk · Read it" <display>
+59:    "Alex Analyst approved the plan and edited the borrow request. Two messages went out: our acceptance to Diamond Trust Settlements and the borrow request to Stock Loan Desk.  Read both" <display>
+62:    "Waiting for Stock Loan Desk." <display>
+
+######## F. Fresh read at 05:36:30 UTC, 72 s after the start
+13:    "CLOSED\nStock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.\nUnder Alex Analyst's approval. Penalty avoided: about 15.2K EUR." <display>
+14:    "RESOLUTION" <display>
+15:    "Disposition\nSettled - Borrow Executed" <display>
+16:    "Resolved by\nAlex Analyst" <display>
+20:    "Agent's proposal\nAgent proposed Arrange cover borrow for onward deliveries / accept partial delivery at confidence 55 of 100; 80 or more releases on its own. Accepted with a change." <display>
+21:    "Note\nAlex Analyst\nClosed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 00:35." <display>
+35:    "Alex Analyst edited the borrow request.\n“Named the client so Stock Loan can see who is waiting.”" <display>
+36:    "SENT 00:35 · CONFIRMED 00:36\nStock Loan Desk confirmed the borrow" <display>
+65:    "Alex Analyst approved the plan and edited the borrow request. Two messages went out: our acceptance to Diamond Trust Settlements and the borrow request to Stock Loan Desk.  Read both" <display>
+68:    "Stock Loan Desk confirmed the borrow.  Read" <display>
+71:    "The case closed itself as Settled - Borrow Executed." <display>
+(No line of the page holds "Borrowed": grep count 0.)
+
+######## G. The audit trail on that read
+  + "134efa0e79ba18ac5ff174e409cc1b40" = "Disposition Recorded   29 Dec 00:36  ·  Alex Analyst\nDisposition: Settled - Borrow Executed"  (added)
+  + "38cce2cef6b5d4de41656b5f4b4218c8" = "Note   29 Dec 00:36  ·  Alex Analyst\nClosed automatically when Stock Loan Desk confirmed the borrow of 100,000 shares, under the plan approved at 00:35."  (added)
+  + "58b8fc5a66c76a282e68198d5212f0be" = "Message received   29 Dec 00:36\nFrom Stock Loan Desk: Re: Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026\nRead message"  (added)
+  + "8b5b9a349442b9672cbbd32293b81d45" = "Plan Approved   29 Dec 00:35  ·  Alex Analyst\nPlan approved with the borrow request edited: accept partial delivery of 240,000 shares and borrow 100,000 shares for the onward delivery on 30 Dec 2026. Reason: Named the client so Stock Loan can see who is waiting. Sent to Stock Loan Desk and Diamond Trust Settlements."  (added)
+  + "7c5078d32243a1f5ad06a288215d64cd" = "Message sent   29 Dec 00:35  ·  Alex Analyst\nTo Diamond Trust Settlements: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (added)
+  + "ed71562d49426b7dfc9c04948c2fba1c" = "Message sent   29 Dec 00:35  ·  Alex Analyst\nTo Stock Loan Desk: Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026\nRead message"  (added)
+  + "e2fc2f132bafbe3653e4173e00364a89" = "Agent Triage Complete   29 Dec 00:29\nHeld for analyst review: auto-release score 55, releases at 80 — proposed Arrange cover borrow for onward deliveries / accept partial delivery; held because the plan includes a borrow, which a person approves."  (added)
+  + "f061d3fc1d0ee0444bc83c5c7da5403b" = "Message received   29 Dec 00:28\nFrom Diamond Trust Settlements: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (added)
+  + "5d7d5bcacabb41a294aa45a26f000a5c" = "Message sent   29 Dec 00:28\nTo Diamond Trust Settlements: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (added)
+  + "6ab13ce09cf436502c0a816f0d74beb7" = "Case Created   29 Dec 00:28\nCase created from feed for trade TRD9DEMO01 (insufficient securities, desk EQ_FLOW)"  (added)

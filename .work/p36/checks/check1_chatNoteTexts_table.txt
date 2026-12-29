@@ -1,0 +1,4 @@
+prompts/036 check 1 — SO_chatNoteTexts truth table (.work/gen/p36_chatNoteTable.sailt), through validateExpression, design account, 2026-12-29.
+Table:   1:P 2:P 3:P 4:P 5:P 6:P 7:P 8:P 9:P 10:P 11:P 12:P 13:P 14:P 15:P
+Control (rows 1 and 2, row 2's team expected as "Client Service" & "x"): 1:P 2:F
+First run of the table failed to evaluate: row 15 called the rule with no argument ("Rule 'so_chatnotetexts' has 10 parameters, but instead passed 0 parameters"); row 15 now passes one null.

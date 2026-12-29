@@ -1,0 +1,60 @@
+prompts/036 check 5 — personas through sail, 2026-12-29 about 00:35 ET, run 110 (BOTH), escalated case SO-546 after check 2's note and case note.
+
+== As alex.analyst (--data-dir ~/.sail-alex.analyst): load settlement-ops cases --fresh, navigate 00546
+35:    "What happened" <display>
+36-    "00:28" <display>
+37-    "Case opened. Databricks scored the trade 81% likely to fail." <display>
+38-    "00:29" <display>
+39-    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+40-    "00:29" <display>
+41-    "Escalated to the supervisor. Confirmation takes 26.0h and 2.4h were left to cutoff." <display>
+42-    "00:31" <display>
+43-    "Scott Thorn sent a note to Relationship Management.  Read" <display>
+44-    "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Read" <click>
+45-    "Now" <display>
+46-    "With the supervisor." <display>
+47-    "Full audit trail" <display>
+48-    "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Full audit trail" <click>
+
+== As alex.analyst: interact "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Read"
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "6ef5da277cc97f3baa1c341d0206c235" = "TRD9DEMO02 — BATS LN  ·  Case SO-546"  (removed)
+  - "Record Disposition"  (removed)
+  - "Add Comment"  (removed)
+  - "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Show the detail"  (removed)
+  - "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Read"  (removed)
+  - "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Full audit trail"  (removed)
+  + "➤ Show the detail"  (added)
+  + "➤ Hide"  (added)
+  + "e59b2c7decebcb55f8ddd07c31e4f9af" = "Settlement Operations → Relationship Management · 00:31\nHorizon Securities: 227 fails, 70 for funding gap\nHorizon Securities has failed 227 settlements with us, 70 of them for a funding gap.\n\nThis came up on case SO-546: a check of prompts/036.\n\nPlease raise it at the next service review."  (added)
+  + "➤ Full audit trail"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [d6a2c0fece8a58937e2ef6e8534ee9a9]
+      text: Read -> Hide
+  Everything currently on screen is listed below.
+    "Scott Thorn sent a note to Relationship Management.  Hide" <display>
+    "➤ Hide" <click>
+    "Settlement Operations → Relationship Management · 00:31\nHorizon Securities: 227 fails, 70 for funding gap\nHorizon Securities has failed 227 settlements with us, 70 of them for a funding gap.\n\nThis came up on case SO-546: a check of prompts/036.\n\nPlease raise it at the next service review." <display>
+
+== As alex.analyst: one try to send a question to the chat: interact "Your question" "How unusual is this trade?"
+error: no component matches "Your question" in site "settlement-ops" by label or id.
+interactive components: "⌗ DynamicLink 1", "⌗ DynamicLink 2", "⌗ DynamicLink 3", "⌗ DynamicLink 4", "⌗ DynamicLink 5", "➤ Full audit trail", "➤ Hide", "➤ Show the detail"
+(The chat field is not among the components sail lists on the page, so sail cannot drive it. Stopped there, as the prompt says.)
+
+== As sam.supervisor (--data-dir ~/.sail-sam.supervisor): load settlement-ops cases --fresh, navigate 00546
+35:    "What happened" <display>
+36-    "00:28" <display>
+37-    "Case opened. Databricks scored the trade 81% likely to fail." <display>
+38-    "00:29" <display>
+39-    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+40-    "00:29" <display>
+41-    "Escalated to the supervisor. Confirmation takes 26.0h and 2.4h were left to cutoff." <display>
+42-    "00:31" <display>
+43-    "Scott Thorn sent a note to Relationship Management.  Read" <display>
+44-    "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Read" <click>
+45-    "Now" <display>
+46-    "Waiting for your decision." <display>
+47-    "Full audit trail" <display>
+48-    "➤ TRD9DEMO02 — BATS LN  ·  Case SO-546 / Full audit trail" <click>

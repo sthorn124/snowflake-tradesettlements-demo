@@ -1,0 +1,173 @@
+diagnostics: {"durationMs": 4623, "resultType": "ContentLayout", "error": null, "timedOut": false, "truncated": false}
+B
+  British American Tobacco PLC
+  ·  BUY 640,000 shares  ·  19.6M GBP
+Urgent
+Escalated
+desk EQ_FLOW
+Counterparty
+Horizon Securities
+the seller
+Fail probability
+81%
+  Critical
+predicted: funding gap
+Cutoff
+2h 26m
+02:58 · confirmation takes 26h 04m, does not fit
+NEEDS YOU
+Decide this escalation.
+Fail Prevention AI Agent
+assessed this case 29 Dec 00:29
+THE AGENT'S CONFIDENCE IN THIS FIX
+30
+ of 100
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+┃
+▇
+▇
+releases on its own at 80
+Why this score: 
+A high-risk counterparty with a fail rate well above average, and a tight window.
+APPIAN'S RULE
+Escalated to the supervisor
+
+Confirmation takes 26.0h and 2.4h were left to cutoff.
+The agent's proposal
+
+We are short the cash to pay for this trade.
+Treasury funding chase
+IF IT FAILS
+~14.0K
+ GBP
+
+paid by us, at 7.1 days late, this counterparty's average
+EACH DAY LATE
+~2.0K
+ GBP
+
+CSDR-style accrual
+WHAT THE SCORE AND THE FIX ARE BASED ON
+   3 answers, gathered at 00:29
+Show the detail 
+ Appian
+ · Past cases
+6 of 8
+
+past cases were funded.
+Track record
+ Snowflake
+ · Cortex Agent
+227
+
+settlement fails for Horizon Securities
+Sizes the risk
+ Databricks
+ · Genie
+Counterparty risk
+
+is the top driver
+Why it was flagged
+What happened
+00:28
+SYS
+Case opened. Databricks scored the trade 81% likely to fail.
+00:29
+AI
+The Fail Prevention AI Agent assessed the case and proposed the fix.
+00:29
+AI
+Escalated to the supervisor. Confirmation takes 26.0h and 2.4h were left to cutoff.
+00:31
+USR
+Scott Thorn sent a note to Relationship Management.
+Read
+Now
+YOU
+Waiting for your decision.
+Full audit trail 
+Trade details
+TRADE & COUNTERPARTY
+ live read
+TRADE
+Trade date
+Mon 28 Dec
+Settles
+Tue 29 Dec
+  T+1
+Desk
+EQ_FLOW
+Broker confirmation lag
+26h 04m
+SETTLEMENT
+ISIN
+GB00074FF679
+Settles at
+CREST
+Matched
+Yes
+  ·  28 Dec 13:37
+Asset class
+Equity
+COUNTERPARTY
+Name
+Horizon Securities
+Region
+APAC
+Risk tier
+High
+12-mo fail rate 
+19.0%
+Ops contact
+Horizon Securities Settlements
+
++65 9380 9405
+EXPOSURE IF FAIL
+Each day this trade settles late
+~2.0K GBP / day
+CSDR-style penalty, paid by us
+Expected penalty
+~14.0K GBP
+
+at 7.1 days late, this counterparty's average
+Onward deliveries
+None next 2 cycles — contained
+Horizon Securities' 70 past fails for this reason accrued about 118.4K USD eq. in penalties.
+HORIZON SECURITIES — RECENT SETTLEMENT FAILS
+ live read
+Thu 26 Jun
+Tue 24 Jun
+Mon 23 Jun
+Wed 18 Jun
+Mon 16 Jun
+TRD016391
+TRD048339
+TRD030810
+TRD001667
+TRD003473
+PWLB 3.855 01/27
+ENGI FP
+BAC 4.53 03/34
+MUFG 3.335 01/30
+JPM US
+Insufficient securities
+Operational error
+Funding gap
+Funding gap
+Insufficient securities
+6.2M GBP
+1.7M EUR
+6.4M USD
+2.4M JPY
+4.0M USD
+5 most recent · 
+2 of 5 on funding gap
+ — consistent with the predicted reason on this case
+

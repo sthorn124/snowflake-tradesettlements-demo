@@ -1,0 +1,19 @@
+prompts/036 check 2 — SO_sendNoteCase (0001f0f0-17ee-8000-31eb-7f0000014e7a) through testProcessModel, design account scott.thorn@appian.com (SO Supervisors, full scope), 2026-12-29, run 110 (BOTH), escalated demo case SO-546.
+
+Before: SO Case Message as the design account (listRecordData; only messages of cases that exist are readable): ids 168 and 169, both on SO-545. None on SO-546. TEAM_NOTE count on SO-546: 0.
+
+1. Valid note (process 54078, 480 ms): toName "Relationship Management", subject "Horizon Securities: 227 fails, 70 for funding gap", a body of three paragraphs.
+   pv: ok true; message "Sent to Relationship Management and logged on case SO-546."; check "OK"; errMsg false.
+   Read back (listRecordData): id 170 | caseId 546 | kind TEAM_NOTE | direction SENT | fromName Settlement Operations | toName Relationship Management | subject as sent | body as sent, three paragraphs with a blank line between | sentOn 2026-12-29 05:31:12 (UTC) | sentBy scott.thorn@appian.com.
+2. Unknown team "Marketing" (process 268492717): ok false; message "Marketing is not a team a note can be sent to."; errMsg null (the write node did not run).
+3. Body of three spaces (process 54079): ok false; message "The note has no body."; errMsg null.
+4. Body of 4,001 characters (process 54080): ok false; message "The body is 4,001 characters; a note holds 4,000 at most."; errMsg null.
+5. Case id 999999, which does not exist (process 536925928): ok false; message "Case SO-999999 was not found."; errMsg null. A message on a case that does not exist could not be read back, so the process's own variables are the evidence: check was not "OK" and the write node's error flag was never set.
+After 2 to 5: SO Case Message read again: three rows in all (168, 169, 170). TEAM_NOTE count on SO-546: 1, unchanged by the four refusals.
+
+6. SO_addCommentCase (0000f04e-7fca-8000-233c-7f0000014e7a, not changed) started once (process 54081) with caseId 546 and the caseNote of check 1's row 1.
+   pv: errComment false.
+   Read back (a query of SO Case Comment for case 546 with an author, through validateExpression): notes=1; author scott.thorn@appian.com; createdOn 2026-12-29 00:31:30 (the design account's time zone, EST; 05:31:30 UTC); text:
+     Asked the Fail Prevention AI Agent: "How many settlement fails has Diamond Trust had?"
+     Snowflake: Counterparty history: 228 settlement fails. 87 for insufficient securities.
+     Databricks: Risk drivers: Counterparty Risk is the top driver. It adds 0.5395.

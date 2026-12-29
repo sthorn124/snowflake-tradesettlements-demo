@@ -1,0 +1,13 @@
+prompts/036 check 7 — Prepare using both, design account, 2026-12-29.
+
+SO_prepareRun (0000f0b2-3422-8000-2c92-7f0000014e7a) through testProcessModel, {"runName": "DEMO", "dataMode": "BOTH"}: process 268492720, ok true, "OK started run=DEMO. The demo is being prepared in the background: about two minutes.", run record 111, pressed 2026-12-29 05:37:00 UTC (12:37 AM ET). The state before the press read STORY_OUT_OF_PLACE (check 6 had closed the main case).
+
+SO_demoRunState("DEMO") through testRule:
+  05:37 and 05:38 UTC: RUNNING, "Preparing the demo. About two minutes. Refresh this page to check."
+  about 05:39 UTC (88 s after the load stamp): READY, "Ready to present on Snowflake and Databricks. Loaded today at 12:37 AM by Scott Thorn."
+  lastMessage "Snowflake: OK run=DEMO trades=15 predictions=15 high_or_critical=5 | Databricks: OK run=DEMO trades=15 predictions=15 high_or_critical=5"
+  Stories: 01 hero SO-550 Pending Analyst, cutoff 08:42:43 UTC; 02 escalation SO-551 Escalated; 03 SO-552, 11 SO-553 and 15 SO-554 Resolved - Straight Through. Every story in place.
+
+The state was read through the rule, not from the console page.
+
+SO Case Message as the design account after the Prepare (listRecordData): two rows, 174 (DELIVERY_REQUEST) and 175 (SELLER_REPLY), both on SO-550. The test note (id 170, on SO-546) and the messages of check 6's approval are not readable: their cases were deleted. As project.md records, a message whose case is gone stays stored and unreadable.

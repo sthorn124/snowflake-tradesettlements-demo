@@ -1,0 +1,12 @@
+prompts/036 check 4 — after check 2, design account, 2026-12-29, escalated case SO-546.
+
+A. The page, SO_caseDetail (version 38 source) through testInterface with caseId 546: diagnostics.error null, not truncated, 4.6 s. Its words in page order are in check4_page_words_SO-546.txt. "What happened" holds, in order: 00:28 SYS "Case opened. Databricks scored the trade 81% likely to fail." / 00:29 AI "The Fail Prevention AI Agent assessed the case and proposed the fix." / 00:29 AI "Escalated to the supervisor. Confirmation takes 26.0h and 2.4h were left to cutoff." / 00:31 USR "Scott Thorn sent a note to Relationship Management." Read / Now YOU "Waiting for your decision."
+
+B. SO_caseStory alone with openAll true (read by a helper agent; diagnostics.error null, 2.3 s):
+  Rows as above; the note's row reads "Hide" and under it one message card: "Settlement Operations → Relationship Management · 00:31" / "Horizon Securities: 227 fails, 70 for funding gap" / the three paragraphs. No "Drafted by" line on it.
+  Audit trail, newest first, five entries:
+    1. USR "Note" · 29 Dec 00:31 · Scott Thorn: Asked the Fail Prevention AI Agent: "How many settlement fails has Diamond Trust had?" / Snowflake: Counterparty history: 228 settlement fails. 87 for insufficient securities. / Databricks: Risk drivers: Counterparty Risk is the top driver. It adds 0.5395.
+    2. USR "Message sent" · 29 Dec 00:31 · Scott Thorn: "To Relationship Management: Horizon Securities: 227 fails, 70 for funding gap", with "Read message" (closed: openAll opens the trail, not the messages inside it, as before this prompt).
+    3. AI "Escalated" · 29 Dec 00:29
+    4. AI "Agent Triage Complete" · 29 Dec 00:29
+    5. SYS "Case Created" · 29 Dec 00:28

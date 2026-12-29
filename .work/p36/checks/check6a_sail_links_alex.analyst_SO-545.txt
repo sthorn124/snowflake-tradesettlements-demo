@@ -1,0 +1,391 @@
+prompts/036 check 6 — as alex.analyst through sail (--data-dir ~/.sail-alex.analyst), main case SO-545, run 110 (BOTH), 2026-12-29 00:33 to 00:37 ET. One interaction each.
+
+######## A. The links open and close
+(sail names a link by its text only when the text is unique on the page; the two "Read it" links are "DynamicLink 1" and "DynamicLink 2" while both are closed. The second press of "DynamicLink 1" below landed on What happened's first "Read", because the numbering moved once the first link had a name.)
+
+=== interact ⌗ DynamicLink 1
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "5414fcbd4ef07e13a895a5254bf2d37b" = "TRD9DEMO01 — BAYN GY  ·  Case SO-545"  (removed)
+  - "Record Disposition"  (removed)
+  - "Assign"  (removed)
+  - "Escalate"  (removed)
+  - "Add Comment"  (removed)
+  - "46976a37fe9e8d74a9a56269608dd4f3"  (removed)
+  - "112fccb9ecfaad67d2cf3209b0a0d63a"  (removed)
+  - "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-545 / Show the detail"  (removed)
+  - "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-545 / Full audit trail"  (removed)
+  + "➤ Hide it"  (added)
+  + "570cb9c35bd8486583d9e9d1883916eb" = "To Diamond Trust Settlements\nSubject: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\n\nDiamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations"  (added)
+  + "➤ Read it"  (added)
+  + "➤ Show the detail"  (added)
+  + "➤ Full audit trail"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [fd4e3cee5668da7e0ba19aa9e5432541]
+      text: Read it -> Hide it
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide it" <click>
+    "➤ Read it" <click>
+    "➤ Show the detail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "➤ Full audit trail" <click>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 6" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 7" <click> — DynamicLink, unnamed by the app
+=== interact ⌗ DynamicLink 1
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "25035d84dfcad547d1071286530dca90"  (removed)
+  - "605538c9d1467a72992de38914d93884"  (removed)
+  + "➤ Hide"  (added)
+  + "1f7f3d96c7bcb206dbb6d48e187224dc" = "Settlement Operations → Diamond Trust Settlements · 00:28\nDelivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nDiamond Trust Settlements,\n\nPlease confirm that you will deliver in full on the trade below.\n\nWe buy from you: 340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017)\nValue: 18,700,000.00 EUR\nSettling: 29 Dec 2026 at Clearstream (CBF)\nOur reference: TRD9DEMO01\n\nIf you cannot deliver in full, tell us how many you can deliver and when you expect the rest.\n\nSettlement Operations"  (added)
+  + "➤ Read"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [aa33015b766a1792ff4e85a7c04bcc2b]
+      text: Read -> Hide
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide it" <click>
+    "➤ Read it" <click>
+    "➤ Show the detail" <click>
+    "➤ Hide" <click>
+    "➤ Read" <click>
+    "➤ Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+=== interact ➤ Hide it
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide it"  (removed)
+  - "570cb9c35bd8486583d9e9d1883916eb" = "To Diamond Trust Settlements\nSubject: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\n\nDiamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations"  (removed)
+  - "➤ Read it"  (removed)
+  + "46976a37fe9e8d74a9a56269608dd4f3"  (added)
+  + "112fccb9ecfaad67d2cf3209b0a0d63a"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [fd4e3cee5668da7e0ba19aa9e5432541]
+      text: Hide it -> Read it
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Show the detail" <click>
+    "➤ Hide" <click>
+    "➤ Read" <click>
+    "➤ Full audit trail" <click>
+    (+ 7 unnamed links)
+=== interact ➤ Read it
+exit 1
+error: "Read it" matches 2 clickable links and cannot be told apart by name; each is listed under its own ref, which may be an id that holds for this render only: "⌗ DynamicLink 1", "⌗ DynamicLink 2"
+--- clickable now:
+    (+ 1 unnamed links)
+=== interact ➤ Hide it
+exit 1
+error: no clickable link matches "Hide it"
+--- clickable now:
+    (+ 0 unnamed links)
+=== interact ➤ Hide
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide"  (removed)
+  - "1f7f3d96c7bcb206dbb6d48e187224dc" = "Settlement Operations → Diamond Trust Settlements · 00:28\nDelivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nDiamond Trust Settlements,\n\nPlease confirm that you will deliver in full on the trade below.\n\nWe buy from you: 340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017)\nValue: 18,700,000.00 EUR\nSettling: 29 Dec 2026 at Clearstream (CBF)\nOur reference: TRD9DEMO01\n\nIf you cannot deliver in full, tell us how many you can deliver and when you expect the rest.\n\nSettlement Operations"  (removed)
+  - "➤ Read"  (removed)
+  + "25035d84dfcad547d1071286530dca90"  (added)
+  + "605538c9d1467a72992de38914d93884"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [aa33015b766a1792ff4e85a7c04bcc2b]
+      text: Hide -> Read
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Show the detail" <click>
+    "➤ Full audit trail" <click>
+    (+ 9 unnamed links)
+=== interact ➤ Show the detail
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Show the detail"  (removed)
+  - "f4d2558b7ff5443127cca464b3a0cda3" = "Appian · Seller's reply"  (removed)
+  - "5421d1b57095deb9ce00e844e2226502" = "240,000\nof 340,000 shares will be delivered"  (removed)
+  - "b682516e194fd01fa5b3e7090d572b87" = "Appian · Past cases"  (removed)
+  - "4974c51589cc13d08aadc4190dd0a204" = "9 of 14\npast cases were covered by a borrow."  (removed)
+  - "c0ff036f72f012625281fcffba9bbae8" = "Snowflake · Cortex Agent"  (removed)
+  - "c02c44716c086bde0e49df95898564a8" = "228\nsettlement fails for Diamond Trust"  (removed)
+  - "a24dd58fcfc2b7594dc7484f1558e6ef" = "Databricks · Genie"  (removed)
+  - "1ae7825f302eb6180800c01501890813" = "Counterparty risk\nis the top driver"  (removed)
+  + "➤ Hide the detail"  (added)
+  + "a54df5a867e3a4d8d04de0ed528fcca6" = "Appian · Seller's reply"  (added)
+  + "cafe31d7903aaa3bdd63b62d78b58e60" = "What did the seller say?\n240,000 of 340,000 shares will be delivered\n100,000 short: out on loan and recalled yesterday. Expected back in 1 to 2 days, not a firm date. The seller asks us to switch our instruction from NPAR to PART."  (added)
+  + "1b682749bc3f672ca069269b65e627c5" = "Diamond Trust Settlements' reply, 00:28"  (added)
+  + "a85da73625e3a296cbeba6a717760eb9" = "Read the reply"  (added)
+  + "➤ Read the reply"  (added)
+  + "9f89bd881f34ede7938223992201a102" = "Appian · Past cases"  (added)
+  + "f36214c2b85b27516ef1a6803a18fbff" = "How did cases like this end before?\n9 of 14 past cases were covered by a borrow.\nThose settled on time. The other 5 settled 8.6 days late on average."  (added)
+  + "b1b3afafcc110b83166f4a2afb06e99d" = "This desk's closed cases"  (added)
+  + "76c14c76ee520072f5fe19f35dc7b7a3" = "See the 14 cases"  (added)
+  + "➤ See the 14 cases"  (added)
+  + "3edc833ceb55e725e130066777714f2a" = "Snowflake · Cortex Agent"  (added)
+  + "6e51349fa92b3471ea97fa3578f6a315" = "How has this counterparty failed before?\n228 settlement fails for Diamond Trust\n87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average."  (added)
+  + "18da9c641a6bd2ea213328e287e03f30" = "From SETTLEMENT_HISTORY"  (added)
+  + "c6d271becfa8833af1e58f6504f2973e" = "Diamond Trust"  (added)
+  + "1a97b7c95e343da97f5b44c194571be1" = "Databricks · Genie"  (added)
+  + "5e2b5f0bf8e375c2f5be51acd3758f14" = "Why did the model flag this trade?\nCounterparty risk is the top driver\nTrade size is second. Scored Critical at 83%."  (added)
+  + "f502b1a82d608dcd06f8d56808d93347" = "From trade_predictions"  (added)
+  + "dc8261b66ed1c555c379124d0e1a0711" = "Prediction TRD9DEMO01"  (added)
+  + "Prediction TRD9DEMO01"  (added)
+  + "d200e540916e8f8514000083508cf810" = "Read the agent's written assessment"  (added)
+  + "➤ Read the agent's written assessment"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [54e864a344980600bd08e49349f5aed4]
+      text: Show the detail -> Hide the detail
+    IconWidget [6ee7e4d86daeeefaa61053497aa4012b]
+      icon: angle-down -> angle-up
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>
+    "➤ Read the reply" <click>
+    "➤ See the 14 cases" <click>
+    "➤ Read the agent's written assessment" <click>
+    "➤ Full audit trail" <click>
+    (+ 9 unnamed links)
+=== interact ⌗ DynamicLink 2
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "46976a37fe9e8d74a9a56269608dd4f3"  (removed)
+  - "112fccb9ecfaad67d2cf3209b0a0d63a"  (removed)
+  + "➤ Read it"  (added)
+  + "➤ Hide it"  (added)
+  + "23205ec2204e7f6f0c547ddedf9d4743" = "Drafted by Fail Prevention AI Agent · 29 Dec 00:29"  (added)
+  + "ec264ade4478dfa6bf34a78a6e6b5611" = "To Stock Loan Desk\nSubject: Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026\n\nBorrow: 100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).\nWhy: Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026.\nNeeded by: 30 Dec 2026.\nTerm: Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [75198eb5ce511b2fe0217515b0c7a3d0]
+      text: Read it -> Hide it
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Read it" <click>     "➤ Hide it" <click>     "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ See the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Hide it
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Read it"  (removed)
+  - "➤ Hide it"  (removed)
+  - "23205ec2204e7f6f0c547ddedf9d4743" = "Drafted by Fail Prevention AI Agent · 29 Dec 00:29"  (removed)
+  - "ec264ade4478dfa6bf34a78a6e6b5611" = "To Stock Loan Desk\nSubject: Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026\n\nBorrow: 100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).\nWhy: Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver 100,000, which are out on loan and were recalled. We deliver 340,000 shares onward on 30 Dec 2026.\nNeeded by: 30 Dec 2026.\nTerm: Diamond Trust expects the recalled shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."  (removed)
+  + "46976a37fe9e8d74a9a56269608dd4f3"  (added)
+  + "112fccb9ecfaad67d2cf3209b0a0d63a"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [75198eb5ce511b2fe0217515b0c7a3d0]
+      text: Hide it -> Read it
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ See the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Read the reply
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Read the reply"  (removed)
+  + "➤ Hide the reply"  (added)
+  + "d54c2536b0a170c87e4787bec04510ed" = "Settlement Operations → Diamond Trust Settlements · 00:28\nDelivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nDiamond Trust Settlements,\n\nPlease confirm that you will deliver in full on the trade below.\n\nWe buy from you: 340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017)\nValue: 18,700,000.00 EUR\nSettling: 29 Dec 2026 at Clearstream (CBF)\nOur reference: TRD9DEMO01\n\nIf you cannot deliver in full, tell us how many you can deliver and when you expect the rest.\n\nSettlement Operations"  (added)
+  + "e6cf929e8197ed8905e9d5fb0cb6a710" = "Diamond Trust Settlements → Settlement Operations · 00:28\nRE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nHi, on your BAYN GY purchase settling today: we can deliver 240k of the 340k. The other 100k is out on loan. We recalled it yesterday and expect it back in 1 to 2 days, but I can't give you a firm date. Your instruction is NPAR, so as it stands nothing settles today. Can you switch it to PART so the 240k goes? We'll deliver the balance as soon as the recall lands. Thanks, Wei Ling, Diamond Trust Settlements"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [a9fe4ddef901ef78f0aba3774a8e7659]
+      text: Read the reply -> Hide the reply
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Hide the reply" <click>     "➤ See the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Hide the reply
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide the reply"  (removed)
+  - "d54c2536b0a170c87e4787bec04510ed" = "Settlement Operations → Diamond Trust Settlements · 00:28\nDelivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nDiamond Trust Settlements,\n\nPlease confirm that you will deliver in full on the trade below.\n\nWe buy from you: 340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017)\nValue: 18,700,000.00 EUR\nSettling: 29 Dec 2026 at Clearstream (CBF)\nOur reference: TRD9DEMO01\n\nIf you cannot deliver in full, tell us how many you can deliver and when you expect the rest.\n\nSettlement Operations"  (removed)
+  - "e6cf929e8197ed8905e9d5fb0cb6a710" = "Diamond Trust Settlements → Settlement Operations · 00:28\nRE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nHi, on your BAYN GY purchase settling today: we can deliver 240k of the 340k. The other 100k is out on loan. We recalled it yesterday and expect it back in 1 to 2 days, but I can't give you a firm date. Your instruction is NPAR, so as it stands nothing settles today. Can you switch it to PART so the 240k goes? We'll deliver the balance as soon as the recall lands. Thanks, Wei Ling, Diamond Trust Settlements"  (removed)
+  + "➤ Read the reply"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [a9fe4ddef901ef78f0aba3774a8e7659]
+      text: Hide the reply -> Read the reply
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ See the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ See the 14 cases
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ See the 14 cases"  (removed)
+  + "➤ Hide the 14 cases"  (added)
+  + "a5832d16960164a3aa6c7a761bdb4c34" = "Past cases · this desk's 14 closed cases with Diamond Trust for insufficient securities on a purchase, newest first"  (added)
+  + "4495cef1b276927d7737b2dadc46b583" = "showing 1-14 of 14 | Closed, Instrument, Value, Resolution, Days late, Closed by, Note | 6 Nov 2026, SAP GY SAP SE, 10.5M EUR, Settled - Borrow Executed, On time, Alex Analyst, Borrowed the short from stock loan. Client delivered on time. | 30 Sep 2026, ENGI FP Engie SA, 13.8M EUR, Settled - Borrow Executed, On time, Priya Nair, Covered by a borrow. Returned 8 days later when the seller delivered. | +12 more on this page"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [ff9cf71ddc7b207ec66ada58eec2a0f9]
+      text: See the 14 cases -> Hide the 14 cases
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ Hide the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Hide the 14 cases
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide the 14 cases"  (removed)
+  - "a5832d16960164a3aa6c7a761bdb4c34" = "Past cases · this desk's 14 closed cases with Diamond Trust for insufficient securities on a purchase, newest first"  (removed)
+  - "4495cef1b276927d7737b2dadc46b583" = "showing 1-14 of 14 | Closed, Instrument, Value, Resolution, Days late, Closed by, Note | 6 Nov 2026, SAP GY SAP SE, 10.5M EUR, Settled - Borrow Executed, On time, Alex Analyst, Borrowed the short from stock loan. Client delivered on time. | 30 Sep 2026, ENGI FP Engie SA, 13.8M EUR, Settled - Borrow Executed, On time, Priya Nair, Covered by a borrow. Returned 8 days later when the seller delivered. | +12 more on this page"  (removed)
+  + "➤ See the 14 cases"  (added)
+  values (1 component(s), 1 propert(ies)):
+    RichTextItem [ff9cf71ddc7b207ec66ada58eec2a0f9]
+      text: Hide the 14 cases -> See the 14 cases
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ See the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Read the agent's written assessment
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Read the agent's written assessment"  (removed)
+  + "➤ Hide the written assessment"  (added)
+  + "2e5ff7147d7b7b37d23e578ed2628128" = "TRD9DEMO01 (BUY, EUR 18,700,000.00, EQ_FLOW) with Diamond Trust is predicted to fail at 83% on insufficient securities, with cutoff 3 hours away; the broker confirmation lag is 1.15 hours against 3 hours remaining, so the lag fits inside the window. The trade is matched, but Diamond Trust is a high-risk-tier counterparty with a 19.89% historical fail rate, and one onward delivery of this instrument settles in the next two cycles. Cortex: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, which is its most common reason. Seller: Diamond Trust will deliver 240,000 shares and will not deliver 100,000. Past cases: 9 of 14 pa
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [59d500e9131b8e946c7696b21b073d04]
+      text: Read the agent's written assessment -> Hide the written assessment
+    IconWidget [67809540d5cb943a01fa36774eb96702]
+      icon: angle-down -> angle-up
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ See the 14 cases" <click>     "➤ Hide the written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Hide the written assessment
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide the written assessment"  (removed)
+  - "2e5ff7147d7b7b37d23e578ed2628128" = "TRD9DEMO01 (BUY, EUR 18,700,000.00, EQ_FLOW) with Diamond Trust is predicted to fail at 83% on insufficient securities, with cutoff 3 hours away; the broker confirmation lag is 1.15 hours against 3 hours remaining, so the lag fits inside the window. The trade is matched, but Diamond Trust is a high-risk-tier counterparty with a 19.89% historical fail rate, and one onward delivery of this instrument settles in the next two cycles. Cortex: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, which is its most common reason. Seller: Diamond Trust will deliver 240,000 shares and will not deliver 100,000. Past cases: 9 of 14 pa
+  + "➤ Read the agent's written assessment"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [59d500e9131b8e946c7696b21b073d04]
+      text: Hide the written assessment -> Read the agent's written assessment
+    IconWidget [67809540d5cb943a01fa36774eb96702]
+      icon: angle-up -> angle-down
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Hide the detail" <click>     "➤ Read the reply" <click>     "➤ See the 14 cases" <click>     "➤ Read the agent's written assessment" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Hide the detail
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide the detail"  (removed)
+  - "a54df5a867e3a4d8d04de0ed528fcca6" = "Appian · Seller's reply"  (removed)
+  - "cafe31d7903aaa3bdd63b62d78b58e60" = "What did the seller say?\n240,000 of 340,000 shares will be delivered\n100,000 short: out on loan and recalled yesterday. Expected back in 1 to 2 days, not a firm date. The seller asks us to switch our instruction from NPAR to PART."  (removed)
+  - "1b682749bc3f672ca069269b65e627c5" = "Diamond Trust Settlements' reply, 00:28"  (removed)
+  - "a85da73625e3a296cbeba6a717760eb9" = "Read the reply"  (removed)
+  - "➤ Read the reply"  (removed)
+  - "9f89bd881f34ede7938223992201a102" = "Appian · Past cases"  (removed)
+  - "f36214c2b85b27516ef1a6803a18fbff" = "How did cases like this end before?\n9 of 14 past cases were covered by a borrow.\nThose settled on time. The other 5 settled 8.6 days late on average."  (removed)
+  - "b1b3afafcc110b83166f4a2afb06e99d" = "This desk's closed cases"  (removed)
+  - "76c14c76ee520072f5fe19f35dc7b7a3" = "See the 14 cases"  (removed)
+  - "➤ See the 14 cases"  (removed)
+  - "3edc833ceb55e725e130066777714f2a" = "Snowflake · Cortex Agent"  (removed)
+  - "6e51349fa92b3471ea97fa3578f6a315" = "How has this counterparty failed before?\n228 settlement fails for Diamond Trust\n87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average."  (removed)
+  - "18da9c641a6bd2ea213328e287e03f30" = "From SETTLEMENT_HISTORY"  (removed)
+  - "c6d271becfa8833af1e58f6504f2973e" = "Diamond Trust"  (removed)
+  - "1a97b7c95e343da97f5b44c194571be1" = "Databricks · Genie"  (removed)
+  - "5e2b5f0bf8e375c2f5be51acd3758f14" = "Why did the model flag this trade?\nCounterparty risk is the top driver\nTrade size is second. Scored Critical at 83%."  (removed)
+  - "f502b1a82d608dcd06f8d56808d93347" = "From trade_predictions"  (removed)
+  - "dc8261b66ed1c555c379124d0e1a0711" = "Prediction TRD9DEMO01"  (removed)
+  - "Prediction TRD9DEMO01"  (removed)
+  - "d200e540916e8f8514000083508cf810" = "Read the agent's written assessment"  (removed)
+  - "➤ Read the agent's written assessment"  (removed)
+  + "➤ Show the detail"  (added)
+  + "f4d2558b7ff5443127cca464b3a0cda3" = "Appian · Seller's reply"  (added)
+  + "5421d1b57095deb9ce00e844e2226502" = "240,000\nof 340,000 shares will be delivered"  (added)
+  + "b682516e194fd01fa5b3e7090d572b87" = "Appian · Past cases"  (added)
+  + "4974c51589cc13d08aadc4190dd0a204" = "9 of 14\npast cases were covered by a borrow."  (added)
+  + "c0ff036f72f012625281fcffba9bbae8" = "Snowflake · Cortex Agent"  (added)
+  + "c02c44716c086bde0e49df95898564a8" = "228\nsettlement fails for Diamond Trust"  (added)
+  + "a24dd58fcfc2b7594dc7484f1558e6ef" = "Databricks · Genie"  (added)
+  + "1ae7825f302eb6180800c01501890813" = "Counterparty risk\nis the top driver"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [54e864a344980600bd08e49349f5aed4]
+      text: Hide the detail -> Show the detail
+    IconWidget [6ee7e4d86daeeefaa61053497aa4012b]
+      icon: angle-up -> angle-down
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Show the detail" <click>     "➤ Full audit trail" <click> 
+=== interact ➤ Full audit trail
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Full audit trail"  (removed)
+  + "➤ Hide the audit trail"  (added)
+  + "01b7dde781f1bc81b049184800d1fc42" = "Agent Triage Complete   29 Dec 00:29\nHeld for analyst review: auto-release score 55, releases at 80 — proposed Arrange cover borrow for onward deliveries / accept partial delivery; held because the plan includes a borrow, which a person approves."  (added)
+  + "0546d81c6a9f066e0a66c7d6ff32cbe9" = "Message received   29 Dec 00:28\nFrom Diamond Trust Settlements: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (added)
+  + "93a5a12e02393fa7c41023758fc88d89"  (added)
+  + "9db30045f18921bcf9a239e1cec51830" = "Message sent   29 Dec 00:28\nTo Diamond Trust Settlements: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (added)
+  + "e85f3a1b344547897276916d8bf5076c"  (added)
+  + "a4aa973cb4720df079fa41b386a42b6f" = "Case Created   29 Dec 00:28\nCase created from feed for trade TRD9DEMO01 (insufficient securities, desk EQ_FLOW)"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [b5fe0fe9f3a113d1845ad0092e4eb0cb]
+      text: Full audit trail -> Hide the audit trail
+    IconWidget [6af561d62c14a696b122d9901adc81d4]
+      icon: angle-down -> angle-up
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Show the detail" <click>     "➤ Hide the audit trail" <click> 
+=== interact ➤ Hide the audit trail
+exit 0
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Hide the audit trail"  (removed)
+  - "01b7dde781f1bc81b049184800d1fc42" = "Agent Triage Complete   29 Dec 00:29\nHeld for analyst review: auto-release score 55, releases at 80 — proposed Arrange cover borrow for onward deliveries / accept partial delivery; held because the plan includes a borrow, which a person approves."  (removed)
+  - "0546d81c6a9f066e0a66c7d6ff32cbe9" = "Message received   29 Dec 00:28\nFrom Diamond Trust Settlements: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (removed)
+  - "93a5a12e02393fa7c41023758fc88d89"  (removed)
+  - "9db30045f18921bcf9a239e1cec51830" = "Message sent   29 Dec 00:28\nTo Diamond Trust Settlements: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026\nRead message"  (removed)
+  - "e85f3a1b344547897276916d8bf5076c"  (removed)
+  - "a4aa973cb4720df079fa41b386a42b6f" = "Case Created   29 Dec 00:28\nCase created from feed for trade TRD9DEMO01 (insufficient securities, desk EQ_FLOW)"  (removed)
+  + "➤ Full audit trail"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [b5fe0fe9f3a113d1845ad0092e4eb0cb]
+      text: Hide the audit trail -> Full audit trail
+    IconWidget [6af561d62c14a696b122d9901adc81d4]
+      icon: angle-up -> angle-down
+  Everything currently on screen is listed below.
+
+--- clickable now:
+    "➤ Show the detail" <click>     "➤ Full audit trail" <click> 
