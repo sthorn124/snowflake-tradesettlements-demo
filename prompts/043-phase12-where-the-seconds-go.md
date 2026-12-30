@@ -4,6 +4,8 @@ Run after `prompts/042`.
 
 Scott timed his browser on 2026-12-30, on the main case in both mode: **8.5 s** from pressing Approve Plan to the dialog being drawn, and **13 s** from "Approve and send both" to the case page being back. Through sail the same two steps took 4.3 to 4.8 s and 9.5 s. His ruling that day: the approval stays in its dialog, and "there's something in our design that is causing this. the platform can handle it."
 
+Later that day, after `prompts/042`, the build session's own browser drew the same dialog 3.9 to 5.2 s after the click (five readings, runs 125 and 126). So part of his 8.5 s may be his browser and not the site; Part 1 says which. The Approve Plan dialog has had a fixed height since then (EXTRA_TALL, record type version 43).
+
 This prompt records where the browser's seconds go, request by request. Then it makes the cuts the record supports. Then it records again.
 
 **Nothing on a screen changes.** **No copy of platform data is stored:** what the page reads, it holds only while it is open.
@@ -25,7 +27,7 @@ This prompt records where the browser's seconds go, request by request. Then it 
 
 ## Part 1 · Record the browser, before any change
 
-**The browser.** Use the Playwright MCP's browser tools in this session. Read the site's hostname from the sail session file's `hostname` field with the one-line extractor and open the site. If that window is not already signed in as `alex.analyst`, stop and ask Scott to sign in there. Never type, ask for or store a password. If the tools are not in this session, or the sign-in cannot be done, say so, skip the browser recordings, and go on with sail and server timings alone.
+**The browser.** Use the Playwright MCP's browser tools in this session. Set the window to 1440 × 800, the size `prompts/042` measured at. Read the site's hostname from the sail session file's `hostname` field with the one-line extractor and open the site. If that window is not already signed in as `alex.analyst`, stop and ask Scott to sign in there. Never type, ask for or store a password. If the tools are not in this session, or the sign-in cannot be done, say so, skip the browser recordings, and go on with sail and server timings alone.
 
 **What to record for each step:** the seconds from the click until the page has stopped changing, and every request the browser made in that time. For each request: its path with the hostname, the query string and any id taken out, its start in seconds after the click, its duration, and its response size. The browser's own resource-timing entries hold these.
 
@@ -53,7 +55,7 @@ On standing case SO-36, with the title as it is: through sail as `alex.analyst`,
 
 Then set the record's title to an expression that reads only the case's own fields (the trade id and the case number) and runs no query. Repeat the same timings.
 
-**Then put the title back exactly as it was, and read it back equal.** Report both sets of numbers. Scott rules on whether the ticker leaves the title.
+**Then put the title back exactly as it was, and read it back equal.** Read the record type's five actions back too: Approve Plan's dialog height is still EXTRA_TALL and the other four are still AUTO. Report both sets of numbers. Scott rules on whether the ticker leaves the title.
 
 ## Part 3 · A refresh reads nothing from the platforms
 
