@@ -9262,3 +9262,77 @@ TODO changes:
 - **Changed:** item 4 of "What Scott flagged…" (the value is "NARROW_PLUS", with the measurement); item 7 (one more browser reading of the dialog's open, 5.2 s); item 1 of "Where the rest of the Approve Plan time goes" (cut); the seven looks at `prompts/040` moved under their own closed item.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 37: the Approve Plan dialog's height, on Scott's word (Claude Code, same day as session 36)
+
+### Summary
+**The Approve Plan action's dialog height is EXTRA_TALL, and its button row now stays in the window.** Scott's instruction after session 36: set a fixed height, measure it in the browser at 1440 × 800 and 1100 × 850, keep the tallest that holds the whole dialog in the window with the title and the button row pinned, change nothing else, and repeat the evidence-card probe at 1100 × 850. The probe's answer: no card width gives two full cards a row at both sizes.
+
+### Scope
+- **Dev MCP:** `appian`, 26.9.35, build `20261207-185142`. Executing identity `scott.thorn@appian.com`, member of `SO Supervisors`.
+- **Browser:** the Playwright MCP's. The sign-in of session 36 was gone with the closed browser; Scott signed `alex.analyst` in again at the native sign-in page. The session typed no password. Snapshot files deleted; none in the repo.
+- **sail** 26.9.35, as `alex.analyst`, for the read after the change.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** No Prepare: run 126 (loaded 3:04 PM ET), main case SO-625, was used as it stood, and nothing was submitted.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** as session 36. **Docs-search (26.12) before the change:** the record action's Dialog Height and Dialog Width properties; "Record Actions" (a form layout's header and footer "remain fixed to the top and bottom of the dialog"; avoid "Auto" height when the contents change); the records metrics log, which names the heights Auto, Full, Short, Medium, Tall and Extra Tall.
+
+### Working lines
+- `git pull origin main` fast-forwarded `b9f3d94..1ee6d9e` (the planning chat's evaluation of `prompts/042`, `TODO.md` only).
+- The five actions read before the change: all MEDIUM_PLUS and AUTO.
+- AUTO measured as the baseline at both sizes. EXTRA_TALL set (record type 40 → 41) and measured at both. FIT set (42) and measured at both. EXTRA_TALL set again (43) and measured at both from a fresh load.
+- The evidence probe run at 1100 × 850 and again at 1440 × 800 with the cards' own rectangles.
+- The five actions read back; the form opened through sail as `alex.analyst` and left with `back`.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO Settlement Case` (`09405a10-06c7-4368-9d5e-41a148dffd15`), action Approve Plan (`eaa1f446-5db9-4d24-9199-a0bb713629f2`) | 40 → 43 | `dialogHeight` AUTO → EXTRA_TALL (41), → FIT (42, a trial), → EXTRA_TALL (43). Nothing else |
+
+### Decisions and why
+- **EXTRA_TALL, not "Full".** Both pin the title and the button row at both sizes. EXTRA_TALL is the taller at both (784 and 820 px against 752 and 799) and is a set size, capped at 98% of the window; "Full" follows the window at about 94%. Scott asked for the tallest fixed value.
+- **TALL, MEDIUM and SHORT were not tried:** the tallest set size passed.
+- **FIT over the Dev MCP is read as Designer's "Full"** from the two lists of six names. Not confirmed in Designer.
+- **The constant was not changed:** it is Scott's, and no value does what he asked at both sizes.
+
+### Verified
+- **In the browser as `alex.analyst`, SO-625** (`.work/p42/checks/dialog_height_browser.txt`):
+  | | 1440 × 800 | 1100 × 850 |
+  |---|---|---|
+  | AUTO | dialog 690 tall; button bottom 997, 197 px below the window | dialog 740 tall; button bottom 997, 147 px below |
+  | EXTRA_TALL | dialog 8 to 792; button 734 to 772; body shows 630 of 773 | dialog 15 to 835; button 777 to 815; body shows 666 of 773 |
+  | FIT | dialog 24 to 776; button 718 to 756 | dialog 26 to 825; button 767 to 805 |
+  With EXTRA_TALL and with FIT, at both sizes: the dialog is whole inside the window; scrolling the contents to their end leaves the title and the button where they were; the one element that scrolls is the form's contents, which holds neither; no box inside it scrolls; "Needed by" is one line. EXTRA_TALL read the same on its second, fresh reading.
+- **Readback (design account):** the five actions equal the read before the change in every field but Approve Plan's `dialogHeight`, compared by reading the two answers; the other four are AUTO.
+- **As `alex.analyst` via sail:** SO-625's pane reads "NEEDS YOU / Approve the plan." with Approve Plan; the form opened with its words ("Approving sends the two messages below.", "Drafted by Fail Prevention AI Agent   Edit the wording", "Approve and send both"); not submitted.
+- **The evidence probe** (a class swap in the page, nothing saved): the card group is 788 px wide at 1440 × 800 and 570 px at 1100 × 850. NARROW: two cards of 249 px with 269 px empty at 1440; two of 275 px filling the row at 1100. NARROW_PLUS: two of 384 px filling the row at 1440; one of 570 px at 1100. MEDIUM and wider: one a row at both.
+
+### Not verified, and why
+- **The dialog at any other window size,** and in Scott's own browser.
+- **A window shorter than 800 px** was not tried.
+- **An approval through the dialog at its new height** was not submitted. Only the height changed; the form was opened through sail and its words read.
+- **TALL, MEDIUM and SHORT.**
+- **The constant at "NARROW" or "NARROW_PLUS" as deployed.**
+- **The other four actions' dialogs:** AUTO, short forms, not measured.
+
+### Deviations
+- **One trial value beyond what the choice needed:** FIT, measured so the report covers "Full". It cost two record type versions.
+- **The close-out was rewritten for the whole day** (sessions 36 and 37), not appended to.
+
+### Findings
+- **A fixed dialog height is what pins a form's title bar and footer.** Under AUTO the dialog scrolls as one piece; under EXTRA_TALL and under FIT the dialog's own overflow is unused and the form's contents scroll.
+- **EXTRA_TALL is 820 px, capped at 98% of the window's height; FIT is about 94% of it.**
+- **The site's content security policy refuses `eval` in the page,** so a helper function cannot be carried across a reload in `localStorage`; it is sent again.
+- **`updateRecordTypeAction` returns the action's expressions in their stored form** (record field URNs); `listRecordTypeActions` returns the readable form. Same expressions.
+
+### Promotion candidates (staging)
+- **[TRIGGER FIRED, RE-STAGED at gate 1 with its working form] The AUTO-height dialog** (staged session 36; trigger: the first record-action dialog given a fixed height). Measured both ways on one form the same day: under AUTO, `isButtonFooterFixed` and `isTitleBarFixed` do nothing; under EXTRA_TALL and under FIT, title and footer stay put and the contents scroll. One form, one site, one browser. *New trigger: the next form taller than its dialog, on any record action.*
+- **[TRIGGER NOT FIRED, more evidence] The card group's column count** (staged session 36): a second container width (570 px: NARROW two columns, NARROW_PLUS one). Still a class swap, not a deployed value. *Trigger unchanged: Scott setting `SO_EVIDENCE_CARD_WIDTH`.*
+- **STAGED, gate 1 (one site): the page's content security policy blocks `eval`,** so browser-tool helpers are re-sent after each reload. Method note for browser measurement; not an Appian object fact. *Trigger: the next browser measurement session.*
+
+Promotion candidates: 1 new, staged at gate 1; 1 trigger fired and re-staged with its working form; 1 carried with more evidence: none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** ""Approve and send both" is below the window when the dialog opens: the action's dialog height".
+- **Changed:** item 4 of "What Scott flagged…" (no width gives two full cards a row at both sizes; what "NARROW" and "NARROW_PLUS" each give); "Scott's looks after `prompts/042`" (look 4 reworded, look 7 added: the dialog at his own window).
+
+**Promotion checkpoint: current through this entry.**
