@@ -1,0 +1,50 @@
+prompts/041: the proofs, as validateExpression returned them (design account, run 121, both).
+Main case SO-600 (awaiting review), escalated SO-601, released SO-602, standing SO-36.
+Nothing was created on the site for any of them.
+
+== Part 2a. SO_planForCase version 9 against version 10, with no new input ==
+A digest of the whole output map (keys, length and code-point sum of a!toJson), taken before
+the save (version 9) and after it (version 10), four sets of inputs on SO-600:
+
+  set                                         version 9                       version 10
+  a  caseId                                   keys=40 len=4816 sum=396401     keys=40 len=4816 sum=396401
+  b  80,000 and a reason and the approver     keys=40 len=5115 sum=422079     keys=40 len=5115 sum=422079
+  c  withCloseNote true                       keys=40 len=4816 sum=396401     keys=40 len=4816 sum=396401
+  d  Why and Term reworded, a reason          keys=40 len=4415 sum=363572     keys=40 len=4415 sum=363572
+  (usual alone: len=277 sum=22544 in all eight)
+
+== Part 2b. The full rule against the light one (version 10), output by output ==
+  a: LIGHT keys=40 sameKeys=true differ=[protectLine2,borrowCost,borrowCostLine,figRisk,figCost,borrowCostText,usual] lightNotNull=[]
+     line2=Borrow 100,000 shares to cover the onward delivery on 31 Dec 2026.  subject=Borrow request: BAYN GY, 100,000 shares, needed by 31 Dec 2026
+  b: LIGHT keys=40 sameKeys=true differ=[the same seven] lightNotNull=[]
+     line2=Borrow 80,000 shares to cover the onward delivery on 31 Dec 2026.   subject=Borrow request: BAYN GY, 80,000 shares, needed by 31 Dec 2026
+  c: LIGHT keys=40 sameKeys=true differ=[the same seven] lightNotNull=[]
+  d: LIGHT keys=40 sameKeys=true differ=[the same seven] lightNotNull=[]
+  Assertion (sets a, b, c: same keys in the same order, differ exactly
+  "protectLine2,borrowCost,borrowCostLine,figRisk,figCost,borrowCostText,usual", none of them
+  non-null on the light side): hasErrors false.
+  Control (the expectation without "usual"): "Invalid index (0) for list: valid range is 1..1".
+  The expression is .work/gen/p41_lightProof.sailt in substance (the run used one a!forEach over the sets).
+
+== Part 3. SO_caseScreenFacts version 6 (deployed) against the new body, whole map ==
+The expression is .work/p41/checks/inline_facts.sail (from .work/gen/p41_inline.py): for each
+case the deployed rule and the new body, evaluated in one expression, each output's a!toJson compared.
+
+  SO-600: keys=68/68 sameKeys=true differ=[c] cLen=1965/2460
+  SO-601: keys=68/68 sameKeys=true differ=[c] cLen=1601/1620
+  SO-602: keys=68/68 sameKeys=true differ=[c] cLen=1613/1632
+  SO-36:  keys=68/68 sameKeys=true differ=[c] cLen=1332/1351
+  control (deployed rule on SO-36, new body on SO-600): 40 of 68 outputs differ
+    [c,prob,cutoff,notional,co,qty,ar,pen,usual,expPenText,onward,lagFits,lagText,assessmentText,
+     assessmentAt,arScore,cptyId,events,messages,activity,storedRemediation,remForCase,failSide,
+     penOurs,plan,hasPlan,reply,request,next,triMode,hasEvidence,decisionReason,s_raw,hasSeller,
+     replyFrom,replyOn,past,p_raw,hasPast,scoreReason]
+
+c is the case row itself, which the map hands out. The new row holds one more entry,
+"stockLoanNote" (the text on SO-600; empty on the other three, 19 characters:
+"stockLoanNote":"",). Read on SO-600's two rows, printed whole by the same expression: every
+other entry is the same, character for character. The trade's id and the counterparty's id
+were already in the old row (a related record carries its key), so adding those two fields
+to the query added nothing to the row. plan, hasPlan and next are equal on SO-600, the one
+case of the four with a plan, so the plan built from the handed row equals the plan built
+from the rule's own read.

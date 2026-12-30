@@ -9024,3 +9024,134 @@ TODO changes:
 - **Changed:** none.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-29 — Phase 12 session 35: Approve Plan opens and returns faster (`prompts/041`, Claude Code)
+
+### Working lines, written as each part was done
+- **Before Part 1:** `git pull origin main` fast-forwarded `75a914c..23dd0da` (`TODO.md` and `browser-walkthrough.md` only). `SO_planForCase` (9), `SO_approvePlanCaseForm` (5), `SO_caseScreenFacts` (6), `SO_caseDetail` (41) and `SO_caseMore` (4), read from NY, equal their repo copies byte for byte. NY read "Not ready. The hero case has under two hours to cutoff." (run 119), so Prepare using both was pressed: run 120, loaded 8:19 PM ET, Ready; main case SO-595, escalated SO-596, released SO-597 to SO-599.
+- **Part 1 timed.** Design account: 15 items, three runs each, in a row. As `alex.analyst` through sail: the dialog opened three times, then one approval of SO-595 with 80,000 and "We already hold 20,000 in inventory" (process 536926065, initiator `alex.analyst`; the first of the two approvals). Its history: start to the Plan Approved event 1.36 s, node 3 1,030 ms of it.
+- **Prepare using both again:** run 121, loaded 8:31 PM ET, Ready; main case SO-600, escalated SO-601, released SO-602 to SO-604.
+- **`SO_planForCase` saved, 9 → 10** (two optional inputs, `light` and `caseRow`; read back byte-equal to `.work/p41/SO_planForCase.sail`). A digest of its whole output on four sets of inputs was taken before the save and is the same after it.
+- **Part 2 proved, then its callers saved.** The full rule against the light one on SO-600, sets (a), (b), (c) and a fourth with the wording changed: 40 keys each side in the same order; seven differ, all null on the light side; the assertion validates clean and the control fails. `SO_approvePlanCaseForm` 5 → 6 (both calls pass `light: true`). `SO_approvePlanCase` node 3: `light: true` added to the plan's call, model version 16.0. Nodes 10 to 14 read back equal to their reads before the write.
+- **Part 3 built: the plan rule's own read of the case measured 705 / 951 / 1,033 ms, over the 300 ms line.** The facts map old against new on SO-600, SO-601, SO-602 and SO-36: 68 keys each side in the same order; one differs, `c`, the row itself, which now holds the stock-loan note. `SO_caseScreenFacts` 6 → 7 and `SO_caseDetail` 41 → 42, both read back byte-equal to `.work/p41/`.
+- **Part 4 timed** on SO-600 (16 items; the sail timings; one approval of SO-600 with 80,000 and the same reason, process 54254, initiator `alex.analyst`, model 16.0; the second and last approval).
+- **Checks 1 to 6 run** through sail: all passed. **Then Prepare using both:** run 122, loaded 8:51 PM ET, Ready; main case SO-605 (awaiting review, unapproved), escalated SO-606, released SO-607 to SO-609.
+
+### Summary
+**`prompts/041` ran in full and all six checks passed. The measured gain is small.** Through sail as `alex.analyst` the dialog opens in 4.3 to 4.8 s before and after. The case page's server time fell from 4.3–6.5 s to 3.6–5.2 s, and through sail the page's re-read after an approval from 6.0 s to 5.2 s. No screen changed what it shows, and no copy of platform data is kept. Four more reads are reported for Scott's ruling (`TODO.md`).
+
+### Scope
+- **Dev MCP:** `appian`, plugin and server 26.9.35, build `20261207-185142` (the App Market has 26.9.40; the pin in `reference/toolchain.md` is older, known). Executing identity `scott.thorn@appian.com`, member of `SO Supervisors` and not of `SO Analysts`, so every Dev MCP readback is full-scope. Groups read back: `alex.analyst` in `SO Analysts` only, `sam.supervisor` in `SO Supervisors` only, both groups under `SO Users`.
+- **sail** 26.9.35. `~/.sail-alex.analyst` and `~/.sail-sam.supervisor` both live, checked by hand (the preflight script's liveness lines fail on its own stub argument, a standing item). Every sail line below names its account. Both approvals' `initiator` read `alex.analyst` (`getProcessInstance`). The default `~/.sail` holds an expired session of another application's account; not touched.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object** was created.
+- **Session ran in Claude Code:** `credits.py` not run. Per-session ritual: covered by the three Prepares.
+- **Read:** appian-supplemental `SKILL.md` (version 2026-12-08, equal to the repo copy), `references/expressions.md`, `references/process-models.md`, `references/interfaces.md`; the pack's `SKILL.md`, `references/expressions.md`, `expression-rules.md`, `process-models.md`, `interfaces.md`, `tools-mcp.md`, `site-testing.md`. No layout or styling was edited, so docs-search was not consulted.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_planForCase` (`_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642504`) | 9 → 10 | Optional `light` (Boolean): true skips `SO_usualDaysLate` and `SO_penaltyAccrual` and returns null for `usual`, `borrowCost`, `borrowCostLine`, `borrowCostText`, `figRisk`, `figCost`, `protectLine2`. Optional `caseRow` (Any Type): a row the caller already read; given, the rule runs no read of the case |
+| `SO_approvePlanCaseForm` (`…_642510`) | 5 → 6 | Both calls of the plan rule pass `light: true` |
+| `SO_approvePlanCase` (`0001f0df-c244-8000-3159-7f0000014e7a`) | 15.0 → 16.0 | Node 3's first output passes `light: true`. Nothing else in node 3, and no other node |
+| `SO_caseScreenFacts` (`…_650170`) | 6 → 7 | Its own case query (used only when no rows are given) reads three more fields; the plan is called with `caseRow: local!c` |
+| `SO_caseDetail` (`…_564319`) | 41 → 42 | The page's case query reads the stock-loan note, the trade's id and the counterparty's id through the counterparty |
+
+Written by `.work/gen/p41_plan_patch.py --case-row` (the rule and the dialog) and `.work/gen/p41_build.py` (the case screen; `SO_casePlanCard`, `SO_caseEvidence`, `SO_caseChat`, `SO_caseStory` and `SO_caseMore` came out unchanged and were not saved). `SO_caseDetail`'s description still names `p40_build.py`; `project.md` names the right one.
+
+### The timings, before and after
+Every figure, with its notes: `.work/p41/checks/timings.md`. Three runs in a row, in the order run; nothing averaged. Before: run 120, SO-595. After: run 121, SO-600 (the same trade and counterparty).
+
+**Server time as the design account (ms), slowest first:**
+
+| What | Before | After |
+|---|---|---|
+| The case page, `SO_caseDetail` | 6,521 / 4,925 / 4,332 | 5,175 / 4,040 / 3,563 |
+| `SO_caseMore` alone (reads the facts itself) | 3,389 / 3,153 / 3,693 | 2,446 / 3,041 / 2,444 |
+| `SO_caseScreenFacts(caseId)` | 2,736 / 2,542 / 2,421 | 1,544 / 2,495 / 1,928 |
+| The dialog, `SO_approvePlanCaseForm` | 2,608 / 2,858 / 2,405 | 1,928 / 1,402 / 1,422 |
+| `SO_planForCase(caseId)` | 2,704 / 1,313 / 2,197 | 1,085 / 1,070 / 893 |
+| `SO_planForCase(caseId, light: true)` | not there | 636 / 807 / 708 |
+| `SO_planForCase(caseId, BOTH)` | 968 / 880 / 1,046 | 718 / 1,028 / 700 |
+| The plan rule's read of the case (the rule on the escalated case, which returns null after that read) | 705 / 951 / 1,033 | 504 / 949 / 795 |
+| The plan rule as the page called it (BOTH, `usual` given) | 741 / 722 / 891 | not callable alone (a row cannot be a test input) |
+| `SO_remediationForCase` | 362 / 374 / 410 | 633 / 520 / 404 |
+| `SO_usualDaysLate` | 103 / 141 / 208 | 142 / 111 / 146 |
+| `SO_firstOnwardDelivery` | 156 / 147 / 117 | 107 / 78 / 91 |
+| `SO_onwardDeliveries` | 76 / 111 / 77 | 102 / 121 / 121 |
+| `SO_pastCases` | 21 / 19 / 81 | 22 / 19 / 20 |
+| `SO_dataMode` | 12 / 12 / 9 | 32 / 10 / 14 |
+| `SO_penaltyAccrual` | 2 / 2 / 3 | 2 / 2 / 2 |
+| The approval's chained steps, start to the Plan Approved event | 1.36 s (node 3: 1.03 s) | 1.18 s (start to the messages' `sentOn`: 1.00 s) |
+
+**As `alex.analyst` through sail (the shell's clock, s):**
+
+| What | Before | After |
+|---|---|---|
+| The main case's page, opened from the watchlist | 6.34 | 5.25 |
+| The Approve Plan dialog, opened three times | 4.71 / 4.34 / 4.58 | 4.84 / 4.38 / 4.28 |
+| The Add Comment dialog, opened three times (comparison) | not run | 3.22 / 2.59 / 2.58 |
+| Typing 80,000 (the plan is built again) | 1.90 | 1.19 |
+| "Approve and send both" to sail's "returned to record view" | 4.38 | 4.30 |
+| Re-reading the case page after it | 6.00 | 5.16 |
+
+### Decisions and why
+- **Part 3's cut was built** because the read it removes measured 705 / 951 / 1,033 ms, over the prompt's 300 ms line.
+- **`light` and `caseRow` went into one save of the rule.** Both are optional and default to what the rule did; the digest of the whole output on four sets of inputs is the same before and after the save.
+- **`caseRow` is typed Any Type,** as the facts rule's own row inputs are.
+- **The trade's id and the counterparty's id were added to the page's query with the note,** because the rule reads those two references. The row already held both (next section), so they add nothing to it.
+- **Node 3 was sent its whole data section with the one argument added,** each expression with its leading "=", as it reads back and as earlier sessions sent it.
+
+### Verified
+- **The plan rule, version 9 against version 10 with no new input (design account, `validateExpression`):** keys, JSON length and code-point sum of the whole map on four sets of inputs, the same before and after the save (40 / 4,816 / 396,401; 40 / 5,115 / 422,079; 40 / 4,816 / 396,401; 40 / 4,415 / 363,572).
+- **Part 2, the full rule against the light one (design account, SO-600):** sets (a) no optional input, (b) 80,000 with a reason, (c) `withCloseNote` true, and a fourth with the wording changed. Each: 40 keys on both sides in the same order; `protectLine2`, `borrowCost`, `borrowCostLine`, `figRisk`, `figCost`, `borrowCostText` and `usual` differ, each null on the light side; nothing else differs. Assertion on (a), (b), (c): clean. Control (the expectation without `usual`): "Invalid index (0)".
+- **Part 3, the facts map, deployed version 6 against the new body in one evaluation (design account):** SO-600, SO-601, SO-602, SO-36: 68 keys on both sides in the same order; `c` differs and nothing else. On SO-600 the two rows were printed whole: the new one holds `stockLoanNote` and is otherwise the same, character for character. On the other three the row is 19 characters longer (an empty `stockLoanNote`). Control (the deployed rule on SO-36, the new body on SO-600): 40 of 68 differ.
+- **Readback:** the four saved sources equal the generated files byte for byte. Node 3 reads back with `, light: true` added and nothing else changed; nodes 10, 11, 12, 13 and 14 equal their reads before the write (a helper wrote each `getProcessModelNode` answer to a file before and after; compared as parsed JSON).
+- **Check 1 (as `alex.analyst` via sail): pass.** Before approving, the agent's card shows "IF THE ONWARD DELIVERY FAILS ~15.2K EUR", "THE BORROW COSTS ~372 EUR" and "IT PROTECTS 18.8M EUR", each with the line it had before the change (`b1_main_open.txt` against `a1_main_open.txt`, the same lines).
+- **Check 2 (as `alex.analyst`): pass.** The dialog as opened, compared with the dialog opened before the change: the same words, but for two sentences of the agent's own note, which the agent writes afresh each run. Top line, "Approving sends the two messages below.", both plan lines, each message's To and Subject, the note's four lines.
+- **Check 3 (as `alex.analyst`): pass.** 80,000 typed: the second plan line reads "Borrow 80,000 shares to cover the onward delivery on 31 Dec 2026.", the subject "Borrow request: BAYN GY, 80,000 shares, needed by 31 Dec 2026", the Borrow line "80,000 shares of Bayer AG …", and "Why you changed it" shows, required.
+- **Check 4 (as `alex.analyst`; the stored rows as the design account): pass.** The reason typed and approved (process 54254, initiator `alex.analyst`). A fresh read 5 s later: "NOTHING NEEDED FROM YOU / Waiting for Stock Loan Desk to confirm the borrow." The stored STOCK_LOAN_NOTE (subject, and a body of the four lines and "Note from Alex Analyst: We already hold 20,000 in inventory") and SELLER_CONFIRMATION are what the dialog showed, both `sentBy` `alex.analyst`.
+- **Check 5 (as `alex.analyst`): pass.** A fresh read 55 s after the approval: "SENT 20:48 · CONFIRMED 20:49", "CLOSED / Stock Loan Desk confirmed the borrow, so the case closed itself as Settled - Borrow Executed.", the note "Closed automatically when Stock Loan Desk confirmed the borrow of 80,000 shares, under the plan approved at 20:48.", "Accepted with a change. Borrowed 80,000, not 100,000.", and "THE BORROW COST ~298 EUR".
+- **Check 6 (as `sam.supervisor` via sail): pass.** SO-601 opened from the Supervisor page with no error. Against `prompts/040`'s read of its escalated case, line by line with ids and times normalised: the same, but for the agent's own "Why this score" sentence and one date. "NEEDS YOU / Decide this escalation."; "APPIAN'S RULE / Escalated to the supervisor / Confirmation takes 26.0h and 2.4h were left to cutoff."; "IF IT FAILS ~14.0K GBP".
+- **Last:** run 122 read "Ready to present on Snowflake and Databricks. Loaded today at 8:51 PM by Scott Thorn."
+
+### Not verified, and why
+- **What a browser spends.** sail's clock is not a browser's. Whether the dialog and the page feel faster is Scott's two looks.
+- **The plan rule's read of the case, alone,** and **`SO_caseMore`'s read of the recent fails, alone:** `now()` holds one value for a whole evaluation and `validateExpression` returns no duration, so a part of an expression cannot be timed. The first is the rule on a case with no plan; the second is known only by difference (0.5 to 1.3 s).
+- **The facts rule's own four row queries** (case, events, notes, messages) and its assessment query were not timed one by one.
+- **Node 3's own duration after the change** was not read from the history; start to the messages' `sentOn` is 1.00 s (1.08 s before).
+- **A Snowflake-only and a Databricks-only run** were not prepared. `caseRow` is read with the caller's references in the caller's mode; only both mode was run.
+- **An open page keeping up with an approval** (the pane turning by itself) is unchanged and was not seen.
+- **`SO_caseNextStep` given only a case id** (it calls the full plan rule itself) was not re-read; nothing on a page calls it that way.
+
+### Deviations
+- **Two of Part 1's rows are substitutes** (previous section), and "each rule the facts rule calls that runs a query" covers `SO_remediationForCase`, `SO_usualDaysLate`, `SO_onwardDeliveries`, `SO_pastCases`, `SO_dataMode` and the plan, not its inline queries.
+- **Part 2's comparison ran after the rule was saved and before any caller was saved.** Version 9 against version 10 is a digest of the whole map, not output by output: the first try, the deployed rule against the new body inlined, failed on `a!toJson` of a bare text (it takes a map, a record or a list), and the digest was taken in its place. The harness was corrected (each value wrapped in a map) before the facts comparison used it.
+- **Six helper agents** did reads whose answers are large: both timing batches (`testInterface` returns the whole page whatever `maxResponseSizeBytes` says), the first approval's process history, the two node snapshots, and the failed first run of the plan comparison. Each made only reads.
+- **One sail timing beyond the prompt's list:** the Add Comment dialog opened three times on the main case (nothing typed or submitted), to learn what part of an open is not the form.
+- **Two descriptions were updated** (`SO_planForCase`, `SO_caseScreenFacts`), which the prompt does not ask for.
+- **The `SO_caseMore` live source** read at the start is not kept in `.work/p41/`: the piece did not change.
+- **The pack's `record-types.md` and `query-record-type-patterns.md` were not read** (a field list of a query changed; no record type did).
+
+### Findings
+- **The fail-history read is 0.1 to 0.2 s,** not the cost the prompt's premise gave it. Leaving it out of the dialog does not show on the clock.
+- **Opening any record-action dialog on the case costs about 2.6 s through sail** (Add Comment: 3.22 / 2.59 / 2.58 s). The Approve Plan form's own share of a 4.3 to 4.8 s open is about 1.5 to 2 s.
+- **The first evaluation of a page after a pause is 1 to 1.6 s above the next two,** on both batches.
+- **The site's speed moved between the two batches:** `SO_planForCase(caseId)`, the same code, read 1.3 to 2.7 s and then 0.9 to 1.1 s. A before-and-after on this site needs the same-code control beside it.
+- **A row from `a!queryRecordType` carries each related record's key** though the field list does not name it: the old row's JSON held `trade.tradeId` and `counterparty.counterpartyId`.
+- **`a!toJson` refuses a bare text value** ("The value parameter must be a CDT, a dictionary, a map, a record, or a list"); `a!toJson(a!map(v: value))` compares any value.
+
+### Promotion candidates (staging)
+- **STAGED, gate 1 (one probe): `now()` holds one value for a whole expression evaluation, so an expression cannot time its own parts** (a local read before a query and one after it, the second made to depend on the query, were equal to the millisecond). Working form: time a rule or an interface with `testRule` / `testInterface` `diagnostics.durationMs`, and time a part by calling a rule that stops after it. *Trigger: the next session that needs the duration of part of an expression.*
+- **STAGED, gate 1 (two batches, one session): `testRule` and `testInterface` returned the whole result with `maxResponseSizeBytes` 300 and 600 (`truncated: false`) on 26.9.35.** So a cap does not keep a page render out of the session; a helper does. *Trigger: the next `testInterface` or `testRule` call that sets a cap.*
+- **STAGED, gate 1 (one observation): the JSON of a row from `a!queryRecordType` holds the primary key of each related record it traverses, whether or not the field list names it.** *Trigger: the next row serialised with `a!toJson`, or the next field list trimmed to save a read.*
+- **Carried, trigger fired with nothing to rule: the versioned function names.** All five objects read from NY equal their repo copies byte for byte, and the four saved sources read back equal to the generated files.
+- **Carried, not exercised:** the sail grid selection; a tag's record link under the nearest text; a hidden card in a card group.
+
+Promotion candidates: 3 new, all staged at gate 1; 1 carried trigger fired with nothing to rule; 3 carried not exercised: none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-29):** "Approve Plan opens slowly and the page comes back slowly after Approve", with the before and after numbers.
+- **Added:** "Where the rest of the Approve Plan time goes: four reads reported by `prompts/041`, for Scott to rule"; "Scott's two looks at `prompts/041`".
+- **Changed:** "The case screen takes 3 to 5 seconds to open on the main case" (the page's times before and after, and what was cut); "Scott's seven looks at what `prompts/040` built" (NY's run and main case).
+
+**Promotion checkpoint: current through this entry.**

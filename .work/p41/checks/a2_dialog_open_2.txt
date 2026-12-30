@@ -1,0 +1,45 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops Approve Plan   (as alex.analyst via sail, 2026-12-30T01:47:35Z; wall time 4.38 s)
+✓ Followed "Approve Plan" → related action: Approve Plan
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 3 actions you can take and 27 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-600" <display>
+    "Approving sends the two messages below." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 30 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026" <display>
+    "Diamond Trust Settlements,
+
+Thank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 30 Dec 2026.
+
+Please deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.
+
+Our reference: TRD9DEMO01
+
+Settlement Operations" <display>
+    "Borrow 100,000 shares to cover the onward delivery on 31 Dec 2026." <display>
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 31 Dec 2026" <display>
+    "Borrow" <display>
+    "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled. We deliver 340,000 shares onward on 31 Dec 2026." <display>
+    "Needed by" <display>
+    "31 Dec 2026." <display>
+    "Term" <display>
+    "Diamond Trust expects the shares back in 1 to 2 days, with no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late." <display>
+    "Edit the wording" <display>
+    "➤ Approve the plan / Edit the wording" <click>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

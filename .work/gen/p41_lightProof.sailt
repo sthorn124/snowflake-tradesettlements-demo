@@ -1,0 +1,39 @@
+/* prompts/041 Part 2: SO_planForCase, the full rule against the light one, output by output.
+   Run through validateExpression; no object is created.
+   /*ARGS*/ is the case and the optional inputs, the same on both sides:
+     (a) caseId: N
+     (b) caseId: N, borrowQuantity: 80000, changeReason: "We already hold 20,000 in inventory", approverName: "Alex Analyst"
+     (c) caseId: N, withCloseNote: true
+   /*MODE*/ is one of:
+     read:    local!text                                     (wrapped in index({"ok"}, ...): the text comes back in the error)
+     assert:  if(local!differText = "<expected>", 1, 0)      (wrapped the same way: clean when it holds)
+   Only the outputs built from SO_usualDaysLate and SO_penaltyAccrual may differ, and each of
+   them is null on the light side: protectLine2, borrowCost, borrowCostLine, figRisk, figCost,
+   borrowCostText, usual (the full map's key order). */
+index({"ok"}, a!localVariables(
+  local!full: rule!SO_planForCase(/*ARGS*/),
+  local!light: rule!SO_planForCase(/*ARGS*/, light: true),
+  local!keys: a!keys(local!full),
+  local!lkeys: a!keys(local!light),
+  local!differ: a!flatten(a!forEach(
+    items: local!keys,
+    expression: if(
+      a!toJson(a!map(v: index(local!full, fv!item, null))) = a!toJson(a!map(v: index(local!light, fv!item, null))),
+      {},
+      fv!item
+    )
+  )),
+  local!notNull: a!flatten(a!forEach(
+    items: local!differ,
+    expression: if(a!isNullOrEmpty(index(local!light, fv!item, null)), {}, fv!item)
+  )),
+  local!differText: joinarray(local!differ, ","),
+  local!text: "keys=" & length(local!keys) & "/" & length(local!lkeys)
+    & " sameKeys=" & (joinarray(local!keys, ",") = joinarray(local!lkeys, ","))
+    & " differ=[" & local!differText & "]"
+    & " lightNotNull=[" & joinarray(local!notNull, ",") & "]"
+    & " line2=" & index(local!light, "planLine2", "")
+    & " subject=" & index(index(local!light, "note", null), "subject", "")
+    & " closeNote=" & a!defaultValue(index(local!light, "closeNote", null), "(null)"),
+  /*MODE*/
+))

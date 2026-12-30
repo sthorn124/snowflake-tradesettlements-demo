@@ -1,0 +1,10 @@
+prompts/041 check 4: SO-600's messages after the approval, read as the design account (validateExpression), 2026-12-30 01:49 UTC.
+Times are the reader's zone (ET). Line breaks in a body are shown as ¶.
+
+[STOCK_LOAN_NOTE id=209 sentBy=alex.analyst sentOn=20:48:54 to=Stock Loan Desk subject=Borrow request: BAYN GY, 80,000 shares, needed by 31 Dec 2026 BODY=Borrow: 80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).¶Why: Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled. We deliver 340,000 shares onward on 31 Dec 2026.¶Needed by: 31 Dec 2026.¶Term: Diamond Trust expects the shares back in 1 to 2 days, with no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late.¶Note from Alex Analyst: We already hold 20,000 in inventory]
+
+[SELLER_CONFIRMATION id=210 sentBy=alex.analyst sentOn=20:48:54 to=Diamond Trust Settlements subject=RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026 BODY=Diamond Trust Settlements,¶¶Thank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 30 Dec 2026.¶¶Please deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.¶¶Our reference: TRD9DEMO01¶¶Settlement Operations]
+
+Seconds after 01:48:00 UTC, read a minute later (process 54254 started at 52.81):
+EVENTS: Plan Approved (alex.analyst) 53.99; Disposition Recorded (alex.analyst) 104.33
+MESSAGES: STOCK_LOAN_NOTE 53.81; SELLER_CONFIRMATION 53.81; STOCK_LOAN_REPLY 100.40 [Re: Borrow request: BAYN GY, 80,000 shares, needed by 31 Dec 2026]
