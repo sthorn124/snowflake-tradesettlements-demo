@@ -9336,3 +9336,64 @@ TODO changes:
 - **Changed:** item 4 of "What Scott flagged…" (no width gives two full cards a row at both sizes; what "NARROW" and "NARROW_PLUS" each give); "Scott's looks after `prompts/042`" (look 4 reworded, look 7 added: the dialog at his own window).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 38: the evidence cards' width set to "NARROW_PLUS", on Scott's word (Claude Code, same day as sessions 36 and 37)
+
+### Summary
+**`SO_EVIDENCE_CARD_WIDTH` is "NARROW_PLUS", and at 1440 × 800 the deployed page shows two cards a row, each row's two the same size and filling the row.** It holds in a window 1241 px wide and wider; below that the cards are one a row. Nothing else was changed.
+
+### Scope
+- **Dev MCP:** `appian`, 26.9.35, build `20261207-185142`. Executing identity `scott.thorn@appian.com`, member of `SO Supervisors`.
+- **Browser:** the Playwright MCP's. It was still signed in as `alex.analyst` from session 37 (the site opened on the watchlist with that account's initials), so Scott was not asked again. The session typed no password. Snapshot files deleted; none in the repo.
+- **sail** 26.9.35, as `alex.analyst`, for the read after the change.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** No Prepare: run 126 (loaded 3:04 PM ET), main case SO-625, used as it stood; nothing submitted.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** as session 36. No layout or styling source was edited, so docs-search was not consulted again; the eight values of `cardWidth` were read from the docs in session 36.
+
+### Working lines
+- `git pull origin main` fast-forwarded `c02adf0..272a84e` (the planning chat's evaluation of session 37 and two paragraphs of `prompts/043`).
+- The constant saved: version 4 → 5, value "NARROW_PLUS".
+- The deployed page measured at 1440 × 800 with the detail open.
+- The window swept from 1920 to 1024 px wide at 800 high, every 16 px, then every 1 px from 1250 to 1230, from 1410 to 1390 and from 1026 to 1024. At each width the deployed group was read and "NARROW" was read by the class swap.
+- The detail opened through sail as `alex.analyst`.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_EVIDENCE_CARD_WIDTH` (`_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650902`) | 4 → 5 | Value "MEDIUM" → "NARROW_PLUS". Type TEXT, read back as a string |
+
+### Verified
+- **The deployed page at 1440 × 800, in the browser as `alex.analyst`, SO-625** (`.work/p42/checks/evidence_width_browser.txt`): both card groups carry the NARROW_PLUS width and are 787.6 px wide, two columns of 383.8 px with 20 px between and nothing empty at the right. Row 1 (seller's reply, past cases): 383.8 × 268.0 px each. Row 2 (counterparty history, risk drivers): 383.8 × 228.8 px each. No box inside a card scrolls.
+- **Window widths, "NARROW_PLUS" as deployed:** two a row at 1241 px and wider, up to 1920 (cards 320.1 px at 1241, 423 px from about 1568 up, where the row stops growing at 866 px); one a row at 1240 px and narrower, down to 1024.
+- **Window widths, "NARROW" by the in-page probe:** two a row with no empty column from 1024 to 1396 px; three columns, the third empty, from 1397 px up.
+- **Both values** give two full cards a row from 1241 to 1396 px. The page is two columns over the whole range.
+- **As `alex.analyst` via sail:** "Show the detail" on SO-625 opened the four cards with their words and turned into "Hide the detail".
+
+### Not verified, and why
+- **"NARROW" as deployed:** probed in the page only; the constant was asked to be "NARROW_PLUS".
+- **Window heights other than 800,** and widths above 1920 or below 1024.
+- **Scott's own browser,** and a browser zoom other than 100%.
+- **A case whose cards hold more or less text** than the main case's: the rows' heights follow the text.
+- **What `a!isPageWidth()` returns at these window widths:** not called.
+
+### Deviations
+- **None from the instruction.** The sweep used a window 800 px high throughout.
+
+### Findings
+- **A NARROW_PLUS card is at least 320 px wide and a NARROW card at least 240 px,** with 20 px between cards: the row is 660.3 px at the last width that holds two NARROW_PLUS cards and 659.6 px at the first that does not; 760.1 px at the first width with three NARROW columns and 759.5 px at the last with two.
+- **The case page's content stops growing at a window of about 1568 px;** the evidence row is 866 px from there up.
+- **The page's margins change at a window of 1024 px:** the row is 550 px at 1024 and 522 px at 1025.
+- **sail takes the detail link by its full listed name** ("➤ <record title> / Show the detail"); the bare words match nothing.
+
+### Promotion candidates (staging)
+- **[TRIGGER FIRED, RULED: measured, RE-STAGED at gate 5] The card group's column count** (staged session 36; trigger: Scott setting `SO_EVIDENCE_CARD_WIDTH`). Measured as deployed for NARROW_PLUS and by probe for NARROW, each change of column count found to the pixel: with `fillContainer` true a card group is a grid with 20 px between cards, a NARROW_PLUS card is at least 320 px wide and a NARROW card at least 240 px, and a group that cannot seat another least-width card stretches the ones it has. One site, one browser, 26.12; the docs give no pixel values, so no page is contradicted. Held at gate 5 for the entry it amends (`sail/cardgroup-levels-heights`) and for the other six widths, which were not measured. *Trigger: the next card group sized for a number of cards a row.*
+- **Carried, not exercised:** the AUTO-height dialog (re-staged session 37); the content security policy and `eval`; sail naming a shared action once.
+
+Promotion candidates: 0 new; 1 trigger fired and re-staged at gate 5; 3 carried not exercised: none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** item 4 of "What Scott flagged in his browser pass of 2026-12-30" (the constant is "NARROW_PLUS", measured as deployed).
+- **Added:** "In a window narrower than 1241 px the evidence cards are one a row".
+- **Changed:** "Scott's looks after `prompts/042`", look 4.
+
+**Promotion checkpoint: current through this entry.**

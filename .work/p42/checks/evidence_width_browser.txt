@@ -1,0 +1,40 @@
+SO_EVIDENCE_CARD_WIDTH set to "NARROW_PLUS", and the window widths over which it holds
+======================================================================================
+2026-12-30, on Scott's word. The constant: version 4 -> 5, value "NARROW_PLUS" (TEXT, read back
+as a string). Nothing else was changed.
+Playwright MCP browser, still signed in as alex.analyst from the earlier measurement (the page
+showed that account's initials; the session typed no password). NY, both mode, run 126, main
+case SO-625, awaiting approval, "Show the detail" pressed. CSS pixels. No screenshot; the
+browser's snapshot files were deleted and none is in the repo.
+
+1. The deployed page at 1440 x 800 (not a probe)
+   Both card groups carry the NARROW_PLUS width and are 787.6 px wide, two columns of 383.8 px
+   with 20 px between, nothing empty at the right, and no box inside a card scrolls.
+   Row 1: "What did the seller say?"                383.8 x 268.0
+          "How did cases like this end before?"     383.8 x 268.0
+   Row 2: "How has this counterparty failed before?" 383.8 x 228.8
+          "Why did the model flag this trade?"       383.8 x 228.8
+   Each row's two cards are the same width and the same height and fill the row. The two rows
+   differ in height from each other (268 and 228.8).
+
+2. Window widths, 1920 down to 1024 (height 800; every 16 px, then every 1 px round each change)
+   "NARROW_PLUS", as deployed:
+     two cards a row, filling it   1241 px and wider, up to 1920
+                                   (cards 320.1 px at 1241, 383.8 at 1440, 423 from about 1568
+                                   up, where the row stops growing at 866 px)
+     one card a row                1240 px and narrower, down to 1024
+   "NARROW", by the in-page probe (the group's width class swapped in the browser and put back;
+   nothing saved):
+     two cards a row, no empty column   1024 to 1396 px
+                                        (cards 265 px at 1024, 251 at 1025, 369.7 at 1396)
+     three columns, the third empty     1397 px and wider
+                                        (cards 240 px at 1397, 249 at 1440, 275 from about 1568)
+   Both values give two full cards a row from 1241 to 1396 px.
+   The page stays two columns over the whole range. The row is 550 px wide at 1024 and 522 px
+   at 1025: the page's own margins change at 1024.
+   What the changes imply: a NARROW_PLUS card is at least 320 px wide (two and the 20 px between
+   them need 660; the row is 660.3 px at 1241 and 659.6 at 1240), and a NARROW card at least
+   240 px (three and two gaps need 760; the row is 760.1 px at 1397 and 759.5 at 1396).
+
+As alex.analyst via sail afterwards (e1_main.txt, e1_detail.txt): "Show the detail" opened the
+four cards with their words and "Hide the detail".
