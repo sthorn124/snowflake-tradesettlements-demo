@@ -8914,3 +8914,113 @@ TODO changes:
 - **Added:** none.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-29 — Phase 12 session 34: what Scott's browser pass flagged (`prompts/040`, Claude Code)
+
+### Working lines, written as each part was saved
+- **Before Part 1:** the eight interfaces read from NY equal their repo copies byte for byte (no versioned-name difference). NY read "Not ready. The hero case is Resolved · analyst" (Scott's pass approved it), so Prepare using both was pressed: run 118, loaded 6:42 PM ET, Ready; main case SO-585, escalated SO-586, released SO-587 to SO-589.
+- **Part 1 saved (the case screen).** Constant `SO_EVIDENCE_CARD_WIDTH` created (`_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650902`, Text "MEDIUM_PLUS", read back as a JSON string, version 2 after its description was corrected). `SO_caseDetail` 40 → 41 (two columns from the chevrons down, trade strip, pane sizes), `SO_casePlanCard` 7 → 8 (the written assessment's link and panel), `SO_caseEvidence` 7 → 8 (rows of two as a card group, the reply under the cards, no assessment link), `SO_caseChat` 4 → 5 (buttons and draft above where the answer came from). Each saved source read back byte-equal to `.work/p40/`. `SO_caseStory`, `SO_caseMore` and `SO_caseScreenFacts` came out of `.work/gen/p40_build.py` equal to the deployed copies and were not saved. First read as `alex.analyst` via sail: the main case draws with no error.
+- **Part 2 saved (the watchlist's preview panel).** `SO_watchlistPreviewRail` 24 → 25: the block of assessment text is gone; "Why" and "Appian's rule" under the AI line; Open case (a tag on the accent with the record link) and Assign (TOOLBAR) as the Recommended action card's last row under a thin line; the strip under the card is gone. `SO_analystWatchlist` 36 → 37: the case query reads `sellerFinding` and `decisionReason` and each row carries them. Both read back byte-equal to `.work/p40/`; written by `.work/gen/p40_rail_patch.py`. First read as `alex.analyst` via sail: the watchlist draws with no error, the top row (not yet scored) shows the tag and Assign. sail lists the tag's link under the nearest text before it ("⤴ Not yet scored"), not under "Open case"; its stored page data holds the tag's text, colour and record link.
+- **Part 3 saved (the Approve Plan dialog).** `SO_approvePlanCaseForm` 4 → 5: "Approving sends the two messages below."; no foot line; Why and Term as text until "Edit the wording" is pressed (then MEDIUM paragraph fields), Reset turns them back. Read back byte-equal to `.work/p40/`; written by `.work/gen/p40_form_patch.py`.
+- **Part 4 saved (the Supervisor page).** `SO_supervisorCommand` 27 → 28: the escalations grid's first column is "Trade" (the trade id, bold, linked to the case, NARROW_PLUS); the case number is not shown. Read back byte-equal to `.work/p40/`; written by `.work/gen/p40_sup_patch.py`.
+- **Checks 1 to 10 run** (sail as `alex.analyst` and `sam.supervisor`; one `testInterface` render of `SO_caseChat`, read by a helper agent): all ten passed; outputs in `.work/p40/checks/`. Check 6 approved SO-585 with 80,000 as `alex.analyst` (process 268492841, initiator `alex.analyst`). **Then Prepare using both again:** run 119, loaded 7:03 PM ET, Ready; main case SO-590 (awaiting review, unapproved), escalated SO-591, released SO-592 to SO-594.
+- **Two reads beyond the checks, after the second Prepare:** as `sam.supervisor`, SO-586's detail opened as one row of three cards in columns (no card group in the page data); as `alex.analyst`, standing case SO-36's page shows the assessment link under the bar, no evidence and no line above it, and its assessment opens as four unlabelled points.
+
+### Summary
+**`prompts/040` ran in full and all ten checks passed.** It changes how four screens look and no figure, rule, process or agent. Eight interfaces were saved and one constant created. NY is prepared on both, run 119, loaded 7:03 PM ET (00:03 UTC on 2026-12-30), read Ready; the main case, SO-590, is unapproved for Scott's pass.
+
+### Scope
+- **The request.** Scott: "Run git pull origin main, then run prompts/040-phase12-browser-pass-fixes.md". The pull was a fast-forward, `37dfa91..94017f6` (`prompts/040`, `prompts/041`, `mockups/case_screen_v4.html`, `.work/gen/p40_mockup.py`, plan, TODO, walkthrough). `prompts/041` was not started.
+- **Preflight** (`python3 .kiro/scripts/preflight.py`, the normal path under Claude Code): plan populated; the bundle's build stamp `20261207-185142` is not the toolchain pin's `20260930-110421` (known drift, reported, not acted on); the repo's `appian-supplemental` equals the copy installed for Claude Code (version 2026-12-08) and differs from the Kiro copy, which this session does not use. The script's persona liveness lines failed on its own stub argument; both sessions were checked by hand and are live.
+- **Dev MCP** (plugin and server 26.9.35, build `20261207-185142`; App Market has 26.9.40, a flag only; `listRecordTypes` on the application returned its 20 types): as `scott.thorn@appian.com`, read back as a member of `SO Supervisors` and `SO Demo Admins` and not of `SO Analysts`, so every readback is full-scope. Groups read back: `SO Supervisors` and `SO Analysts` each have parent `SO Users`; `SO Demo Admins` has none; `SO Analysts` holds `alex.analyst` alone; `SO Supervisors` holds 12 users, `sam.supervisor` among them.
+- **sail, as `alex.analyst`** (`~/.sail-alex.analyst`, live, two pages; `SO Analysts`, desk EQ_FLOW): checks 1 to 7 and one extra read. **One write:** the approval of SO-585 with a change (check 6), process 268492841, whose `initiator` reads `alex.analyst`.
+- **sail, as `sam.supervisor`** (`~/.sail-sam.supervisor`, live, three pages; `SO Supervisors`): checks 9 and 10 and one extra read. No write.
+- **A helper agent** made the one `testInterface` render of check 8 as the design account and reported its reading; the render was not kept.
+- **Per-session ritual:** both Prepares ran `SO_redateStandingCases`.
+- **Not used:** the runtime server, Designer, Agent Studio, any Snowflake or Databricks path but Appian record types, any delete, any throwaway object.
+- **Claude Code:** `credits.py` was not run.
+- **Read:** appian-supplemental `SKILL.md` and `references/interfaces.md` (whole, version 2026-12-08); the pack's `SKILL.md` (manifest `09f2e130…`), `references/interfaces.md`, `layouts/card-layout-instructions.md`, `layouts/columns-layout-instructions.md`, `layouts/sidebyside-layout-instructions.md` and `components/rich-text-instructions.md`, before the first interface save; the Constants section of the pack's `references/supporting-objects.md` before the constant was created (Deviations). **Docs (core §5), 26.12 pages, before the edits:** Card Group Layout (parameters label, labelPosition, helpTooltip, cards, spacing, cardWidth, fillContainer, cardHeight, showWhen, marginAbove, marginBelow; `cardWidth` is the least width, cards stretch only inside a band above it, `cardHeight` "AUTO" makes every card as tall as the tallest); Tag Item (its `link` takes a record link; `backgroundColor` "ACCENT"); Rich Text Bulleted List and List Item (`items` are text, rich text items or list items); Record Action Field (`style` "TOOLBAR", "TOOLBAR_PRIMARY", "LINKS"…).
+
+### What changed, by object
+| Object | UUID | Version | Change |
+|---|---|---|---|
+| `SO_EVIDENCE_CARD_WIDTH` (constant, **new**) | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650902` | 2 | Text "MEDIUM_PLUS" (read back as a JSON string). Version 1's description gave the two remedies the wrong way round; version 2 corrected it before any interface read the constant |
+| `SO_caseDetail` | `_a-0000f057-1da8-8000-9c4b-011c48011c48_564319` | 40 → 41 | Two columns from the chevrons down; the trade strip; Resolution card in the left column; the pane first in the right column, headline MEDIUM_PLUS and detail STANDARD |
+| `SO_casePlanCard` | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650200` | 7 → 8 | The assessment's link in the left score box and its panel under the score row; no link or block at the foot; the thin line only with evidence |
+| `SO_caseEvidence` | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650188` | 7 → 8 | A row of two cards as a card group; the reply under the cards; no assessment link |
+| `SO_caseChat` | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_650176` | 4 → 5 | Buttons, lines and draft above "WHERE THE LAST ANSWER CAME FROM" |
+| `SO_watchlistPreviewRail` | `_a-0001f054-7a62-8000-9c49-011c48011c48_562256` | 24 → 25 | "Why" and "Appian's rule"; Open case and Assign inside the card |
+| `SO_analystWatchlist` | `_a-0001f054-7a62-8000-9c49-011c48011c48_562262` | 36 → 37 | The case query reads `sellerFinding` and `decisionReason`; the row carries them |
+| `SO_approvePlanCaseForm` | `_a-0000f0dd-89f9-8000-9c6d-011c48011c48_642510` | 4 → 5 | Top line; no foot line; "Edit the wording" |
+| `SO_supervisorCommand` | `_a-0000f057-1da8-8000-9c4b-011c48011c48_564509` | 27 → 28 | The escalations grid's first column is "Trade" |
+- Every saved source read back byte-equal to its file in `.work/p40/`. The descriptions of seven of the eight interfaces were updated (not the Supervisor page's, which names nothing that changed).
+- **Not changed:** `SO_caseStory`, `SO_caseMore`, `SO_caseScreenFacts` (the generator's outputs equal the deployed copies), every rule, process model, record type and agent.
+- **Data:** run 118 (6:42 PM ET) for the checks, in which SO-585 was approved with 80,000 and closed itself; run 119 (7:03 PM ET) replaced it. The standing cases were re-dated twice and not otherwise touched.
+- **Repo:** `.work/gen/p40_build.py`, `p40_rail_patch.py`, `p40_form_patch.py`, `p40_sup_patch.py`; `.work/p40/` (deployed sources, `live_*`, `tpl/`, `checks/`); `project.md`; `mockups/case_screen_v3.html` (superseded header); `TODO.md`; `browser-walkthrough.md`; `BUILD_PLAN.md`; `Closeout.md`.
+
+### Decisions, and why
+- **The trade strip's first line is one side-by-side with a length branch.** The mockup puts the chips straight after the identity text. A tag cannot sit inside rich text, so the identity, the chips and the desk are three items; while the identity is 58 characters or fewer it takes its own width and the chips follow it, and a longer one takes the rest of the line. The 58 is an estimate, written as one, and is in Scott's looks.
+- **The three cells are three columns with no width set,** which is how the layout divides a row equally.
+- **The assessment's split lives in `SO_casePlanCard`,** not in the facts rule: one piece shows it. Line breaks in the stored text are read as spaces before the split, so a break cannot hide a sentence boundary; that changes no word.
+- **The evidence's four cards are written once and drawn twice** (a card group for a row of two, columns for a row of three) through a new `@@DEF` / `@@USE` step in the generator, so the two forms cannot drift. Each card shows when its key is one of its container's.
+- **The constant's value is checked in the piece:** a value that is not one of the layout's seven reads as "MEDIUM_PLUS", because a wrong enum value is an error and Scott sets this one by hand in Designer.
+- **"MEDIUM_PLUS" is the prompt's starting value.** appian-supplemental holds no measured width for a card group, only that narrow widths left the right of a card empty.
+- **The reply's panel is headed "OUR REQUEST AND THE REPLY",** the mockup's words, each message in a white bordered box on the grey panel.
+- **The panel's main button reads "Open case",** the prompt's words; the old link read "Open case →".
+- **"Why" from `SO_fixReason` passes an onward count of 0 and the stored remediation.** The count changes the sentence only on a purchase short of securities, which the panel leaves out, and the rule returns nothing when it no longer gives the stored remediation.
+- **A third, empty item ends the button row,** so the two controls sit at the left whatever the layout does with two fitted items alone.
+- **"Edit the wording" shows only when the note has lines the analyst may edit,** so a note that is not the agent's four lines shows no dead link.
+
+### Verified
+All ten checks, in the prompt's order. Outputs: `.work/p40/checks/`. Each line names its account.
+1. **Watchlist, main case's row selected (as `alex.analyst` via sail): pass.** No assessment paragraph. "Why / 240,000 of 340,000 shares will be delivered." and "Appian's rule / A plan that includes a borrow always needs a person, whatever the score." Assign is offered. The tag's link opened "TRD9DEMO01 — BAYN GY · Case SO-585". The second row's handle was refused while the first was selected, and deselecting first worked, as before.
+2. **SO-36 selected (as `alex.analyst`): pass.** No error. "Why / We are short the securities to deliver." and no "Appian's rule" line (the case stores none).
+3. **Main case as it opens (as `alex.analyst`): pass.** In page order: the trade strip's lines ("B  Bayer AG  ·  BUY 340,000 shares  ·  18.7M EUR", the chips Urgent and Awaiting review from the stored page data, "desk EQ_FLOW", the Counterparty, Fail probability and Cutoff cells), the agent's card, then "NEEDS YOU / Approve the plan. / About 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings." with Approve Plan, then "What happened".
+4. **The written assessment (as `alex.analyst`): pass.** Five points: two unlabelled, then "Cortex:", "Seller:" and "Past cases:", each labelled point starting with its label. The points joined by one space equal the stored comment, compared by script (`c4_compare.txt`; the stored text read as the design account). The heading reads "THE AGENT'S WRITTEN ASSESSMENT   29 Dec 18:43".
+5. **"Show the detail" (as `alex.analyst`): pass.** No written-assessment link in the evidence (the page's only one is in the score box). Two card groups in the page data, each `cardHeight` AUTO, `cardWidth` MEDIUM_PLUS, `fillContainer` true. "Read the reply" showed "OUR REQUEST AND THE REPLY" with our request and the reply after the four cards. "See the 14 cases" opened the list, under the reply.
+6. **Approve Plan (as `alex.analyst`): pass.** "Approving sends the two messages below."; no foot line; "Why" and "Term" as text; "Edit the wording" turned them into two required paragraph fields, `height` MEDIUM in the page data; Reset turned them back. 80,000 and the reason "We already hold 20,000 in inventory" submitted (process 268492841, initiator `alex.analyst`, by `getProcessInstance`). A fresh read 10 s after the submit: "NOTHING NEEDED FROM YOU / Waiting for Stock Loan Desk to confirm the borrow." One 73 s after the submit: "CLOSED", Resolution card "… Accepted with a change. Borrowed 80,000, not 100,000."
+7. **A released case from the cleared trades (as `alex.analyst`, SO-588): pass.** The Resolution card comes after the trade strip and before the agent's card; the pane reads "CLOSED / The agent released it at 18:43." Its two evidence cards open as one card group.
+8. **`SO_caseChat` with `testAnswer` (design account, one render, 2.5 s, no error): pass.** Chat field, the two buttons, the draft, then "WHERE THE LAST ANSWER CAME FROM · 19:01" and the two platform boxes.
+9. **Supervisor page (as `sam.supervisor`): pass.** The grid's columns start "Trade"; the rows are TRD030318, TRD028734, TRD010391 and TRD9DEMO02; no "SO-" in the grid or its page data. TRD9DEMO02 opened "TRD9DEMO02 — BATS LN · Case SO-586".
+10. **That case (as `sam.supervisor`): pass.** No error. The right column holds three cards and "NEEDS YOU / Decide this escalation." is the first of them, before "What happened".
+- **Last:** Prepare using both, run 119: "Ready to present on Snowflake and Databricks. Loaded today at 7:03 PM by Scott Thorn."; SO-590 Pending Analyst (0.55), SO-591 Escalated, SO-592 to SO-594 released.
+- **Before the saves:** the assessment's split on seven texts through `validateExpression` (labels, no labels, a label first, a long or lower-case prefix, empty, one sentence with no stop), each read back as text and equal to what was written first.
+
+### Not verified, and why
+- **Everything a person sees:** whether the pane sits level with the trade strip, the strip's first line keeps one line, the list reads cleanly, the two cards of a row fill it at "MEDIUM_PLUS", the tag reads as a button beside Assign, no box of the dialog scrolls and its button shows, and the grid's trade ids fit one line. These are Scott's seven looks (`TODO.md`, the close-out).
+- **A real chat answer** and the two buttons' clicks under it: `testInterface` holds no conversation and sail does not list the chat field. Step 4 of the walkthrough.
+- **A Snowflake-only and a Databricks-only run** were not prepared. Nothing changed branches on the mode.
+- **The trade strip's long-identity form** (over 58 characters) was not seen: every case read was under it.
+- **A draft note that is not the agent's four lines** (no "Edit the wording"): no such case exists on NY.
+- **The Approve Plan dialog's speed** was not measured: `prompts/041`.
+- **`alex.analyst` on an escalated case and a supervisor's Record Disposition** were not re-read; the actions did not change.
+
+### Deviations
+- **A helper agent made check 8's render,** so that a render of several hundred KB did not enter the session. One render was made, as budgeted.
+- **Seven descriptions were updated,** which the prompt does not ask for: each described what moved.
+- **`SO_caseDetail`'s first save was refused** ("Invalid symbol found (comma)"): the page template had a comma after an include that already ends with one. Fixed in the template, regenerated, saved.
+- **The pack's `supporting-objects.md` was not read whole,** only its Constants section, and its `interface-generation-checklist.md` not at all.
+- **Check 6 ran three more interactions than its words ask for** (Reset, then the quantity and the reason again), to see Reset turn the fields back into text.
+- **Three reads beyond the checks:** the released case's detail, SO-586's detail as `sam.supervisor`, SO-36's page and assessment as `alex.analyst`.
+- **In check 2 a mistyped loop sent "Clear selection" to the watchlist six times.** A grid selection is page state; nothing was written.
+- **The build-log lines were written after each part,** as the prompt asks, and the full entry at close-out.
+
+### Findings
+- **None on the platform.** A card with `showWhen` false inside `a!cardGroupLayout` is accepted by the object validator and not drawn (four cards written, two shown, twice on one page).
+- **sail lists a tag's record link under the nearest text before it,** not under the tag's text: "⤴ Not yet scored" on an unscored row, "⤴ RECOMMENDED ACTION" on a scored one. `navigate` with that name follows the link. The stored page data holds the tag's own text.
+
+### Promotion candidates (staging)
+- **STAGED, gate 1 (one observation, two pages): through sail, a record link carried by an `a!tagItem` is listed under the nearest display text before the tag, not under the tag's text; `sail navigate <site> "⤴ <that text>"` follows it, and the tag's text, colour and link are in the stored page data.** *Trigger: the next sail read of a page with a tag that carries a link.*
+- **STAGED, gate 1 (one observation): a card with `showWhen` false inside `a!cardGroupLayout` is accepted and leaves no gap that the page data shows; whether the browser leaves one is not known.** *Trigger: Scott's look at the evidence rows (look 4), or the next card group built with hidden cards.*
+- **Carried, seen again: the sail grid selection** (measured and re-staged at gate 5 in session 32). The second row's handle answered "Nothing changed" and deselect-first worked, once more. No new trigger.
+- **Carried, trigger fired with nothing to rule: the versioned function names.** Both screens named in the TODO item read back byte-equal to the repo copies that carry the names; the four generated pieces, which the generator writes with the versioned names, read back byte-equal too.
+- **Carried, not exercised:** "a record view whose interface expression is empty opens as the header alone" (no record type was linked to).
+
+Promotion candidates: 2 new, both staged at gate 1; 1 carried candidate seen again; 1 carried trigger fired with nothing to rule; 1 not exercised: none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-29):** "What Scott flagged in his browser pass of 2026-12-29" (what `prompts/040` builds); "NY's watchlist and Supervisor page read back with two more versioned function names than the repo copies held".
+- **Added:** "Approve Plan opens slowly and the page comes back slowly after Approve" (`prompts/041`, carried out of the closed item); "Scott's seven looks at what `prompts/040` built".
+- **Changed:** none.
+
+**Promotion checkpoint: current through this entry.**

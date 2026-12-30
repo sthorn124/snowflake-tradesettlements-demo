@@ -1,0 +1,147 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ☐ NEEDS YOUR ACTION / TRD9DEMO01   (as alex.analyst via sail, 2026-12-29T23:57:42Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "5c18f18b6f92d0029abec1cc6849665d" = "Select a row to review the case\nThe rail shows the timing arithmetic, the risk profile and the agent's recommended action for whichever trade you pick."  (removed)
+  + "4612a4d1be2facf389ee67e8c72fe22a" = "B  BAYN GY"  (added)
+  + "33e7b1a3188d2ae798ff84fff8058c13" = "2h 50m\nto cutoff · 21:47"  (added)
+  + "c48f7fd11d012572f0fe5eebd433b00b" = "Bayer AG"  (added)
+  + "a01548f973794b3ad1fbeb644c4d0125" = "Position\nBUY 340,000 shares"  (added)
+  + "dd6c304c7ffb05d8a4c02dd1e5761f91" = "Counterparty\nDiamond Trust"  (added)
+  + "6e35850a72e51dab521f5b779b129daa" = "Value\n18.7M EUR"  (added)
+  + "449ac20b278e856d827e555e953791d9" = "Settles\nTue 29 Dec"  (added)
+  + "84fccaa90b1b5cf454399984b17bd505" = "TIMING"  (added)
+  + "Remaining to cutoff   2h 50m" = "100%"  (added)
+  + "Broker confirmation lag   1h 08m" = "40%"  (added)
+  + "29cf3f7eb148fe0e0d4013b7cd06ec16" = "Fits the window — confirmation takes 1.2h against 2.8h remaining, completing about 1.7h before cutoff."  (added)
+  + "9ba6cead860ff361fea3467176a9308b" = "RISK PROFILE    live read"  (added)
+  + "4d51c444d44225d484ecf8003e03831b" = "Fail probability\n83%  ·  Critical tier"  (added)
+  + "a31625a50eb7c931d87d352de438aaf3" = "Predicted reason\nInsufficient securities"  (added)
+  + "826688c201a28d6e0d21539da0ec4ee4" = "Counterparty fail history  \n19.9%  ·  12 mo  ·  High tier"  (added)
+  + "c5867dff885ea9df05525b0435e3ddc9" = "RECOMMENDED ACTION\nArrange cover borrow for onward deliveries / accept partial delivery"  (added)
+  + "240bebf2a7792abef6466bd4fbc2e3fb" = "Held for review\nConfidence 40 of 100, releases on its own at 80"  (added)
+  + "a3a9e3f24f99b65e5357bd65b5dc08f5" = "▇▇▇▇▇▇▇▇▇▇▇▇┃▇▇▇"  (added)
+  + "a476c1d986ddfcde3f54b58f5e2fcc2f" = "Fail Prevention AI Agent  ·  18:43"  (added)
+  + "92be0fac402bf40c1c5c0851d0125666" = "Why\n240,000 of 340,000 shares will be delivered."  (added)
+  + "5ead66cb9cbe9557f652c35afb8f7f93" = "Appian's rule\nA plan that includes a borrow always needs a person, whatever the score."  (added)
+  + "RECOMMENDED ACTION"  (added)
+  + "Assign"  (added)
+  - "☐ NEEDS YOUR ACTION / TRD9DEMO01" on "854aa32b1c2069cde668096a063fa8df"  (removed)
+  + "☑ NEEDS YOUR ACTION / TRD9DEMO01" on "854aa32b1c2069cde668096a063fa8df"  (added)
+  + "☐ NEEDS YOUR ACTION / Clear selection" on "854aa32b1c2069cde668096a063fa8df"  (added)
+  values (1 component(s), 2 propert(ies)):
+    GridField [854aa32b1c2069cde668096a063fa8df]
+      selection: selected: none -> selected: TRD9DEMO01
+      hasNoValue: true -> false
+  Everything currently on screen is listed below.
+
+On screen there are 20 actions you can take and 64 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Tue 29 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 18:57:26  ·  refreshes every 30s" <display>
+    "12" <display>
+    "Predicted fails — open\n9 need action · 3 escalated" <display>
+    "242.9M USD eq." <display>
+    "Value at risk\nacross 12 open items" <display>
+    "5" <display>
+    "Inside critical window\ncutoff within 4h · 68.6M USD eq." <display>
+    "6" <display>
+    "Straight-through today\n6 of 8 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  18:42 today  ·  8 trades on your desk" <display>
+    "3 scored low by Databricks   3 released by the agent   1 needs review   1 escalated     Show the 6 cleared trades" <display>
+    "➤ Show the 6 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "1\n10.5M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "21:00" <display>
+    "3\n33.3M" <display>
+    "➤ 3" <click>
+    "22:00" <display>
+    "·" <display>
+    "23:00" <display>
+    "·" <display>
+    "00:00" <display>
+    "·" <display>
+    "01:00" <display>
+    "·" <display>
+    "02:00" <display>
+    "2\n67.5M" <display>
+    "➤ 2" <click>
+    "03:00" <display>
+    "·" <display>
+    "04:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "05:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 1 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (9)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 02m 20:00, Agent assessing Unassigned | TRD9DEMO01, Buy BAYN GY Equity · Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 40 ▇▇▇▇▇▇▇▇┃▇▇, 2h 50m 21:47, Approve the plan Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☐ NEEDS YOUR ACTION / TRD030639"
+        handle: "☑ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD021300"
+        handle: "☐ NEEDS YOUR ACTION / TRD006739"
+        handle: "☐ NEEDS YOUR ACTION / TRD032042"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD021300" <navigate> — opens a record view
+    "⤴ TRD006739" <navigate> — opens a record view
+    "⤴ TRD032042" <navigate> — opens a record view
+    "showing top 6 by priority     View all 9" <display>
+    "➤ View all 9" <click>
+    "ESCALATED — WITH SUPERVISOR (3)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-3 of 3 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 13:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.2h to cutoff, Escalated cutoff 21:12 | +1 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  BAYN GY" <display>
+    "2h 50m\nto cutoff · 21:47" <display>
+    "Bayer AG" <display>
+    "Position\nBUY 340,000 shares" <display>
+    "Counterparty\nDiamond Trust" <display>
+    "Value\n18.7M EUR" <display>
+    "Settles\nTue 29 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   2h 50m <display> = "100%"
+    Broker confirmation lag   1h 08m <display> = "40%"
+    "Fits the window — confirmation takes 1.2h against 2.8h remaining, completing about 1.7h before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n83%  ·  Critical tier" <display>
+    "Predicted reason\nInsufficient securities" <display>
+    "Counterparty fail history  \n19.9%  ·  12 mo  ·  High tier" <display>
+    "RECOMMENDED ACTION\nArrange cover borrow for onward deliveries / accept partial delivery" <display>
+    "Held for review\nConfidence 40 of 100, releases on its own at 80" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇┃▇▇▇" <display>
+    "Fail Prevention AI Agent  ·  18:43" <display>
+    "Why\n240,000 of 340,000 shares will be delivered." <display>
+    "Appian's rule\nA plan that includes a borrow always needs a person, whatever the score." <display>
+    "⤴ RECOMMENDED ACTION" <navigate> — opens a record view
+    "⤴ Assign" <navigate> — opens a related action form
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+exit 0

@@ -1,0 +1,8 @@
+prompts/040 check 10 — where the pane sits on SO-586, as sam.supervisor via sail, 2026-12-29.
+From sail's stored page data (~/.sail-sam.supervisor/settlement-ops-ui.json) after c10_esc.txt: the page's first two-column layout has widths 2X and 1X.
+  Column 1 (2X): two cards (the trade strip; the agent's card). No Resolution card: the case is open.
+  Column 2 (1X): three cards.
+From sail's listing in page order (c10_esc.txt): after the agent's card's last line ("Counterparty risk / is the top driver") come
+  "NEEDS YOU\nDecide this escalation."   then   "What happened" ...   then the chat (sail does not list the chat field).
+So column 2's three cards are the action pane, What happened and the chat, in that order: the pane is the first thing in the right column.
+The page read with no error.

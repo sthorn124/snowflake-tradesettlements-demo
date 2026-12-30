@@ -1,0 +1,51 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ➤ Approve the plan / Edit the wording   (as alex.analyst via sail, 2026-12-29T23:59:18Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "2121b7d202c337beeaefde1e7dc527f9" = "Why"  (removed)
+  - "9efc499d0000191cfb57950df50e3b75" = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 30 Dec 2026."  (removed)
+  - "4b5a566add284f38490dbef8cd15d149" = "Term"  (removed)
+  - "4c4c83032304a3fce5c6fb02ad3629eb" = "Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."  (removed)
+  - "44016c5f0938e00cb88554f55078edb5" = "Edit the wording"  (removed)
+  - "➤ Approve the plan / Edit the wording"  (removed)
+  + "e5557958935f691717874d2d0b2b028c" = "Why"  (added)
+  + "Why" = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 30 Dec 2026."  (added)
+  + "e9cea03c9f20edcb0a51186ab4e640c5" = "Term"  (added)
+  + "Term" = "Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."  (added)
+  values (1 component(s), 1 propert(ies)):
+    CardLayout [75f6e2194b95bcc0984725cec1d36f1b]
+      marginBelow: LESS -> STANDARD
+  Everything currently on screen is listed below.
+
+On screen there are 4 actions you can take and 24 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-585" <display>
+    "Approving sends the two messages below." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026." <display>
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026" <display>
+    "Borrow" <display>
+    "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Why" <text> = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 30 Dec 2026." [REQUIRED]
+    "Needed by" <display>
+    "30 Dec 2026." <display>
+    "Term" <display>
+    "Term" <text> = "Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." [REQUIRED]
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+exit 0

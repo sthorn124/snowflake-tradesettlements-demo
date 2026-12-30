@@ -1,0 +1,67 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ➤ Approve the plan / Reset to the agent's draft   (as alex.analyst via sail, 2026-12-29T23:59:30Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Approve the plan / Reset to the agent's draft"  (removed)
+  - "122977ea0da519a8ebffa8e6c93b8b55" = "Borrow"  (removed)
+  - "19c792af99a0a3ab2f3967d3b43377cf" = "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (removed)
+  - "e5557958935f691717874d2d0b2b028c" = "Why"  (removed)
+  - "Why" = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 30 Dec 2026."  (removed)
+  - "e9cea03c9f20edcb0a51186ab4e640c5" = "Term"  (removed)
+  - "Term" = "Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."  (removed)
+  - "2d10fb246654df0912f1acc277828033" = "Note from Alex Analyst"  (removed)
+  - "66fe3437246b6b93b894a6fef56b4955" = "We already hold 20,000 in inventory"  (removed)
+  - "Why you changed it" = "We already hold 20,000 in inventory"  (removed)
+  + "029f7cc4c51f7b5d5f739b918126793b" = "Borrow"  (added)
+  + "0c6cf74284942260f71619f06831ace0" = "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (added)
+  + "2121b7d202c337beeaefde1e7dc527f9" = "Why"  (added)
+  + "9efc499d0000191cfb57950df50e3b75" = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 30 Dec 2026."  (added)
+  + "4b5a566add284f38490dbef8cd15d149" = "Term"  (added)
+  + "4c4c83032304a3fce5c6fb02ad3629eb" = "Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late."  (added)
+  + "44016c5f0938e00cb88554f55078edb5" = "Edit the wording"  (added)
+  + "➤ Approve the plan / Edit the wording"  (added)
+  values (4 component(s), 4 propert(ies)):
+    RichTextItem [8aafcdf6a988f7de6b825bcb46224542]
+      text: Borrow 80,000 shares to cover the onward delivery on 30 Dec 2026. -> Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026.
+    Shares to borrow
+      value: 80000 -> 100000
+    RichTextItem [dcb54ab1da57c55f610712b02b5fb46d]
+      text: Borrow request: BAYN GY, 80,000 shares, needed by 30 Dec 2026 -> Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026
+    CardLayout [75f6e2194b95bcc0984725cec1d36f1b]
+      marginBelow: STANDARD -> LESS
+  Everything currently on screen is listed below.
+
+On screen there are 3 actions you can take and 27 read-only values:
+    "Bayer AG · BUY 340,000 shares · Diamond Trust · SO-585" <display>
+    "Approving sends the two messages below." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 29 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 29 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 29 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 100,000 shares to cover the onward delivery on 30 Dec 2026." <display>
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent · you can edit it" <display>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 30 Dec 2026" <display>
+    "Borrow" <display>
+    "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and will not deliver the other 100,000, which is out on loan and was recalled. We deliver 340,000 of these shares onward on 30 Dec 2026." <display>
+    "Needed by" <display>
+    "30 Dec 2026." <display>
+    "Term" <display>
+    "Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late." <display>
+    "Edit the wording" <display>
+    "➤ Approve the plan / Edit the wording" <click>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+exit 0

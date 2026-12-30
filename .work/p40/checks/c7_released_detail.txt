@@ -1,0 +1,109 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ➤ TRD9DEMO11 — MSFT US  ·  Case SO-588 / Show the detail   (as alex.analyst via sail, 2026-12-30T00:01:19Z)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "6ef5da277cc97f3baa1c341d0206c235" = "TRD9DEMO11 — MSFT US  ·  Case SO-588"  (removed)
+  - "Add Comment"  (removed)
+  - "➤ TRD9DEMO11 — MSFT US  ·  Case SO-588 / Read the agent's written assessment"  (removed)
+  - "➤ TRD9DEMO11 — MSFT US  ·  Case SO-588 / Show the detail"  (removed)
+  - "e256e5b3c292746133b9d6b7516cdd23" = "Snowflake · Cortex Agent"  (removed)
+  - "1f125bbc8d653506f10f5e5f1d66c0eb" = "53\nsettlement fails for Ivory Tower"  (removed)
+  - "f92caaa760bcd8dc75e3a001e86903fe" = "Databricks · Genie"  (removed)
+  - "a10d1663c59b13d531019974081aed05" = "Counterparty risk\nis the top driver"  (removed)
+  - "➤ TRD9DEMO11 — MSFT US  ·  Case SO-588 / Full audit trail"  (removed)
+  + "➤ Read the agent's written assessment"  (added)
+  + "➤ Hide the detail"  (added)
+  + "e8b4f82a81dd0b37de55889c9187c37f" = "Snowflake · Cortex Agent"  (added)
+  + "175ce8516a08a8270ba271ebbff6278d" = "How has this counterparty failed before?\n53 settlement fails for Ivory Tower\n15 for funding gap. Those ran 8.9 days late on average."  (added)
+  + "301c2db954ac951d43d5f103c9a362bc" = "From SETTLEMENT_HISTORY"  (added)
+  + "b55c9caa162eb01c50672152505ffe36" = "Databricks · Genie"  (added)
+  + "121ba6ac3aab9f61ae219638400a40de" = "Why did the model flag this trade?\nCounterparty risk is the top driver\nLow base risk is second. Scored High at 58%."  (added)
+  + "e9449443548aa2045649c91587bfc7f3" = "From trade_predictions"  (added)
+  + "➤ Full audit trail"  (added)
+  values (2 component(s), 2 propert(ies)):
+    RichTextItem [5a47f1aeebc3029338ac9ab4b2557002]
+      text: Show the detail -> Hide the detail
+    IconWidget [fbc20ab3641011dff3dcb20fa7379ef2]
+      icon: angle-down -> angle-up
+  Everything currently on screen is listed below.
+
+On screen there are 9 actions you can take and 68 read-only values:
+    "B  Microsoft Corp  ·  BUY 9,800 shares  ·  4.1M USD" <display>
+    "desk EQ_FLOW" <display>
+    "Counterparty\nIvory Tower\nthe seller" <display>
+    "Fail probability\n58%  High\npredicted: funding gap" <display>
+    "Cutoff\nResolved\ncutoff 30 Dec 02:43" <display>
+    "RESOLUTION" <display>
+    "Disposition\nSettled - Funding Received" <display>
+    "Resolved by" <display>
+    "Fail Prevention AI Agent" <display>
+    "Resolved\n29 Dec 18:43" <display>
+    "Against cutoff\nResolved 7h 59m before cutoff" <display>
+    "Penalties avoided (est.)\n~3.6K USD\nat 8.9 days late, this counterparty's average" <display>
+    "Agent's proposal\nAgent proposed Treasury funding chase at confidence 90 of 100; 80 or more releases on its own. Released by the agent without analyst review." <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 29 Dec 18:43" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "90 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "Why this score: Nothing in the case facts counted against this fix." <display>
+    "Read the agent's written assessment" <display>
+    "➤ Read the agent's written assessment" <click>
+    "APPIAN'S RULE\nReleased with no analyst\nA score of 80 or more releases on its own." <display>
+    "The fix\nWe are short the cash to pay for this trade." <display>
+    "Treasury funding chase" <display>
+    "PENALTY AVOIDED\n~3.6K USD\npaid by us, at 8.9 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~407 USD\nCSDR-style accrual" <display>
+    "WHAT THE SCORE AND THE FIX ARE BASED ON   2 answers, gathered at 18:43" <display>
+    "Hide the detail" <display>
+    "➤ Hide the detail" <click>
+    "Snowflake · Cortex Agent" <display>
+    "How has this counterparty failed before?\n53 settlement fails for Ivory Tower\n15 for funding gap. Those ran 8.9 days late on average." <display>
+    "From SETTLEMENT_HISTORY" <display>
+    "Databricks · Genie" <display>
+    "Why did the model flag this trade?\nCounterparty risk is the top driver\nLow base risk is second. Scored High at 58%." <display>
+    "From trade_predictions" <display>
+    "CLOSED\nThe agent released it at 18:43.\nNo analyst touched it." <display>
+    "What happened" <display>
+    "18:43" <display>
+    "Case opened. Databricks scored the trade 58% likely to fail." <display>
+    "18:43" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "18:43" <display>
+    "The Fail Prevention AI Agent released it. No analyst touched it." <display>
+    "Full audit trail" <display>
+    "➤ Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nTue 29 Dec" <display>
+    "Settles\nWed 30 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n1h 03m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nUS00029623E5" <display>
+    "Settles at\nDTC" <display>
+    "Matched\nYes  ·  28 Dec 13:02" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nIvory Tower" <display>
+    "Region\nNorth America" <display>
+    "Risk tier\nLow" <display>
+    "12-mo fail rate \n2.3%" <display>
+    "Ops contact\nIvory Tower Settlements\n+1 212 323 0907" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~407 USD / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~3.6K USD\nat 8.9 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "IVORY TOWER — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Thu 10 Jul, TRD038131, LGEN LN, Funding gap, 76.9K GBP | Sun 22 Jun, TRD009516, Other desk, Funding gap, — | +3 more on this page" [READONLY]
+    "5 most recent · 3 of 5 on funding gap — consistent with the predicted reason on this case\n4 of 5 are booked on other desks — their dates and reasons are shown, their instrument and value are not yours to read." <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)
+exit 0

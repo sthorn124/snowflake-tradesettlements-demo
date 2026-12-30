@@ -1,0 +1,11 @@
+Stored assessment of SO-585 (newest SO Case Comment with no author; read through validateExpression as the design account, 2026-12-29):
+TRD9DEMO01 (BUY, 18,700,000.00 EUR, EQ_FLOW desk) with Diamond Trust is predicted to fail at 83% for insufficient securities, with cutoff 3 hours away against a broker confirmation lag of 1.15 hours, so the lag fits inside the window. The counterparty is high risk tier with a historical fail rate of 0.1989, and one onward delivery of this instrument settles in the next two cycles; the trade is matched. Cortex: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, its most common reason. Seller: Diamond Trust will deliver 240,000 shares and will not deliver 100,000 on the settlement date. Past cases: 9 of 14 past cases were covered by a borrow and settled on time; the other 5 settled 8.6 days late on average.
+
+The points as alex.analyst read them through sail (c4_assess.txt):
+1. TRD9DEMO01 (BUY, 18,700,000.00 EUR, EQ_FLOW desk) with Diamond Trust is predicted to fail at 83% for insufficient securities, with cutoff 3 hours away against a broker confirmation lag of 1.15 hours, so the lag fits inside the window.
+2. The counterparty is high risk tier with a historical fail rate of 0.1989, and one onward delivery of this instrument settles in the next two cycles; the trade is matched.
+3. Cortex: Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, its most common reason.
+4. Seller: Diamond Trust will deliver 240,000 shares and will not deliver 100,000 on the settlement date.
+5. Past cases: 9 of 14 past cases were covered by a borrow and settled on time; the other 5 settled 8.6 days late on average.
+
+The points joined by one space equal the stored text: True

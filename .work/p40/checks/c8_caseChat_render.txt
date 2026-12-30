@@ -1,0 +1,13 @@
+prompts/040 check 8 — SO_caseChat (version 5) alone through testInterface, ONE render with testAnswer, design account (scott.thorn@appian.com), 2026-12-29 about 19:01 ET, case SO-586 (run 118, BOTH). Read by a helper agent from the result; the render itself was not kept.
+Inputs: caseId 586; testAnswer { question "Does Horizon Securities' record back up this prediction?", snowflakeFinding "Fail history: 227 settlement fails in total. 70 of them were for funding gap.", databricksFinding "Risk drivers: Counterparty risk is the top driver. Scored Critical at 81%.", noteTopic COUNTERPARTY_RECORD, noteSubject "Horizon Securities: 227 settlement fails on record", noteBody "Horizon Securities has 227 settlement fails on record, 70 of them for funding gap.", openDraft true }.
+diagnostics.error null; not truncated; not timed out; 2,486 ms.
+
+Order inside the card, top to bottom:
+1. Chat field: title "Ask the Fail Prevention AI Agent", placeholder "Your question", height MEDIUM, showBorder false; agent SO_AskAgentBoth.
+2. Button array (align START), both OUTLINE and SMALL: "Add to the case notes" (enabled); "Draft a note to Relationship Management" (disabled: the draft is open).
+3. Draft card: "DRAFT NOTE"; "To" / "Relationship Management" / "Owns the relationship and raises it at the service review."; text field "Subject" = "Horizon Securities: 227 settlement fails on record"; AI tag, "Filled in from the answer · edit before sending"; paragraph field "Note" (TALL), three paragraphs; "Send and log on the case" (SOLID), "Discard" (OUTLINE).
+   No confirmation line and no failure line (nothing was clicked).
+4. Panel (#F5F7FA): "WHERE THE LAST ANSWER CAME FROM · 19:01"; box "Snowflake · Cortex Agent", "Live"; box "Databricks · Genie", "Live".
+
+Both buttons come before "WHERE THE LAST ANSWER CAME FROM" in document order: yes. The draft comes before it too: yes.
+Not in this render: the draft's second paragraph has no plan lead after the case line (SO-586 has no plan). The two draft fields render required false and characterLimit null, as on prompts/036 (a field in a validation group is checked when a button of that group is pressed).
