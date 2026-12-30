@@ -1,0 +1,98 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops TRD9DEMO01   (as alex.analyst via sail, 2026-12-30T23:30:07Z; wall time 4.01 s; exit 0)
+✓ Followed "TRD9DEMO01" → record view: TRD9DEMO01
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 18 actions you can take and 74 read-only values:
+    "TRD9DEMO01 — BAYN GY  ·  Case SO-645" <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "⤴ Assign" <navigate> — opens a related action form
+    "⤴ Escalate" <navigate> — opens a related action form
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "B  Bayer AG  ·  BUY 340,000 shares  ·  18.7M EUR" <display>
+    "desk EQ_FLOW" <display>
+    "Counterparty\nDiamond Trust\nthe seller" <display>
+    "Fail probability\n83%  Critical\npredicted: insufficient securities" <display>
+    "Cutoff\n3h 03m\n21:33 · confirmation takes 1h 09m, fits" <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 30 Dec 18:29" <display>
+    "THE AGENT'S CONFIDENCE IN THIS PLAN" <display>
+    "60 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "Why this score: A high-risk counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the next two settlement cycles." <display>
+    "Read the agent's written assessment" <display>
+    "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-645 / Read the agent's written assessment" <click>
+    "APPIAN'S RULE\nHeld for your approval\nA plan that includes a borrow always needs a person, whatever the score." <display>
+    "The plan   one approval does both\nThe seller is 100,000 shares short, and we deliver all 340,000 onward on 31 Dec." <display>
+    "Accept the partial delivery\n240,000 of 340,000 shares settle on 30 Dec." <display>
+    "APPROVING SENDS\nOur acceptance to Diamond Trust Settlements\nStandard reply · Read it" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "+" <display>
+    "Borrow the other 100,000\nCovers delivery to Vertex Holdings on 31 Dec." <display>
+    "APPROVING SENDS\nA borrow request to Stock Loan Desk" <display>
+    "Drafted by the agent · Read it" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "Both messages go out the moment you approve." <display>
+    "IF THE ONWARD DELIVERY FAILS\n~15.2K EUR\npenalty, paid by us, at Diamond Trust's usual 8.1 days late" <display>
+    "THE BORROW COSTS\n~372 EUR\n100,000 shares at 30 bps a year,\nover those 8.1 days" <display>
+    "IT PROTECTS\n18.8M EUR\n340,000 shares to Vertex Holdings, 31 Dec" <display>
+    "WHAT THE SCORE AND THE PLAN ARE BASED ON   4 answers, gathered at 18:29" <display>
+    "Show the detail" <display>
+    "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-645 / Show the detail" <click>
+    "Appian · Seller's reply" <display>
+    "240,000\nof 340,000 shares will be delivered" <display>
+    "Appian · Past cases" <display>
+    "9 of 14\npast cases were covered by a borrow." <display>
+    "Snowflake · Cortex Agent" <display>
+    "228\nsettlement fails for Diamond Trust" <display>
+    "Databricks · Genie" <display>
+    "Counterparty risk\nis the top driver" <display>
+    "NEEDS YOU\nApprove the plan.\nAbout 372 EUR of borrow cost protects our 18.8M EUR delivery to Vertex Holdings." <display>
+    "⤴ Approve Plan" <navigate> — opens a related action form
+    "What happened" <display>
+    "18:28" <display>
+    "Case opened. Databricks scored the trade 83% likely to fail." <display>
+    "18:28" <display>
+    "We asked Diamond Trust Settlements to confirm delivery. Sent automatically.  Read" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "18:28" <display>
+    "Diamond Trust Settlements replied: 240,000 of 340,000 shares will be delivered. 100,000 short: out on loan and recalled yesterday.  Read" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "18:29" <display>
+    "The Fail Prevention AI Agent read the reply, checked four sources and proposed the plan." <display>
+    "Now" <display>
+    "Waiting for your approval." <display>
+    "Full audit trail" <display>
+    "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-645 / Full audit trail" <click>
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 6" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 7" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 8" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 9" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nTue 29 Dec" <display>
+    "Settles\nWed 30 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n1h 09m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nDE000BAY0017" <display>
+    "Settles at\nClearstream (CBF)" <display>
+    "Matched\nYes  ·  29 Dec 13:12" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nDiamond Trust" <display>
+    "Region\nAPAC" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n19.9%" <display>
+    "Ops contact\nDiamond Trust Settlements\n+65 1844 9393" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~1.9K EUR / day\nCSDR-style penalty, paid by the seller" <display>
+    "If we then deliver late to Vertex Holdings\n~15.2K EUR\npaid by us, at 8.1 days late, this counterparty's average" <display>
+    "Onward deliveries\n1 onward sell next 2 cycles — may cascade" <display>
+    "DIAMOND TRUST — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Sun 6 Jul, TRD040796, Other desk, Operational error, — | Thu 19 Jun, TRD022509, Other desk, Insufficient securities, — | +3 more on this page" [READONLY]
+    "5 most recent · 4 of 5 on insufficient securities — consistent with the predicted reason on this case\n5 of 5 are booked on other desks — their dates and reasons are shown, their instrument and value are not yours to read." <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

@@ -1,0 +1,65 @@
+prompts/043: the proofs that nothing a screen shows changed. 2026-12-30, NY, both mode.
+Every expression was run through validateExpression as the design account (scott.thorn@appian.com, member
+of SO Supervisors, so full scope). No object was created for a proof.
+
+1. SO_planForCase, version 11 against version 12 (two new optional inputs, firstOnwardGiven and firstOnward)
+   Method: a digest of the whole map the rule returns, taken before the save and again after it, on SO-630
+   (run 127, the main case, awaiting review): the number of keys, len(a!toJson(map)) and sum(code(a!toJson(map))).
+     set a, caseId alone:                          keys 41, length 5169, code sum 427242   before = after
+     set b, borrowQuantity 60000 and a reason:      length 5171, code sum 427260            before = after
+     set c, withCloseNote true:                     length 5281, code sum 436962            before = after
+     set d, light true:                             length 4253, code sum 354522            before = after
+     SO-36 (no plan):                               null                                    before = after
+   After the save, with firstOnwardGiven true and firstOnward the platform read's value: equal to set a.
+   With usual, caseRow and dataMode given as well: equal to set a.
+   Control: firstOnwardGiven true and no firstOnward passed: length 4510, not equal. The digest can fail.
+
+2. SO_caseScreenFacts, version 7 against version 9 (new input: platform)
+   Method: the same digest of the whole map, the clock fixed at 2026-12-31 00:00 and the two outputs that read
+   now() themselves (co, lagFits) left out; and the digest of the case row the map hands out (c) by itself.
+   Taken on version 7 before any save and on version 9 after it, run 127.
+     SO-630 main case        length 30687, code sum 2563483; c 2560 / 213916     before = after
+     SO-631 escalated        length  9917, code sum  838051; c 1665 / 138707     before = after
+     SO-633 released         length  6157, code sum  508740; c 1600 / 131248     before = after
+     SO-36 standing          length  5868, code sum  519679; c 1351 / 110012     before = after
+     SO-43 standing          length  4296, code sum  357430; c 1307 / 105968     before = after
+   On version 9, the map with platform passed (as the page passes it) against the map with caseId alone:
+   the JSON is equal on all five.
+   What the digest caught on the way: version 8, the first save, merged the case's own fields into the
+   platform row with one a!update over two lists. On a case with no assignee that stored an empty user
+   ({"id":""}) where the query gives null: c was 5 characters longer (code sum +204) on those cases.
+   Version 9 writes one field per a!update, and the digests are equal. Version 8 was the deployed rule for a
+   few minutes, under the page as it then was (version 45); no sail or browser reading was taken on it.
+
+3. Part 4: the remediation on the page, SO_remediationForCase against SO_remediationForReason
+   (.work/gen/p43_remProof.sailt)
+   Run 127, read as text:
+     SO-630 [insufficient_securities, BUY, onward 1]  Arrange cover borrow for onward deliveries / accept partial delivery | Settled - Borrow Executed   old = new
+     SO-631 [funding_gap, BUY, onward 0]              Treasury funding chase | Settled - Funding Received                                              old = new
+     SO-633 [funding_gap, BUY, onward 0]              Treasury funding chase | Settled - Funding Received                                              old = new
+     SO-36  [insufficient_securities, SELL, onward 0] Arrange cover borrow / partial release | Settled - Borrow Executed                               old = new
+     SO-43  [counterparty_default, SELL, onward 0]    Credit-risk escalation | (no code)                                                               old = new
+   Run 128, on a main case still awaiting review (SO-635, Pending Analyst), SO-636 (Escalated), SO-638
+   (Resolved - Straight Through), SO-36 and SO-43: the same five lines, old = new on all five; and where the
+   page asks for it (SO-635 and SO-36, the two awaiting review) what the page's facts hold equals the old rule.
+   As an assertion: validates clean. The control, which expects SO-43's code to be "Settled - Corrected":
+   errors with "Invalid index (0) for list: valid range is 1..1".
+
+4. Part 3, proof 1 (from the source): refresh_queries.md. 24 queries in the 40 objects the page reaches;
+   7 run when the page refreshes, on SO Settlement Case (its own 21 fields), SO Settlement Case Event History,
+   SO Case Comment, SO Case Message and SO Past Case; none on a platform record type.
+
+5. Part 3, proof 2 (through sail, as each persona): the listings before the change (p3b_*) against the
+   listings after it (p3a_*), all on run 127, the same cases:
+     escalated SO-631 as alex.analyst      differs in the Cutoff cell's countdown only
+     SO-36 as alex.analyst                 differs in the Cutoff cell's countdown only
+     released SO-633 as alex.analyst       0 lines differ
+     the closed main case SO-630           0 lines differ (against b1_after_close_fresh.txt)
+     escalated SO-631 as sam.supervisor    differs in the Cutoff cell's countdown only
+     its Record Disposition form           0 lines differ
+   The main case awaiting review and the Approve Plan dialog could be compared only across two loads
+   (run 127 before, run 128 after), with case numbers, times and dates masked: 4 lines of the page differ
+   and 6 of the dialog, every one of them text the agent writes afresh on each load (the score, 55 against
+   60; its "Why this score" sentence; the wording of its stock-loan note). No other line differs.
+
+6. Part 3, proof 3 (in the browser): a1_browser_vs_sail.txt. 144 of 144 lines.

@@ -9397,3 +9397,123 @@ TODO changes:
 - **Changed:** "Scott's looks after `prompts/042`", look 4.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 39: `prompts/043`, where the seconds go (Claude Code, same day as sessions 36 to 38)
+
+### Summary
+**A refresh of the case page reads nothing from Snowflake or Databricks any more, and the page reads the remediation once.** Recorded request by request in a browser before and after: the page's own re-read after an approval went from 1.77 s to 0.34 s, each re-read it makes by itself while a plan waits from about 1.2 s to 0.2 to 0.3 s, and the approval, press to "Waiting for Stock Loan Desk", from 10.9 s to 9.4 s. Opening the case and opening the Approve Plan dialog did not get faster. The record title's query was measured at about 2.4 s of every dialog open and put back as it was. Nothing on a screen changed. All seven checks passed.
+
+### Scope
+- **Dev MCP:** `appian`, 26.9.35, build `20261207-185142`. Executing identity `scott.thorn@appian.com`, member of `SO Supervisors` (read back: a direct member of `SO Supervisors` and `SO Users`), so every Dev MCP readback is full-scope.
+- **Groups, read back (core §2 step 8):** `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Analysts` holds `alex.analyst` alone and no group; `SO Supervisors` holds `sam.supervisor` among 12 users and no group; `SO Demo Admins` is not in the tree. As the build parameter says.
+- **sail** 26.9.35: `~/.sail-alex.analyst` (username `alex.analyst`) and `~/.sail-sam.supervisor` (username `sam.supervisor`), both live. Each account was confirmed by observation: `alex.analyst` by the process initiator of the approval (process 536926207, `getProcessInstance`), `sam.supervisor` by the Record Disposition button on an escalated case, which only a member of `SO Supervisors` is offered.
+- **Browser:** the Playwright MCP's, 1440 × 800, still signed in as `alex.analyst` from session 37. The session typed, asked for and stored no password.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** **No Dev MCP write touched a node of `SO_approvePlanCase`.**
+- **Prepares:** four, all on both platforms, through `SO_prepareRun` as the design account: run 127 (22:37 UTC), 128 (23:11), 129 (23:20), 130 (23:27). The prompt allows four.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** `/appian-supplemental` (version 2026-12-08; the installed copy under `~/.claude` equals the repo's) and `/appian`; appian-supplemental's `references/expressions.md`, `interfaces.md` and `record-types.md`, and the pack's `references/record-types.md`. No layout or styling was edited, so docs-search was not consulted.
+- **Preflight flags, none new:** the bundle's build stamp and sail's version differ from the pins in `reference/toolchain.md`; the App Market has plugin 26.9.40; the default `~/.sail` holds an expired session of another build's persona; the `~/.kiro` copy of appian-supplemental differs (Kiro's, not this session's).
+
+### Working lines
+- `git pull origin main` fast-forwarded `6f390f2..44ea2d2`.
+- **Part 1.** Prepare (run 127, main case SO-630). Steps a, b and c twice and d and e once in the browser; a to c three times through sail. `.work/p43/checks/browser_before.md`.
+- **Part 2.** The record title replaced by one with no query, measured on SO-36 through sail and in the browser, and put back; the record type read back.
+- **Parts 3 and 4.** Each object read from NY first: `SO_caseDetail`, `SO_caseMore`, `SO_caseScreenFacts` and `SO_planForCase` were each equal to the repo copy. Digests of the plan and of the facts map taken. `SO_casePlatformFacts` created; `SO_planForCase`, `SO_caseScreenFacts`, `SO_caseMore`, `SO_caseDetail` saved, in that order, each read back equal to the generator's output. Digests taken again; the sail listings of five pages and one form taken before and after on run 127.
+- **Part 5 and the checks.** Run 128 (SO-635): sail a to c three times; the browser's a to e. Run 129 (SO-640): the approval through sail, checks 3 and 4. Run 130 (SO-645): left as it is; three more sail opens and two more browser opens of the case and the dialog, nothing submitted.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_casePlatformFacts` (`_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651439`), expression rule, new | 1 | Inputs `caseId` (Integer), `dataMode` (Text). Returns `dataMode`, `row` (the case with its trade, instrument, counterparty and prediction fields in that mode), `usual` (`SO_usualDaysLate`), `onward` (`SO_onwardDeliveries`), `firstOnwardRead`, `firstOnward` (`SO_firstOnwardDelivery`, only on a case that stores a short quantity) |
+| `SO_planForCase` | 11 → 12 | Two optional inputs, `firstOnwardGiven` (Boolean) and `firstOnward` (Map). With the first true the rule does not call `SO_firstOnwardDelivery` |
+| `SO_caseScreenFacts` | 7 → 8 → 9 | New input `platform` (Map). The platform reads come from it, or from the rule's own call of `SO_casePlatformFacts` when it is empty. The remediation comes from `SO_remediationForReason` on the fail reason, direction and onward count (Part 4). Version 8 merged the row with one `a!update` over lists and was replaced within minutes (Findings) |
+| `SO_caseMore` | 4 → 5 | The recent fails are in an `a!refreshVariable` with `refreshOnReferencedVarChange: false` |
+| `SO_caseDetail` | 45 → 46 | The refreshing case query names the case's own 21 fields; `local!platform` reads once; `local!c` is the row read once with the fresh fields laid over it; the facts rule is handed `platform` |
+| `SO Settlement Case` record type | 43 → 44 → 45 | The title replaced by the test title (44) and put back exactly (45). Nothing else; the five actions read back as before (Approve Plan's dialog EXTRA_TALL, the other four AUTO, all MEDIUM_PLUS) |
+
+Not saved, because the generator's output equals the deployed copy: `SO_casePlanCard`, `SO_caseEvidence`, `SO_caseStory`, `SO_caseChat`.
+
+### The two recordings
+Browser, as `alex.analyst`, 1440 × 800; seconds from the press until the named thing is drawn. sail as `alex.analyst`, wall time of the command. Every reading; none averaged.
+
+| Step | Before (run 127) | After (runs 128, 129, 130) |
+|---|---|---|
+| a. Open TRD9DEMO01, browser | 4.39 / 4.51 | 5.35 / 4.95, 5.41 / 3.98 |
+| a. sail | 6.04 / 4.56 / 5.16 | 4.59 / 4.35 / 4.77, 7.78, 4.50 / 4.84 / 4.01 |
+| b. Open Add Comment, browser | 3.19 / 2.64 | 3.12 / 3.16 |
+| b. sail | 2.78 / 2.71 / 2.71 | 2.72 / 4.77 / 2.43 |
+| c. Open Approve Plan, browser | 3.64 / 3.65 | 4.15 / 4.14, 4.64 / 5.13 |
+| c. sail | 4.54 / 4.04 / 3.66 | 3.91 / 3.80 / 3.38, 4.05, 3.93 / 3.84 / 4.10 |
+| d. Press "Approve and send both" until "Waiting for Stock Loan Desk", browser | 10.94 | 9.37 |
+| ... the submit, `POST .../actionDialog/<id>` | 3.61 | 4.09 |
+| ... the record view again, `GET .../view/summary` | 5.07 | 4.60 |
+| ... the page's own re-read, `POST .../view/summary` | 1.77 | 0.34 |
+| ... one more re-read | 1.21, at 12.26 s | none in the 11.8 s recorded |
+| e. The page's own re-reads while it waits | 1.19 and 1.23 | 0.21 and 0.28 |
+| e. The pane read the closed state, no reload | 51.1 s into the wait | 49.0 s into the wait |
+| d. The submit, sail | not run (session 35: 4.30) | 5.08 |
+| d. A fresh read of the case after it, sail | not run (session 35: 5.16) | 4.20 |
+
+**The title, on SO-36, both sets of numbers** (Part 2; the title as it is against a title with no query):
+
+| | Title as it is | Test title |
+|---|---|---|
+| sail, open the case | 6.38 / 5.20 / 4.59 | 4.31 / 4.22 / 4.21 |
+| sail, open Add Comment | 2.42 / 2.68 / 2.73 | 0.18 / 0.17 / 0.17 |
+| browser, open the case | 4.36 (its request 4.24) | 3.92 (3.78) |
+| browser, open Add Comment | 2.61 (its request 2.51) | 0.22 (0.10) |
+
+### Verified
+- **Proof 1, from the source** (`.work/p43/checks/refresh_queries.md`): 24 queries in the 40 objects the page reaches; 7 run when the page refreshes, on `SO Settlement Case` (its own 21 fields), `SO Settlement Case Event History`, `SO Case Comment`, `SO Case Message` and `SO Past Case`; none on a platform record type. The record type of each query is read from the call by `.work/gen/p43_queries.py`; whether a refresh reaches it is my reading of the source, written in the script's table. 22 of the 40 sources are the generator's (9) or were read from NY that day (13), and every query is in one of those; the 18 that hold no query are the repo's copies (named in the file).
+- **Proof 2, through sail, the same cases before and after on run 127:** the escalated case SO-631 and SO-36 as `alex.analyst`, and SO-631 as `sam.supervisor`, differ in the Cutoff countdown only; the released case SO-633, the closed main case SO-630 and `sam.supervisor`'s Record Disposition form differ in no line.
+- **Proof 3, in the browser (check 7):** on SO-635, with no reload, the pane read "Waiting for Stock Loan Desk…" 0.3 s into the wait and the closed state 49.0 s into it; all 144 lines of a fresh sail read of the case as `alex.analyst` are on that page (`a1_browser_vs_sail.txt`).
+- **The plan rule, version 11 against 12** (design account): the digest of the whole map equal before and after the save on four sets of inputs on SO-630 and on SO-36; equal again with the new inputs given; a control differs.
+- **The facts rule, version 7 against 9** (design account): the digest of the whole map, and of the row it hands out, equal on SO-630, SO-631, SO-633, SO-36 and SO-43; with `platform` passed the JSON equals the map from `caseId` alone on all five.
+- **Part 4** (design account, `.work/gen/p43_remProof.sailt`): `SO_remediationForCase` against `SO_remediationForReason` on what the page holds, equal on the main case (awaiting review, SO-635; and SO-630 closed), an escalated demo case, a released demo case, SO-36 and SO-43 (counterparty default, no code); the control, expecting "Settled - Corrected" for SO-43, fails.
+- **Check 1, as `alex.analyst` via sail:** the main case before approving. Against the page before the change (two loads, so case numbers, times and dates masked): four lines differ, the agent's score (55 against 60) and its "Why this score" sentence, which the agent writes afresh on each load. No other line.
+- **Check 2, as `alex.analyst`:** the dialog. Six lines differ from the dialog before the change (three of each), every one the agent's wording of its stock-loan note on that load. Every line the form writes is the same.
+- **Check 3, as `alex.analyst` on SO-640:** 80,000 in "Shares to borrow" changed the second plan line ("Borrow 80,000 shares to cover the onward delivery on 31 Dec 2026."), the subject and the "Borrow" line, and showed "Why you changed it"; the reason showed as "Note from Alex Analyst". Submitted (process 536926207, initiator `alex.analyst`, model version 16.0). A fresh read at once: "Waiting for Stock Loan Desk to confirm the borrow." The two stored messages, read as the design account 49 s after the start, equal what the dialog showed in To, subject and body (`c3_messages_stored.txt`); the case stored 80000 beside the short quantity 100000, and the reason.
+- **Check 4:** a fresh read 63 to 72 s after the submit: closed, "Accepted with a change. Borrowed 80,000, not 100,000.", the note "Closed automatically when Stock Loan Desk confirmed the borrow of 80,000 shares, under the plan approved at 18:22."
+- **Checks 5 and 6:** proof 2's listings.
+- **Last:** run 130 read READY as the design account at 23:29 UTC, "Ready to present on Snowflake and Databricks. Loaded today at 6:27 PM by Scott Thorn."; main case SO-645 awaiting review, SO-646 escalated, three released. The opens taken on it afterwards submitted nothing.
+
+### Not verified, and why
+- **Scott's 8.5 s for the dialog:** not reproduced. Eight browser readings here are 3.6 to 5.1 s.
+- **sail's step d before the change:** not run; three approvals fitted in four Prepares (the browser before, the browser after, sail after). Session 35's sail figures stand in for it.
+- **Whether a request followed at about 12 s after the approval in the "after" recording:** the recording had stopped at 11.8 s.
+- **The Approve Plan dialog with the test title,** and a submit with it.
+- **SNOWFLAKE and DATABRICKS mode:** every reading is in both mode. The source is the same for all three (the mode is an input of `SO_casePlatformFacts`).
+- **A page opened while triage is still running,** where `local!platform` reads a second time when the short quantity appears: read from the source, not exercised.
+- **The Supervisor page and the watchlist:** not changed, not read beyond the watchlist's list of cases.
+- **Geometry:** nothing a screen shows changed, by the proofs above; no position was measured.
+
+### Deviations
+- **sail's step d was not run before the change** (above).
+- **A second set of opens was taken on the last load** (run 130), which the prompt does not ask for: read-only, to put more than two readings behind "did not get faster".
+- **18 of the 40 sources behind proof 1 are repo copies,** not read from NY that day. None holds a query, and none was changed.
+- **The raw browser recordings are not in the repo** (`.playwright-mcp/` is ignored); the tables in the two `.md` files are what is kept. The first three steps of the SO-36 readings after the change are from the scripts' own summaries: a later script cleared the rows before they were saved.
+
+### Findings
+- **Where the 13 seconds go:** after "Approve and send both" the browser makes three requests one after another: the submit (3.6 s), then the whole record view again (5.1 s, 351 KB), then the page's own re-read (1.8 s), and one more re-read (1.2 s). The page read "Waiting for Stock Loan Desk" at 10.9 s and the last request ended at 13.5 s. sail's submit makes only the first.
+- **Where the 8.5 seconds go:** not in any request this browser makes. The dialog is one request, 3.4 to 4.6 s on the server, drawn 0.1 to 0.5 s later. About 2.4 s of it is the record title's query; the rest is the form's plan rule.
+- **Opening the case and the dialog moved together over the hour,** the dialog untouched by this prompt: the spread is the site's.
+- **The first open of the main case after a Prepare was the slow one twice** (6.04 and 7.78 s through sail; 4.59 s on a third load).
+- **`SO_caseScreenFacts` version 8 changed one value and the digest caught it:** an empty user where the assignee is null (below). It was the deployed rule for a few minutes under `SO_caseDetail` 45; no reading was taken on it.
+- **sail follows "➤ Show the N cleared trades" with `interact`, not `navigate`.**
+
+### Promotion candidates (staging)
+- **STAGED (gate 1, one observation with a control): a record type's title expression is evaluated every time one of its record actions opens in a dialog, so a query in the title is paid on every dialog open.** Measured on one record type: a one-field form opened in 0.17 s (sail, three times) and 0.22 s (browser) with a title from the record's own fields, against 2.4 to 2.7 s and 2.6 s with a title that runs one query through a relationship to a Snowflake-backed record type; the page open moved by about 0.4 s. Working form: build the title from the record's own fields. Home: appian-supplemental `references/record-types.md`. Trigger: the next record type whose title reads through a relationship, or Scott's ruling on this one, which would re-measure it on Approve Plan.
+- **STAGED (gate 1): `a!update(record, {field, field}, {value, value})` stores an empty user in a User field whose value is null; one `a!update` a field keeps the null.** Seen as `{"id":""}` in `a!toJson` of the record on cases with no assignee, 5 characters a case; one call a field gave the JSON the query gives. Trigger: the next expression that copies several fields between two record values.
+- **STAGED (gate 1): a null made by `if(x, null, <record>)` is not the null `index({}, 1, null)` gives.** `index(thatNull, <field>, 0)` returned null for the first and 0 for the second, and a `round()` downstream refused the null at save time. Working form: `index(if(x, {}, {<record>}), 1, null)`. Trigger: the next rule that returns "a record or nothing" from an `if`.
+- **STAGED (gate 1): `a!update` on a record value that carries related-record data keeps that data.** Twenty-one own fields laid over a row read with four relationships: every related field read as before (the facts map's JSON equal on five cases). Trigger: the same as the second candidate.
+- **STAGED (gate 1, two recordings): when a record action in a dialog completes, the browser fetches the whole record view again and then runs the page's `refreshAfter: "RECORD_ACTION"` re-read on that new page.** So the page is opened a second time, and its once-only variables read again. Trigger: the next browser recording of a record action.
+- **Carried, not exercised:** the card group's column count (gate 5); the AUTO-height dialog; the content security policy and `eval`; sail naming a shared action once.
+
+Promotion candidates: 5 found, all listed (staged at gate 1); 4 carried not exercised; none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** "Where the rest of the Approve Plan time goes: four reads reported by `prompts/041`"; "What Scott flagged in his browser pass of 2026-12-30" (its item 7, the last one open).
+- **Added:** "Scott's ruling: does the ticker leave the case's record title?"; "What still takes a second or more on the case screen: reported by `prompts/043`, not built"; "Scott's two stopwatch readings after `prompts/043`".
+- **Changed:** "The case screen takes 3 to 5 seconds to open on the main case" (this session's readings); "Scott's looks after `prompts/042`" (NY's state).
+
+**Promotion checkpoint: current through this entry.**

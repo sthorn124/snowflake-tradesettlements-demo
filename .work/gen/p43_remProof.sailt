@@ -1,0 +1,19 @@
+/* prompts/043 Part 4: the remediation the case page shows, old against new, in one evaluation.
+   Old: rule!SO_remediationForCase(caseId), which reads the case and its onward deliveries again.
+   New: rule!SO_remediationForReason on what the page already holds (fail reason, direction, onward count).
+   Run through validateExpression as the design account; no object is created.
+   It validates clean when all the listed cases agree and errors ("Invalid index (0)") when one does not.
+   The control: replace the last line's  a!defaultValue(local!new.stDisposition, "-")  with
+   if(fv!item = 43, "Settled - Corrected", a!defaultValue(local!new.stDisposition, "-"))  and it must error.
+   Replace the ids with the run's main case, escalated case and a released case; 36 and 43 are standing cases
+   (43 is a counterparty default, which has no straight-through code). */
+index({"ok"}, if(and(a!forEach(items: {635, 636, 638, 36, 43}, expression: a!localVariables(
+  local!f: rule!SO_caseScreenFacts(caseId: fv!item),
+  local!old: rule!SO_remediationForCase(caseId: fv!item),
+  local!new: rule!SO_remediationForReason(
+    failReason: index(local!f.c, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{61aca3bf-502f-41af-8996-e91de5d1b8ad}failReason', null),
+    direction: index(local!f.c, rule!SO_dataRef(dataMode: local!f.dataMode, key: "case.trade.direction"), null),
+    onwardDeliveries: local!f.onward
+  ),
+  and(local!old.remediation = local!new.remediation, a!defaultValue(local!old.stDisposition, "-") = a!defaultValue(local!new.stDisposition, "-"))
+))), 1, 0))

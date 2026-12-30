@@ -1,0 +1,21 @@
+prompts/043 check 3: the two messages the approval stored on SO-640, read 2026-12-30 18:23:13 (New York) through
+validateExpression as the design account (scott.thorn@appian.com, member of SO Supervisors), 49 s after process
+536926207 started (initiator alex.analyst, read with getProcessInstance).
+
+case 640 status=In Remediation shortQuantity=100000 approvedBorrowQuantity=80000 approvalReason=We already hold 20,000 in inventory
+
+MSG STOCK_LOAN_NOTE 18:22:26 to=Stock Loan Desk sentBy=alex.analyst
+SUBJECT=Borrow request: BAYN GY, 80,000 shares, needed by 31 Dec 2026
+BODY=Borrow: 80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).\nWhy: Diamond Trust will deliver 240,000 of 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 shares onward on 31 Dec 2026.\nNeeded by: 31 Dec 2026.\nTerm: Diamond Trust expects the shares back in 1 to 2 days and cannot give a firm date. Diamond Trust has had 87 fails for insufficient securities, averaging 8.1 days late.\nNote from Alex Analyst: We already hold 20,000 in inventory
+
+MSG SELLER_CONFIRMATION 18:22:26 to=Diamond Trust Settlements sentBy=alex.analyst
+SUBJECT=RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026
+BODY=Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 30 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations
+
+Against what the dialog showed before the submit (c3_reason.txt, as alex.analyst via sail):
+note: to: equal
+note: subject: equal
+note: body: equal
+confirmation: to: equal
+confirmation: subject: equal
+confirmation: body: equal

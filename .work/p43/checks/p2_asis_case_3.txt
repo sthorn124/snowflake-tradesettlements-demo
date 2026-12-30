@@ -1,0 +1,70 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops TRD026800   (as alex.analyst via sail, 2026-12-30T22:47:18Z; wall time 4.59 s; exit 0)
+✓ Followed "TRD026800" → record view: TRD026800
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 12 actions you can take and 52 read-only values:
+    "TRD026800 — ENGI FP  ·  Case SO-36" <display>
+    "⤴ Record Disposition" <navigate> — opens a related action form
+    "⤴ Assign" <navigate> — opens a related action form
+    "⤴ Escalate" <navigate> — opens a related action form
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "S  Engie SA  ·  SELL 42,900 shares  ·  11.8M EUR" <display>
+    "desk EQ_FLOW" <display>
+    "Counterparty\nVanguard Prime\nthe buyer" <display>
+    "Fail probability\n79%  Critical\npredicted: insufficient securities" <display>
+    "Cutoff\n2h 42m\n20:30 · confirmation takes 10h 14m, does not fit" <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 30 Dec 16:30" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "68 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "Read the agent's written assessment" <display>
+    "➤ TRD026800 — ENGI FP  ·  Case SO-36 / Read the agent's written assessment" <click>
+    "APPIAN'S RULE\nHeld for your review" <display>
+    "The agent's proposal\nWe are short the securities to deliver." <display>
+    "Arrange cover borrow / partial release" <display>
+    "IF IT FAILS\n~8.3K EUR\npaid by us, at 7.0 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~1.2K EUR\nCSDR-style accrual" <display>
+    "NEEDS YOU\nRecord how this was settled.\nThe form opens with the agent's proposal filled in." <display>
+    "What happened" <display>
+    "16:15" <display>
+    "Case opened. Databricks scored the trade 79% likely to fail." <display>
+    "16:30" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "Now" <display>
+    "Waiting for you to record the disposition." <display>
+    "Full audit trail" <display>
+    "➤ TRD026800 — ENGI FP  ·  Case SO-36 / Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nTue 29 Dec" <display>
+    "Settles\nWed 30 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n10h 14m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nFR0005787FC2" <display>
+    "Settles at\nEuroclear France" <display>
+    "Matched\nYes" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nVanguard Prime" <display>
+    "Region\nNorth America" <display>
+    "Risk tier\nHigh" <display>
+    "12-mo fail rate \n18.9%" <display>
+    "Ops contact\nVanguard Prime Settlements\n+1 212 018 7294" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~1.2K EUR / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~8.3K EUR\nat 7.0 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone next 2 cycles — contained" <display>
+    "VANGUARD PRIME — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Tue 15 Jul, TRD003842, BAS GY, Funding gap, 286.3K EUR | Mon 7 Jul, TRD021939, Other desk, Operational error, — | +3 more on this page" [READONLY]
+    "5 most recent · 0 of 5 on insufficient securities — a different pattern from this case\n4 of 5 are booked on other desks — their dates and reasons are shown, their instrument and value are not yours to read." <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

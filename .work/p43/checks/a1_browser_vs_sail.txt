@@ -1,0 +1,4 @@
+prompts/043 check 7 and Part 3 proof 3. Case SO-635 (TRD9DEMO01), 2026-12-30.
+The browser page, as alex.analyst, as it stood 75 s after the approval with no reload (its whole text),
+against a fresh read of the same case through sail as alex.analyst straight afterwards (a1_after_close_fresh.txt).
+sail display lines: 144 | not on the browser page word for word: 0 | not there in any letter case: 0

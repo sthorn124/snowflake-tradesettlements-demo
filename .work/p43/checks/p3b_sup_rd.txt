@@ -1,0 +1,13 @@
+$ sail --data-dir ~/.sail-sam.supervisor navigate settlement-ops 'Record Disposition'   (as sam.supervisor via sail, 2026-12-30T22:41:27Z; wall time 3.19 s; exit 0)
+✓ Followed "Record Disposition" → related action: Record Disposition
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 4 actions you can take and 1 read-only value:
+    "Case" <text> = "SO-631" [READONLY]
+    "Disposition" <index> [REQUIRED]
+        choices: 1=Select a disposition, 2=Settled - Borrow Executed, 3=Settled - Partial Release, 4=Settled - Funding Received, 5=Settled - Corrected, 6=Settled - No Action, 7=Escalated - Credit Risk, 8=Failed - Penalty Accrued
+    "Resolution note (optional)" <text>
+    "Record Disposition" <click>
+  [Record Disposition]
+    "Record Disposition" <display>
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)
