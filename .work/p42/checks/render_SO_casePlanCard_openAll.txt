@@ -1,0 +1,276 @@
+diagnostics: {"durationMs": 3725, "resultType": "ContentLayout", "error": null, "timedOut": false, "truncated": false}
+Fail Prevention AI Agent
+assessed this case 30 Dec 14:35
+THE AGENT'S CONFIDENCE IN THIS PLAN
+45
+ of 100
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+▇
+┃
+▇
+▇
+releases on its own at 80
+Why this score: 
+A high-risk-tier counterparty with a historical fail rate well above average, and an onward delivery of the instrument in the next two cycles.
+Hide the written assessment 
+APPIAN'S RULE
+Held for your approval
+
+A plan that includes a borrow always needs a person, whatever the score.
+THE AGENT'S WRITTEN ASSESSMENT
+   30 Dec 14:35
+SO-615 (TRD9DEMO01, BUY, EUR 18,700,000.00 Bayer AG, desk EQ_FLOW) is predicted to fail at 83% on insufficient securities with Diamond Trust, a high-tier counterparty with a 19.89% historical fail rate.
+The broker confirmation lag is 1.15h against 3 hours to cutoff, so the lag fits inside the window, but one onward delivery of this instrument settles in the next two cycles and a fail may cascade.
+Cortex
+Diamond Trust has 228 settlement fails in total, 87 for insufficient securities, which is its most common reason.
+Seller
+Diamond Trust will deliver 240,000 of the 340,000 shares and will not deliver 100,000.
+Past cases
+9 of 14 past cases were covered by a borrow and settled on time, and the other 5 settled 8.6 days late on average.
+The plan
+   one approval does both
+
+The seller is 100,000 shares short, and we deliver all 340,000 onward on 31 Dec.
+Accept the partial delivery
+240,000 of 340,000 shares settle on 30 Dec.
+APPROVING SENDS
+Our acceptance to Diamond Trust Settlements
+Standard reply · 
+Hide it
+To Diamond Trust Settlements
+Subject: RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026
+Diamond Trust Settlements,
+
+Thank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 30 Dec 2026.
+
+Please deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.
+
+Our reference: TRD9DEMO01
+
+Settlement Operations
++
+Borrow the other 100,000
+Covers delivery to Vertex Holdings on 31 Dec.
+APPROVING SENDS
+A borrow request to Stock Loan Desk
+AI
+Drafted by the agent · 
+Hide it
+AI
+Drafted by Fail Prevention AI Agent · 30 Dec 14:35
+To Stock Loan Desk
+Subject: Borrow request: BAYN GY, 100,000 shares, needed by 31 Dec 2026
+Borrow: 100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF).
+Why: Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 of these shares onward on 31 Dec 2026.
+Needed by: 31 Dec 2026.
+Term: Diamond Trust expects the shares back in 1 to 2 days and gives no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late.
+Both messages go out the moment you approve.
+IF THE ONWARD DELIVERY FAILS
+~15.2K
+ EUR
+
+penalty, paid by us, at Diamond Trust's usual 8.1 days late
+THE BORROW COSTS
+~372
+ EUR
+
+100,000 shares at 30 bps a year,
+over those 8.1 days
+IT PROTECTS
+18.8M
+ EUR
+
+340,000 shares to Vertex Holdings, 31 Dec
+WHAT THE SCORE AND THE PLAN ARE BASED ON
+   4 answers, gathered at 14:35
+Hide the detail 
+Appian
+ · Seller's reply
+Sets the quantities
+What did the seller say?
+240,000
+ of 340,000 shares will be delivered
+
+100,000 short: out on loan and recalled yesterday. Expected back in 1 to 2 days, not a firm date. The seller asks us to switch our instruction from NPAR to PART.
+Diamond Trust Settlements' reply, 14:34
+Hide the reply
+Appian
+ · Past cases
+Backs the borrow
+How did cases like this end before?
+9 of 14
+ past cases were covered by a borrow.
+
+Those settled on time. The other 5 settled 8.6 days late on average.
+This desk's closed cases
+Hide the 14 cases
+ Snowflake
+ · Cortex Agent
+Sizes the risk
+How has this counterparty failed before?
+228
+ settlement fails for Diamond Trust
+
+87 for insufficient securities, Diamond Trust's most common reason. Those ran 8.1 days late on average.
+From SETTLEMENT_HISTORY
+ Databricks
+ · Genie
+Why it was flagged
+Why did the model flag this trade?
+Counterparty risk
+ is the top driver
+
+Trade size is second. Scored Critical at 83%.
+From trade_predictions
+OUR REQUEST AND THE REPLY
+Settlement Operations → Diamond Trust Settlements · 14:34
+Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026
+Diamond Trust Settlements,
+
+Please confirm that you will deliver in full on the trade below.
+
+We buy from you: 340,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017)
+Value: 18,700,000.00 EUR
+Settling: 30 Dec 2026 at Clearstream (CBF)
+Our reference: TRD9DEMO01
+
+If you cannot deliver in full, tell us how many you can deliver and when you expect the rest.
+
+Settlement Operations
+Diamond Trust Settlements → Settlement Operations · 14:34
+RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026
+Hi, on your BAYN GY purchase settling today: we can deliver 240k of the 340k. The other 100k is out on loan. We recalled it yesterday and expect it back in 1 to 2 days, but I can't give you a firm date. Your instruction is NPAR, so as it stands nothing settles today. Can you switch it to PART so the 240k goes? We'll deliver the balance as soon as the recall lands. Thanks, Wei Ling, Diamond Trust Settlements
+Past cases
+ · this desk's 14 closed cases with Diamond Trust for insufficient securities on a purchase, newest first
+6 Nov 2026
+30 Sep 2026
+31 Aug 2026
+17 Jul 2026
+6 Jul 2026
+3 Jun 2026
+14 May 2026
+5 May 2026
+10 Apr 2026
+6 Apr 2026
+6 Mar 2026
+27 Feb 2026
+4 Feb 2026
+15 Jan 2026
+SAP GY
+
+SAP SE
+ENGI FP
+
+Engie SA
+MBG GY
+
+Mercedes-Benz Group AG
+RWE GY
+
+RWE AG
+SIE GY
+
+Siemens AG
+BAYN GY
+
+Bayer AG
+SAP GY
+
+SAP SE
+IFX GY
+
+Infineon Technologies AG
+ENGI FP
+
+Engie SA
+MBG GY
+
+Mercedes-Benz Group AG
+RWE GY
+
+RWE AG
+BAYN GY
+
+Bayer AG
+SIE GY
+
+Siemens AG
+SAP GY
+
+SAP SE
+10.5M EUR
+13.8M EUR
+7.1M EUR
+9.9M EUR
+5.4M EUR
+8.6M EUR
+11.2M EUR
+3.9M EUR
+7.8M EUR
+15.3M EUR
+4.9M EUR
+6.2M EUR
+12.7M EUR
+9.4M EUR
+Settled - Borrow Executed
+Settled - Borrow Executed
+Settled - Partial Release
+Settled - Borrow Executed
+Settled - Partial Release
+Settled - Borrow Executed
+Settled - Borrow Executed
+Settled - Partial Release
+Settled - Borrow Executed
+Failed - Penalty Accrued
+Settled - Borrow Executed
+Settled - Partial Release
+Settled - Borrow Executed
+Settled - Borrow Executed
+On time
+On time
+10 days
+On time
+9 days
+On time
+On time
+6 days
+On time
+11 days
+On time
+7 days
+On time
+On time
+Alex Analyst
+Priya Nair
+Tom Becker
+Alex Analyst
+Priya Nair
+Tom Becker
+Alex Analyst
+Alex Analyst
+Priya Nair
+Tom Becker
+Alex Analyst
+Tom Becker
+Priya Nair
+Alex Analyst
+Borrowed the short from stock loan. Client delivered on time.
+Covered by a borrow. Returned 8 days later when the seller delivered.
+Partial accepted. Balance and our onward delivery 10 days late.
+Borrowed 85,000. Client delivered in full and on time.
+Took the partial and chased the balance. Onward delivery 9 days late.
+Covered by a borrow after the seller's reply. Seller's balance arrived 10 days later.
+Borrowed the short. Delivered to the client on the intended date.
+Accepted the partial. Balance and our onward delivery 6 days late.
+Covered by a borrow. Client delivered on time.
+No cover arranged; seller said two days. Client delivery 11 days late and the client claimed.
+Borrowed 60,000 to cover the onward delivery. Returned the loan when the seller delivered, 6 days on.
+Took the partial and waited for the balance. Onward delivery 7 days late.
+Seller short on a recall. Covered by a borrow, client delivered in full. Balance came in after 9 days.
+Seller 40,000 short. Borrowed the short from stock loan and delivered to the client on time. Seller's balance arrived 7 days later.

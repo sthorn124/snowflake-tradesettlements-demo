@@ -1,0 +1,4 @@
+as alex.analyst via sail: the stored page data (settlement-ops-ui.json) after the main case's row was selected;
+the rich text items whose text is one of the two labels, and the item that follows each
+{'text': 'Why', 'styles': ['STRONG'], 'size': 'SMALL', 'color': '#454F5C'} -> next: {'text': None, 'styles': None, 'size': None, 'color': None}
+{'text': "Appian's rule", 'styles': ['STRONG'], 'size': 'SMALL', 'color': '#454F5C'} -> next: {'text': None, 'styles': None, 'size': None, 'color': None}

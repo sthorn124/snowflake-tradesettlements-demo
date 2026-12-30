@@ -1,0 +1,7 @@
+Checks 6 and 7, the pane's button, from each persona's stored page data (settlement-ops-ui.json) on the
+escalated demo case SO-616, read after c6_esc.txt and c7_sup.txt:
+  as sam.supervisor via sail: TOOLBAR_PRIMARY (the pane's record action field) count 1, directly after
+    "Decide this escalation."; "Record Disposition" occurs 4 times in the page data.
+  as alex.analyst via sail:  TOOLBAR_PRIMARY count 0; "Record Disposition" occurs 0 times.
+sail's listing names an action once when the header's shortcut and the pane's button share a name
+(as on SO-36 in .work/p40/checks/x2_so36.txt), so c7_sup.txt lists "⤴ Record Disposition" once.

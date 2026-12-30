@@ -1,0 +1,59 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops ➤ Approve the plan / Reset to the agent's draft   (as alex.analyst via sail, 2026-12-30T19:51:24Z; wall time 0.38 s)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Approve the plan / Reset to the agent's draft"  (removed)
+  - "f80d0bcf1a4cf578cdc3306fc338e615" = "Borrow"  (removed)
+  - "8f4cc4e9420b7afc07643f0e2dd0f698" = "80,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (removed)
+  - "33d5b7c9c5b9130da146ea095d5bbcea" = "Why"  (removed)
+  - "Why" = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 of these shares onward on 31 Dec 2026."  (removed)
+  - "959fc0abe84b1f326eeff5b7b4947501" = "Term"  (removed)
+  - "Term" = "Diamond Trust expects the shares back in 1 to 2 days and gives no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late."  (removed)
+  - "Why you changed it"  (removed)
+  + "➤ Approve the plan / Edit the wording"  (added)
+  + "b42b95a099e05975b1b990b9a959b7e1" = "Borrow"  (added)
+  + "66f925c523d97a2578d09baed6c6cac3" = "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)."  (added)
+  + "85d403f7c39434d8a17cb90841744b05" = "Why"  (added)
+  + "55d694f260dc344ea31f497164ceacbe" = "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 of these shares onward on 31 Dec 2026."  (added)
+  + "d62e7f5270b232518ad76f3fee071397" = "Term"  (added)
+  + "ab44eed74f366399a62e0dcc69fb712e" = "Diamond Trust expects the shares back in 1 to 2 days and gives no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late."  (added)
+  values (3 component(s), 3 propert(ies)):
+    RichTextItem [cc1ba5f9f68b379752958c709fe394e3]
+      text: Borrow 80,000 shares to cover the onward delivery on 31 Dec 2026. -> Borrow 100,000 shares to cover the onward delivery on 31 Dec 2026.
+    Shares to borrow
+      value: 80000 -> 100000
+    RichTextItem [4b1d9f22ba8131b94861c24a48ce455b]
+      text: Borrow request: BAYN GY, 80,000 shares, needed by 31 Dec 2026 -> Borrow request: BAYN GY, 100,000 shares, needed by 31 Dec 2026
+  Everything currently on screen is listed below.
+
+On screen there are 3 actions you can take and 25 read-only values:
+    "Approving sends the two messages below." <display>
+    "Accept partial delivery: 240,000 of 340,000 shares settle on 30 Dec 2026." <display>
+    "SENDS THIS REPLY TO THE SELLER" <display>
+    "To" <display>
+    "Diamond Trust Settlements" <display>
+    "Subject" <display>
+    "RE: Delivery confirmation: BAYN GY, 340,000 shares, settling 30 Dec 2026" <display>
+    "Diamond Trust Settlements,\n\nThank you. We have switched our instruction to allow partial settlement (PART), so the 240,000 shares you can deliver will settle on 30 Dec 2026.\n\nPlease deliver the remaining 100,000 shares as soon as you can, and tell us when you have a firm date.\n\nOur reference: TRD9DEMO01\n\nSettlement Operations" <display>
+    "Borrow 100,000 shares to cover the onward delivery on 31 Dec 2026." <display>
+    "Shares to borrow" <text> = "100000" [REQUIRED]
+    "The agent proposed 100,000." <display>
+    "SENDS THIS REQUEST TO STOCK LOAN" <display>
+    "Drafted by Fail Prevention AI Agent   Edit the wording" <display>
+    "➤ Approve the plan / Edit the wording" <click>
+    "To" <display>
+    "Stock Loan Desk" <display>
+    "Subject" <display>
+    "Borrow request: BAYN GY, 100,000 shares, needed by 31 Dec 2026" <display>
+    "Borrow" <display>
+    "100,000 shares of Bayer AG (BAYN GY, ISIN DE000BAY0017), Clearstream (CBF)." <display>
+    "Why" <display>
+    "Diamond Trust will deliver 240,000 of the 340,000 shares on this trade and not the other 100,000, which is out on loan and was recalled yesterday. We deliver 340,000 of these shares onward on 31 Dec 2026." <display>
+    "Needed by" <display>
+    "31 Dec 2026." <display>
+    "Term" <display>
+    "Diamond Trust expects the shares back in 1 to 2 days and gives no firm date. Diamond Trust has had 87 settlement fails for insufficient securities, averaging 8.1 days late." <display>
+    "Approve and send both" <click>
+  [Approve the plan]
+    "Approve the plan" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

@@ -1,0 +1,61 @@
+prompts/042 Part 7: the five looks, measured in a browser
+==========================================================
+Playwright MCP browser, viewport 1440 x 800, signed in by Scott as alex.analyst (the session
+typed no password). NY, both mode, run 125 (loaded 2:56 PM ET, 2026-12-30), main case SO-620,
+unapproved. Positions are CSS pixels from getBoundingClientRect. No screenshot was taken; the
+browser's own snapshot files were deleted and none is in the repo.
+
+Look 1. Trade strip against the action pane (page as it opens, not scrolled)
+  SO_caseDetail version 44:  strip top 276.6, bottom 470.5 (height 194)
+                             pane  top 276.6, bottom 450.5 (height 174)
+                             tops level; the strip's bottom 20 px below the pane's.
+  Where the 20 px are: the Cutoff cell's sub-line ("18:01 · confirmation takes 1h 09m, fits",
+  STANDARD) takes two lines in its 248 px cell, so that cell is 83 px tall and the other two 63.
+  Adjustment 1 of 2 (version 45): line one's margin below LESS (7 px) -> NONE, and the thin
+  line's margin above LESS (7 px) -> NONE; its margin below stays LESS.
+  SO_caseDetail version 45:  strip top 276.6, bottom 456.5 (height 179.9)
+                             pane  top 276.6, bottom 450.5 (height 174)
+                             tops level; the strip's bottom 6 px below the pane's. Final.
+  No second adjustment was made.
+
+Look 2. The strip's two lines (version 45)
+  Line one "B Bayer AG · BUY 340,000 shares · 18.7M EUR": one line (box 24 px, line height 23.8).
+  Line two "Urgent", "Awaiting review", "desk EQ_FLOW": one line (box 28 px).
+
+Look 3. Evidence, detail open, SO_EVIDENCE_CARD_WIDTH = "MEDIUM"
+  Each card group is a grid 788 px wide with ONE column: the four cards stack one a row, each
+  788 px wide (heights 209, 209, 190, 190). So "MEDIUM" gives one card a row at this width.
+  Probe in the page only (the group's width class swapped in the browser and put back; nothing
+  changed on the server): NARROW_PLUS gives two columns of 384 px, NARROW three of 249 px,
+  EXTRA_NARROW eight; MEDIUM, MEDIUM_PLUS, WIDE, WIDE_PLUS and EXTRA_WIDE one of 788 px.
+  The constant was not changed (Scott sets it).
+
+Look 4. The chat
+  Asked "Does Diamond Trust's record back up this prediction?"; the answer took more
+  than 30 s and under 45 s (a 30 s wait timed out; the strip was there 12 s into the next).
+  Under the chat field (its bottom at 1444 on the page): the strip from 1517 to 1636, fill
+  rgb(236,236,255) (#ECECFF), no border, heading "USE THIS ANSWER" 12 px bold rgb(35,34,240);
+  "Add to the case notes" (solid, white on the site's accent, 187 x 38, with its icon) and
+  under it "Draft a note to Relationship Management" (outline, 315 x 38, with its icon):
+  the two buttons are one a line, not side by side, in the 393 px strip.
+  "WHERE THE LAST ANSWER CAME FROM · 15:01" starts under the strip, at 1671.
+  This was a real answer: the agent filled the note outputs (the second button names a team).
+  Neither button was pressed.
+
+Look 5. The Approve Plan dialog (opened from the pane's button; 5.2 s from the click to the
+  form's button being in the page; closed with Escape, nothing submitted)
+  The dialog: 960 px wide (MEDIUM_PLUS), top 90, bottom 780: 690 px tall, its most at this
+  window (max-height: 100% - 110 px), height setting AUTO. Its contents are 944 px tall.
+  "Approve and send both": top 978, bottom 1016. NOT inside the window: its bottom is 216 px
+  below the window's bottom edge (800) and 236 px below the dialog's (780); the dialog must be
+  scrolled 256 px to bring the footer in.
+  Why: in a dialog of AUTO height the whole dialog scrolls as one (overflow-y auto on the
+  dialog; the form's footer is position: relative inside it). isTitleBarFixed and
+  isButtonFooterFixed are true on the form and change nothing here.
+  "Needed by": one line (17 px box, 72 px wide).
+  No box inside the dialog scrolls; only the dialog itself.
+  The two cards are side by side (445 px each; heights 517 and 723).
+  Also seen: "Drafted by Fail Prevention AI Agent   Edit the wording" takes two lines in the
+  right card ("Edit the wording" drops to the second line).
+  The record action's settings, read over the Dev MCP and not changed: dialogWidth MEDIUM_PLUS,
+  dialogHeight AUTO.

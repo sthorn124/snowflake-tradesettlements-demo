@@ -1,146 +1,124 @@
-# Closeout — 2026-12-29 — prompts/041: Approve Plan opens and returns faster
+# Closeout — 2026-12-30 — prompts/042: what Scott flagged on 30 December, built and measured in a browser
 
-`prompts/041` ran in full and **all six checks passed**. It was built as written. **The measured gain is small:** through sail the dialog opens as fast as it did before, and the page comes back about a second sooner. No screen changed what it shows. No copy of platform data is kept: every read of Snowflake and Databricks is still live.
+`prompts/042` ran in full. **Parts 1 to 6 are built and all seven sail checks passed.** Part 7 ran in a browser at 1440 × 800 after Scott signed `alex.analyst` in. **Two of its five looks came back wrong, and both are Scott's to settle:**
 
-NY is prepared on both: run 122, loaded 8:51 PM ET, read Ready. The main case is SO-605 and is unapproved. Ready lasts about 65 minutes from the load, so press Prepare before your looks if the console does not say Ready.
+- **The evidence cards are one a row at "MEDIUM".** A probe in the page gave two a row at "NARROW_PLUS".
+- **"Approve and send both" is below the window when the dialog opens,** by 216 px. The fixed-footer setting does nothing in this dialog.
 
-## The seconds, before and after
+NY is prepared on both: run 126, loaded 3:04 PM ET, read Ready. The main case is SO-625, unapproved; the escalated case is SO-626. Ready lasts about 65 minutes from the load.
 
-As `alex.analyst` through sail, timed by the shell's clock. Before: run 120, main case SO-595. After: run 121, main case SO-600 (the same trade and counterparty).
+The session ran in Claude Code, so `credits.py` was not run and there is no credits line.
 
-| What | Before | After |
-|---|---|---|
-| **Opening the Approve Plan dialog** (three times) | 4.71 / 4.34 / 4.58 s | 4.84 / 4.38 / 4.28 s |
-| **"Approve and send both"**, 80,000 and a reason, until sail has the record page again | 4.38 s | 4.30 s |
-| **Re-reading the case page after it** | 6.00 s | 5.16 s |
-| Submit and re-read together | 10.4 s | 9.5 s |
-| Opening the main case from the watchlist | 6.34 s | 5.25 s |
-| Typing 80,000 into "Shares to borrow" | 1.90 s | 1.19 s |
-
-sail's submit does not fetch the page again, so "the page coming back" is the submit plus a re-read. A browser does both in one step. What it spends is yours to see.
-
-## Why the gain is small
-
-- **The read the prompt set out to remove is cheap.** The counterparty's fail history takes 0.1 to 0.2 s. Leaving it out of the dialog and of the process does not show on the clock.
-- **About 2.6 s of every dialog open is not the form.** The Add Comment dialog, a form with one field, opened in 3.22 / 2.59 / 2.58 s on the same case. Approve Plan's own share of an open is about 1.5 to 2 s.
-- **The cut that did pay is on the page.** The plan rule read the case a second time on every page evaluation, 0.5 to 1.0 s. The page now hands it the row it already holds.
-- **Part of the server-time gain is the site, not the change.** `SO_planForCase(caseId)` runs the same code before and after and read 1.3 to 2.7 s before and 0.9 to 1.1 s after.
-
-## The timing table
-
-Server time as the design account, in ms. Three runs in a row, in the order run; nothing is averaged. Slowest first. Every figure with its notes is in `.work/p41/checks/timings.md`.
-
-| What | Before | After |
-|---|---|---|
-| The case page, `SO_caseDetail` | 6,521 / 4,925 / 4,332 | 5,175 / 4,040 / 3,563 |
-| Trade details, `SO_caseMore` alone (it then reads the page's facts itself) | 3,389 / 3,153 / 3,693 | 2,446 / 3,041 / 2,444 |
-| The page's facts, `SO_caseScreenFacts(caseId)` | 2,736 / 2,542 / 2,421 | 1,544 / 2,495 / 1,928 |
-| The dialog, `SO_approvePlanCaseForm` | 2,608 / 2,858 / 2,405 | 1,928 / 1,402 / 1,422 |
-| The plan rule, `SO_planForCase(caseId)` | 2,704 / 1,313 / 2,197 | 1,085 / 1,070 / 893 |
-| The plan rule, light, as the dialog and node 3 now call it | not there | 636 / 807 / 708 |
-| The plan rule with the mode given | 968 / 880 / 1,046 | 718 / 1,028 / 700 |
-| The plan rule's read of the case | 705 / 951 / 1,033 | 504 / 949 / 795 |
-| The plan rule as the page called it (mode and fail history given) | 741 / 722 / 891 | cannot be called alone now |
-| `SO_remediationForCase` | 362 / 374 / 410 | 633 / 520 / 404 |
-| `SO_usualDaysLate` (the fail history) | 103 / 141 / 208 | 142 / 111 / 146 |
-| `SO_firstOnwardDelivery` | 156 / 147 / 117 | 107 / 78 / 91 |
-| `SO_onwardDeliveries` | 76 / 111 / 77 | 102 / 121 / 121 |
-| `SO_pastCases` | 21 / 19 / 81 | 22 / 19 / 20 |
-| `SO_dataMode` | 12 / 12 / 9 | 32 / 10 / 14 |
-| `SO_penaltyAccrual` | 2 / 2 / 3 | 2 / 2 / 2 |
-| The approval's chained steps: process start to the Plan Approved event | 1.36 s (1.03 s of it node 3) | 1.18 s |
-
-- **The first run of the case page is 1 to 1.6 s above the other two, both times.** A presenter opens each page once, so the first figure is the one seen. Opening the main case once before a showing avoids it.
-- **Two rows are substitutes.** An expression cannot time its own parts (`now()` holds one value for a whole evaluation). The plan rule's read of the case is the rule on the run's escalated case, where it returns null straight after that read. `SO_caseMore`'s own read of the recent fails was not timed alone; by difference it is 0.5 to 1.3 s.
-
-## What changed on NY
+## What changed
 
 | Object | Version | Change |
 |---|---|---|
-| `SO_planForCase` | 9 → 10 | Two optional inputs. `light`: true leaves out the fail history and the penalty, and seven outputs are then null (`usual`, `borrowCost`, `borrowCostLine`, `borrowCostText`, `figRisk`, `figCost`, `protectLine2`). `caseRow`: a row the caller already read; given, the rule does not read the case |
-| `SO_approvePlanCaseForm` | 5 → 6 | Both of its calls of the plan rule pass `light: true` |
-| `SO_approvePlanCase` | 15.0 → 16.0 | Node 3 builds the plan with `light: true`. No other node was written |
-| `SO_caseScreenFacts` | 6 → 7 | Hands the plan rule the page's case row |
-| `SO_caseDetail` | 41 → 42 | Its one case query also reads the stock-loan note, the trade's id and the counterparty's id |
+| `SO_watchlistPreviewRail` | 25 → 27 | "Why" and "Appian's rule" are SMALL bold `#454F5C` |
+| `SO_caseDetail` | 42 → 45 | Trade strip: line one MEDIUM bold; chips and desk on line two; labels SMALL bold `#454F5C`, values MEDIUM bold, sub-lines STANDARD `#454F5C`; padding STANDARD. Version 45 is the Part 7 adjustment |
+| `SO_casePlanCard` | 8 → 10 | The written assessment draws one row a point: label left, sentences right, a thin line between rows |
+| `SO_caseChat` | 5 → 7 | The two buttons in a strip filled `#ECECFF`, headed "USE THIS ANSWER"; SOLID and OUTLINE, STANDARD size, each with an icon |
+| `SO_caseEvidence` | 8 → 10 | Accepts "EXTRA_WIDE" |
+| `SO_approvePlanCaseForm` | 6 → 8 | No grey line and no query of its own; "Edit the wording" on the "Drafted by" line; wider note labels; title bar and footer set fixed |
+| `SO_caseNextStep` | 6 → 8 | On an escalated case a member of `SO Supervisors` gets the Record Disposition button in the pane |
+| `SO_planForCase` | 10 → 11 | One more output, `assetClass` |
+| `SO_EVIDENCE_CARD_WIDTH` | 3 → 4 | Description lists the eight values. Value unchanged: "MEDIUM" |
 
-Every saved source read back byte-equal to its file in `.work/p41/`. Node 3 reads back with `, light: true` added and nothing else changed. Nodes 10 to 14 read back equal to their reads before the write. `SO_caseNextStep`, the case screen's other five pieces and node 14's close note keep the full rule.
+Each interface was saved a second time for its description. No throwaway object was created and nothing was deleted. The runtime server was not called.
 
-## The proofs
+The deployed sources, the sources they replaced, the templates and the checks' outputs are in `.work/p42/`. The generators are `.work/gen/p42_build.py`, `p42_rules_patch.py` and `p42_rail_patch.py`.
 
-All through `validateExpression` as the design account; nothing was created. Results: `.work/p41/checks/proofs.txt`.
-
-- **The light plan (Part 2).** The full rule against the light one on the main case, for no optional input, for 80,000 with a reason, and for `withCloseNote` true: 40 outputs on each side in the same order. Seven differ, the seven above, each null on the light side. Nothing else differs. The assertion validates clean; a control with one name left out of the expectation fails.
-- **With neither new input the rule returns what it did.** A digest of its whole output on four sets of inputs is the same before and after the save.
-- **The page's facts (Part 3).** The deployed rule against the new one, whole map, in one evaluation, on the main case, the escalated case, a released case and SO-36: 68 outputs on each side in the same order. One differs: `c`, the case row itself, which now also holds the stock-loan note. The plan built from the handed row equals the plan built from the rule's own read. A control comparing two different cases shows 40 of 68 differing.
-
-## The checks
-
-Outputs are in `.work/p41/checks/`.
+## The seven checks, through sail
 
 | # | As | Result |
 |---|---|---|
-| 1 | `alex.analyst` | **Pass.** Before approving, the agent's card shows "If the onward delivery fails ~15.2K EUR", "The borrow costs ~372 EUR" and "It protects 18.8M EUR", each with the line it had before this prompt |
-| 2 | `alex.analyst` | **Pass.** The dialog opens with the words `prompts/040` left: the top line, both plan lines, each message's To and Subject, the note's four lines. Compared line by line with the dialog before the change; only the agent's own note text differs, which it writes afresh each run |
-| 3 | `alex.analyst` | **Pass.** With 80,000 typed, the second plan line, the subject and the Borrow line read 80,000, and "Why you changed it" shows |
-| 4 | `alex.analyst`; stored rows as the design account | **Pass.** A fresh read after approving: "Waiting for Stock Loan Desk to confirm the borrow." The stored borrow request (subject, the four lines and "Note from Alex Analyst: We already hold 20,000 in inventory") and the confirmation to the seller are what the dialog showed |
-| 5 | `alex.analyst` | **Pass.** 55 seconds later: Stock Loan Desk's reply is stored, the case closed itself as Settled - Borrow Executed, and the note reads "Closed automatically when Stock Loan Desk confirmed the borrow of 80,000 shares, under the plan approved at 20:48." |
-| 6 | `sam.supervisor` | **Pass.** The escalated demo case (SO-601) opens with no error. Its pane ("Needs you / Decide this escalation.") and the agent's card read as they did in `prompts/040`'s read of its escalated case |
+| 1 | `alex.analyst` | Pass. Main case's row selected: "Why" and "Appian's rule" with their sentences; the page data holds both labels bold in `#454F5C` |
+| 2 | `alex.analyst` | Pass. The strip's two lines and three cells on SO-615, every word as before |
+| 3 | `alex.analyst` | Pass. The assessment opens as five rows; joined in order they equal the stored text (743 characters). A control did not |
+| 4 | `alex.analyst` | Pass. No grey line; "Drafted by Fail Prevention AI Agent"; "Edit the wording" turns Why and Term into fields and Reset turns them back |
+| 5 | `alex.analyst` | Pass. 80,000 with a reason approved (process 536926132, initiator `alex.analyst`). At once: "Waiting for Stock Loan Desk…". After 60 s: closed itself, and the note names 80,000 shares |
+| 6 | `alex.analyst` | Pass. Escalated SO-616: the pane has no button |
+| 7 | `sam.supervisor` | Pass. Escalated SO-616: the pane has Record Disposition and it opens the form. Not submitted |
 
-Both approvals ran as `alex.analyst`: process 536926065 before the change and process 54254 after it, each with `initiator` `alex.analyst`.
+Also run as the design account: the next-step truth table (15 rows pass; the control fails on the two escalated rows), and one render of each interface changed, each with no error.
 
-## Rulings needed
+## Part 7: the five looks, measured
 
-**Four reads take the rest of the time. They are reported, not built. Which to cut is yours.** The full item is in `TODO.md` ("Where the rest of the Approve Plan time goes").
+Browser: the Playwright MCP's, 1440 × 800, signed in by Scott as `alex.analyst`. Run 125, main case SO-620. The full figures are in `.work/p42/checks/part7_browser.txt`. No screenshot was taken, and no hostname or cookie is in the repo.
 
-1. **The dialog reads the case twice when it opens**, once in the plan rule and once for its own top line. One read would save about 0.5 to 1.0 s of each open, and the same on each change while something differs from the draft. It would touch `SO_approvePlanCaseForm` only.
-2. **`SO_remediationForCase` on the case page takes 0.4 to 0.6 s** and reads three things the page already holds. Handing them over would save that on every page evaluation, the open and each re-read after an action. It would touch `SO_caseScreenFacts` and that rule's inputs.
-3. **Node 3 of the approval process reads the case twice.** One read would save perhaps 0.2 to 0.5 s of the submit. It would touch node 3 and the plan rule.
-4. **About 2.6 s of every dialog open is not the form.** Nothing in this build's interfaces is in that time. Nothing to cut from here.
+| Look | Result |
+|---|---|
+| 1. Strip against pane | Tops level. First build: the strip's bottom 20 px below the pane's. After one adjustment (`SO_caseDetail` 45): **6 px**. No second adjustment |
+| 2. The strip's two lines | Each keeps one line |
+| 3. Evidence, detail open | **One card a row** at "MEDIUM", each 788 px wide |
+| 4. Chat | The strip and both buttons are directly under the chat field, above the platform boxes. The buttons are one above the other |
+| 5. Dialog | **"Approve and send both" is not in the window.** "Needed by" is on one line. No box inside the dialog scrolls |
 
-My recommendation is 1 and 2: together about a second off the dialog and half a second off every page evaluation, in two objects, with the same old-against-new proof this prompt used.
+**Look 1.** The adjustment took out the margin under line one and the margin above the thin line. The strip is the taller card because the Cutoff cell's sub-line takes two lines in its 248 px cell. Level is for this state and width only.
 
-## Your browser checklist
+**Look 3.** A probe in the page, with nothing saved, swapped the card group's width class: "NARROW_PLUS" gave two columns of 384 px and "NARROW" three. So "NARROW_PLUS" is the value to try. The constant was not changed.
 
-Two looks, on step 7 of `browser-walkthrough.md` (the approval with a change). Press Prepare first if the console does not read Ready.
+**Look 4.** This was a real answer, and the second button read "Draft a note to Relationship Management", so the agent filled the note outputs. Neither button was pressed.
 
-1. **Does the Approve Plan dialog open faster?** Through sail it does not: 4.3 to 4.8 s before and after.
-2. **After approving with 80,000 and a reason, does the page come back faster?** Through sail the submit took 4.3 s and the page's re-read 5.2 s, against 4.4 s and 6.0 s before.
+**Look 5.** The dialog is 690 px tall, the most its AUTO height allows at that window. Its contents are 944 px. The button's bottom is 216 px below the window's bottom edge, and the dialog scrolls 256 px to reach it. A dialog of AUTO height scrolls as one piece, footer included, so `isButtonFooterFixed` changes nothing. The action's settings, read and not changed: MEDIUM_PLUS wide, AUTO tall. A fixed dialog height on the action was not tried: the prompt said not to change it.
 
-The seven looks at `prompts/040` are still owed (`TODO.md`).
-
-## Not verified
-
-- **What a browser spends** on an open and on a submit.
-- **A Snowflake-only and a Databricks-only run.** Only both mode was run.
-- **The facts rule's own four row queries and its assessment query** were not timed one by one.
-- **Node 3's own duration after the change** was not read from the process history. Start to the two messages' sent time is 1.00 s, against 1.08 s before.
-- **An open page turning by itself after an approval** is unchanged and was not seen.
+Also seen in the dialog: "Drafted by Fail Prevention AI Agent" with "Edit the wording" takes two lines, the link on the second. The dialog was in the page 5.2 s after the click.
 
 ## Deviations
 
-- **Two timing rows are substitutes**, as above.
-- **Part 2's comparison ran after the rule was saved and before any caller was saved**, as the prompt allows. The check that the rule is unchanged with no new input is a digest of the whole output, not output by output: the first harness failed on a text value and was corrected before the facts comparison used it.
-- **Six helper agents** did the reads whose answers are large (both timing batches, the first approval's process history, the node snapshots). Each made only reads.
-- **One timing beyond the prompt's list:** the Add Comment dialog, opened three times, nothing submitted.
-- **Two descriptions were updated**, which the prompt does not ask for. `SO_caseDetail`'s description still names `p40_build.py`; the case screen's generator is now `.work/gen/p41_build.py`, and `project.md` says so.
+- **`SO_planForCase` changed, and the prompt does not list it.** The grey line's query also gave the dialog the asset class. The plan rule now returns it, which is what lets the dialog run no query. The saved rule against the old body, output by output in one evaluation, differs in `assetClass` alone on four sets of inputs. On a fifth `usual` also differs, by the last digit of its live total, which varies between evaluations.
+- **The Cutoff cell's value is MEDIUM in every state,** "Resolved" and "Past cutoff" included.
+- **`SO_caseDetail` was saved three times:** the build, its description, the Part 7 adjustment.
+- **The watchlist's panel was rendered through `SO_analystWatchlist`,** because the panel needs the page's row.
+- **`.playwright-mcp/` is now in `.gitignore`.** The browser tool wrote page snapshots there; they were deleted.
+- **The site's own address redirected to an identity provider's sign-in page,** so the native sign-in page was opened for Scott instead.
+- **Seven generated files were overwritten once** by a copy of the live sources and regenerated. All eight outputs later compared equal to fresh readbacks from NY.
+- **In `TODO.md`, a seven-line list of looks sat under the wrong item** and was moved under its own.
 
-## Records
+## Not verified
 
-- **`project.md`:** the `light` and `caseRow` inputs, what `light` leaves out and who passes it; node 3; the page's case query and the handed row; the dialog; the generator the next case-screen change starts from; the Files line for `.work/p41/`.
-- **`.work/pm_SO_approvePlanCase.md`:** node 3 as it stands, version 16.0, both approvals' times.
-- **`BUILD_LOG.md`:** session 35, with both timing tables.
-- **`BUILD_PLAN.md`:** `prompts/041` marked done; two items added under it (your ruling on the four reads; your two looks).
+- A fixed dialog height on the Approve Plan action.
+- The evidence at "NARROW_PLUS" as deployed, and whether a row's two cards are then the same height.
+- The strip against the pane in any other state or at any other width.
+- A press of either chat button in the browser.
+- A Snowflake-only or a Databricks-only run.
+- A bond's dialog ("Face to borrow"): no demo case with a plan is a bond.
+- An open page turning by itself after an approval.
 
-TODO changes:
-- **Closed:** "Approve Plan opens slowly and the page comes back slowly after Approve", with the before and after numbers.
-- **Added:** "Where the rest of the Approve Plan time goes: four reads reported by `prompts/041`, for Scott to rule"; "Scott's two looks at `prompts/041`".
-- **Changed:** "The case screen takes 3 to 5 seconds to open on the main case" (the page's times before and after, and what was cut); "Scott's seven looks at what `prompts/040` built" (NY's run and main case).
+## Scott's browser checklist
 
-Promotion candidates: 3 found; all listed (staged at gate 1), none promoted. `now()` holds one value for a whole evaluation, so an expression cannot time its own parts. `testRule` and `testInterface` returned whole results whatever `maxResponseSizeBytes` was set to. A queried row carries each related record's key though the field list does not name it.
+Part 7 settled the positions. These are what is left. As `alex.analyst` unless said.
 
-## Scope and identity
+1. **In Designer, set `SO_EVIDENCE_CARD_WIDTH` to "NARROW_PLUS".** Refresh the main case and press "Show the detail". Expected: two cards a row, the same size. It reads "MEDIUM" today, which gives one a row.
+2. **Watchlist,** TRD9DEMO01 row selected: "Why" and "Appian's rule" read at a glance.
+3. **Main case:** the strip is readable and about level with the pane at your width.
+4. **"Read the agent's written assessment":** it reads as rows, not a block.
+5. **The chat,** after "Does Diamond Trust's record back up this prediction?": the "USE THIS ANSWER" strip is hard to miss, and the two buttons one above the other is acceptable.
+6. **Approve Plan:** the button is below the window, as measured. Rule on the dialog's height (next section).
+7. **As `sam.supervisor`, TRD9DEMO02:** the pane's Record Disposition button sits under "Decide this escalation."
 
-- **Dev MCP** as `scott.thorn@appian.com`, member of `SO Supervisors`, so its readbacks are full-scope. Plugin and server 26.9.35; the App Market has 26.9.40.
-- **sail** 26.9.35, as `alex.analyst` and as `sam.supervisor`, both sessions live.
-- **The runtime server was not called. Nothing was deleted. No throwaway object was created.**
-- **This session ran in Claude Code.** `credits.py` was not run, so there is no credits line.
+## Rulings needed
+
+1. **The Approve Plan dialog's height.** A fixed height on the record action is the untried setting; the contents would then scroll between a fixed title and footer. The other way is to cut about 150 px from the contents.
+2. **The "Drafted by" line takes two lines** at 1440 wide. Small; say if it should be fixed.
+
+## Promotion candidates
+
+3 new, all staged at gate 1; 1 project note; 1 carried trigger fired with nothing to rule; 1 carried used in its working form; 2 carried not exercised: none promoted.
+
+- **Staged:** in a record-action dialog of AUTO height, the form's fixed footer and title bar have no effect.
+- **Staged:** a card group with `fillContainer` true is a grid whose column count follows `cardWidth`; in 788 px, MEDIUM is one column and NARROW_PLUS two.
+- **Staged:** sail names a related action once when a header shortcut and an in-page button share its name; count the buttons in the stored page data.
+- **Project note:** the Playwright MCP writes snapshots into `.playwright-mcp/` under the working directory.
+
+## TODO changes
+
+- **Closed:** items 1, 2, 3, 5 and 6 of "What Scott flagged in his browser pass of 2026-12-30"; the first two of "Three small things the evaluation of `prompts/040` found".
+- **Added:** ""Approve and send both" is below the window when the dialog opens: the action's dialog height"; "Scott's looks after `prompts/042`".
+- **Changed:** item 4 of "What Scott flagged…" (the value is "NARROW_PLUS"); item 7 (one more browser reading, 5.2 s); item 1 of "Where the rest of the Approve Plan time goes" (cut); the seven looks at `prompts/040` moved under their own item.
+
+## Other records
+
+- **`BUILD_PLAN.md`:** `prompts/042` marked done; two items added under it (the dialog's height; the constant and Scott's looks). `prompts/043` is not started.
+- **`project.md`:** the trade strip, the assessment's rows, the chat's strip, the dialog, the panel's labels, the escalated row of `SO_caseNextStep` and the note under the actions table, the constant's eight values, `SO_planForCase`'s new output, and the Files line for `.work/p42/`. The Part 7 measurements are recorded where each screen is described.
+- **`browser-walkthrough.md`:** steps 2, 3, 4, 7 and 8 brought up to date.
+- **`BUILD_LOG.md`:** session 36 appended, with the promotion checkpoint.

@@ -9155,3 +9155,110 @@ TODO changes:
 - **Changed:** "The case screen takes 3 to 5 seconds to open on the main case" (the page's times before and after, and what was cut); "Scott's seven looks at what `prompts/040` built" (NY's run and main case).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 36: what Scott flagged on 30 December, built and measured in a browser (`prompts/042`, Claude Code)
+
+### Summary
+**`prompts/042` ran in full. Parts 1 to 6 are built, all seven sail checks passed, and Part 7 was measured in a browser after Scott signed `alex.analyst` in.** Two of the five looks came back wrong: the evidence cards are one a row at "MEDIUM", and "Approve and send both" is below the window when the dialog opens. Both are Scott's to settle (`TODO.md`). The strip ends 6 px below the pane after one adjustment.
+
+### Scope
+- **Dev MCP:** `appian`, plugin and server 26.9.35, build `20261207-185142` (the App Market has 26.9.40; known). Executing identity `scott.thorn@appian.com`, member of `SO Supervisors` and not of `SO Analysts`, so every Dev MCP readback is full-scope. `alex.analyst` in `SO Analysts` only, `sam.supervisor` in `SO Supervisors` only.
+- **sail** 26.9.35. `~/.sail-alex.analyst` and `~/.sail-sam.supervisor` both live, checked by hand (the preflight script's liveness lines fail on its own stub argument, a standing item). Every sail line names its account. The one approval's `initiator` read `alex.analyst` (`getProcessInstance`). The default `~/.sail` holds another application's expired session; not touched.
+- **Browser:** the Playwright MCP's, 1440 × 800. The site's address came from the sail session file's `hostname` field by a one-line extractor. The site's own address redirected to an identity provider's sign-in, so the native sign-in page was opened; Scott signed in as `alex.analyst` there. The session typed no password. The browser tool wrote its page snapshots and console logs into `.playwright-mcp/` in the repo; they were deleted, and the folder is now in `.gitignore`. No screenshot was taken.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object** was created.
+- **Session ran in Claude Code:** `credits.py` not run. Per-session ritual: covered by the three Prepares.
+- **Read:** appian-supplemental `SKILL.md` (version 2026-12-08; the installed copy equals the repo copy, and holds one extra backup file, `SKILL.md.before-keys-2026-11-08`), `references/interfaces.md`, `references/expressions.md`; the pack's `SKILL.md` (manifest equal to the plugin's `composerCommit`), `references/interfaces.md`, `site-testing.md`, `expression-rules.md`, `rich-text-icon-aliases.md`, and parts of `components/button-instructions.md`, `components/rich-text-instructions.md`, `layouts/form-layout-instructions.md`, `layouts/sidebyside-layout-instructions.md`, `layouts/columns-layout-instructions.md`. **Docs-search (26.12 pages), before the layout edits:** `a!buttonWidget` (`icon` shows before the text; `size` SMALL, STANDARD, LARGE; `style` OUTLINE, GHOST, LINK, SOLID); the icon list (`sticky-note-o`, `envelope-o`); `a!formLayout` (`isTitleBarFixed`, `isButtonFooterFixed`); `a!cardGroupLayout` `cardWidth` (eight values); `a!cardLayout` `padding`; and, before the strip's adjustment, `marginAbove` and `marginBelow` on `a!horizontalLine` and `a!richTextDisplayField` (NONE, EVEN_LESS, LESS, STANDARD, MORE, EVEN_MORE).
+
+### Working lines, written as each part was done
+- **Start:** `git pull origin main` fast-forwarded `b25ab5e..abd78ec`. Prepare using both: run 124, loaded 2:34 PM ET, Ready; main case SO-615, escalated SO-616, released SO-617 to SO-619.
+- **Read from NY before any change:** `SO_watchlistPreviewRail` (25), `SO_caseDetail` (42), `SO_casePlanCard` (8), `SO_caseChat` (5), `SO_caseEvidence` (8), `SO_approvePlanCaseForm` (6), `SO_caseNextStep` (6) and `SO_planForCase` (10) each equal their repo copy byte for byte. Kept as `.work/p42/live_*.sail`.
+- **`SO_planForCase` proved and saved, 10 → 11.** A digest of the whole map on six sets of inputs before and after: four equal, two moved by 3 in the code-point sum. Traced to `usual.totalUsd`, `SO_usualDaysLate`'s live total, whose last digit varies between evaluations. Settled by the deployed rule against version 10's body in one evaluation, output by output: `assetClass` alone differs on four sets, `usual` and `assetClass` on a fifth; the control differs on the seven light outputs as well.
+- **`SO_caseNextStep` truth table** (design account, a supervisor): 15 rows pass; the control, which expects no action on rows 7 and 15, fails on those two.
+- **Eight objects saved and read back** byte-equal to the generated sources; then a second save of each for its description (not `SO_planForCase`, whose description went with the first). Constant's description saved; its value read back as the string "MEDIUM".
+- **One render each** (`testInterface`, design account, `diagnostics.error: null`): `SO_casePlanCard`, `SO_caseEvidence` (both with `openAll`), `SO_caseChat` (with `testAnswer`), `SO_approvePlanCaseForm`, `SO_caseDetail`, and `SO_analystWatchlist` for its panel.
+- **Checks 1 to 7 through sail:** all passed. One approval: SO-615, 80,000 and "We already hold 20,000 in inventory", process 536926132.
+- **Prepare using both** for Part 7 (the main case had been approved): run 125, loaded 2:56 PM ET; main case SO-620.
+- **Part 7 measured.** Look 1 was 20 px on `SO_caseDetail` 44; one adjustment (version 45) brought it to 6 px.
+- **Last, Prepare using both:** run 126, loaded 3:04 PM ET, Ready; main case SO-625 (awaiting review, unapproved), escalated SO-626, released SO-627 to SO-629. `SO_caseDetail` 45 rendered on SO-625 with no error and read as `alex.analyst` through sail.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_watchlistPreviewRail` (`_a-0001f054-7a62-8000-9c49-011c48011c48_562256`) | 25 → 27 | "Why" and "Appian's rule": SMALL bold `#454F5C` |
+| `SO_caseDetail` (`_a-0000f057-1da8-8000-9c4b-011c48011c48_564319`) | 42 → 45 | Trade strip: padding STANDARD; line one MEDIUM bold; the chips and the desk on line two; labels SMALL bold `#454F5C`, values MEDIUM bold, sub-lines STANDARD `#454F5C`; the 58-character branch gone. 45: no margin under line one or above the thin line |
+| `SO_casePlanCard` (`…_650200`) | 8 → 10 | Written assessment: one row a point (label column 1X, sentences 5X, a thin line between rows). The split unchanged |
+| `SO_caseChat` (`…_650176`) | 5 → 7 | The two buttons in a card filled `#ECECFF`, headed "USE THIS ANSWER"; SOLID with `sticky-note-o`, OUTLINE with `envelope-o`, STANDARD |
+| `SO_caseEvidence` (`…_650188`) | 8 → 10 | "EXTRA_WIDE" accepted |
+| `SO_approvePlanCaseForm` (`…_642510`) | 6 → 8 | No grey line, no query; asset class from the plan; "Edit the wording" on the "Drafted by" line; labels 2X against 5X; `isTitleBarFixed` and `isButtonFooterFixed` true |
+| `SO_caseNextStep` (`_a-0000f0e1-8be8-8000-9c6f-011c48011c48_645719`) | 6 → 8 | ESCALATED returns RECORD_DISPOSITION for a member of `SO Supervisors` |
+| `SO_planForCase` (`…_642504`) | 10 → 11 | One more output, `assetClass` |
+| `SO_EVIDENCE_CARD_WIDTH` (`…_650902`) | 3 → 4 | Description lists eight values. Value unchanged, "MEDIUM" |
+
+Written by `.work/gen/p42_build.py` (the case screen; `SO_caseStory`, `SO_caseMore` and `SO_caseScreenFacts` came out unchanged and were not saved), `p42_rules_patch.py` (the plan rule, the dialog, the next-step rule) and `p42_rail_patch.py` (the panel).
+
+### Decisions and why
+- **`SO_planForCase` gained an output, though the prompt lists no change to it.** The dialog's grey-line query also gave it the instrument's asset class, which words the quantity field ("Shares" or "Face") and goes to `SO_stockLoanNoteText`. The plan rule already reads that value; returning it is what lets the form run no query, as Part 5 asks.
+- **The Cutoff cell's value is MEDIUM in every state,** "Resolved" and "Past cutoff" included. The prompt says values MEDIUM bold in today's colours and names no exception.
+- **The strip's adjustment took margins, not padding.** The prompt asks for padding STANDARD; with the pane's padding also STANDARD, a smaller padding on the strip would have put the two cards' first lines at different heights. The 7 px under the thin line stayed, so the labels keep their air.
+- **The watchlist's panel was rendered through `SO_analystWatchlist`:** the panel takes the page's row and renders nothing useful alone.
+- **`.playwright-mcp/` added to `.gitignore`.** The repo is public and those files hold page content and the site's address.
+- **The seven-line list of looks under "What Scott flagged…" in `TODO.md`** belonged to the closed item above it and was moved there.
+
+### Verified
+- **Check 1 (as `alex.analyst` via sail): pass.** Main case's row selected: "Why / 240,000 of 340,000 shares will be delivered." and "Appian's rule / A plan that includes a borrow always needs a person, whatever the score."; sail's stored page data holds both labels with `STRONG`, `SMALL`, `#454F5C`.
+- **Check 2 (as `alex.analyst`): pass.** SO-615: "B  Bayer AG  ·  BUY 340,000 shares  ·  18.7M EUR"; "desk EQ_FLOW"; "Counterparty / Diamond Trust / the seller"; "Fail probability / 83%  Critical / predicted: insufficient securities"; "Cutoff / 2h 48m / 17:39 · confirmation takes 1h 09m, fits"; the chips "Urgent" and "Awaiting review" in the page data.
+- **Check 3 (as `alex.analyst`; the stored text as the design account): pass.** Five rows; joined in order they equal the stored assessment, 743 of 743 characters; the control is false.
+- **Check 4 (as `alex.analyst`): pass.** No grey line; "Drafted by Fail Prevention AI Agent   Edit the wording"; the link turned Why and Term into required fields and went; Reset turned them back, brought the link back and restored 100,000. The dialog opened in 5.28 s.
+- **Check 5 (as `alex.analyst`): pass.** 80,000 and a reason, submitted in 4.50 s (process 536926132, initiator `alex.analyst`, model 16.0, 51.0 s start to end). A read at once: "Approved by Alex Analyst · 14:51", "Borrow 80,000 of the 100,000 short", "NOTHING NEEDED FROM YOU / Waiting for Stock Loan Desk to confirm the borrow." A read 60 s later: "CLOSED / … the case closed itself as Settled - Borrow Executed.", "Accepted with a change. Borrowed 80,000, not 100,000.", the note "Closed automatically when Stock Loan Desk confirmed the borrow of 80,000 shares, under the plan approved at 14:51.", "THE BORROW COST ~298 EUR".
+- **Check 6 (as `alex.analyst`): pass.** SO-616: "NOTHING NEEDED FROM YOU / With the supervisor."; header action Add Comment alone; the page data holds no record action button and no "Record Disposition".
+- **Check 7 (as `sam.supervisor` via sail): pass.** SO-616: "NEEDS YOU / Decide this escalation."; the page data holds one pane button, directly after that sentence; "Record Disposition" opened the form (Case SO-616, an empty Disposition, an empty note); not submitted.
+- **Part 7 (browser, signed in as `alex.analyst`, 1440 × 800, run 125, SO-620):** `.work/p42/checks/part7_browser.txt`.
+  1. Strip against pane: tops level; version 44 bottoms 470.5 and 450.5 (20 px); version 45 bottoms 456.5 and 450.5 (**6 px**, final). One adjustment of two.
+  2. Line one one line (24 px box); line two one line (28 px).
+  3. Evidence at "MEDIUM": **one card a row**, 788 px each. A class swap in the page gave two columns of 384 px at NARROW_PLUS and three of 249 px at NARROW.
+  4. Chat: the strip (`#ECECFF`, "USE THIS ANSWER") directly under the chat field with both buttons, one above the other; the platform boxes under it. A real answer; the second button named Relationship Management.
+  5. Dialog: **"Approve and send both" is 216 px below the window's bottom edge**; the dialog is 690 px tall (AUTO, MEDIUM_PLUS), its contents 944 px; "Needed by" one line; no inner box scrolls; the "Drafted by" line with its link takes two lines.
+- **Last:** run 126 read "Ready to present on Snowflake and Databricks. Loaded today at 3:04 PM by Scott Thorn."
+
+### Not verified, and why
+- **A fixed dialog height** on the Approve Plan action was not tried: the prompt says to read the setting and not change it.
+- **`SO_EVIDENCE_CARD_WIDTH` at "NARROW_PLUS"** was not deployed: the constant is Scott's. Two a row there is from a class swap in the page; whether the two cards are then the same height was not seen.
+- **Level strip and pane in other states and widths.** One state (main case, awaiting review, cutoff ahead) at one width.
+- **The chat's two buttons were not pressed** in the browser, and the draft was not opened there.
+- **A Snowflake-only and a Databricks-only run** were not prepared.
+- **A bond's dialog** ("Face to borrow") was not opened: no demo case with a plan is a bond. The label follows `assetClass`, which read "equity".
+- **An open page keeping up with an approval** was not watched in the browser.
+- **Whether the new looks read well** (labels, rows, strip): Scott's looks, `TODO.md`.
+
+### Deviations
+- **One object beyond the prompt's list:** `SO_planForCase` (above).
+- **`SO_caseDetail` was saved three times** (the build, its description, the Part 7 adjustment).
+- **The first Part 7 wait for the chat's strip timed out at 30 s;** the strip was read 12 s into a second wait.
+- **The dialog was closed with Escape;** it has no Cancel button.
+- **Outputs overwritten once and regenerated:** a copy of the live sources into `.work/p42/` replaced seven freshly generated files of the same names. The live ones were renamed `live_*`, the generators run again, and all eight outputs later compared equal to fresh readbacks.
+
+### Findings
+- **A record-action dialog of AUTO height scrolls as one piece.** The form's footer is inside what scrolls, and `isButtonFooterFixed: true` does not change that. The docs give a fixed footer as the default in a dialog.
+- **A card group with `fillContainer` true in a 788 px container:** one column at MEDIUM and every wider value, two at NARROW_PLUS, three at NARROW, eight at EXTRA_NARROW (class swap in the page).
+- **The Cutoff cell's sub-line wraps at STANDARD** in a third of the left column (248 px) on an open case, which makes the strip 20 px taller than its other two cells need.
+- **sail names an action once** when the header's shortcut and a record action field in the page carry the same name; its stored page data holds both.
+- **A real chat answer filled the note outputs:** the first sight of that outside a stand-in (`testAnswer`).
+- **`reject(_ = "x", list)` is refused** ("Operators do not support partial functions"); `a!forEach` with an `if` does it.
+
+### Promotion candidates (staging)
+- **STAGED, gate 1 (one browser reading, one site): in a record-action dialog whose height is AUTO, `a!formLayout`'s `isButtonFooterFixed` and `isTitleBarFixed` have no effect; the dialog itself scrolls, footer included.** Supersedes, if it holds, the Form Layout page's "default in a dialog". Working form not measured (a fixed dialog height). *Trigger: the first record-action dialog given a fixed height, or the next form taller than its AUTO dialog.*
+- **STAGED, gate 1 (a class swap in one page): `a!cardGroupLayout` with `fillContainer` true lays out as a grid whose column count follows `cardWidth`; in 788 px, MEDIUM is one column and NARROW_PLUS two.** Re-verify per instance and per width. Adds a measurement to the staged amendment of `sail/cardgroup-levels-heights` (session 28). *Trigger: Scott setting `SO_EVIDENCE_CARD_WIDTH`, or the next card group sized for two a row.*
+- **STAGED, gate 1 (two pages, sessions 34 and 36): sail's listing names a related action once when a header shortcut and an in-page `a!recordActionField` share its name; count the buttons in the stored page data.** *Trigger: the next check that a pane's action button is present or absent.*
+- **Project note, not portable:** the Playwright MCP writes page snapshots and console logs into `.playwright-mcp/` under the working directory. In a public repo they are deleted and ignored.
+- **Carried, trigger fired with nothing to rule: the versioned function names.** All eight sources read from NY equal their repo copies, and all eight saved sources read back equal to the generated files.
+- **Carried, exercised in its working form:** the sail grid selection (deselect, then select the second row).
+- **Carried, not exercised:** a tag's record link under the nearest text; a hidden card in a card group.
+
+Promotion candidates: 3 new, all staged at gate 1; 1 project note; 1 carried trigger fired with nothing to rule; 1 carried used in its working form; 2 carried not exercised: none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** items 1, 2, 3, 5 and 6 of "What Scott flagged in his browser pass of 2026-12-30", each with what was built and measured; the first two of "Three small things the evaluation of `prompts/040` found".
+- **Added:** ""Approve and send both" is below the window when the dialog opens: the action's dialog height"; "Scott's looks after `prompts/042`".
+- **Changed:** item 4 of "What Scott flagged…" (the value is "NARROW_PLUS", with the measurement); item 7 (one more browser reading of the dialog's open, 5.2 s); item 1 of "Where the rest of the Approve Plan time goes" (cut); the seven looks at `prompts/040` moved under their own closed item.
+
+**Promotion checkpoint: current through this entry.**

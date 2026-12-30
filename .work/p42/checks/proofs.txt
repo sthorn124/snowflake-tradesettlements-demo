@@ -1,0 +1,45 @@
+prompts/042: the proofs, as validateExpression returned them (design account scott.thorn@appian.com,
+member of SO Supervisors; run 124, both; main case SO-615, escalated SO-616). Nothing was created on
+the site for any of them.
+
+== 1. SO_planForCase version 10 against version 11 (one output added, assetClass) ==
+
+1a. A digest of every output but assetClass (each output's a!toJson, joined; length and code-point
+sum), taken before the save (version 10) and after it (version 11), six sets of inputs on SO-615:
+
+  set                                         version 10                  version 11
+  a  caseId                                   keys=40 len=5020 sum=418268  keys=40 len=5020 sum=418268  assetClass=equity
+  b  80,000, a reason and the approver        keys=40 len=5319 sum=443946  keys=40 len=5319 sum=443946
+  c  withCloseNote true                       keys=40 len=5020 sum=418271  keys=40 len=5020 sum=418268
+  d  Why and Term reworded, a reason          keys=40 len=4573 sum=380989  keys=40 len=4573 sum=380992
+  e  light                                    keys=40 len=4102 sum=345492  keys=40 len=4102 sum=345492
+  f  light, 80,000, a reason, the approver    keys=40 len=4403 sum=371226  keys=40 len=4403 sum=371226
+  Sets c and d moved by 3 in the sum at the same length. That is usual.totalUsd, SO_usualDaysLate's
+  live total, whose last digit differs from one evaluation to the next (recorded in project.md under
+  SO_planForCase; the light sets hold no usual and are equal). 1b settles it output by output.
+
+1b. The deployed rule (version 11) against version 10's body (.work/p41/SO_planForCase.sail),
+evaluated in one expression, each output's a!toJson compared
+(.work/p42/checks/inline_plan.sail, from .work/gen/p42_inline.py):
+
+  a: keys=41/40 differ=[assetClass]
+  b: keys=41/40 differ=[usual,assetClass]      (usual: the live total's last digit, as above)
+  c: keys=41/40 differ=[assetClass]
+  d: keys=41/40 differ=[assetClass]
+  e light: keys=41/40 differ=[assetClass]
+  control (light given to the inlined body only): differ=[protectLine2,borrowCost,borrowCostLine,
+    figRisk,figCost,borrowCostText,usual,assetClass]
+
+1c. Six evaluations of the full plan inside one expression (withCloseNote alternating): no output
+differs between them, 41 keys. So the difference in usual arises between evaluations, not within one.
+
+== 2. SO_caseNextStep version 7, the truth table (.work/gen/p42_nextStepTable.sailt) ==
+
+  control=false: ALL 15 ROWS PASS ; row 13 against the old sentence (must be false): false
+  control=true:  FAILED 2:
+    7 escalated, read by a supervisor GOT [...#Needs you#Decide this escalation.##RECORD_DISPOSITION#ESCALATED#With the supervisor]
+       WANTED [...#Decide this escalation.###ESCALATED#With the supervisor]
+    15 escalated and never scored, read by a supervisor GOT [Flagged · 86%|With the supervisor|Closed#2#Needs you#Decide this escalation.##RECORD_DISPOSITION#ESCALATED#With the supervisor]
+       WANTED [...###ESCALATED#With the supervisor]
+  The table ran as a member of SO Supervisors. What anyone else gets on an escalated case (no action)
+  is check 6, read through sail as alex.analyst.

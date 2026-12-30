@@ -1,0 +1,3 @@
+Check 3 (design account, validateExpression; the five rows are the ones sail listed as alex.analyst in c3_assess.txt,
+each labelled row written "<label>: <sentence>"), against SO_caseScreenFacts(615).assessmentText:
+  rows joined = stored: true (stored len 743, joined len 743) ; control, one label without its colon (must be false): false
