@@ -40,14 +40,14 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 **Step 1. Prepare the demo.**
 
 - Open the Demo Admin site. Refresh the page first, since a page left open shows the status it loaded with.
-- Press **Prepare the demo using both**. Wait about two minutes, refresh the page, and confirm the line says **"Ready to present on Snowflake and Databricks."**
+- Press **Prepare the demo using both**. If the line still isn't Ready after five minutes, press it again: now and then an AI call fails. Wait about two minutes, refresh the page, and confirm the line says **"Ready to present on Snowflake and Databricks."**
 - Ready lasts about 65 minutes from the load. If the meeting starts late and an hour has gone by, prepare again and re-open the tabs.
 
 **Step 2. Open three browser tabs on the Settlement Operations site.**
 
 - **Tab A:** the **Supervisor** page.
 - **Tab B:** the **Watchlist** page.
-- **Tab C:** the main case. On the Watchlist, under **Needs your action**, find trade **TRD9DEMO01** (Bayer, counterparty Diamond Trust). It is usually the third or fourth row. Click the trade id and leave this tab open.
+- **Tab C:** the main case. On the Watchlist, under **Needs your action**, find trade **TRD9DEMO01** (Bayer, counterparty Diamond Trust). It is usually the third or fourth row. Click the trade id and leave this tab open. **Check that the red box shows an Approve Plan button.** If it doesn't, prepare the demo again.
 
 **Step 3. Before sharing.**
 
@@ -180,6 +180,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 **SAY:**
 
+- This is Alex's case. I'm signed in as the supervisor, so **I'll approve this one for him**
 - **One approval**, two messages out: one to the seller, one to the desk that lends the shares
 - A score in Databricks just became **two actions in the business**
 
@@ -187,7 +188,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 **SAY:**
 
-- **The case runs to the end:** a named approver, a deadline, a handoff to another team, and their reply
+- **The case runs to the end:** an owner, a deadline, a handoff to another team, and their reply
 - It's all on the record: the prediction, what each AI said, who approved
 - If a regulator asks next year, **the evidence is already there**
 
@@ -236,7 +237,7 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 
 **We already have dashboards and alerts. What's different?**
 - An alert says there's a problem
-- Here it already has a deadline, a proposed fix and a named approver
+- Here it already has an owner, a deadline and a proposed fix
 
 **Snowflake's agents and Databricks' Genie One can take actions now. Why Appian?**
 - Use them. They're good at helping a person with a task
@@ -330,7 +331,7 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 - **The agent's score is different from the rehearsal.** It's a live agent. It has landed between 40 and 60, and this case waits for a person at any score.
 - **The box stays on "Waiting for Stock Loan Desk" for more than a minute and a half.** Refresh the page.
 - **Penalties avoided still says $214.3K in Beat 5.** Refresh again. The figure moves once the case has closed.
-- **The main case isn't in Needs your action, or has no Approve Plan button.** It was already approved, probably in a rehearsal. Demo Admin: prepare again, wait about two minutes, refresh, confirm the Ready line, re-open the three tabs. About 3 minutes end to end.
+- **The main case isn't in Needs your action, or has no Approve Plan button.** It was already approved, probably in a rehearsal, or its AI call came back empty. Demo Admin: prepare again, wait about two minutes, refresh, confirm the Ready line, re-open the three tabs. About 3 minutes end to end.
 - **A screen is empty or shows zeros.** Reload once. If it stays empty, move to the next beat.
 
 ---
