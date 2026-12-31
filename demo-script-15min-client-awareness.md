@@ -18,7 +18,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 | **Data** | One governed copy, with the history | Reads it live inside the work | No pipeline to build, and a better model reaches the desk as soon as it is running |
 | **Process** | Answers questions and takes simple actions | Runs the whole case: fixed rules, deadlines, handoffs, approvals, other systems | Complex work finished the same way every time |
 | **AI** | Agents that know the data | Puts those agents to work inside the process, next to its own | AI that gets work done, checked by rules at each step |
-| **Control** | Governs the data | Governs what the AI may do and who approves | AI used in a regulated process, with the evidence kept |
+| **Control** | Governs the data and the AI's access to it | Its control plane governs the AI at work: which step it gets, which rules apply, who approves | AI used in a regulated process, with the evidence kept |
 | **Adoption** | The platform and its data | Puts them in front of operations staff all day | More of the business uses the platform you pay for |
 | **Next use case** | The next model | The same connections, controls and record | The second one costs less than the first |
 
@@ -168,7 +168,8 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 **SAY:**
 
-- Who's in charge of all this AI? **You are**
+- Who's in charge of all this AI? **You are, through Appian's control plane**
+- It shows every Appian agent in one place: **who owns it, how much it's used, and how it's running**
 - **Fixed rules come first, and the AI's score can't override them.** A borrow always goes to a person
 - At a confidence of 80 or more, the agent can act alone. **You set that bar**
 - You set it by testing: Appian's **built-in evaluations** run the agent against your own test cases before it goes live
@@ -280,6 +281,20 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 - Test before you trust: Appian's evaluations run the agent against your test cases, and your team rates the answers
 - Add a second, independent agent to score the first, ideally on a different model. It can be built in Appian, or be an outside one that Appian calls through MCP, the open standard for connecting AI tools
 - You can also set it so nothing goes out without a person
+- Appian's control plane lists every Appian agent with its owner and its last 30 days
+
+**Snowflake and Databricks say they're the control plane too. What's different?**
+- Theirs govern how agents reach data, models and tools
+- Appian's governs the work: which step an agent gets, which rules apply, who approves
+- If an agent fails or is stopped, Appian hands the task to a person and the case keeps moving
+
+**Does Appian's control plane cover agents built somewhere else?**
+- Yes, as steps in the process. That's how this demo uses Snowflake's and Databricks' AI, under the same rules, approvals and record
+- Listing and tracing outside agents in Appian's registry is on the roadmap
+
+**Which banks are doing this?**
+- Raiffeisen Bank International is testing it on payment inquiries
+- Mixing agents with fixed rules cut AI usage and processing time by 80% in its tests
 
 **Who can see what?**
 - Appian connects to the platform with an account you control
