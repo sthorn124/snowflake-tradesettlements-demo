@@ -194,7 +194,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 - **Get paid back on your data.** Predictions turn into finished work
 - **Get more from the AI you have.** Theirs understands your data, and Appian's gets the job done with it
 - **Keep control.** AI works inside limits your risk team can sign off
-- **Get smarter over time.** Every decision and outcome goes back to your data platform to train the next model
+- **Get smarter over time.** Every decision and outcome can go back to your data platform to train the next model
 - **Spend less on the next one.** The connections, controls and record are already in place
 - Same pattern for **fraud alerts, client reviews, credit limits, claims**
 
