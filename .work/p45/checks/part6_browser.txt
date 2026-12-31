@@ -1,0 +1,29 @@
+prompts/045 Part 6: three looks measured in a browser (Playwright MCP), 1440 x 800, 2026-12-30,
+as alex.analyst, main case TRD9DEMO01 (SO-655, run 132, both). Pixels, from getBoundingClientRect.
+Still signed in; no password was typed. No screenshot was taken.
+The browser profile was held by an earlier session's Chrome; Scott closed its window and then
+approved ending that one process.
+
+1. THE STRIP
+                         name LARGE (SO_caseDetail 47)   name MEDIUM_PLUS (48, as deployed)
+   line one              one line                        one line
+   name / ticker / rest  32 / 17 / 17 px type            24 / 17 / 17 px type
+   strip  top-bottom     276.6 - 471.1 (194.5 tall)      276.6 - 463.9 (187.3 tall)
+   pane   top-bottom     276.6 - 450.5 (174.0 tall)      276.6 - 450.5 (174.0 tall)
+   strip ends below pane 20.6 px                         13.4 px
+   Limit in the prompt: 12 px, with one fallback (MEDIUM_PLUS) and nothing else to be changed.
+   The fallback was taken; 13.4 px is 1.4 px over the limit. Before prompts/045 it was 6 px.
+
+2. TRADE DETAILS (figures LARGE; measured on both loads, the same)
+   TRADE & COUNTERPARTY  344.5 px tall, bottom 1935.4
+   EXPOSURE IF FAIL      340.4 px tall, bottom 1931.3: ends 4.1 px ABOVE its neighbour
+   "~1.9K EUR / day", "~15.2K EUR", "1 in the next 2 cycles": one line each, 32 px type
+   Every label and line under them: one line each.
+   No fallback: the figures stay LARGE.
+   As alex.analyst this card has no foot line ("<counterparty>'s N past fails ...": the total is
+   withheld from an analyst, whose rows are desk-scoped). For a supervisor it has one more line, so
+   the card is taller there; that was not measured.
+
+3. THE DIALOG
+   "Drafted by Fail Prevention AI Agent" x 865.5-1063.2 and "Edit" x 1073.4-1094.7, both
+   335.9-350.4: one line. Dialog 960 x 784, 8 to 792. Closed without submitting.

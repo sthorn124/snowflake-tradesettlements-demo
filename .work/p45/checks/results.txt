@@ -1,0 +1,28 @@
+prompts/045 checks, 2026-12-30, run 132 (both), main case SO-655, escalated SO-656.
+sail outputs are beside this file; each names its account.
+
+1  alex.analyst, main case   "B  Bayer AG  BAYN GY  ·  BUY 340,000 shares  ·  18.7M EUR"; against
+                             .work/p44/checks/t1_main.txt (run 131) every other line of the page is the
+                             same but clock and run figures (times, dates, the score) and the onward
+                             item, which Part 5 changed.                                          PASS
+2  alex.analyst, assessment  rows: Case facts (3 sentences, one a line), Cortex, Seller, Past cases.
+                             Joined in order without "Case facts" = the stored text, 851 of 851
+                             characters (exact()); controls (label put in front; one colon out) false. PASS
+3  alex.analyst, SO-36       one row, "Case facts", 4 sentences one a line; joined = stored, 660 of 660. PASS
+4  alex.analyst, exposure    the three items as the prompt words them; onward "1 in the next 2 cycles" /
+                             "A fail on this trade may cascade."                                  PASS
+5  no onward deliveries      SO-36 as alex.analyst and SO-656 as sam.supervisor: "None in the next
+                             2 cycles" / "A fail stays contained to this settlement."             PASS
+6  alex.analyst, dialog      link "Edit"; it turns Why and Term into two required fields and hides
+                             itself; the Reset link only exists once something differs from the draft,
+                             so 80,000 was typed first; Reset put 100,000, the text and "Edit" back;
+                             left without submitting.                                             PASS
+7  sam.supervisor, SO-656    "B  British American Tobacco PLC  BATS LN  ·  BUY 640,000 shares  ·  19.6M GBP" PASS
+8  SO_caseChat, testAnswer   both buttons SOLID (design account, testInterface)                    PASS
+9  last                      READY, "Loaded today at 8:43 PM by Scott Thorn."; SO-655 Pending
+                             Analyst, not approved. No second Prepare.                            PASS
+
+After SO_caseDetail 48 (the name at MEDIUM_PLUS) the main case and the escalated case were read again
+(f1_, f7_): only the Cutoff countdown differs.
+Renders, design account, error null: SO_caseDetail (47 and 48), SO_casePlanCard (openAll), SO_caseChat,
+SO_caseMore, SO_approvePlanCaseForm. Readback of all five = the files in .work/p45/.

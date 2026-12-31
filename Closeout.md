@@ -1,112 +1,104 @@
-# Closeout — 2026-12-30 — the ticker dropped from the case's record title, on Scott's ruling; the dialogs and the approval measured again
+# Closeout — 2026-12-30 — prompts/045: what Scott flagged in his browser that evening
 
-BUILD_LOG session 40. NY is prepared on both, run 131, loaded 6:56 PM ET, main case SO-650 unapproved, escalated SO-651.
+BUILD_LOG session 41. NY is prepared on both, run 132, loaded 8:43 PM ET, main case SO-655 unapproved, escalated SO-656. Ready lasts until about 9:48 PM ET.
 
-**In one paragraph.** The title of `SO Settlement Case` is now the trade id and the case number ("TRD9DEMO01  ·  Case SO-650"), built from the case's own fields, with no query. Measured the way `prompts/043` did: the Approve Plan dialog is drawn in about 1 s where it took 3.4 to 5.1 s, Add Comment in under 0.2 s where it took 2.4 to 4.8 s, and an approval reaches "Waiting for Stock Loan Desk" in 5.35 s where it took 9.37 s. **The submit request got shorter: 4.09 s to 1.30 s.** Four pages read through sail before and after differ in the title and the Cutoff countdown only.
+**In one paragraph.** All five changes to the case screen are built and every check passed. One of the prompt's two fallbacks was taken: at LARGE the instrument's name pushed the trade strip 20.6 px below the "Needs you" pane, so the name is one size smaller (MEDIUM_PLUS) and the strip ends 13.4 px below. That is still 1.4 px over the prompt's 12 px limit; the prompt allows nothing further, so it is left for Scott's eye.
 
-## The seven steps
+## The five changes
 
-| # | Step | Result |
+| Part | What Scott asked | What the screen shows now |
 |---|---|---|
-| 1 | Read the title from NY; stop if it differs from `.work/p43/title_asis.sail` | Equal (record type version 45). No versioned function name is in it |
-| 2 | Before the save, read four pages through sail | Kept: the main case SO-645, the escalated case SO-646 and SO-36 as `alex.analyst`; SO-646 as `sam.supervisor` (`.work/p44/checks/t0_*`) |
-| 3 | Save the title without the ticker, with the new comment | Saved: version 46. The deployed title is `.work/p44/SO_SettlementCase_title.sail` |
-| 4 | Read the title back; read the five actions back | The title equals the saved source and holds no query. Approve Plan's dialog EXTRA_TALL, the other four AUTO, all five MEDIUM_PLUS |
-| 5 | Read the four pages again | They differ from step 2 in the title and the Cutoff countdown, one minute on. sail also names each page's in-place links by the title ("➤ <title> / Show the detail"), so those names changed with it. No other line (`t_compare.txt`) |
-| 6 | Measure | Below |
-| 7 | One table | Below |
+| 1 | The ticker is nowhere, and the name needs to stick out | "B  Bayer AG  BAYN GY  ·  BUY 340,000 shares  ·  18.7M EUR": the name biggest, in bold ink; the ticker in bold grey; the rest in dark grey |
+| 2 | The first three lines of the assessment have no label | They are one row labelled "Case facts", one sentence a line. The label is display only; the stored text is unchanged |
+| 3 | Both chat buttons the same color | Both solid |
+| 4 | "Edit the wording" is too long | "Edit", on one line with "Drafted by Fail Prevention AI Agent" |
+| 5 | Use the space under "Exposure if fail" to make it legible | Each item is a label, a large figure and a line, with a thin line between items. "Onward deliveries" reads "1 in the next 2 cycles" / "A fail on this trade may cascade.", or "None in the next 2 cycles" / "A fail stays contained to this settlement." |
 
-## The table
+## Measured in a browser (Part 6)
 
-Browser: as `alex.analyst`, 1440 × 800, seconds from the press until the named thing is drawn. sail: as `alex.analyst`, wall time of the command. Main case of run 130 (SO-645). Every reading; none averaged. The middle column is `prompts/043`'s "after" column, taken about half an hour earlier the same evening.
+As `alex.analyst`, 1440 × 800, main case. No password was typed.
 
-| Step | `prompts/043` "after", ticker in the title | Now, no ticker |
-|---|---|---|
-| Open the case from the watchlist, sail | 4.59 / 4.35 / 4.77, 7.78, 4.50 / 4.84 / 4.01 | 4.54 / 3.51 / 4.24 |
-| Open the case from the watchlist, browser | 5.35 / 4.95, 5.41 / 3.98 | 3.34 / 3.83 |
-| ... its request, `GET .../view/summary` | 5.02 / 4.81, 4.93 / 3.83 | 3.16 / 3.66 |
-| **Open Add Comment, sail** | 2.72 / 4.77 / 2.43 | **0.17 / 0.18 / 0.17** |
-| **Open Add Comment, browser** | 3.12 / 3.16 | **0.16 / 0.13** |
-| ... its request, `GET .../actionDialog/<id>` | 2.94 / 3.01 | 0.07 / 0.07 |
-| **Open Approve Plan, sail** | 3.91 / 3.80 / 3.38, 4.05, 3.93 / 3.84 / 4.10 | **1.04 / 1.18 / 0.94** |
-| **Open Approve Plan, browser** | 4.15 / 4.14, 4.64 / 5.13 | **0.87 / 1.06** |
-| ... its request, `GET .../actionDialog/<id>` | 3.72 / 3.63, 4.48 / 4.63 | 0.77 / 0.97 |
-| Type 80,000 and leave the field, browser | 0.92 | 1.53 |
-| Type the reason and leave the field, browser | 0.08 | 0.09 |
-| **"Approve and send both" until "Waiting for Stock Loan Desk", browser** | **9.37** | **5.35** |
-| **... the submit, `POST .../actionDialog/<id>`** | **4.09** | **1.30** |
-| ... the whole record view again, `GET .../view/summary` | 4.60 | 3.27 |
-| ... the page's own re-read, `POST .../view/summary` | 0.34 | 0.33 |
+| Look | Result |
+|---|---|
+| Strip, name at LARGE | One line; the strip ends 20.6 px below the pane. Over 12 px, so the fallback was taken |
+| Strip, name at MEDIUM_PLUS (as deployed) | One line; 13.4 px below. It was 6 px before this prompt |
+| Trade details | The exposure card is 340.4 px tall, the card beside it 344.5; it ends 4.1 px above. Every figure on one line. No fallback |
+| Dialog | "Drafted by Fail Prevention AI Agent" and "Edit" on one line |
 
-**Did the submit request get shorter? Yes: 4.09 s to 1.30 s,** one reading each. `prompts/041` timed the process's chained steps at about 1.2 s, so the submit is now about the size of those steps, and the 2.5 s or so that `prompts/043` could not place in it was the title's query.
+## Checks
 
-**How much to read into the rest.** The dialogs are solid: five readings each way, browser and sail agreeing. The approval is one reading. The opens of the case are two browser readings against a spread of about a second, so they do not size the gain; `prompts/043`'s title test put it at about 0.4 s. Typing 80,000 took 1.53 s on its one reading against 0.92 s; nothing in the dialog changed.
+| # | As | Check | Result |
+|---|---|---|---|
+| 1 | `alex.analyst`, sail | Main case, line one as worded; every other strip line as before | Pass |
+| 2 | `alex.analyst`, sail | Assessment rows: "Case facts" (3 sentences), "Cortex", "Seller", "Past cases". Joined without "Case facts" they equal the stored 851 characters | Pass |
+| 3 | `alex.analyst`, sail | SO-36: one row, "Case facts", 4 sentences, equal to the stored 660 characters | Pass |
+| 4 | `alex.analyst`, sail | Exposure card on the main case, all three items | Pass |
+| 5 | `alex.analyst`, sail | A case with no onward deliveries: SO-36. Also SO-656 as `sam.supervisor` | Pass |
+| 6 | `alex.analyst`, sail | "Edit" turns Why and Term into fields; Reset turns them back; left without submitting | Pass |
+| 7 | `sam.supervisor`, sail | SO-656: "B  British American Tobacco PLC  BATS LN  ·  BUY 640,000 shares  ·  19.6M GBP" | Pass |
+| 8 | design account, render | `SO_caseChat` with a stand-in answer: both buttons SOLID | Pass |
+| 9 | design account | The console's state is Ready; the main case is not approved | Pass |
 
-Also seen, not asked for: left alone after the approval, the page re-read itself in 0.25 and 0.31 s and turned to the closed state with no reload, 50.5 s into the wait. A fresh read through sail as `alex.analyst` then showed "Approved by Alex Analyst · 18:54", "Alex Analyst changed the agent's draft: borrow 80,000, not 100,000." and the close note naming 80,000 shares. That read is also what confirms the browser's account.
-
-Every request of every step: `.work/p44/checks/browser_title.md`.
+After the name's size changed, the main case and the escalated case were read again: only the Cutoff countdown differs. The evidence is in `.work/p45/checks/` (`results.txt`, `part6_browser.txt`, `source_diffs.txt` and the sail outputs).
 
 ## What changed, by object
 
 | Object | Version | Change |
 |---|---|---|
-| `SO Settlement Case` record type | 45 → 46 | The title only: "<trade id>  ·  Case SO-<n>" from the case's own `tradeID` and `caseID`. The ticker, its `SO_dataRef` call and its query are gone. The comment says it is the title from 2026-12-30 by Scott's ruling, and that the ticker's query ran every time a dialog opened |
+| `SO_caseDetail` | 46 → 48 | The strip's line one (47 had the name at LARGE) |
+| `SO_casePlanCard` | 10 → 11 | The "Case facts" row |
+| `SO_caseChat` | 7 → 8 | The second button SOLID |
+| `SO_approvePlanCaseForm` | 8 → 9 | The link "Edit" |
+| `SO_caseMore` | 5 → 7 | The exposure card (7 is the description only) |
 
-Nothing else was saved. No interface, rule or process model changed.
+The deployed sources were read back and equal `.work/p45/`'s. No query was added. `SO_planForCase` did not change.
 
-## Limits, as kept
+## Worth knowing
 
-- **Prepares:** one, the last (two allowed). Steps 2 to 6 ran on the load `prompts/043` left.
-- **The browser** was still signed in as `alex.analyst`; no password was typed and you were not asked.
-- **No throwaway object.** No write to any node of `SO_approvePlanCase`. No delete. The runtime server was not called.
-- **Nothing in the repo** holds a hostname, cookie, header, token or screenshot; the raw recording stays outside it.
-
-## Deviations
-
-- **The deployed title is a new file,** `.work/p44/SO_SettlementCase_title.sail`, carrying the comment you asked for. `.work/p43/title_test_noquery.sail` is left as the record of the earlier test; the two differ in the comment only.
-- **The page was left alone for 75 s after the approval,** to see it still close by itself.
-- **The title's read-back went through a helper agent** that wrote the expression to a file; I made the comparison myself.
+- **Two solid buttons** go against Appian's own design guidance (one solid button on an interface). Scott's ruling wins; it is noted in `project.md`.
+- **The onward line's color** (dark grey, as the other lines) is the session's choice; the prompt names the figure's colors only.
+- **The automated Chrome was held by an earlier session's process.** Scott closed its window, which did not free it, and then approved ending that one process. The browser this session opened was closed at the end.
 
 ## Not verified
 
-- **Assign, Escalate and Record Disposition:** not opened. They share the title, and their forms are start forms like Add Comment's.
-- **The browser tab's text as a person sees it.** The browser reported the page title "TRD9DEMO01 · Case SO-645 - Settlement Operations".
-- **Snowflake-only and Databricks-only loads.** The title no longer depends on the mode.
-- **An approval through sail** after the change: one approval was asked for, in the browser.
-- **Your own browser.**
+- **The two buttons on a real chat answer.** The prompt asked for the render.
+- **The exposure card's height for a supervisor.** A supervisor sees one more line at its foot ("Diamond Trust's 87 past fails …"), so the card may end below the one beside it. The browser is signed in as `alex.analyst`, who does not see that line.
+- **Other window sizes,** and Snowflake-only or Databricks-only loads (nothing changed reads the mode).
+
+## Deviations
+
+- **80,000 was typed in the dialog before Reset** (check 6): the Reset link shows only once something differs from the draft. Nothing was submitted.
+- **One Prepare at the start:** the main case left by the last session had been approved.
 
 ## Scott's browser checklist
 
-As `alex.analyst`. Press Prepare first if the console does not read Ready (run 131 stops reading Ready about 8:00 PM ET).
+As `alex.analyst`, main case TRD9DEMO01. Press Prepare first if the console does not read Ready.
 
-1. **The main case's title** reads "TRD9DEMO01  ·  Case SO-650", with no ticker, and the browser tab starts with the same words.
-2. **Press Approve Plan:** seconds until the dialog is drawn. It was 8.5 s for you. Here it is now about 1 s.
-3. **Type 80,000 and a reason, press "Approve and send both":** seconds until the pane reads "Waiting for Stock Loan Desk". It was 13 s for you. Here it is now 5.4 s.
-4. **Leave the page alone:** the pane turns to the closed state by itself in about a minute.
-5. **If either is still several seconds above those:** the Network tab of your browser's developer tools shows which request it is.
-
-The seven looks after `prompts/042` are still owed (`TODO.md`, "Scott's looks after `prompts/042`").
+1. **The strip:** the name stands out, "BAYN GY" beside it reads well, and the box is still close enough to level with "Needs you" (13 px lower; it was 6).
+2. **Trade details:** the EXPOSURE IF FAIL card is easy to read.
+3. **The chat:** ask "Does Diamond Trust's record back up this prediction?" The two buttons under "USE THIS ANSWER" are the same color.
+4. **As `sam.supervisor` or your own account,** the same exposure card with its extra last line: say if it hangs well below the card beside it.
 
 ## Rulings needed
 
-None. What is left of a second or more on the case screen is the page open (3.2 to 3.7 s here, paid twice in an approval) and the watchlist (1.8 s); both are in `TODO.md`, reported and not built.
+None. If 13 px looks out of line, the next step is the name at MEDIUM, told apart by weight and color only.
 
 ## Promotion candidates
 
-0 new; 1 trigger fired and re-staged with more evidence; 8 carried, not exercised; none promoted.
+1 found, listed; 9 carried, not exercised; none promoted.
 
-- **Re-staged at gate 1:** a record type's title expression is evaluated every time one of its record actions opens in a dialog. Now measured on two forms with the title deployed for good, and, on one pair of readings, on the submit as well. Still one record type and one site.
+- **Staged at gate 1:** a Playwright MCP browser profile stays locked by a Chrome process that has no window left (macOS). Trigger: the next session that finds the profile held.
 
 ## TODO changes
 
-- **Closed:** "Scott's ruling: does the ticker leave the case's record title?".
-- **Changed:** "What still takes a second or more on the case screen" (the figures after the ruling); "Scott's two stopwatch readings after `prompts/043`" (what the session's browser reads now; NY's state); "Scott's looks after `prompts/042`" (NY's state); "The case screen takes 3 to 5 seconds to open on the main case" (the opens after the ruling).
+- **Closed:** "What Scott flagged in his browser on the evening of 2026-12-30".
+- **Added:** "Scott's looks after `prompts/045`".
 
 ## Other records
 
-- **`.kiro/steering/project.md`,** in place: the title's paragraph under "What the page reads once" now states what the title is, why, and the figures; the list of who reads through `SO_dataRef` no longer names the record title; the Files line for `.work/p44/`.
-- **`browser-walkthrough.md`:** read for every mention of a title; it quotes no record title, so nothing was changed.
-- **`BUILD_PLAN.md`:** the ruling's line marked done; one open line for what still takes a second or more.
-- **`BUILD_LOG.md`:** session 40, with the promotion checkpoint.
-- **Scope and identity.** Dev MCP 26.9.35 as `scott.thorn@appian.com`, member of `SO Supervisors`, full scope. sail 26.9.35 as `alex.analyst` and as `sam.supervisor`, each named beside its reading. The browser as `alex.analyst`.
+- **`.kiro/steering/project.md`,** in place: the strip's line one and its measured gap, the "Case facts" row, the two buttons, the "Edit" link, the exposure card and its type (outside the rail type rule by Scott's ruling of 2026-12-30), where the next change to the case screen starts from, and the Files line for `.work/p45/`.
+- **`browser-walkthrough.md`:** steps 3, 4 and 7 and reference C18.
+- **`BUILD_PLAN.md`:** `prompts/045` done; one open line for Scott's looks.
+- **`BUILD_LOG.md`:** session 41, with the promotion checkpoint.
+- **Scope and identity.** Dev MCP 26.9.35 as `scott.thorn@appian.com`, member of `SO Supervisors`, full scope. sail 26.9.35 as `alex.analyst` and `sam.supervisor`. The browser as `alex.analyst`. The runtime server was not called; nothing was deleted by hand.
 - **Credits and elapsed time:** the session ran in Claude Code, so `credits.py` was not run and `CREDITS.md` is unchanged.

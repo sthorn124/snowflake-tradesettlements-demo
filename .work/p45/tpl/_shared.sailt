@@ -1,0 +1,9 @@
+  /* prompts/033: the acceptance sent to the seller when the plan is approved
+     (the plan card's step 1 and the story's "approved" row both read it). */
+  local!confIdx: if(
+    a!isNullOrEmpty(local!messages),
+    {},
+    where(a!forEach(items: local!messages, expression: tostring(index(fv!item, {{SO Case Message.kind}}, "")) = "SELLER_CONFIRMATION"))
+  ),
+  local!sentConf: if(a!isNullOrEmpty(local!confIdx), null, index(local!messages, index(local!confIdx, 1, null), null)),
+  local!scoreReason: trim(a!defaultValue(index(local!c, {{SO Settlement Case.scoreReason}}, ""), "")),

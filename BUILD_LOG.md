@@ -9602,3 +9602,68 @@ TODO changes:
 - **Changed:** "What still takes a second or more on the case screen" (the figures after the ruling); "Scott's two stopwatch readings after `prompts/043`" (what the session's browser reads now; NY's state); "Scott's looks after `prompts/042`" (NY's state); "The case screen takes 3 to 5 seconds to open on the main case" (the opens after the ruling).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 41: `prompts/045`, what Scott flagged in his browser that evening (Claude Code)
+
+### Summary
+**Five changes to the case screen, all built, every check passed.** The trade strip leads with the instrument's name and shows its ticker; the written assessment's opening sentences are one row labelled "Case facts"; the chat's two buttons are both solid; the dialog's link reads "Edit"; the exposure card has bigger type and its onward item is a figure and a line. One fallback was taken: the name is MEDIUM_PLUS, not LARGE.
+
+### Scope
+- **Dev MCP:** `appian`, 26.9.35, build `20261207-185142` (the App Market has 26.9.40; toolchain §1 pins 20260930-110421, known drift). Executing identity `scott.thorn@appian.com`, member of `SO Supervisors`; readbacks full-scope.
+- **Groups read back:** `SO Users` holds the groups `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Analysts` holds `alex.analyst` alone; `SO Supervisors` 12 users, `sam.supervisor` and the design account among them. `SO Demo Admins` was not read.
+- **sail** 26.9.35 as `alex.analyst` (`~/.sail-alex.analyst`) and `sam.supervisor` (`~/.sail-sam.supervisor`), each named beside its reading.
+- **Browser:** the Playwright MCP's, 1440 × 800, still signed in as `alex.analyst`; no password was typed.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** No approval submitted.
+- **Prepares:** one, at the start (run 132, both): the main case of run 131 had been approved, so the state read STORY_OUT_OF_PLACE. It covers the re-date.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** appian-supplemental `SKILL.md` (2026-12-08) and `references/interfaces.md`; the pack's `references/interfaces.md`. Docs-search (26.12): rich text item sizes, card padding, `a!horizontalLine`, button styles.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_caseDetail` | 46 → 48 | Strip line one: the name `#1B2330` bold MEDIUM_PLUS, the ticker `#6E7885` bold MEDIUM (`case.instrument.ticker` from the row the page holds, left out when empty), the side, quantity and value `#454F5C` bold MEDIUM. 47 had the name at LARGE |
+| `SO_casePlanCard` | 10 → 11 | The sentences before the first label are one point; its row is labelled "Case facts" (display only) |
+| `SO_caseChat` | 7 → 8 | "Draft a note to <team>" SOLID, as the first button |
+| `SO_approvePlanCaseForm` | 8 → 9 | The link "Edit the wording" is "Edit" |
+| `SO_caseMore` | 5 → 7 | The exposure card: STANDARD padding, labels and lines STANDARD, figures LARGE bold in their old colours, a thin line between items; "Onward deliveries" is "<N> in the next 2 cycles" / "A fail on this trade may cascade.", or "None in the next 2 cycles" / "A fail stays contained to this settlement." 7 changed the description only |
+
+No query was added, and `SO_planForCase` did not change. `SO_caseEvidence`, `SO_caseStory`, `SO_caseScreenFacts` and `SO_casePlatformFacts` came out of the generator equal to the deployed copies and were not saved.
+
+### Decisions and why
+- **The name at MEDIUM_PLUS.** The prompt's limit: 12 px between the strip's bottom and the pane's, one fallback, change nothing else. LARGE gave 20.6 px; MEDIUM_PLUS 13.4 px. That is still 1.4 px over, and it was left there, as the prompt says.
+- **The exposure figures stay LARGE:** the card ends 4.1 px above its neighbour.
+- **Two solid buttons.** Appian's design guidance says one solid button on an interface; Scott's ruling of 2026-12-30 (the same colour) wins.
+- **The onward line's colour** (`#454F5C`) is this session's choice: the prompt names the figure's colours only.
+
+### Verified (`.work/p45/checks/results.txt`, `part6_browser.txt`)
+- **As `alex.analyst` via sail:** the main case's line one as worded, and against run 131's page no other line changed but clock and run figures and the onward item; the assessment's rows, which joined without "Case facts" equal the stored 851 characters (two controls false); SO-36 one row, 660 of 660; the exposure card's three items; SO-36 "None in the next 2 cycles"; the dialog's "Edit" turned Why and Term into required fields and Reset put them back; left without submitting.
+- **As `sam.supervisor` via sail:** SO-656's line one "B  British American Tobacco PLC  BATS LN  ·  BUY 640,000 shares  ·  19.6M GBP"; no onward deliveries.
+- **In a browser as `alex.analyst`:** the three looks of Part 6 (above); line one keeps one line at both sizes; "Drafted by Fail Prevention AI Agent" and "Edit" are on one line.
+- **Renders, design account, error null:** each of the five; `SO_caseChat` with `testAnswer` shows both buttons SOLID.
+- **Readback:** the five deployed sources equal `.work/p45/`'s.
+- **Last:** READY, "Loaded today at 8:43 PM by Scott Thorn."; SO-655 Pending Analyst, not approved.
+
+### Not verified, and why
+- **The two buttons on a real chat answer:** a session cannot make the chat answer under test, and the prompt asked for the render. Scott's look.
+- **The exposure card's height for a supervisor,** who sees one more line at its foot: the browser is signed in as `alex.analyst`.
+- **Widths other than 1440 × 800;** Snowflake-only and Databricks-only loads (nothing changed reads the mode).
+
+### Deviations
+- **Six page renders where the prompt allows six:** one per interface and one more for `SO_caseDetail` after its fallback.
+- **The Playwright browser was held by the Chrome of an earlier session** ("Phase 12 where the seconds go"). Scott closed its window; the process kept running and held the profile, and on his yes that one process was ended. The browser this session opened was closed at the end.
+- **80,000 was typed in the dialog before Reset** (check 6): the Reset link shows only once something differs from the draft. Nothing was submitted.
+
+### Findings
+- **Closing a Chrome window on macOS does not free a Playwright MCP profile:** the process stays and the next session reads "Browser is already in use". Quit the app, or close the browser from the session that opened it.
+
+### Promotion candidates (staging)
+- **[STAGED, gate 1: one observation] A Playwright MCP browser profile stays locked by a Chrome process with no window left (macOS).** Trap: "Browser is already in use" after the window was closed. Working form: a session that opened the browser closes it before it ends; otherwise quit that Chrome process, on its owner's word. Trigger: the next session that finds the profile held. Home: `reference/toolchain.md` or this build's `project.md`.
+- **Carried, not exercised:** session 40's re-staged title entry and its eight carried ones.
+
+Promotion candidates: 1 found, listed; 9 carried, not exercised; none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** "What Scott flagged in his browser on the evening of 2026-12-30".
+- **Added:** "Scott's looks after `prompts/045`".
+
+**Promotion checkpoint: current through this entry.**
