@@ -59,8 +59,8 @@ The three agent nodes of `SO_triageCase` are equal to the read before the change
 - The 90-second test used a new case on TRD9DEMO07, because a second open case on TRD9DEMO04 is refused.
 - The new Start Process nodes are version 6 of that node; the Dev MCP can no longer create version 5.
 
-## Ruling needed
-**A New case that a person assigns by hand would say the agent "was asked twice",** which is not true of it. Assign moves a New case to Awaiting review with no score, and the new words show on any such case. I built the prompt's condition as written. I would show the words only when the case stores the hand-off's own reason, or is escalated with no score. It is in `TODO.md`.
+## Ruled after the run
+**A New case that a person assigns by hand says the agent "was asked twice",** which is not true of it. Scott ruled on 2026-12-31: "leave the wording as it is." Nothing to build.
 
 ## Browser checklist for Scott
 None.
@@ -72,7 +72,7 @@ None.
 
 TODO changes:
 - **Closed:** "An agent call that fails leaves a demo case unfinished"; "An agent run returned nothing, and the straight-through story was held".
-- **Added:** "A New case assigned by hand would say the agent was asked twice".
+- **Added, then closed by Scott's ruling the same day:** "A New case assigned by hand would say the agent was asked twice".
 
 ## Next, by likelihood of breaking
 1. Agent runs near or over 120 seconds: the second try would start while the first is still working. Only one writes, but the case takes longer.

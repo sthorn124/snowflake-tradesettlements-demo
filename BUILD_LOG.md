@@ -9874,3 +9874,8 @@ TODO changes:
 - **Added:** "A New case assigned by hand would say the agent was asked twice".
 
 **Promotion checkpoint: current through this entry.**
+
+### Addendum, 2026-12-31: ruling after session 44
+Scott ruled to leave the wording on a New case assigned by hand as it is ("No, leave the wording as it is. That item is closed."). The `TODO.md` item is closed; nothing changed on NY.
+
+**Promotion checkpoint: current through this entry.**
