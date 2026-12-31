@@ -9517,3 +9517,88 @@ TODO changes:
 - **Changed:** "The case screen takes 3 to 5 seconds to open on the main case" (this session's readings); "Scott's looks after `prompts/042`" (NY's state).
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 40: the ticker dropped from the case's record title, on Scott's ruling (Claude Code, same day as sessions 36 to 39)
+
+### Summary
+**The title of `SO Settlement Case` is the trade id and the case number, from the case's own fields, and runs no query.** Measured the way `prompts/043` did: the Approve Plan dialog is drawn in about 1 s where it took 3.4 to 5.1 s, Add Comment in under 0.2 s where it took 2.4 to 4.8 s, and an approval reaches "Waiting for Stock Loan Desk" in 5.35 s where it took 9.37 s. The submit request got shorter: 4.09 s to 1.30 s. Nothing else on a screen changed.
+
+### Scope
+- **The instruction:** Scott's message of that evening, seven steps and the limits ("Drop the ticker from the case's record title. This is Scott's ruling."). It is not a file in `prompts/`.
+- **Dev MCP:** `appian`, 26.9.35, build `20261207-185142`. Executing identity `scott.thorn@appian.com`, member of `SO Supervisors`; readbacks full-scope.
+- **sail** 26.9.35 as `alex.analyst` (`~/.sail-alex.analyst`) and as `sam.supervisor` (`~/.sail-sam.supervisor`), each named beside its reading.
+- **Browser:** the Playwright MCP's, 1440 × 800, still signed in as `alex.analyst`; no password was typed. The account was confirmed after the fact: the case approved in the browser reads "Approved by Alex Analyst" in a fresh sail read.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** No write to any node of `SO_approvePlanCase`.
+- **Prepares:** one, at the end (run 131, 23:56 UTC); two were allowed. Steps 2 to 6 ran on run 130 as session 39 left it.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** as session 39 (same sitting). No layout or styling was edited, so docs-search was not consulted.
+
+### Working lines
+- `git pull origin main` fast-forwarded `a08be04..b9c6255` (the planning chat's evaluation of session 39).
+- **Step 1.** The title read from NY (`getRecordType`, version 45): equal to `.work/p43/title_asis.sail`, character for character by eye; no versioned function name is in it.
+- **Step 2.** Four pages read through sail and kept (`t0_*`).
+- **Step 3.** `updateRecordType` with `titleExpression` and `versionId` 45: version 46.
+- **Step 4.** The title read back by a helper (`getRecordType`, the expression written to a file) and compared here: equal to `.work/p44/SO_SettlementCase_title.sail`. `listRecordTypeActions` read here.
+- **Step 5.** The four pages read again (`t1_*`) and compared line by line.
+- **Step 6.** sail three times; the browser twice; one approval in the browser (80,000, "We already hold 20,000 in inventory"); the page left alone 75 s.
+- **Last.** Prepare on both; READY read at 23:58 UTC.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO Settlement Case` record type (`09405a10-06c7-4368-9d5e-41a148dffd15`) | 45 → 46 | `titleExpression` only: the trade id and "  ·  Case SO-<n>" from the case's own `tradeID` and `caseID`; the ticker, its `SO_dataRef` call and its query are gone. The comment says it is the title from 2026-12-30 by Scott's ruling and that the ticker's query ran every time a dialog opened |
+
+### Verified
+- **The title, read back** (design account): version 46, 885 characters, equal to the saved source; it holds no query and no `SO_dataRef` call.
+- **The five record actions, read back** (design account): Record Disposition, Assign, Escalate and Add Comment AUTO, Approve Plan EXTRA_TALL, all five MEDIUM_PLUS; visibility expressions as session 39 read them.
+- **Step 5, through sail:** the main case SO-645, the escalated case SO-646 and SO-36 as `alex.analyst`, and SO-646 as `sam.supervisor`, before against after the save: the title line, the Cutoff countdown (one minute on), and the names sail gives the in-place links, which carry the title ("➤ <title> / Show the detail"). No other line (`t_compare.txt`).
+- **Step 6 and 7, each figure beside session 39's "after" figure** (`.work/p44/checks/browser_title.md`):
+
+| Step | Session 39, ticker in the title | Now |
+|---|---|---|
+| Open the case, sail | 4.59 / 4.35 / 4.77, 7.78, 4.50 / 4.84 / 4.01 | 4.54 / 3.51 / 4.24 |
+| Open the case, browser | 5.35 / 4.95, 5.41 / 3.98 | 3.34 / 3.83 |
+| Open Add Comment, sail | 2.72 / 4.77 / 2.43 | 0.17 / 0.18 / 0.17 |
+| Open Add Comment, browser | 3.12 / 3.16 | 0.16 / 0.13 |
+| Open Approve Plan, sail | 3.91 / 3.80 / 3.38, 4.05, 3.93 / 3.84 / 4.10 | 1.04 / 1.18 / 0.94 |
+| Open Approve Plan, browser | 4.15 / 4.14, 4.64 / 5.13 | 0.87 / 1.06 |
+| Type 80,000, browser | 0.92 | 1.53 |
+| "Approve and send both" until "Waiting for Stock Loan Desk", browser | 9.37 | 5.35 |
+| ... the submit, `POST .../actionDialog/<id>` | 4.09 | 1.30 |
+| ... the record view again, `GET .../view/summary` | 4.60 | 3.27 |
+| ... the page's own re-read, `POST .../view/summary` | 0.34 | 0.33 |
+| The page's own re-reads while it waits | 0.21 and 0.28 | 0.25 and 0.31 |
+| The pane read the closed state, no reload | 49.0 s into the wait | 50.5 s into the wait |
+
+- **The approval itself, as `alex.analyst` via sail, a fresh read after the wait:** "Approved by Alex Analyst · 18:54", "Alex Analyst changed the agent's draft: borrow 80,000, not 100,000.", closed, the note naming 80,000 shares.
+- **The final load:** run 131 READY as the design account, "Ready to present on Snowflake and Databricks. Loaded today at 6:56 PM by Scott Thorn."; main case SO-650 awaiting review, SO-651 escalated, three released. As `alex.analyst` via sail the main case's title reads "TRD9DEMO01  ·  Case SO-650" and the page offers Approve Plan.
+
+### Not verified, and why
+- **The other three dialogs** (Assign, Escalate, Record Disposition): not opened. They share the title and their forms are start forms like Add Comment's.
+- **The browser tab's text as a person sees it:** the browser reported the page title "TRD9DEMO01 · Case SO-645 - Settlement Operations"; nobody looked at a tab.
+- **Snowflake-only and Databricks-only loads:** the title no longer depends on the mode.
+- **The approval through sail** after the change: not run (one approval was asked for, in the browser).
+- **Scott's own browser.**
+
+### Deviations
+- **The deployed title is a new file, `.work/p44/SO_SettlementCase_title.sail`,** with the comment the instruction asks for; `.work/p43/title_test_noquery.sail` is left as the record of session 39's test. The two differ in the comment only.
+- **The page was also left alone for 75 s after the approval,** which the instruction does not ask for, to see the case still close by itself.
+- **The title's read-back went through a helper agent** that wrote the expression to a file; the comparison was made here.
+
+### Findings
+- **The submit request got shorter by 2.8 s** (4.09 s to 1.30 s, one reading each): the time session 39 could not place in it was the title's query. What is left is about the size of the process's chained steps (1.2 s, session 35).
+- **The record view fetched again after the submit took 3.27 s,** against 4.60 and 5.07 s; the two opens of the case took 3.16 and 3.66 s for their request. One evening, few readings.
+- **Typing 80,000 took 1.53 s on its one reading** (0.90 and 0.92 s before). Nothing in the dialog changed.
+- **sail names a page's in-place links by the record title,** so a title change renames them in every listing.
+
+### Promotion candidates (staging)
+- **[TRIGGER FIRED, RULED: re-staged at gate 1 with more evidence] A record type's title expression is evaluated every time one of its record actions opens in a dialog** (staged session 39; trigger: Scott's ruling on this one, which would re-measure it on Approve Plan). Re-measured on a second form of the same record type with the title deployed for good: Approve Plan 3.4 to 5.1 s with the query and 0.87 to 1.18 s without, in a browser and through sail; Add Comment 2.4 to 4.8 s and 0.13 to 0.18 s. **New, one pair of readings:** the submit of a record action 4.09 s with the query and 1.30 s without. Still one record type and one site, so it stays at gate 1; the new trigger is the first record type on another build whose title reads through a relationship. Home when it passes: appian-supplemental `references/record-types.md`.
+- **Carried, not exercised:** session 39's other four (the list-form `a!update` and a null User field; the two nulls; `a!update` keeping related data; the record view fetched again after a dialog action, seen a third time here); the card group's column count; the AUTO-height dialog; the content security policy and `eval`; sail naming a shared action once.
+
+Promotion candidates: 0 new; 1 trigger fired and re-staged with more evidence; 8 carried not exercised; none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** "Scott's ruling: does the ticker leave the case's record title?".
+- **Changed:** "What still takes a second or more on the case screen" (the figures after the ruling); "Scott's two stopwatch readings after `prompts/043`" (what the session's browser reads now; NY's state); "Scott's looks after `prompts/042`" (NY's state); "The case screen takes 3 to 5 seconds to open on the main case" (the opens after the ruling).
+
+**Promotion checkpoint: current through this entry.**

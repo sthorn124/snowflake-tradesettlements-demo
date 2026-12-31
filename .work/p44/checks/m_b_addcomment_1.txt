@@ -1,0 +1,11 @@
+$ sail --data-dir ~/.sail-alex.analyst navigate settlement-ops 'Add Comment'   (as alex.analyst via sail, 2026-12-30T23:52:23Z; wall time 0.17 s; exit 0)
+✓ Followed "Add Comment" → related action: Add Comment
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 3 actions you can take and 1 read-only value:
+    "Case" <text> = "SO-645" [READONLY]
+    "Comment" <text> [REQUIRED]
+    "Add Comment" <click>
+  [Add Comment]
+    "Add Comment" <display>
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

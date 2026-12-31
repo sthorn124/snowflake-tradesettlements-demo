@@ -1,0 +1,42 @@
+== main: 10 differing lines
+<     "TRD9DEMO01 — BAYN GY  ·  Case SO-645" <display>
+>     "TRD9DEMO01  ·  Case SO-645" <display>
+<     "Cutoff\n2h 42m\n21:33 · confirmation takes 1h 09m, fits" <display>
+>     "Cutoff\n2h 41m\n21:33 · confirmation takes 1h 09m, fits" <display>
+<     "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-645 / Read the agent's written assessment" <click>
+>     "➤ TRD9DEMO01  ·  Case SO-645 / Read the agent's written assessment" <click>
+<     "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-645 / Show the detail" <click>
+>     "➤ TRD9DEMO01  ·  Case SO-645 / Show the detail" <click>
+<     "➤ TRD9DEMO01 — BAYN GY  ·  Case SO-645 / Full audit trail" <click>
+>     "➤ TRD9DEMO01  ·  Case SO-645 / Full audit trail" <click>
+== esc: 10 differing lines
+<     "TRD9DEMO02 — BATS LN  ·  Case SO-646" <display>
+>     "TRD9DEMO02  ·  Case SO-646" <display>
+<     "Cutoff\n2h 07m\n20:58 · confirmation takes 26h 04m, does not fit" <display>
+>     "Cutoff\n2h 06m\n20:58 · confirmation takes 26h 04m, does not fit" <display>
+<     "➤ TRD9DEMO02 — BATS LN  ·  Case SO-646 / Read the agent's written assessment" <click>
+>     "➤ TRD9DEMO02  ·  Case SO-646 / Read the agent's written assessment" <click>
+<     "➤ TRD9DEMO02 — BATS LN  ·  Case SO-646 / Show the detail" <click>
+>     "➤ TRD9DEMO02  ·  Case SO-646 / Show the detail" <click>
+<     "➤ TRD9DEMO02 — BATS LN  ·  Case SO-646 / Full audit trail" <click>
+>     "➤ TRD9DEMO02  ·  Case SO-646 / Full audit trail" <click>
+== so36: 8 differing lines
+<     "TRD026800 — ENGI FP  ·  Case SO-36" <display>
+>     "TRD026800  ·  Case SO-36" <display>
+<     "Cutoff\n2h 39m\n21:30 · confirmation takes 10h 14m, does not fit" <display>
+>     "Cutoff\n2h 38m\n21:30 · confirmation takes 10h 14m, does not fit" <display>
+<     "➤ TRD026800 — ENGI FP  ·  Case SO-36 / Read the agent's written assessment" <click>
+>     "➤ TRD026800  ·  Case SO-36 / Read the agent's written assessment" <click>
+<     "➤ TRD026800 — ENGI FP  ·  Case SO-36 / Full audit trail" <click>
+>     "➤ TRD026800  ·  Case SO-36 / Full audit trail" <click>
+== sup_esc: 10 differing lines
+<     "TRD9DEMO02 — BATS LN  ·  Case SO-646" <display>
+>     "TRD9DEMO02  ·  Case SO-646" <display>
+<     "Cutoff\n2h 07m\n20:58 · confirmation takes 26h 04m, does not fit" <display>
+>     "Cutoff\n2h 06m\n20:58 · confirmation takes 26h 04m, does not fit" <display>
+<     "➤ TRD9DEMO02 — BATS LN  ·  Case SO-646 / Read the agent's written assessment" <click>
+>     "➤ TRD9DEMO02  ·  Case SO-646 / Read the agent's written assessment" <click>
+<     "➤ TRD9DEMO02 — BATS LN  ·  Case SO-646 / Show the detail" <click>
+>     "➤ TRD9DEMO02  ·  Case SO-646 / Show the detail" <click>
+<     "➤ TRD9DEMO02 — BATS LN  ·  Case SO-646 / Full audit trail" <click>
+>     "➤ TRD9DEMO02  ·  Case SO-646 / Full audit trail" <click>
