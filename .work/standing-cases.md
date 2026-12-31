@@ -66,3 +66,7 @@ Written by id: the case's `tradeID` and `desk`; the assessment comment's text; o
 | 46 | TRD040366 AUDJPY 1M FWD, SELL, Delta Securities, ETF_MM, 80.8M AUD, 92%, lag 3.41 | TRD045847 MBG GY (Mercedes-Benz Group AG), SELL, Delta Securities, 128.6K EUR, 400 shares, 92%, lag 1.38 | Unscored, so no timing verdict. Same counterparty, same probability. |
 
 Sentences rewritten because they no longer held: case 44's "barely half an hour of margin" (now "almost no margin") and "The notional is the largest on the book by a wide margin" (removed; "on this timing and this size" became "on this timing"); case 45's "and the notional is large for the desk; those two facts" (now "; that, not the timing,"). The counterparty sentences of 44 and 45 name the new counterparties and rates.
+
+## Owners, from 2026-12-31 (`prompts/047`)
+
+Alex Analyst: 36, 38, 47, 49 (and 41 and 42, resolved). Sam Supervisor: 39, 40, 43 (given that day, `assignee` only, by id, no event) and 45. Nobody: 37, 44, 46, 48, 50, 51, 52.

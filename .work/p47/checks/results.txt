@@ -1,0 +1,44 @@
+prompts/047 checks, 2026-12-31 (17:15 to 17:40 UTC). Design account = scott.thorn@appian.com
+(member of SO Supervisors). sail outputs are beside this file; each names its account.
+
+1  SO_assigneeForCase     design account, testRule, before any Prepare, on run 133's cases:
+                          SO-660 + ANALYST alex.analyst; SO-661 + ESCALATE sam.supervisor;
+                          SO-44 + ANALYST null; SO-660 + STRAIGHT_THROUGH null; SO-36 + ESCALATE null
+                          (already Alex's). The same five and three more (SO-44 + ESCALATE Sam, a case
+                          that does not exist null) through validateExpression, with one expectation
+                          wrong on purpose (SO-661 + ANALYST expected Sam): 7 PASS, that row FAIL.    PASS
+2  Prepare using both     run 134, process 536926279. SO-665 (main) Pending Analyst 0.40, Alex, one
+                          Assigned event; SO-666 Escalated 0.25, Sam, one Assigned event; SO-667
+                          released 0.90, nobody, none. THE OTHER TWO DID NOT GET AN AGENT ANSWER:
+                          SO-668 stayed New (node 18: "Failed to assemble tool list ... HTTP/1.1 header
+                          parser received no bytes"), SO-669 held at score 0 with no reason (so Alex's,
+                          by the rule). Console not Ready.                                     PASS for
+                          the three that ran; the whole check is run again on the last Prepare, below.
+                          LAST PREPARE: run 135, process 268493079, loaded 12:34 PM ET. SO-670 Pending
+                          Analyst 0.50, Alex, one Assigned event (no user); SO-671 Escalated 0.25, Sam,
+                          one Assigned event (no user); SO-672, SO-673, SO-674 released at 0.92, 0.90,
+                          0.90, nobody, no Assigned event. READY.                              PASS
+3  watchlist, Alex        c3_wl.txt (run 134): the main case's Next step cell "Approve the plan /
+                          Alex Analyst"; no "Unassigned" on its row.                              PASS
+4  main case, Alex        c4_main.txt, c4_audit.txt (SO-665): "desk EQ_FLOW · with Alex Analyst";
+                          "Assigned to Alex Analyst." after the agent's row and before "Now"; in the
+                          audit trail "Assigned   31 Dec 12:29 / Assigned to Alex Analyst"; Approve Plan
+                          offered.                                                                 PASS
+5  approve as drafted     c5_submit.txt (process 54416, initiator alex.analyst, 17:31:18Z), then a fresh
+                          read, c5_closed.txt (17:32:2xZ): "the case closed itself as Settled - Borrow
+                          Executed", still "with Alex Analyst".                                    PASS
+6  escalated case, Sam    c6_esc.txt (SO-666), c6b_esc.txt (SO-671): "with Sam Supervisor"; "Assigned to
+                          Sam Supervisor." after the escalation row; the page data holds the pane's own
+                          Record Disposition button beside the header's (counted on SO-671).       PASS
+7  Analyst Queues, Sam    c7_sup.txt, run 134, main case closed: Sam 5, Unassigned 7, Alex 5, 17 in all.
+                          Expected 5, 6, 4, 15. The two extra are SO-668 (New, nobody) and SO-669 (held,
+                          Alex), the two agent failures. Without them it is the expected count.
+                          c7b_sup.txt, run 135, main case still open: Sam 5, Unassigned 6 (SO-37, 44,
+                          46, 48, 51, 52), Alex 5 (SO-36, 38, 47, 49 and the main case), 16 in all. One
+                          less for Alex when the main case closes gives 6, 4, 5, 15.
+                          PASS, by the two reads together; the exact 15 was not on a screen.
+8  released case, Sam     c8_released.txt (SO-667): "desk EQ_FLOW" alone, no Assigned row.          PASS
+
+Renders: SO_caseStory (SO-660, no Assigned row, no error), SO_caseDetail (SO-36, "desk EQ_FLOW · with
+Alex Analyst", no Assigned row although a person's Assigned event 113 is on the case, no error).
+Agent nodes 16, 17, 18: agent_nodes_after_each_write.txt.

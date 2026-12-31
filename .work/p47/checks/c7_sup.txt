@@ -1,0 +1,92 @@
+$ sail --data-dir ~/.sail-sam.supervisor load settlement-ops Supervisor --fresh   (as sam.supervisor via sail, 2026-12-31T17:32:22Z; wall time 4.03 s; exit 0)
+✓ Loaded settlement-ops page KcBgbw
+
+On screen there are 11 actions you can take and 75 read-only values:
+    "Supervisor Command    4 desks  ·  settlement cycle Thu 31 Dec  ·  T+1" <display>
+    "Predictions live from Databricks  ·  house view across 4 desks  ·  22 cases in scope  ·  read 12:32:19" <display>
+    "PENALTIES AVOIDED · LAST 30 DAYS · USD EQ.\n$224.3K" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇" <display>
+    "56% of the ~$403.8K this book loses to fails in a month" <display>
+    "PREDICTED FAILS PREVENTED · LAST 30 DAYS\n188" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇" <display>
+    "of 213 cases closed · 25 settled late" <display>
+  [Straight-through, last 30 days]
+    "63%" <display>
+    "target 60" <display>
+    "STRAIGHT-THROUGH · LAST 30 DAYS" <display>
+    "134 of 213 cases closed with no analyst" <display>
+    "4 wks" <display>
+    "→" <display>
+    "3 wks" <display>
+    "→" <display>
+    "2 wks" <display>
+    "→" <display>
+    "last 7 days" <display>
+    "▲ 9 points in four weeks · gate held at 80 throughout" <display>
+    "17" <display>
+    "Predicted fails — open\n1 carried over · avg 7.9d late" <display>
+    "249.2M USD eq." <display>
+    "Value at risk\nacross 17 open items" <display>
+    "6" <display>
+    "Inside critical window\ncutoff within 4h · 51.7M USD eq." <display>
+    "4" <display>
+    "Escalations awaiting action\noldest waiting 6h 32m · SLA 1h" <display>
+    "CUTOFF RUNWAY — NEXT 12 HOURS" <display>
+    "199.6M USD eq. at risk, settling by hour" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "36.6M" <display>
+    "15:00" <display>
+    "15.1M" <display>
+    "16:00" <display>
+    "·" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "71.6M" <display>
+    "21:00" <display>
+    "9.7M" <display>
+    "22:00" <display>
+    "27.8M" <display>
+    "23:00" <display>
+    "38.8M" <display>
+    "■ Predicted fail, unresolved (darker = more)     ■ In remediation     ·     49.6M outside the window: 1 past cutoff, 2 settling later" <display>
+    "EXPOSURE BY DESK" <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Desk, Open, Value at risk, Inside 4h, Esc., STP | EQ_FLOW, 13, ▇▇▇▇▇▇▇▇▇▇▇▇  229.7M, 4, 3, 51% | FX_DESK, 2, ▇▇▇▇▇▇▇▇▇▇▇▇  3.3M, 2, 0, 72% | +2 more on this page" [READONLY]
+    "House   17 open  ·  249.2M USD eq.  ·  6 inside 4h  ·  4 escalated  ·  63% straight-through" <display>
+    "ANALYST QUEUES" <display>
+    "open work, by who holds it · 17 in queue across 3 holders" <display>
+    "Sam Supervisor   EQ_FLOW · FX_DESK · CREDIT\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   5 open  ·  oldest 6.8h  ·  2 inside 4h" <display>
+    "Unassigned   EQ_FLOW · FX_DESK · ETF_MM\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   7 open  ·  oldest 1.3h  ·  3 inside 4h" <display>
+    "Alex Analyst   EQ_FLOW\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   5 open  ·  oldest 1.3h  ·  1 inside 4h" <display>
+    "ASK ACROSS THE BOOK" <display>
+    "Answers computed in Snowflake over all 50,000 trades — nothing copied, nothing synced." <display>
+    "Who has the highest fail rates?" <click>
+    "Whose fails run the longest?" <click>
+    "How much notional is at risk, by currency?" <click>
+    "Answers are computed live in Snowflake and take 20–40 seconds." <display>
+    "Pick a question above, or ask your own." <display>
+    "⌗ TextField" <text> — TextField, unnamed by the app
+    "Ask" <click>
+    "OPEN FAILS BY PREDICTED REASON" <display>
+    "predicted reasons" <display>
+    "Insufficient securities\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   3  ·  103.0M" <display>
+    "Funding gap\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   10  ·  112.1M" <display>
+    "Operational error\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   2  ·  13.4M" <display>
+    "Counterparty default\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇   2  ·  20.7M" <display>
+    "Funding gap leads the open book at 10 of 17 — treasury timing is the constraint." <display>
+    "ESCALATIONS AWAITING SUPERVISOR   held by the agent or referred by an analyst · oldest first" <display>
+    "4 open" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Desk, Fail reason, Value, Why escalated, Waiting | TRD030318, HOLN SW   Holcim AG, EQ_FLOW, Funding gap, 4.9M CHF, Confirmation lag exceeds window 1.2h lag · cutoff passed at 07:00 — fail management, not remediation, 6h 32m | TRD028734, LGEN LN   Legal & General Group PLC, CREDIT, Counterparty default, 7.6M GBP, Credit decision required counterparty-default cases route to a human regardless of score, 1h 02m | +2 more on this page" [READONLY]
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

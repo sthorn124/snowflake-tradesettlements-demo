@@ -9248,7 +9248,7 @@ Written by `.work/gen/p42_build.py` (the case screen; `SO_caseStory`, `SO_caseMo
 ### Promotion candidates (staging)
 - **STAGED, gate 1 (one browser reading, one site): in a record-action dialog whose height is AUTO, `a!formLayout`'s `isButtonFooterFixed` and `isTitleBarFixed` have no effect; the dialog itself scrolls, footer included.** Supersedes, if it holds, the Form Layout page's "default in a dialog". Working form not measured (a fixed dialog height). *Trigger: the first record-action dialog given a fixed height, or the next form taller than its AUTO dialog.*
 - **STAGED, gate 1 (a class swap in one page): `a!cardGroupLayout` with `fillContainer` true lays out as a grid whose column count follows `cardWidth`; in 788 px, MEDIUM is one column and NARROW_PLUS two.** Re-verify per instance and per width. Adds a measurement to the staged amendment of `sail/cardgroup-levels-heights` (session 28). *Trigger: Scott setting `SO_EVIDENCE_CARD_WIDTH`, or the next card group sized for two a row.*
-- **STAGED, gate 1 (two pages, sessions 34 and 36): sail's listing names a related action once when a header shortcut and an in-page `a!recordActionField` share its name; count the buttons in the stored page data.** *Trigger: the next check that a pane's action button is present or absent.*
+- **[TRIGGER FIRED session 43: seen a third time, RE-STAGED there] STAGED, gate 1 (two pages, sessions 34 and 36): sail's listing names a related action once when a header shortcut and an in-page `a!recordActionField` share its name; count the buttons in the stored page data.** *Trigger: the next check that a pane's action button is present or absent.*
 - **Project note, not portable:** the Playwright MCP writes page snapshots and console logs into `.playwright-mcp/` under the working directory. In a public repo they are deleted and ignored.
 - **Carried, trigger fired with nothing to rule: the versioned function names.** All eight sources read from NY equal their repo copies, and all eight saved sources read back equal to the generated files.
 - **Carried, exercised in its working form:** the sail grid selection (deselect, then select the second row).
@@ -9737,5 +9737,70 @@ Promotion candidates: 1 found, listed; 10 carried, not exercised; none promoted.
 TODO changes:
 - **Closed (✅ 2026-12-30):** "The main case's client delivery can fall on a weekend or a market holiday".
 - **Added:** "The settlement calendar's list of closing days ends in December 2028".
+
+**Promotion checkpoint: current through this entry.**
+
+## 2026-12-31 — Phase 12 session 43: `prompts/047`, a case that needs a person gets an owner (Claude Code)
+
+### Summary
+**All four parts built, all eight checks passed.** Triage now gives the main case to Alex Analyst and an escalated case to Sam Supervisor, logs it as an Assigned event, and the case screen names the owner. Two agent calls failed on the first Prepare (run 134), before any changed node; the second (run 135) was clean and NY is left on it, READY.
+
+### Scope
+- **Dev MCP updated mid-session.** At the start every call was refused: NY's plugin had moved to 26.9.40 and the local server was 26.9.35. The session stopped (core §2). Scott downloaded the bundle; the server in `~/appian-dev-mcp-server` is now 26.9.40, build `20261215-222945`, and `getDevMcpVersionInfo` says both halves match. The old install is `~/appian-dev-mcp-server-rollback-20261207-185142`. The session first installed the new build under a dated name; Scott corrected that (the new build always takes the plain name, the old one gets the date) and it was swapped back. Toolchain §1 still pins 20260930-110421. Still on 26.9.35: `~/.claude/skills/appian` and the workspace copy `sail` runs from.
+- **Identity:** `scott.thorn@appian.com`, member of `SO Supervisors`; readbacks full-scope. `listRecordTypes` returned the application's 20 types; the tool count was not taken.
+- **Groups read back:** `SO Users` directly holds `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Supervisors` 12 users, `sam.supervisor` and the design account among them; `SO Analysts` `alex.analyst` only. `SO Demo Admins` members not read.
+- **sail** as `alex.analyst` (`~/.sail-alex.analyst`) and `sam.supervisor` (`~/.sail-sam.supervisor`), both live by hand; the preflight script reports an error for both because it passes the whole site-stub cell.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** **Prepares:** two (runs 134 and 135, both); a third press was refused by the console's own lock. **Renders:** one of `SO_caseStory`, one of `SO_caseDetail`. **Approvals:** one, as Alex, on SO-665.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** the pack's `SKILL.md`; appian-supplemental `SKILL.md`. The pack's `process-models.md` was compared between the two builds, not read in full.
+- **Live against repo, before any change:** `SO_caseDetail` and `SO_caseStory` equal; nodes 20, 30 and 40 equal to their generator; node 43 differs only in `round_26r11` and `todecimal_26r9`. The session went on from the live sources.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_EQ_FLOW_ANALYST` | new, 1 | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651779`, Text, `alex.analyst` |
+| `SO_SUPERVISOR_ON_DUTY` | new, 1 | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651785`, Text, `sam.supervisor` |
+| `SO_assigneeForCase` | new, 1 | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651791`. Inputs `caseId`, `lane`; returns a User or null |
+| `SO_triageCase` | 83.0 → 90.0 | 84 the variable `assignTo`; 85 node 19 "Who gets this case?"; 86 node 13's flow to it; 87 and 88 nodes 20 and 40 write `assignee`; 89 and 90 nodes 23 and 43 write the Assigned event. Outline `.work/pm_SO_triageCase.md` |
+| `SO_caseDetail` | 48 → 49 | The strip's line two names the owner |
+| `SO_caseStory` | 7 → 8 | The "Assigned to <Name>." row |
+| `SO Settlement Case` rows 39, 40, 43 | | `assignee` `sam.supervisor`, written by id, nothing else, no event. 36, 38, 47, 49 already read `alex.analyst` and were not written |
+
+Security of the three new objects read back: administrator `SO Administrators`, the rules folder's viewer groups inherited, as the folder's other rules. No query was added to the case screen. The other six generated pieces came out equal to the deployed copies and were not saved.
+
+### Verified (`.work/p47/checks/results.txt`)
+- **The rule:** five cases through `testRule` on run 133's cases before any Prepare; eight through `validateExpression` with one expectation wrong on purpose, which alone failed.
+- **Run 135:** SO-670 held at 0.50, Alex, one Assigned event; SO-671 escalated at 0.25, Sam, one; SO-672, SO-673 and SO-674 released at 0.92, 0.90, 0.90, nobody, none. READY.
+- **As `alex.analyst` via sail:** the watchlist's "Approve the plan / Alex Analyst"; the main case's strip, row and audit entry; Approve Plan offered. Approved as drafted (process 54416, initiator `alex.analyst`): the case closed itself as Settled - Borrow Executed and is still Alex's.
+- **As `sam.supervisor` via sail:** the escalated case "with Sam Supervisor", its row, Record Disposition in the pane; the released case "desk EQ_FLOW" alone.
+- **Analyst Queues:** 7 unassigned, 5 Alex, 5 Sam on run 134 with the main case closed, two over the expected 6, 4, 5: SO-668 and SO-669, the failed agent calls. 6, 5, 5 on run 135 with the main case open, which is the expected count plus that case.
+- **Nodes 16, 17 and 18** compared whole with the read before the change after each write: equal every time.
+- **Readback:** the three deployed sources equal `.work/p47/`'s.
+
+### Not verified, and why
+- **The strip's one line and height, and how the longer "What happened" reads:** browser only; in `TODO.md`.
+- **A held case on another desk going through triage, and a case already owned going through triage:** the demo's five stories are all on EQ_FLOW and unowned. The rule was checked for both.
+- **Snowflake-only and Databricks-only loads:** the two Prepares allowed were both.
+- **Why SO-669 scored 0:** its process does not show in `listProcessInstances`.
+
+### Deviations
+- **Nodes 16, 17 and 18 were read once for two writes** (85.0 and 86.0, creating node 19 and pointing node 13 at it), so the new node was not left with no incoming flow; once after every other write.
+- **Looking for SO-669's process by guessing ids,** the session read two finished process instances of another application (read only). It stopped there.
+
+### Findings
+- **Two of five agent calls failed on run 134.** SO-668: "Failed to start agent run for agent with UUID: a0daf7d9-…: Failed to assemble tool list …: java.io.IOException: HTTP/1.1 header parser received no bytes"; the process stays active at node 18 and the case New. SO-669: score 0, no `scoreReason`, held, so given to Alex. The model has no path for a failed agent node. In `TODO.md`, with a possible build.
+- **The console's lock runs five minutes from the load, not from the press.**
+
+### Promotion candidates (staging)
+- **[STAGED, gate 1: one session] From 26.9.40 process-model writes take no coordinates; the plugin draws the node.** Working form to insert a step between A and B: create it with its flow to B, then point A at it. The client kept the old schema, with `coordinates` required, until its tools were reloaded. Trigger: the next node created over the Dev MCP. Home: appian-supplemental `references/process-models.md`.
+- **[STAGED, gate 1: one observation] An Execute AI Agent v2 node whose tool connection fails to open leaves the process ACTIVE with the error on the node, not completed with `Success` false.** Trigger: the next agent run that fails. Home: appian-supplemental `references/ai-agents.md`.
+- **[TRIGGER FIRED, RE-STAGED at gate 1] sail's listing names a related action once** when the header and the page both hold it (sessions 34 and 36). Seen again on the escalated case: one line in the listing, two buttons in the stored page data. Three pages, one application. Trigger: the same check in another application.
+- **Carried, not exercised:** session 42's staged entry and its other nine carried ones.
+
+Promotion candidates: 2 found, listed; 1 re-staged; 10 carried, not exercised; none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-31):** "The main case shows Unassigned".
+- **Added:** "An agent call that fails leaves a demo case unfinished", "Put "an owner" back in the 15-minute script", "Two looks for Scott at the owner's name", "Two copies of the Appian tooling are still on the previous build".
 
 **Promotion checkpoint: current through this entry.**

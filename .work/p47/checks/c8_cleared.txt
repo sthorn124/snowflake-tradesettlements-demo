@@ -1,0 +1,168 @@
+$ sail --data-dir ~/.sail-sam.supervisor interact settlement-ops '➤ Show the 11 cleared trades'   (as sam.supervisor via sail, 2026-12-31T17:31:28Z; wall time 2.08 s; exit 0)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "➤ Show the 11 cleared trades"  (removed)
+  - "865a8e9a5b0520d6fa9b6487180bd041" = "14:00"  (removed)
+  - "a6654326ace909167ecb57653cfa15b0" = "2\n11.8M"  (removed)
+  - "3cebd5d28cfc0e5f46ba08fd09c4ecf7"  (removed)
+  - "2e90249a24f9a60f94256755e9b6ec38" = "15:00"  (removed)
+  - "d75acfa12955e14d0365d8cbf1efd167" = "4\n35.3M"  (removed)
+  - "53e6b543ba0d4113dd25c67d87e713d8" = "20:00"  (removed)
+  - "934cbfd49a9b044b54315111b9029987" = "3\n71.6M"  (removed)
+  - "cd53b72e04d7665f2e118a1a366d9deb" = "22:00"  (removed)
+  - "a800011879d6b4cf00b3e4cbd10236cc" = "2\n27.8M"  (removed)
+  - "683e365ec8242b1122922093acfbef93"  (removed)
+  - "a305e01f3a7864beda486e711f333cb1" = "23:00"  (removed)
+  - "e65f8d59e2f634a1b72af887a38eb2d4" = "1\n27.8M"  (removed)
+  + "➤ Hide the 11 cleared trades"  (added)
+  + "25a62d1a05fc5b8e0e364cbc357183e3" = "10 scored low risk by Databricks, no case opened   ·   1 released by the agent   ·   11 of 15 without analyst touch"  (added)
+  + "1e382bfa8a7bf30960eb5b7ec30805df" = "showing 1-11 of 11 | Trade, Instrument, Counterparty, Value, Fail risk, How it cleared, Time | TRD9DEMO03, Sell IFX GY Equity · 18,400 shares, Rosewood Trust, 634.8K EUR, 72%  High, Settled - Corrected · agent, 12:29 | TRD9DEMO13, Sell BAYN GY Equity · 340,000 shares, Vertex Holdings, 18.8M EUR, 45%  Medium, Scored low risk, no case, 12:28 | +9 more on this page"  (added)
+  + "⤴ TRD9DEMO03"  (added)
+  + "aa504087788932b327253b19d8f579cf" = "14:00"  (added)
+  + "94736a28382a7096ad7be0ffb9fe3ccc" = "2\n11.8M"  (added)
+  + "64a3c303667a6c0444aec2462de5d05c"  (added)
+  + "733c81ca766b3830c1b8f523318a17e9" = "15:00"  (added)
+  + "ab67f65ad73d2be6410b2666f265d245" = "4\n35.3M"  (added)
+  + "dda441efea95489fc3487da76d382b50" = "20:00"  (added)
+  + "42e60b23583a94136d73eda0902d5e5b" = "3\n71.6M"  (added)
+  + "b3a82cfe90734be41c3b69febfac68c9" = "22:00"  (added)
+  + "cb9eb5ba44405f3011ddb7186fe2fd20" = "2\n27.8M"  (added)
+  + "e1a58d59755f6382fdab83c68919fff8"  (added)
+  + "943f998c83d8d6fee5119c57689f5544" = "23:00"  (added)
+  + "4d47078ef4c63209ca2d109c5bf23daf" = "1\n27.8M"  (added)
+  values (6 component(s), 7 propert(ies)):
+    RichTextItem [8bdede98740928786dc8ffbc0b292e19]
+      text: ·  last read 12:31:14  ·  refreshes every 30s -> ·  last read 12:31:26  ·  refreshes every 30s
+    RichTextItem [03b9a1da27592cdd5e106f7589248aae]
+      text: Show the 11 cleared trades -> Hide the 11 cleared trades
+    RichTextDisplayField [a8225637e03e2b3c32509b8002ce0902]
+      tooltip: below the 80 release gate -> (empty)
+    RichTextItem [344bf6cf46388d3f211f089b354d8768]
+      color: #96590A -> #1B2330
+      text: Held · 40 -> Proposed
+    IconWidget [8ab89309d607c51119d8c9d6bad0c9dc]
+      color: #A8322A -> #B4BCC8
+    RichTextItem [3686b124ff054cc0e2f833a9680b280d]
+      text: Approve the plan -> Waiting on Stock Loan
+  Everything currently on screen is listed below.
+
+On screen there are 22 actions you can take and 65 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Thu 31 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 12:31:26  ·  refreshes every 30s" <display>
+    "18" <display>
+    "Predicted fails — open\n14 need action · 4 escalated" <display>
+    "269.4M USD eq." <display>
+    "Value at risk\nacross 18 open items" <display>
+    "7" <display>
+    "Inside critical window\ncutoff within 4h · 71.9M USD eq." <display>
+    "11" <display>
+    "Straight-through today\n11 of 15 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  12:28 today  ·  15 trades on your desk" <display>
+    "10 scored low by Databricks   1 released by the agent   3 need review   1 escalated     Hide the 11 cleared trades" <display>
+    "➤ Hide the 11 cleared trades" <click>
+    "10 scored low risk by Databricks, no case opened   ·   1 released by the agent   ·   11 of 15 without analyst touch" <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-11 of 11 | Trade, Instrument, Counterparty, Value, Fail risk, How it cleared, Time | TRD9DEMO03, Sell IFX GY Equity · 18,400 shares, Rosewood Trust, 634.8K EUR, 72%  High, Settled - Corrected · agent, 12:29 | TRD9DEMO13, Sell BAYN GY Equity · 340,000 shares, Vertex Holdings, 18.8M EUR, 45%  Medium, Scored low risk, no case, 12:28 | +9 more on this page" [READONLY]
+        handle: "⇅ 10 / Trade"
+        handle: "⇅ 10 / Instrument"
+        handle: "⇅ 10 / Counterparty"
+        handle: "⇅ 10 / Value"
+        handle: "⇅ 10 / Fail risk"
+        handle: "⇅ 10 / How it cleared"
+        handle: "⇅ 10 / Time"
+    "⤴ TRD9DEMO03" <navigate> — opens a record view
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "12:00" <display>
+    "·" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "2\n11.8M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "15:00" <display>
+    "4\n35.3M" <display>
+    "➤ 4" <click>
+    "16:00" <display>
+    "·" <display>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "3\n71.6M" <display>
+    "➤ 3" <click>
+    "21:00" <display>
+    "·" <display>
+    "22:00" <display>
+    "2\n27.8M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n27.8M" <display>
+    "➤ 1" <click>
+    "0 past cutoff · 2 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (14)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here." <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-6 of 6 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030857, Sell AAPL US Equity · Apple Inc, Quartz Bank, 1.3M USD, 80% Critical ▇▇▇▇▇▇▇▇▇▇, Proposed Chase counterparty for funding, 1h 58m 14:30, Record the disposition Sam Supervisor | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 28m 14:00, Agent assessing Unassigned | +4 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☑ NEEDS YOUR ACTION / TRD030857"
+        handle: "☐ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD000774"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD021300"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030857" <navigate> — opens a record view
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD000774" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD021300" <navigate> — opens a record view
+    "showing top 6 by priority     View all 14" <display>
+    "➤ View all 14" <click>
+    "ESCALATED — WITH SUPERVISOR (4)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 3" <grid> — GridField, unnamed by the app = "showing 1-4 of 4 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 07:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 14:59 | +2 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD028734" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "S  AAPL US" <display>
+    "1h 58m\nto cutoff · 14:30" <display>
+    "Apple Inc" <display>
+    "Position\nSELL 7,800 shares" <display>
+    "Counterparty\nQuartz Bank" <display>
+    "Value\n1.3M USD" <display>
+    "Settles\nThu 31 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   1h 58m <display> = "100%"
+    Broker confirmation lag   0h 30m <display> = "25%"
+    "Fits the window — confirmation takes 0.5h against 2.0h remaining, completing about 1.5h before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n80%  ·  Critical tier" <display>
+    "Predicted reason\nFunding gap" <display>
+    "Counterparty fail history  \n19.0%  ·  12 mo  ·  High tier" <display>
+    "RECOMMENDED ACTION\nChase counterparty for funding" <display>
+    "Held for review\nConfidence 72 of 100, releases on its own at 80" <display>
+    "▇▇▇▇▇▇▇▇▇▇▇▇┃▇▇▇" <display>
+    "Fail Prevention AI Agent  ·  11:30" <display>
+    "Why\nThe buyer is short the cash to pay." <display>
+    "⤴ RECOMMENDED ACTION" <navigate> — opens a record view
+    record actions <display> = "none available to you"
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)

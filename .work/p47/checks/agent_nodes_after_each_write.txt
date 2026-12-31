@@ -1,0 +1,30 @@
+after variable
+node 16 Execute SO_TriageAgentDatabricks: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 17 Execute SO_TriageAgent: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 18 Execute SO_TriageAgentBoth: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+other nodes that differ from before: [] | nodes gone: [] | variables: 30
+after node19+node13
+node 16 Execute SO_TriageAgentDatabricks: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 17 Execute SO_TriageAgent: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 18 Execute SO_TriageAgentBoth: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+other nodes that differ from before: [13, 19] | nodes gone: [] | variables: 30
+after node20
+node 16 Execute SO_TriageAgentDatabricks: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 17 Execute SO_TriageAgent: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 18 Execute SO_TriageAgentBoth: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+other nodes that differ from before: [20, 13, 19] | nodes gone: [] | variables: 30
+after node40
+node 16 Execute SO_TriageAgentDatabricks: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 17 Execute SO_TriageAgent: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 18 Execute SO_TriageAgentBoth: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+other nodes that differ from before: [20, 40, 13, 19] | nodes gone: [] | variables: 30
+after node23
+node 16 Execute SO_TriageAgentDatabricks: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 17 Execute SO_TriageAgent: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 18 Execute SO_TriageAgentBoth: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+other nodes that differ from before: [20, 23, 40, 13, 19] | nodes gone: [] | variables: 30
+after node43
+node 16 Execute SO_TriageAgentDatabricks: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 17 Execute SO_TriageAgent: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+node 18 Execute SO_TriageAgentBoth: EQUAL; caseContext=['=pv!caseContext']; 11 agent outputs mapped
+other nodes that differ from before: [20, 23, 40, 43, 13, 19] | nodes gone: [] | variables: 30

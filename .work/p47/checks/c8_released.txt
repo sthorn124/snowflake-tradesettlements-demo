@@ -1,0 +1,86 @@
+$ sail --data-dir ~/.sail-sam.supervisor navigate settlement-ops TRD9DEMO03   (as sam.supervisor via sail, 2026-12-31T17:31:31Z; wall time 3.47 s; exit 0)
+✓ Followed "TRD9DEMO03" → record view: TRD9DEMO03
+  "sail back settlement-ops" returns to the previous UI.
+
+On screen there are 10 actions you can take and 70 read-only values:
+    "TRD9DEMO03  ·  Case SO-667" <display>
+    "⤴ Add Comment" <navigate> — opens a related action form
+    "S  Infineon Technologies AG  IFX GY  ·  SELL 18,400 shares  ·  634.8K EUR" <display>
+    "desk EQ_FLOW" <display>
+    "Counterparty\nRosewood Trust\nthe buyer" <display>
+    "Fail probability\n72%  High\npredicted: operational error" <display>
+    "Cutoff\nResolved\ncutoff 31 Dec 21:29" <display>
+    "RESOLUTION" <display>
+    "Disposition\nSettled - Corrected" <display>
+    "Resolved by" <display>
+    "Fail Prevention AI Agent" <display>
+    "Resolved\n31 Dec 12:29" <display>
+    "Against cutoff\nResolved 8h 59m before cutoff" <display>
+    "Penalties avoided (est.)\n~630 EUR\nat 9.9 days late, this counterparty's average" <display>
+    "Agent's proposal\nAgent proposed Correct & resubmit at confidence 90 of 100; 80 or more releases on its own. Released by the agent without analyst review." <display>
+    "Fail Prevention AI Agent" <display>
+    "assessed this case 31 Dec 12:29" <display>
+    "THE AGENT'S CONFIDENCE IN THIS FIX" <display>
+    "90 of 100" <display>
+    "▇▇▇▇▇▇▇▇┃▇▇\nreleases on its own at 80" <display>
+    "Why this score: Nothing in the case facts counted against this fix." <display>
+    "Read the agent's written assessment" <display>
+    "➤ TRD9DEMO03  ·  Case SO-667 / Read the agent's written assessment" <click>
+    "APPIAN'S RULE\nReleased with no analyst\nA score of 80 or more releases on its own." <display>
+    "The fix\nThe instruction has an error on our side." <display>
+    "Correct & resubmit" <display>
+    "PENALTY AVOIDED\n~630 EUR\npaid by us, at 9.9 days late, this counterparty's average" <display>
+    "EACH DAY LATE\n~63 EUR\nCSDR-style accrual" <display>
+    "WHAT THE SCORE AND THE FIX ARE BASED ON   3 answers, gathered at 12:29" <display>
+    "Show the detail" <display>
+    "➤ TRD9DEMO03  ·  Case SO-667 / Show the detail" <click>
+    "Appian · Past cases" <display>
+    "9 of 9\npast cases were corrected and resubmitted." <display>
+    "Snowflake · Cortex Agent" <display>
+    "49\nsettlement fails for Rosewood Trust" <display>
+    "Databricks · Genie" <display>
+    "Counterparty risk\nis the top driver" <display>
+    "CLOSED\nThe agent released it at 12:29.\nNo analyst touched it." <display>
+    "What happened" <display>
+    "12:29" <display>
+    "Case opened. Databricks scored the trade 72% likely to fail." <display>
+    "12:29" <display>
+    "The Fail Prevention AI Agent assessed the case and proposed the fix." <display>
+    "12:29" <display>
+    "The Fail Prevention AI Agent released it. No analyst touched it." <display>
+    "Full audit trail" <display>
+    "➤ TRD9DEMO03  ·  Case SO-667 / Full audit trail" <click>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "Trade details" <display>
+    "TRADE & COUNTERPARTY" <display>
+    "live read" <display>
+    "TRADE" <display>
+    "Trade date\nWed 30 Dec" <display>
+    "Settles\nThu 31 Dec  T+1" <display>
+    "Desk\nEQ_FLOW" <display>
+    "Broker confirmation lag\n0h 45m" <display>
+    "SETTLEMENT" <display>
+    "ISIN\nDE000443E593" <display>
+    "Settles at\nClearstream (CBF)" <display>
+    "Matched\nYes  ·  30 Dec 13:05" <display>
+    "Asset class\nEquity" <display>
+    "COUNTERPARTY" <display>
+    "Name\nRosewood Trust" <display>
+    "Region\nEMEA" <display>
+    "Risk tier\nLow" <display>
+    "12-mo fail rate \n2.2%" <display>
+    "Ops contact\nRosewood Trust Settlements\n+44 20 1328 3337" <display>
+    "EXPOSURE IF FAIL" <display>
+    "Each day this trade settles late\n~63 EUR / day\nCSDR-style penalty, paid by us" <display>
+    "Expected penalty\n~630 EUR\nat 9.9 days late, this counterparty's average" <display>
+    "Onward deliveries\nNone in the next 2 cycles\nA fail stays contained to this settlement." <display>
+    "Rosewood Trust's 13 past fails for this reason accrued about 96.3K USD eq. in penalties." <display>
+    "ROSEWOOD TRUST — RECENT SETTLEMENT FAILS" <display>
+    "live read" <display>
+    "⌗ GridField" <grid> — GridField, unnamed by the app = "showing 1-5 of 5 | Date, Trade, Instrument, Reason, Value | Sun 6 Jul, TRD037054, JAGLR 0.968 06/30, Counterparty default, 2.4M GBP | Thu 26 Jun, TRD037480, T 1.345 04/36, Funding gap, 2.6M USD | +3 more on this page" [READONLY]
+    "5 most recent · 0 of 5 on operational error — a different pattern from this case" <display>
+  (full UI: /Users/scott.thorn/.sail-sam.supervisor/settlement-ops-ui-concise.yaml)
