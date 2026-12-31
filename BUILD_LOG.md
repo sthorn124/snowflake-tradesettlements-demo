@@ -9792,7 +9792,7 @@ Security of the three new objects read back: administrator `SO Administrators`, 
 - **The console's lock runs five minutes from the load, not from the press.**
 
 ### Promotion candidates (staging)
-- **[STAGED, gate 1: one session] From 26.9.40 process-model writes take no coordinates; the plugin draws the node.** Working form to insert a step between A and B: create it with its flow to B, then point A at it. The client kept the old schema, with `coordinates` required, until its tools were reloaded. Trigger: the next node created over the Dev MCP. Home: appian-supplemental `references/process-models.md`.
+- **[TRIGGER FIRED session 44: held again, RE-STAGED there] [STAGED, gate 1: one session] From 26.9.40 process-model writes take no coordinates; the plugin draws the node.** Working form to insert a step between A and B: create it with its flow to B, then point A at it. The client kept the old schema, with `coordinates` required, until its tools were reloaded. Trigger: the next node created over the Dev MCP. Home: appian-supplemental `references/process-models.md`.
 - **[STAGED, gate 1: one observation] An Execute AI Agent v2 node whose tool connection fails to open leaves the process ACTIVE with the error on the node, not completed with `Success` false.** Trigger: the next agent run that fails. Home: appian-supplemental `references/ai-agents.md`.
 - **[TRIGGER FIRED, RE-STAGED at gate 1] sail's listing names a related action once** when the header and the page both hold it (sessions 34 and 36). Seen again on the escalated case: one line in the listing, two buttons in the stored page data. Three pages, one application. Trigger: the same check in another application.
 - **Carried, not exercised:** session 42's staged entry and its other nine carried ones.
@@ -9802,5 +9802,75 @@ Promotion candidates: 2 found, listed; 1 re-staged; 10 carried, not exercised; n
 TODO changes:
 - **Closed (✅ 2026-12-31):** "The main case shows Unassigned".
 - **Added:** "An agent call that fails leaves a demo case unfinished", "Put "an owner" back in the 15-minute script", "Two looks for Scott at the owner's name", "Two copies of the Appian tooling are still on the previous build".
+
+**Promotion checkpoint: current through this entry.**
+
+## 2026-12-31 — Phase 12 session 44: `prompts/048`, when the agent does not answer (Claude Code)
+
+### Summary
+**All five parts built, all eight checks passed.** A case with no agent answer after two minutes is tried once more, then goes to a person with that reason, and no score of 0 is stored that the agent did not give. The console no longer reads Ready over a main case with no plan. A real failed agent call has not been seen going through it. NY is left on run 137 (both), READY.
+
+### Scope
+- **Identity:** `scott.thorn@appian.com`, member of `SO Supervisors`; readbacks full-scope. sail as `alex.analyst` (`~/.sail-alex.analyst`); `sam.supervisor`'s session was live and only its liveness was read.
+- **Dev MCP:** 26.9.40, build `20261215-222945`, both halves. Toolchain §1 still pins 20260930-110421.
+- **Runtime server:** not called. **Deletes:** none asked for. **No throwaway object.** **Prepares:** two of the three allowed (runs 136 and 137, both). **Renders:** one of `SO_casePlanCard`, one of `SO_analystWatchlist`. **Approvals:** none.
+- **Three test cases** were created on run 136 with `SO_createTriageCase` (SO-680, 681, 682); the last Prepare cleared them.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Live against repo, before any change:** `SO_triageCase` equal to session 43's read; the three interfaces equal; `SO_demoRunState` differs only in `a!forEach_26r10` and `round_26r11`.
+- **Preconditions held:** nothing before node 14 writes the status; the triage constant's only reader was `SO_intakeRun` node 10, on a New case.
+- **The longest of the last ten triage runs was 58.6 s,** so the wait is the 120 s the prompt gave. Run 136's main case then took 70.2 s.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_triageWatch` | new, 1.0 | `0003f0f3-6df6-8000-3272-7f0000014e7a`. Waits, tries again, waits, hands off. Outline `.work/pm_SO_triageWatch.md` |
+| `SO_noAnswerHandoff` | new, 1 | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651844`. Input `caseId`; status, owner, reason and events |
+| `SO_PM_TRIAGE_WATCH` | new, 1 | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651851` |
+| `SO_triageCase` | 90.0 → 94.0 | 91 node 24 "Did the agent answer?"; 92 node 14 sent to it and also asks for status New; 93 node 14's name; 94 the model's description |
+| `SO_intakeRun` | 5.0 → 7.0 | Node 19 starts the watch after each triage |
+| `SO_demoRunState` | 8 → 9 | State NO_ANSWER and its two lines |
+| `SO_casePlanCard` | 11 → 12 | "No answer from the agent" / "It was asked twice. A person decides this case." |
+| `SO_analystWatchlist` | 37 → 38 | Agent cell "No answer" / "a person decides" |
+| `SO_watchlistPreviewRail` | 27 → 28 | "No answer from the agent" |
+
+Security read back: the model equals `SO_triageCase`'s, the rule its folder's. The other generated pieces of the case screen came out equal to the deployed copies and were not saved.
+
+### Verified (`.work/p48/checks/results.txt`)
+- **Run 136:** main case held at 0.40 (Alex), escalation at 0.30 (Sam), three released at 0.92, 0.90, 0.90; one set of events each; READY. Read again 4 min 41 s after the load: unchanged, and all five watches had ended.
+- **The second try (90 s):** started at 91 s, stored normally (0.92, released), and the watch ended without writing.
+- **The hand-off (5 s):** Pending Analyst, Alex, no score, the reason, one Assigned event. The agent's late answer (0.90) was dropped.
+- **The rule on New cases of run 137:** the main case to Alex, the escalated one to Sam with its breached window. The control failed.
+- **The gateway's condition,** six rows, and **the console's two lines,** nine rows: each control failed and every other row passed.
+- **As `alex.analyst` via sail:** the card, the pane with Record Disposition, the owner, the watchlist's row and the preview panel on the handed-off case; the main case as on session 43 but for times, score and the agent's sentence.
+- **Nodes 16, 17 and 18** equal to the read before the change. **Readback:** the five deployed sources equal `.work/p48/`'s.
+
+### Not verified, and why
+- **A real failed or empty agent call:** it cannot be forced without touching the agent nodes. The tests stand in for it by starting the watch on a case with no triage.
+- **An escalated hand-off written by the process:** the rule's answer was read; the process wrote only the held kind.
+- **The console page showing the new lines:** the rule was read, not the page.
+- **Snowflake-only and Databricks-only loads:** both Prepares were both.
+
+### Deviations
+- **Nodes 16, 17 and 18 were read once for 91.0 and 92.0** (node 24 created, then node 14 pointed at it), as session 43 did, and after every other write.
+- **The 90-second run used a new case on TRD9DEMO07,** because `SO_createTriageCase` refuses a second open case on TRD9DEMO04. Its desk is ETF_MM, so a hold would have had no owner; it was released.
+- **`SO_triageWatch` and node 19 use `start-process-6`:** the Dev MCP can no longer create `start-process-5`.
+
+### Findings
+- **A New case a person assigns by hand would say it "was asked twice".** The prompt's condition was built as written. In `TODO.md` with a fix.
+- **The hand-off lands about four and a half minutes after the load,** inside the console's five-minute limit.
+- **Descriptions left as they were:** `SO_intakeRun` and the three interfaces do not mention this change.
+
+### Promotion candidates (staging)
+- **[TRIGGER FIRED, RE-STAGED at gate 1] From 26.9.40 process-model writes take no coordinates.** Held on three models this session, and the way to insert a step (create with its flow to B, then point A at it) worked twice more. One application, one build. Trigger: the same in another application.
+- **[STAGED, gate 1: one session] `createProcessModelNode` and `createProcessModel` refuse `start-process-5` ("Unsupported node type"); `start-process-6` works and requires `ChainIntoChild` (0 for asynchronous).** Existing version 5 nodes still update. Trigger: the next Start Process node. Home: appian-supplemental `references/process-models.md`.
+- **[STAGED, gate 1: one observation] `createProcessModel` refuses a model with no terminating end event** ("A process flow never reaches a terminating end event"); the End node needs `eventProducers: [{"type": "TERMINATE"}]`. Trigger: the next model created over the Dev MCP. Home: the same file.
+- **[STAGED, gate 1: one observation] Saving a rule refuses the bare `todecimal(`** ("The function 'todecimal' is unavailable"); `todecimal_26r9(` saves. The bare `a!forEach` is accepted. Trigger: the next rule that converts to a decimal. Home: `references/expressions.md`.
+- **Carried, not exercised:** the agent node that stays ACTIVE when its tool connection fails; session 43's other carried ones.
+
+Promotion candidates: 3 found, listed; 1 re-staged; the rest carried, not exercised; none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-31):** "An agent call that fails leaves a demo case unfinished", "An agent run returned nothing, and the straight-through story was held".
+- **Added:** "A New case assigned by hand would say the agent was asked twice".
 
 **Promotion checkpoint: current through this entry.**

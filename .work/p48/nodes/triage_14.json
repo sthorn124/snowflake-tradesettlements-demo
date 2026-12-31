@@ -1,0 +1,24 @@
+{
+ "connections": [
+  {
+   "targetNodeId": 24,
+   "activityChained": false,
+   "label": "case is still New"
+  },
+  {
+   "targetNodeId": 2,
+   "activityChained": false,
+   "label": "gone or already handled - write nothing"
+  }
+ ],
+ "decision": {
+  "conditions": [
+   {
+    "expression": "if(a!isNullOrEmpty(pv!caseId), false(), not(a!isNullOrEmpty(a!queryRecordType(recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case', fields: {'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID'}, filters: a!queryLogicalExpression(operator: \"AND\", filters: {a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', operator: \"=\", value: pv!caseId), a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status', operator: \"=\", value: \"New\")}), pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1)).data)))",
+    "targetNodeId": 24,
+    "label": "case is still New"
+   }
+  ],
+  "defaultPath": 2
+ }
+}

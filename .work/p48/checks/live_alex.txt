@@ -1,0 +1,6 @@
+$ sail --data-dir ~/.sail-alex.analyst pages settlement-ops   (as alex.analyst via sail, 2026-12-31T18:07:47Z; wall time 0.36 s; exit 0)
+2 page(s) in settlement-ops:
+ *→ Watchlist (hDGI5A)
+    Cases (rYAMeQ)
+  * = default page   → = currently loaded
+  Switch with "sail load settlement-ops <page>".

@@ -1,97 +1,79 @@
-# Closeout — 2026-12-31 — prompts/047: a case that needs a person gets an owner
+# Closeout — 2026-12-31 — prompts/048: when the agent does not answer
 
-BUILD_LOG session 43. NY is prepared on both, run 135, loaded 12:34 PM ET, main case SO-670 unapproved, escalated SO-671. Ready lasts until about 1:39 PM ET.
+**All five parts are built and all eight checks passed.** A case the agent gave no answer on is tried once more after two minutes. If there is still no answer, it goes to a person, and the case says why. No score of 0 is stored that the agent did not give. **A real failed agent call has not been seen going through this:** one cannot be forced here, so the tests stood in for it with short waits.
 
-**In one paragraph.** Triage now gives the main case to Alex Analyst and an escalated case to Sam Supervisor. It logs an Assigned event, and the case screen names the owner. All four parts are built and all eight checks passed. On the first Prepare two of the five agent calls failed, before any step this session changed; the second Prepare was clean.
+NY is left on run 137 (both platforms), Ready, with the main case unapproved and the test cases gone.
+
+## Scope
+- Ran in Claude Code as `scott.thorn@appian.com` (member of `SO Supervisors`), so readbacks are full-scope. Screens were read through sail as `alex.analyst`.
+- `credits.py` was not run; it reads Kiro's records.
+- Two of the three allowed Prepares, both on both platforms. One render each of `SO_casePlanCard` and `SO_analystWatchlist`. No approval, no delete, no throwaway object. The runtime server was not called.
+
+## How it works now
+1. Intake starts a case's triage and, beside it, the new `SO_triageWatch`.
+2. The watch waits 120 seconds. If the case is still New, it starts triage again and waits another 120.
+3. If the case is still New after that, the fixed rules decide. A breached window or a counterparty default goes to the supervisor. Any other case goes to its desk's analyst, or to nobody on a desk without one.
+4. Triage writes only to a case that is still New, and only when the agent gave both text and a score. So of two tries only the first to finish writes.
+
+**The longest of the last ten triage runs was 58.6 seconds, so the wait is 120.** One run after the change took 70.2. If triage gets slower than about 100 seconds, raise the wait.
 
 ## What changed
-
-| Part | Before | Now |
+| Object | Version | Change |
 |---|---|---|
-| 1 | No rule for who owns a case | `SO_assigneeForCase`: a held EQ_FLOW case goes to Alex, an escalated case on any desk to Sam, everything else to nobody. It never replaces an owner |
-| 2 | Triage left every case unassigned | A new step, "Who gets this case?", decides once; the held and escalated lanes write the owner and an "Assigned to …" event with no user on it |
-| 3 | The strip read "desk EQ_FLOW" | "desk EQ_FLOW · with Alex Analyst", and a row "Assigned to Alex Analyst." in "What happened" |
-| 4 | Standing escalations 39, 40 and 43 had no owner | Sam's. 36, 38, 47 and 49 were already Alex's and were not written |
+| `SO_triageWatch` (process model) | new, 1.0 | The second try and the hand-off |
+| `SO_noAnswerHandoff` (rule) | new, 1 | What the hand-off writes |
+| `SO_PM_TRIAGE_WATCH` (constant) | new, 1 | Points at the new model |
+| `SO_triageCase` | 90.0 → 94.0 | New gateway "Did the agent answer?"; node 14 now asks that the case is still New |
+| `SO_intakeRun` | 5.0 → 7.0 | Node 19 starts the watch |
+| `SO_demoRunState` | 8 → 9 | State NO_ANSWER |
+| `SO_casePlanCard` | 11 → 12 | "No answer from the agent" / "It was asked twice. A person decides this case." |
+| `SO_analystWatchlist` | 37 → 38 | "No answer" / "a person decides" |
+| `SO_watchlistPreviewRail` | 27 → 28 | "No answer from the agent" |
 
-A person's own Escalate action does not change the owner; the rule runs at triage only.
+The console's two new lines:
+- "Not ready. The main case has no plan to approve. Prepare the demo again."
+- "Not ready. The agent gave no answer on a case. Prepare the demo again."
 
-## Checks
+## Checks (`.work/p48/checks/results.txt`)
+| # | Check | Result |
+|---|---|---|
+| 1 | A normal run | Pass. Five cases as before, one set of events each, Ready. Nearly five minutes after the load nothing had been written twice and all five watches had ended |
+| 2 | The second try answers | Pass at 90 seconds: started at 91 s, released at 92, the watch wrote nothing. At 5 seconds the case was handed off first, as the prompt foresaw |
+| 3 | No answer, a held case | Pass. Awaiting review, Alex, no score, the reason, one Assigned entry. The agent's late answer (90) was dropped |
+| 4 | What the rule says | Pass. Main case to Alex, escalated case to Sam. The control failed as it should |
+| 5 | Did the agent answer? | Pass, with a control |
+| 6 | The console's two lines | Pass, nine rows with a control |
+| 7 | The screens, as Alex | Pass: the card, the pane with Record Disposition, the owner, the watchlist row, the preview panel |
+| 8 | The main case, as Alex | Pass. Only times, the score and the agent's own sentence differ from the last session |
 
-| # | As | Check | Result |
-|---|---|---|---|
-| 1 | design account | The rule on five cases, before any Prepare. A second table with one expectation wrong on purpose: only that row failed | Pass |
-| 2 | design account | Run 135: main case held at 0.50, Alex, one Assigned event; escalation at 0.25, Sam, one; three released at 0.92, 0.90, 0.90, nobody, none; Ready | Pass |
-| 3 | `alex.analyst`, sail | Watchlist: "Approve the plan" with Alex Analyst under it | Pass |
-| 4 | `alex.analyst`, sail | Main case: the strip, the row between the agent's and "Now", the audit entry, Approve Plan still offered | Pass |
-| 5 | `alex.analyst`, sail | Approved as drafted; the case closed itself as Settled - Borrow Executed and is still Alex's | Pass |
-| 6 | `sam.supervisor`, sail | Escalated case: "with Sam Supervisor", the row, Record Disposition in the pane | Pass |
-| 7 | `sam.supervisor`, sail | Analyst Queues, below | Pass, over two reads |
-| 8 | `sam.supervisor`, sail | Released case: "desk EQ_FLOW" alone, no Assigned row | Pass |
-
-**Check 7.** You expected 6 unassigned, 4 Alex, 5 Sam with the main case closed.
-- **Run 134, main case closed:** 7, 5 and 5. The two extra are SO-668 (New, nobody) and SO-669 (held, Alex), the failed agent calls.
-- **Run 135, main case open:** 6, 5 and 5: the expected count plus the main case.
-
-Checks 3 to 8 ran on run 134. The evidence is in `.work/p47/checks/` (`results.txt` and the sail outputs).
-
-## The failed agent calls
-
-- **SO-668:** the agent never started. Appian's error: "Failed to assemble tool list … HTTP/1.1 header parser received no bytes", so it lost its connection to its Snowflake or Databricks tools before running. The case stayed New.
-- **SO-669:** held with a score of 0 and no reason, which looks like an empty answer. Its process was not read.
-- **Effect:** the console did not reach Ready, and it refuses a new Prepare until five minutes after the load. The next Prepare worked.
-- The triage process has no path for a failed agent call. That was so before this session.
-
-## Objects
-
-| Object | Version |
-|---|---|
-| `SO_assigneeForCase` | new, 1 (`_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651791`) |
-| `SO_EQ_FLOW_ANALYST`, `SO_SUPERVISOR_ON_DUTY` | new, 1 (`…_651779`, `…_651785`) |
-| `SO_triageCase` | 83.0 → 90.0 (variable `assignTo`, node 19, nodes 13, 20, 23, 40, 43) |
-| `SO_caseDetail` | 48 → 49 |
-| `SO_caseStory` | 7 → 8 |
-
-The three agent nodes (16, 17, 18) were compared with their state before the change after the writes and never differed. Deployed sources read back equal to `.work/p47/`. No query was added. Before the change the live objects equalled the repo, except for two versioned function names in node 43 (`round_26r11`, `todecimal_26r9`).
-
-## The Dev MCP was updated
-
-NY's plugin had moved to 26.9.40, so every call was refused at the start. The server in `~/appian-dev-mcp-server` is now 26.9.40; the old one is `~/appian-dev-mcp-server-rollback-20261207-185142`. Still on 26.9.35: `~/.claude/skills/appian`, and the copy `sail` runs from.
+The three agent nodes of `SO_triageCase` are equal to the read before the change.
 
 ## Not verified
-
-- **How the owner's name looks:** the browser checklist.
-- **Triage of a held case on another desk, or of a case someone already owns:** no demo story is either. The rule was checked for both.
-- **Snowflake-only and Databricks-only loads:** both Prepares were on both.
+- A real failed or empty agent call.
+- An escalated hand-off written by the process. The rule's answer for one was read.
+- The console page showing the new lines. The rule behind it was read.
+- Loads on Snowflake only or Databricks only.
 
 ## Deviations
+- The three agent nodes were read once for the first two writes to the model, which belong together, and after each later write.
+- The 90-second test used a new case on TRD9DEMO07, because a second open case on TRD9DEMO04 is refused.
+- The new Start Process nodes are version 6 of that node; the Dev MCP can no longer create version 5.
 
-- **The agent nodes were read once for two writes** (creating the new step and wiring it in), so the step was not left unconnected. They were read after every other write.
-- **While looking for SO-669's process by guessing ids, the session opened two finished processes of another application,** read only, and stopped.
+## Ruling needed
+**A New case that a person assigns by hand would say the agent "was asked twice",** which is not true of it. Assign moves a New case to Awaiting review with no score, and the new words show on any such case. I built the prompt's condition as written. I would show the words only when the case stores the hand-off's own reason, or is escalated with no score. It is in `TODO.md`.
 
-## Scott's browser checklist
+## Browser checklist for Scott
+None.
 
-Open the main case (TRD9DEMO01) at your usual width:
-1. The strip's second line, "desk EQ_FLOW · with Alex Analyst", stays on one line, and the strip still ends about level with the "Needs you" pane.
-2. "What happened" with the extra row reads cleanly.
+## Records
+- `BUILD_PLAN.md`: `prompts/048` ticked. `BUILD_LOG.md`: session 44. `project.md`: Business rules, the console's states, the agent's card, Files. Outlines: `SO_triageWatch` (new), `SO_triageCase`, `SO_intakeRun`.
+- The descriptions of `SO_intakeRun` and the three interfaces on NY do not mention this change.
+- Promotion candidates: 3 found, listed; 1 re-staged; the rest carried, not exercised; none promoted.
 
-## Rulings needed
+TODO changes:
+- **Closed:** "An agent call that fails leaves a demo case unfinished"; "An agent run returned nothing, and the straight-through story was held".
+- **Added:** "A New case assigned by hand would say the agent was asked twice".
 
-- **A failed agent call:** build a retry, with a clear reason when there is still no answer? Until then the remedy is to press Prepare again.
-
-## Promotion candidates
-
-2 found, listed; 1 re-staged; 10 carried, not exercised; none promoted.
-- **Staged at gate 1:** from 26.9.40 the plugin places new process nodes itself.
-- **Staged at gate 1:** an agent node whose tool connection fails leaves its process active, with the error on the node.
-- **Re-staged:** sail lists an action once when the header and the page both have it.
-
-## TODO changes
-
-- **Closed:** "The main case shows Unassigned".
-- **Added:** the failed agent call; the owner line for the 15-minute script (planning chat); the two browser looks; the two tooling copies still on 26.9.35.
-
-## Other records
-
-- **`.kiro/steering/project.md`,** in place: the ownership rule, the strip, the "What happened" row, "Sam Supervisor holds cases", where the next case-screen change starts, and the Files line for `.work/p47/`.
-- **`BUILD_PLAN.md`:** `prompts/047` done. **`BUILD_LOG.md`:** session 43, with the promotion checkpoint. **`.work/pm_SO_triageCase.md`** and **`.work/standing-cases.md`** updated.
-- **Session ran in Claude Code:** `credits.py` not run. No deletes, no throwaway object, runtime server not called.
+## Next, by likelihood of breaking
+1. Agent runs near or over 120 seconds: the second try would start while the first is still working. Only one writes, but the case takes longer.
+2. The hand-off lands about four and a half minutes after the load, just inside the console's five-minute limit. A slower load could read "did not finish" for a moment first.

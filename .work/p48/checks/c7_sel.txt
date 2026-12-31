@@ -1,0 +1,147 @@
+$ sail --data-dir ~/.sail-alex.analyst interact settlement-ops '☐ NEEDS YOUR ACTION / TRD9DEMO08'   (as alex.analyst via sail, 2026-12-31T18:10:56Z; wall time 2.70 s; exit 0)
+✓ Interacted with settlement-ops
+
+changed: the whole page re-rendered (a structural change).
+  - "4bb894ae4dffd1dd1e1ccb1e1258809f" = "Select a row to review the case\nThe rail shows the timing arithmetic, the risk profile and the agent's recommended action for whichever trade you pick."  (removed)
+  + "96f43283bc2d69a878cd80f96928b5c0" = "B  PFE US"  (added)
+  + "6f8a8939d352cf28651a35738ead14a7" = "8h 59m\nto cutoff · 22:10"  (added)
+  + "3607653d8d5ad3c8bf66a774d4d492b8" = "Pfizer Inc"  (added)
+  + "662351552ad9e75efddcb811ddebd858" = "Position\nBUY 55,000 shares"  (added)
+  + "f8b13a6969c53124aacdffaf2d29ecb4" = "Counterparty\nNeptune Finance"  (added)
+  + "34e3b1eb08c9fa7419f88a77500f745a" = "Value\n1.6M USD"  (added)
+  + "c7220d6bef9268fc9df85bfeb98907e6" = "Settles\nThu 31 Dec"  (added)
+  + "aece02b5275da3bc057cb75f7886fa1f" = "TIMING"  (added)
+  + "Remaining to cutoff   8h 59m" = "100%"  (added)
+  + "Broker confirmation lag   2h 06m" = "23%"  (added)
+  + "d721168c93e25e054b1251e7ff182e34" = "Fits the window — confirmation takes 2.1h against 9.0h remaining, completing about 6.9h before cutoff."  (added)
+  + "eb9219928d8a68409c2ae0386f4b00cc" = "RISK PROFILE    live read"  (added)
+  + "b0b7a441e07f25edcb4b1992e1e5cae0" = "Fail probability\n31%  ·  Medium tier"  (added)
+  + "6e3f7456d4e9fc64e86a5cfe71ffef67" = "Predicted reason\nOperational error"  (added)
+  + "f3871ea5ff554d5fab86cde4c281be33" = "Counterparty fail history  \n4.0%  ·  12 mo  ·  Low tier"  (added)
+  + "ac718b7d245151faa5595be637cac9d8" = "No answer from the agent"  (added)
+  + "No answer from the agent"  (added)
+  + "Assign"  (added)
+  - "☐ NEEDS YOUR ACTION / TRD9DEMO08" on "63972c9f80d4c4f87c018862b234360d"  (removed)
+  + "☑ NEEDS YOUR ACTION / TRD9DEMO08" on "63972c9f80d4c4f87c018862b234360d"  (added)
+  + "☐ NEEDS YOUR ACTION / Clear selection" on "63972c9f80d4c4f87c018862b234360d"  (added)
+  values (1 component(s), 2 propert(ies)):
+    GridField [63972c9f80d4c4f87c018862b234360d]
+      selection: selected: none -> selected: TRD9DEMO08
+      hasNoValue: true -> false
+  Everything currently on screen is listed below.
+
+On screen there are 26 actions you can take and 59 read-only values:
+    "Pre-Settlement Watchlist    Settlement cycle Thu 31 Dec · T+1" <display>
+    "Predictions live from Databricks  ·  last read 13:10:37  ·  refreshes every 30s" <display>
+    "14" <display>
+    "Predicted fails — open\n11 need action · 3 escalated" <display>
+    "244.9M USD eq." <display>
+    "Value at risk\nacross 14 open items" <display>
+    "5" <display>
+    "Inside critical window\ncutoff within 4h · 68.6M USD eq." <display>
+    "4" <display>
+    "Straight-through today\n4 of 8 in latest batch · no analyst touch" <display>
+    "Latest scoring batch  13:07 today  ·  8 trades on your desk" <display>
+    "1 scored low by Databricks   3 released by the agent   3 need review   1 escalated     Show the 4 cleared trades" <display>
+    "➤ Show the 4 cleared trades" <click>
+    "YOUR CUTOFFS — NEXT 12 HOURS" <display>
+    "pick an hour to show only its cases · pick it again to clear" <display>
+    "13:00" <display>
+    "·" <display>
+    "14:00" <display>
+    "·" <display>
+    "15:00" <display>
+    "1\n10.5M" <display>
+    "⌗ DynamicLink 1" <click> — DynamicLink, unnamed by the app
+    "16:00" <display>
+    "3\n33.3M" <display>
+    "➤ 3" <click>
+    "17:00" <display>
+    "·" <display>
+    "18:00" <display>
+    "·" <display>
+    "19:00" <display>
+    "·" <display>
+    "20:00" <display>
+    "·" <display>
+    "21:00" <display>
+    "2\n67.5M" <display>
+    "⌗ DynamicLink 2" <click> — DynamicLink, unnamed by the app
+    "22:00" <display>
+    "2\n2.0M" <display>
+    "⌗ DynamicLink 3" <click> — DynamicLink, unnamed by the app
+    "23:00" <display>
+    "1\n24.9M" <display>
+    "⌗ DynamicLink 4" <click> — DynamicLink, unnamed by the app
+    "00:00" <display>
+    "1\n27.8M" <display>
+    "⌗ DynamicLink 5" <click> — DynamicLink, unnamed by the app
+    "0 past cutoff · 1 beyond twelve hours" <display>
+    "NEEDS YOUR ACTION (11)  ·  sorted by priority" <display>
+    "Fail reason and Fail risk are model output, computed in Databricks.    Trades and counterparties are read from Snowflake. Both are read live, never copied here." <display>
+    "⌗ GridField 1" <grid> — GridField, unnamed by the app = "showing 1-11 of 11 | Trade, Instrument, Counterparty, Value, Fail risk, Agent, Cutoff, Next step | TRD030639, Buy ULVR LN Equity · Unilever PLC, Beacon Finance, 8.3M GBP, 75% Critical ▇▇▇▇▇▇▇▇▇▇, Not yet scored awaiting triage, 1h 49m 15:00, Agent assessing Unassigned | TRD9DEMO01, Buy BAYN GY Equity · Bayer AG, Diamond Trust, 18.7M EUR, 83% Critical ▇▇▇▇▇▇▇▇▇▇, Held · 40 ▇▇▇▇▇▇▇▇┃▇▇, 3h 01m 16:12, Approve the plan Alex Analyst | +9 more on this page"
+        handle: "⇅ NEEDS YOUR ACTION / Trade"
+        handle: "⇅ NEEDS YOUR ACTION / Instrument"
+        handle: "⇅ NEEDS YOUR ACTION / Counterparty"
+        handle: "⇅ NEEDS YOUR ACTION / Value"
+        handle: "⇅ NEEDS YOUR ACTION / Fail risk"
+        handle: "⇅ NEEDS YOUR ACTION / Agent"
+        handle: "⇅ NEEDS YOUR ACTION / Cutoff"
+        handle: "⇅ NEEDS YOUR ACTION / Next step"
+        handle: "☐ NEEDS YOUR ACTION / TRD030639"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO01"
+        handle: "☐ NEEDS YOUR ACTION / TRD026800"
+        handle: "☐ NEEDS YOUR ACTION / TRD021300"
+        handle: "☐ NEEDS YOUR ACTION / TRD006739"
+        handle: "☐ NEEDS YOUR ACTION / TRD032042"
+        handle: "☐ NEEDS YOUR ACTION / TRD046440"
+        handle: "☑ NEEDS YOUR ACTION / TRD9DEMO08"
+        handle: "☐ NEEDS YOUR ACTION / TRD023894"
+        handle: "☐ NEEDS YOUR ACTION / TRD9DEMO04"
+        handle: "☐ NEEDS YOUR ACTION / TRD045027"
+        handle: "☑ NEEDS YOUR ACTION / Select all (visible)"
+        handle: "☐ NEEDS YOUR ACTION / Clear selection"
+    "⤴ TRD030639" <navigate> — opens a record view
+    "⤴ TRD9DEMO01" <navigate> — opens a record view
+    "⤴ TRD026800" <navigate> — opens a record view
+    "⤴ TRD021300" <navigate> — opens a record view
+    "⤴ TRD006739" <navigate> — opens a record view
+    "⤴ TRD032042" <navigate> — opens a record view
+    "⤴ TRD046440" <navigate> — opens a record view
+    "⤴ TRD9DEMO08" <navigate> — opens a record view
+    "⤴ TRD023894" <navigate> — opens a record view
+    "⤴ TRD9DEMO04" <navigate> — opens a record view
+    "⤴ TRD045027" <navigate> — opens a record view
+    "showing all 11     Show top 6" <display>
+    "➤ Show top 6" <click>
+    "ESCALATED — WITH SUPERVISOR (3)  ·  raised from your book, no action needed" <display>
+    "⌗ GridField 2" <grid> — GridField, unnamed by the app = "showing 1-3 of 3 | Trade, Instrument, Counterparty, Value, Fail risk, Escalation, Status | TRD030318, Buy HOLN SW Equity · Holcim AG, Diamond Trust, 4.9M CHF, 76% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 1.2h · past cutoff, Escalated cutoff 08:00 | TRD9DEMO02, Buy BATS LN Equity · British American Tobacco PLC, Horizon Securities, 19.6M GBP, 81% Critical ▇▇▇▇▇▇▇▇▇▇, Window breached confirm lag 26.0h · 2.4h to cutoff, Escalated cutoff 15:37 | +1 more on this page" [READONLY]
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Trade"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Instrument"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Counterparty"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Value"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Fail risk"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Escalation"
+        handle: "⇅ ESCALATED — WITH SUPERVISOR / Status"
+    "⤴ TRD030318" <navigate> — opens a record view
+    "⤴ TRD9DEMO02" <navigate> — opens a record view
+    "⤴ TRD010391" <navigate> — opens a record view
+    "B  PFE US" <display>
+    "8h 59m\nto cutoff · 22:10" <display>
+    "Pfizer Inc" <display>
+    "Position\nBUY 55,000 shares" <display>
+    "Counterparty\nNeptune Finance" <display>
+    "Value\n1.6M USD" <display>
+    "Settles\nThu 31 Dec" <display>
+    "TIMING" <display>
+    Remaining to cutoff   8h 59m <display> = "100%"
+    Broker confirmation lag   2h 06m <display> = "23%"
+    "Fits the window — confirmation takes 2.1h against 9.0h remaining, completing about 6.9h before cutoff." <display>
+    "RISK PROFILE    live read" <display>
+    "Fail probability\n31%  ·  Medium tier" <display>
+    "Predicted reason\nOperational error" <display>
+    "Counterparty fail history  \n4.0%  ·  12 mo  ·  Low tier" <display>
+    "No answer from the agent" <display>
+    "⤴ No answer from the agent" <navigate> — opens a record view
+    "⤴ Assign" <navigate> — opens a related action form
+  (full UI: /Users/scott.thorn/.sail-alex.analyst/settlement-ops-ui-concise.yaml)

@@ -1,0 +1,36 @@
+{
+ "id": 19,
+ "type": "appian.system.smart-services.start-process-6",
+ "name": "Start triage watch (SO_triageWatch, async)",
+ "description": "prompts/048: tries the agent again if the case is still New after two minutes, then hands it to a person.",
+ "connections": [
+  {
+   "targetNodeId": 11,
+   "activityChained": false
+  }
+ ],
+ "data": {
+  "inputs": [
+   {
+    "name": "ProcessModel",
+    "expression": "=cons!SO_PM_TRIAGE_WATCH"
+   },
+   {
+    "name": "ProcessParameters",
+    "expression": "=a!map(caseId: pv!createdCaseId)"
+   },
+   {
+    "name": "IsSynchronous",
+    "value": 0
+   },
+   {
+    "name": "ChainIntoChild",
+    "value": 0
+   }
+  ]
+ },
+ "assignment": {
+  "attended": false,
+  "runAs": "INITIATOR"
+ }
+}

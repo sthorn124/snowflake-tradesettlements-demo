@@ -1,0 +1,292 @@
+[
+ {
+  "id": 1,
+  "type": "core.0",
+  "name": "Start",
+  "connections": [
+   {
+    "targetNodeId": 3,
+    "activityChained": false
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "type": "event.timer",
+  "name": "Wait for the first try",
+  "description": "waitSeconds, 120 when empty. The longest of the ten triage runs before 2026-12-31 took 59 seconds.",
+  "connections": [
+   {
+    "targetNodeId": 4,
+    "activityChained": false
+   }
+  ],
+  "data": {
+   "inputs": [
+    {
+     "name": "delayUntil",
+     "expression": "now() + intervalds(0, 0, a!defaultValue(pv!waitSeconds, 120))"
+    }
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "type": "core.4",
+  "name": "No answer yet? (first try)",
+  "description": "Yes when the case is there and still New. A case triage has moved on, or one that was deleted, needs nothing.",
+  "connections": [
+   {
+    "targetNodeId": 5,
+    "activityChained": false,
+    "label": "still New - try again"
+   },
+   {
+    "targetNodeId": 2,
+    "activityChained": false,
+    "label": "answered or gone"
+   }
+  ],
+  "decision": {
+   "conditions": [
+    {
+     "expression": "=if(a!isNullOrEmpty(pv!caseId), false(), not(a!isNullOrEmpty(a!queryRecordType(recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case', fields: {'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID'}, filters: a!queryLogicalExpression(operator: \"AND\", filters: {a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', operator: \"=\", value: pv!caseId), a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status', operator: \"=\", value: \"New\")}), pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1)).data)))",
+     "targetNodeId": 5,
+     "label": "still New - try again"
+    }
+   ],
+   "defaultPath": 2
+  }
+ },
+ {
+  "id": 5,
+  "type": "appian.system.smart-services.start-process-6",
+  "name": "Ask the agent again (SO_triageCase, async)",
+  "description": "The second try. SO_triageCase writes only when the case is still New, so of two tries only the first to finish writes.",
+  "connections": [
+   {
+    "targetNodeId": 6,
+    "activityChained": false
+   }
+  ],
+  "data": {
+   "inputs": [
+    {
+     "name": "ProcessModel",
+     "expression": "=cons!SO_PM_TRIAGE_CASE"
+    },
+    {
+     "name": "ProcessParameters",
+     "expression": "=a!map(caseId: pv!caseId)"
+    },
+    {
+     "name": "IsSynchronous",
+     "value": 0
+    },
+    {
+     "name": "ChainIntoChild",
+     "value": 0
+    }
+   ]
+  },
+  "assignment": {
+   "attended": false,
+   "runAs": "INITIATOR"
+  }
+ },
+ {
+  "id": 6,
+  "type": "event.timer",
+  "name": "Wait for the second try",
+  "description": "The same wait again.",
+  "connections": [
+   {
+    "targetNodeId": 7,
+    "activityChained": false
+   }
+  ],
+  "data": {
+   "inputs": [
+    {
+     "name": "delayUntil",
+     "expression": "now() + intervalds(0, 0, a!defaultValue(pv!waitSeconds, 120))"
+    }
+   ]
+  }
+ },
+ {
+  "id": 7,
+  "type": "internal.16",
+  "name": "Work out the hand-off (SO_noAnswerHandoff)",
+  "description": "The lane, status, owner, reason and audit entries for a case with no agent answer. Null when the case is gone.",
+  "connections": [
+   {
+    "targetNodeId": 8,
+    "activityChained": false
+   }
+  ],
+  "data": {
+   "customOutputs": [
+    {
+     "expression": "=rule!SO_noAnswerHandoff(caseId: pv!caseId)",
+     "saveInto": "pv!handoff"
+    }
+   ]
+  },
+  "assignment": {
+   "attended": false,
+   "runAs": "INITIATOR"
+  }
+ },
+ {
+  "id": 8,
+  "type": "core.4",
+  "name": "No answer yet? (second try)",
+  "description": "Asked straight before the write: the case is there and still New, and there is a hand-off to write.",
+  "connections": [
+   {
+    "targetNodeId": 9,
+    "activityChained": false,
+    "label": "still New - hand to a person"
+   },
+   {
+    "targetNodeId": 2,
+    "activityChained": false,
+    "label": "answered or gone"
+   }
+  ],
+  "decision": {
+   "conditions": [
+    {
+     "expression": "=and(a!isNotNullOrEmpty(pv!handoff), if(a!isNullOrEmpty(pv!caseId), false(), not(a!isNullOrEmpty(a!queryRecordType(recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case', fields: {'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID'}, filters: a!queryLogicalExpression(operator: \"AND\", filters: {a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID', operator: \"=\", value: pv!caseId), a!queryFilter(field: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status', operator: \"=\", value: \"New\")}), pagingInfo: a!pagingInfo(startIndex: 1, batchSize: 1)).data))))",
+     "targetNodeId": 9,
+     "label": "still New - hand to a person"
+    }
+   ],
+   "defaultPath": 2
+  }
+ },
+ {
+  "id": 9,
+  "type": "internal3.write_records_to_source_23r3",
+  "name": "Hand the case to a person",
+  "description": "Status, decision reason and, when there is one, the owner. No score, no remediation and no comment: the agent gave none.",
+  "connections": [
+   {
+    "targetNodeId": 10,
+    "activityChained": false
+   }
+  ],
+  "data": {
+   "inputs": [
+    {
+     "name": "Records",
+     "expression": "=a!localVariables(local!row: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case'('recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID': pv!caseId, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{b45a436e-95b4-4c9e-9808-65e017cb446b}status': index(pv!handoff, \"status\", null), 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{bd6d3dd4-2c0b-4aaf-936a-4a38da1ffa9a}decisionReason': index(pv!handoff, \"decisionReason\", null)), {if(a!isNullOrEmpty(index(pv!handoff, \"assignee\", null)), local!row, a!update(local!row, 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{9b25abd4-5dde-4c5b-805d-b9968401cf9c}assignee', index(pv!handoff, \"assignee\", null)))})"
+    },
+    {
+     "name": "PauseOnError",
+     "value": 0
+    },
+    {
+     "name": "CaptureEvents",
+     "value": 0
+    }
+   ],
+   "outputs": [
+    {
+     "name": "ErrorOccurred",
+     "saveInto": "pv!errCase"
+    },
+    {
+     "name": "Error",
+     "saveInto": "pv!errCaseMsg"
+    }
+   ]
+  },
+  "assignment": {
+   "attended": false,
+   "runAs": "INITIATOR"
+  }
+ },
+ {
+  "id": 10,
+  "type": "core.4",
+  "name": "Case write ok?",
+  "description": "No audit entry without the case write.",
+  "connections": [
+   {
+    "targetNodeId": 11,
+    "activityChained": false,
+    "label": "written"
+   },
+   {
+    "targetNodeId": 2,
+    "activityChained": false,
+    "label": "failed - no event"
+   }
+  ],
+  "decision": {
+   "conditions": [
+    {
+     "expression": "=not(a!defaultValue(pv!errCase, true()))",
+     "targetNodeId": 11,
+     "label": "written"
+    }
+   ],
+   "defaultPath": 2
+  }
+ },
+ {
+  "id": 11,
+  "type": "internal3.write_records_to_source_23r3",
+  "name": "Audit entries",
+  "description": "SO_noAnswerHandoff's entries: Escalated then Assigned, or one Assigned. No user, automation INTEGRATION.",
+  "connections": [
+   {
+    "targetNodeId": 2,
+    "activityChained": false
+   }
+  ],
+  "data": {
+   "inputs": [
+    {
+     "name": "Records",
+     "expression": "=a!forEach(items: index(pv!handoff, \"events\", {}), expression: 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History'('recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{2997cf09-138c-489d-a6ff-221de2e77243}timestamp': now(), 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{c4acbfe1-23ab-4f68-9874-464b794d360b}user': null, 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{4b704e07-732c-4152-9906-ee8107cb8c1b}eventTypeId': tointeger(index(fv!item, \"eventTypeId\", null)), 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{523e83ec-1a63-42a5-a5c0-e9bb3f76d085}automationTypeId': a!automationId(\"INTEGRATION\"), 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6862ba51-9181-470c-8798-9bfd1cabc8bb}comment': left(tostring(index(fv!item, \"text\", \"\")), 4000), 'recordType!{eede988b-5576-4daa-a49c-fa962d90b16b}SO Settlement Case Event History.fields.{6c3a39d8-6dc6-425d-ab58-1d72fb487426}recordId': pv!caseId))"
+    },
+    {
+     "name": "PauseOnError",
+     "value": 0
+    },
+    {
+     "name": "CaptureEvents",
+     "value": 0
+    }
+   ],
+   "outputs": [
+    {
+     "name": "ErrorOccurred",
+     "saveInto": "pv!errEvent"
+    },
+    {
+     "name": "Error",
+     "saveInto": "pv!errEventMsg"
+    }
+   ]
+  },
+  "assignment": {
+   "attended": false,
+   "runAs": "INITIATOR"
+  }
+ },
+ {
+  "id": 2,
+  "type": "core.1",
+  "name": "End",
+  "connections": [],
+  "eventProducers": [
+   {
+    "type": "TERMINATE"
+   }
+  ]
+ }
+]

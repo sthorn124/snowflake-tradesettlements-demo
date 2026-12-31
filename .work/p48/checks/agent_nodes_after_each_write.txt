@@ -1,0 +1,3 @@
+after node 24 created and node 14 re-pointed (91.0, 92.0): agent nodes 16 equal, 17 equal, 18 equal | changed [14] | new [24] | gone [] | variables equal
+after node 14 renamed (93.0): agent nodes 16 equal, 17 equal, 18 equal | changed [14] | new [24] | gone [] | variables equal
+after the description (94.0): agent nodes 16 equal, 17 equal, 18 equal | changed [14] | new [24] | gone [] | variables equal

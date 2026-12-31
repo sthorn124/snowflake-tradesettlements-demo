@@ -1,0 +1,39 @@
+prompts/048 checks, 2026-12-31, NY, as scott.thorn@appian.com (member of SO Supervisors) unless a persona is named. Times UTC.
+
+LONGEST TRIAGE RUN of the last ten before the change: 58.6 s (process 268493084); shortest 42.4 s. The wait stays 120 s.
+On run 136 the main case took 70.2 s (process 54425).
+
+1 NORMAL RUN. Run 136, both, loaded 18:07:06.  PASS
+  SO-675 Pending Analyst 0.40 alex.analyst | SO-676 Escalated 0.30 sam.supervisor | SO-677 0.92, SO-678 0.90, SO-679 0.90 released, nobody
+  Events: 675 t1 t2 t4; 676 t1 t2 t7 t4; 677, 678, 679 t1 t2 t3 each. READY at 18:08:47.
+  Read again 18:11:47 (4 min 41 s after the load): the same rows and events.
+  Five SO_triageWatch runs, all COMPLETED about 122 s after they started: 54426, 536926309, 536926312, 268493092, 268493095.
+2 SECOND TRY ANSWERS.  PASS, on the 90-second run
+  5 s, SO-680 (TRD9DEMO04), process 536926316: handed to a person first, as the prompt foresaw.
+  90 s, SO-682 (TRD9DEMO07, ETF_MM), process 536926317: second try started 18:11:15.9; triage stored 18:12:11
+  (0.92, Resolved - Straight Through, "A score of 80 or more releases on its own.", events t1 t2 t3); the watch ended 18:12:48, nothing written.
+3 NO ANSWER, HELD CASE.  PASS
+  SO-681 (TRD9DEMO08, EQ_FLOW), 5 s, process 268493097: Pending Analyst, alex.analyst, no score,
+  "The agent gave no answer after two tries, so a person decides."; one event t4 "The agent gave no answer after two tries. Assigned to Alex Analyst".
+  The late triage run 268493098 finished 18:10:06 with an answer (0.90) and ended at "Case still New?". Read again 18:11:47: unchanged, no t2.
+4 NO ANSWER, WHAT THE RULE SAYS.  PASS
+  While New, run 137: SO-683 -> Pending Analyst, alex.analyst, one event. SO-684 -> Escalated, sam.supervisor,
+  "Confirmation takes 26.0h and 2.4h were left to cutoff.", events t7, t4. Same for SO-676 on run 136.
+  As an assertion through validateExpression: no error. Control (escalated case expected Pending Analyst): fails, "Invalid index (0)".
+5 DID THE AGENT ANSWER.  PASS
+  Six rows on the gateway's condition; the one with a wrong expectation failed.
+6 CONSOLE'S TWO LINES.  PASS (.work/gen/p48_noAnswerProbe.py: the deployed rule's lines, fed the live run's stories altered in memory)
+  live run READY | main, no short quantity / short quantity 0 / no score either: NO_ANSWER, "Not ready. The main case has no plan to approve. Prepare the demo again."
+  main with a plan and no score / story 11 no score / story 3 no score and out of place: NO_ANSWER, "Not ready. The agent gave no answer on a case. Prepare the demo again."
+  story 3 scored and out of place: STORY_OUT_OF_PLACE | CONTROL (live run expected NO_ANSWER): FAIL, as intended
+7 THE SCREENS, as alex.analyst through sail, SO-681.  PASS (c7_*.txt)
+  Card: "No answer from the agent" "It was asked twice. A person decides this case." Pane "Record how this was settled." with Record Disposition
+  (3 labels in the stored page data; 2 on the main case, whose pane holds Approve Plan). "desk EQ_FLOW . with Alex Analyst".
+  Watchlist row "No answer / a person decides"; preview panel "No answer from the agent".
+8 NOTHING ELSE MOVED, as alex.analyst through sail, main case SO-675 against .work/p47/checks/last_main.txt.  PASS (c8_main.txt)
+  Different only: case number, times, countdown and cutoff, the score (40, was 50) and the agent's own sentence on it.
+
+RENDERS: SO_casePlanCard once, SO_analystWatchlist once; no error on either. The watchlist render was on run 137, with no unscored case past New.
+READBACK: SO_noAnswerHandoff, SO_demoRunState, SO_casePlanCard, SO_analystWatchlist, SO_watchlistPreviewRail equal to .work/p48/.
+AGENT NODES 16, 17, 18 of SO_triageCase: equal to the read before after 92.0, 93.0, 94.0 (agent_nodes_after_each_write.txt).
+LAST PREPARE: run 137, both, pressed 18:13:20. SO-683 0.50 Alex, SO-684 0.25 Sam, SO-685/686/687 0.90 released. READY at 18:15:13.

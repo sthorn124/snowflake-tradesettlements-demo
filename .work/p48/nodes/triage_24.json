@@ -1,0 +1,28 @@
+{
+ "id": 24,
+ "type": "core.4",
+ "name": "Did the agent answer?",
+ "description": "prompts/048: an answer has an assessment and a score. With no answer nothing is written and the case stays New for SO_triageWatch.",
+ "connections": [
+  {
+   "targetNodeId": 11,
+   "activityChained": false,
+   "label": "answered"
+  },
+  {
+   "targetNodeId": 2,
+   "activityChained": false,
+   "label": "no answer - write nothing"
+  }
+ ],
+ "decision": {
+  "conditions": [
+   {
+    "expression": "=and(a!isNotNullOrEmpty(trim(a!defaultValue(pv!assessment, \"\"))), a!isNotNullOrEmpty(pv!confidence))",
+    "targetNodeId": 11,
+    "label": "answered"
+   }
+  ],
+  "defaultPath": 2
+ }
+}

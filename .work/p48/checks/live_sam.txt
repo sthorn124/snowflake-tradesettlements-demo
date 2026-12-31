@@ -1,0 +1,7 @@
+$ sail --data-dir ~/.sail-sam.supervisor pages settlement-ops   (as sam.supervisor via sail, 2026-12-31T18:07:47Z; wall time 0.36 s; exit 0)
+3 page(s) in settlement-ops:
+ *  Watchlist (hDGI5A)
+    Cases (rYAMeQ)
+  → Supervisor (KcBgbw)
+  * = default page   → = currently loaded
+  Switch with "sail load settlement-ops <page>".
