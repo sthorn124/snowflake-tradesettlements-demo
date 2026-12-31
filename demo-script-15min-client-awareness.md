@@ -86,7 +86,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 - This desk loses about **$400K a month** to failed trades, close to **$5M a year**
 - Last 30 days: an estimated **$214K avoided**, a little over half
-- Data platform alone: a great list of trades that will fail, and **nobody working it**
+- Data platform alone: a great list, maybe a ticket, and **nobody running the work to the end**
 - Appian alone: a great process that starts **after the trade has failed**
 - The savings need both: **know early, act right away**
 
@@ -98,7 +98,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 - More volume **without hiring at the same rate**
 - People spend their time on the cases that **need judgment**
 
-### Beat 3: How the platforms work together (4:00 to 6:00)
+### Beat 3: How the platforms work together (4:00 to 6:30)
 
 **DO:** Tab B, Watchlist. Point at the line with the two logos, above **Needs your action**.
 
@@ -129,7 +129,7 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 *If asked: the other rows are open cases carried over from earlier batches.*
 
-### Beat 4: How the AI works together (6:00 to 11:00)
+### Beat 4: One process, three AIs (6:30 to 11:30)
 
 **DO:** Tab C, the main case. Under **What the score and the plan are based on**, click **Show the detail**. Point at each card as you name it.
 
@@ -169,10 +169,11 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 **SAY:**
 
 - Who's in charge of all this AI? **You are**
-- At a confidence of **80 or more**, the agent can act alone
-- A borrow **always goes to a person**
-- AI from Snowflake, Databricks or anyone else: **one set of rules, one approval, one record**
-- That's what lets you use AI in a **regulated process**
+- **Fixed rules come first, and the AI's score can't override them.** A borrow always goes to a person
+- At a confidence of 80 or more, the agent can act alone. **You set that bar**
+- You set it by testing: Appian's **built-in evaluations** run the agent against your own test cases before it goes live
+- For more assurance, a **second, independent AI** can score the first one's work
+- Whoever's AI it is: **one set of rules, one approval, one record**
 
 **DO:** In the red **Needs you** box, click **Approve Plan**, then **Approve and send both**. The page is back in about five seconds.
 
@@ -185,13 +186,13 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 **SAY:**
 
-- **The case runs itself to the end:** an owner, a deadline, a handoff to another team, and their reply
+- **The case runs to the end:** a named approver, a deadline, a handoff to another team, and their reply
 - It's all on the record: the prediction, what each AI said, who approved
 - If a regulator asks next year, **the evidence is already there**
 
 **DO:** When the box turns green, go to Tab A.
 
-### Beat 5: The business case (11:00 to 13:00)
+### Beat 5: The business case (11:30 to 13:00)
 
 **DO:** Tab A. **Refresh the page.** Point at **Penalties avoided**, now $230.7K.
 
@@ -201,12 +202,10 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 **SAY: why put these together**
 
-- **Get paid back on your data.** Predictions turn into finished work
-- **Get more people using your platform.** Operations works from Snowflake and Databricks data all day, without leaving their own screen
-- **Get more from the AI you have.** It goes to work inside a real process
-- **Keep control.** AI works inside limits your risk team can sign off
-- **Get smarter over time.** Every decision and outcome can go back to your data platform to train the next model
-- **Spend less on the next one.** The connections, controls and record are already in place
+- **Finished work.** Predictions turn into savings because something gets done about them
+- **More people using your platform.** Your data, models and AI reach operations all day, inside the work
+- **Control.** AI works inside limits your risk team can sign off
+- **Each one makes the next easier.** Outcomes can go back to train your models, and the connections and controls are already in place
 - Same pattern for **fraud alerts, client reviews, credit limits, claims**
 
 **SAY: close with the question**
@@ -236,7 +235,7 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 
 **We already have dashboards and alerts. What's different?**
 - An alert says there's a problem
-- Here it already has an owner, a deadline, a proposed fix and an approval step
+- Here it already has a deadline, a proposed fix and a named approver
 
 **Snowflake's agents and Databricks' Genie One can take actions now. Why Appian?**
 - Use them. They're good at helping a person with a task
@@ -276,6 +275,19 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 - Only at or above a score you set (80 here)
 - Some things always go to a person, like the borrow
 
+**The AI is scoring itself. Why trust that?**
+- You don't have to rely on it. Fixed rules come first, and the score can't override them
+- Test before you trust: Appian's evaluations run the agent against your test cases, and your team rates the answers
+- Add a second, independent agent to score the first, ideally on a different model. It can be built in Appian, or be an outside one that Appian calls through MCP, the open standard for connecting AI tools
+- You can also set it so nothing goes out without a person
+
+**Who can see what?**
+- Appian connects to the platform with an account you control
+- Appian then limits each user: an analyst sees their own desk, a supervisor sees every desk
+
+**What else would it connect to?**
+- Your settlement system, stock loan system, email and others, through Appian's integrations
+
 **How is the prediction model built?**
 - The predictions sit in a table on the data platform, and Appian reads them
 - It would read your own model's output the same way
@@ -296,6 +308,7 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 
 ## If something goes wrong
 
+- **Someone asks to open a trade the AI cleared.** Offer the main case or the escalated one. The cleared ones close within a minute of opening, which raises questions about how the cash or the correction arrived.
 - **The chat in Beat 4 is slow.** 30 to 45 seconds is normal. Keep talking.
 - **The chat doesn't answer, or one platform's box says "No answer".** Move on to the score and the approval. The four cards you already opened make the same point.
 - **The agent's score is different from the rehearsal.** It's a live agent. It has landed between 40 and 60, and this case waits for a person at any score.
