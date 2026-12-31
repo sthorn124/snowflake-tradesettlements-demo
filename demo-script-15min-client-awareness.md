@@ -1,6 +1,6 @@
 # Pre-Settlement Fail Prevention: 15-Minute Client Awareness Demo
 
-*Written 2026-10-15 for the NAIC awareness session. Built from `talk-track-10min-internal.md`; every click and label below was checked against the deployed screens on that date.*
+*Rewritten 2026-12-31 for the current screens and for all three setups (Snowflake, Databricks, or both). Every label and figure below was checked against saved readings of the deployed pages from 29 and 30 December 2026.*
 
 **Environment:** `https://ny.appiancloud.com`, SSO sign-in. Scott adds the presenter's account to the two groups the demo needs.
 
@@ -8,7 +8,7 @@
 
 ## The demo in one paragraph
 
-Joint Appian and Snowflake demo. The example is a settlements desk at a bank: Snowflake predicts which trades will fail to settle, Appian turns each prediction into governed work before the cutoff, an AI agent handles the straightforward cases and people handle the rest. NAIC is not a settlements desk; the pattern is the point, and the script says so in the open and the close: the data never leaves the data platform, AI does the first pass, every AI decision is gated and recorded.
+Joint demo of Appian with Snowflake and Databricks. The point is what the client gets from using them together: the data platforms predict, Appian turns the prediction into finished work, and the data stays where it is. The example is a settlements desk at a bank. Databricks predicts which trades will fail, Snowflake holds the trades and the history, and Appian opens the cases, runs an AI agent inside the firm's limits, gets a person's approval where the rules want one, and keeps the record. Settlements is only the example, and the script says so in the open and the close.
 
 ---
 
@@ -18,7 +18,8 @@ Joint Appian and Snowflake demo. The example is a settlements desk at a bank: Sn
 2. **The two sites.**
    - Settlement Operations (the demo): https://ny.appiancloud.com/suite/sites/settlement-ops. Three pages: Watchlist, Cases, Supervisor.
    - Demo Admin (setup only, never shown to the client): https://ny.appiancloud.com/suite/sites/settlement-ops-admin.
-3. **Dry run** the full sequence, from setup to the end. Recording the disposition in Beat 4 resolves the hero case, so after any rehearsal, press Prepare the demo again before presenting.
+3. **Pick the setup.** This script is written for both platforms together. If the client has only one, use that platform's button in Step 1 and the changed lines under **If the client has only one platform**.
+4. **Dry run** the full sequence, from setup to the end. Approving the plan in Beat 4 closes the main case, so after any rehearsal, prepare the demo again before presenting.
 
 ---
 
@@ -26,151 +27,196 @@ Joint Appian and Snowflake demo. The example is a settlements desk at a bank: Sn
 
 **Step 1. Prepare the demo.**
 
-- Open the Demo Admin site. Refresh the page first, since a page left open shows the status it loaded with. Read the status line.
-- If it says **"Ready to present"**, nothing to do.
-- If it says anything else, press **Prepare the demo**. Wait about two minutes, refresh the page, and confirm the line says **"Ready to present"**.
+- Open the Demo Admin site. Refresh the page first, since a page left open shows the status it loaded with.
+- Press **Prepare the demo using both**. Wait about two minutes, refresh the page, and confirm the line says **"Ready to present on Snowflake and Databricks."**
+- Ready lasts about 65 minutes from the load. If the meeting starts late and an hour has gone by, prepare again and re-open the tabs.
 
 **Step 2. Open three browser tabs on the Settlement Operations site.**
 
 - **Tab A:** the **Supervisor** page.
 - **Tab B:** the **Watchlist** page.
-- **Tab C:** the hero case. On the Watchlist, under **Needs your action**, find the row for **SAP GY** with counterparty **Diamond Trust** (trade id `TRD9DEMO01`). It is the third or fourth row. Click it and leave this tab open.
+- **Tab C:** the main case. On the Watchlist, under **Needs your action**, find trade **TRD9DEMO01** (Bayer, counterparty Diamond Trust). It is usually the third or fourth row. Click the trade id and leave this tab open.
 
 **Step 3. Before sharing.**
 
 - Close the Demo Admin tab.
-- Browser zoom 110 to 125 percent.
-- Tab A on screen. Share the browser window only.
+- Copy this question so you can paste it in Beat 4: `Does Diamond Trust's record back up this prediction?`
+- Browser zoom 110 percent. On a laptop, a higher zoom stacks the four source cards in Beat 4 one above the other.
+- Refresh all three tabs. Tab A on screen. Share the browser window only.
 
 ---
 
-## The demo (about 12 minutes plus questions)
+## The demo (about 13 minutes plus questions)
 
-### Beat 1: Why this exists (0:00 to 2:00)
+### Beat 1: Why this exists (0:00 to 1:30)
 
 **Tab A, Supervisor page. No clicks in this beat.**
 
-> "What I'm going to show you is a joint demo from Appian and Snowflake. The example is a settlements operation at a bank. Every trade a bank does has to settle, usually the next day, and when settlement fails it costs real money and real client trust. Most firms still find out a trade failed on the day it was supposed to settle.
+> "This is Appian working together with Snowflake and Databricks. A lot of firms have put serious money into those platforms. The data is there, the models are running, and the predictions are good. Then the prediction lands in a table or a dashboard, and somebody has to notice it and act on it by hand.
 >
-> This demo shows a different way. Snowflake looks at every pending trade and predicts which ones will fail. Appian turns those predictions into work: cases with owners, deadlines and an audit trail. An AI agent handles the straightforward ones. People handle the ones that need judgment. And the data never leaves Snowflake to make any of that happen.
+> What I'm going to show you is that next step. The data platforms predict. Appian turns each prediction into work that gets finished, with an owner, a deadline and a record of who decided what. And the data stays where it is.
 >
-> The settlements example isn't your business. The pattern is what matters: predictions you already have, or could have, becoming governed action."
+> The example is a settlements desk at a bank. All you need to know is that when a trade doesn't settle on time, it costs the bank money and lets a client down. Settlements is just the example. Put your own predictions in its place and everything else you see still applies."
 
-*If NAIC is confirmed to run on Snowflake, add: "and because you're on Snowflake, this is exactly the shape it would take for you."*
+### Beat 2: The supervisor's view (1:30 to 3:30)
 
-### Beat 2: The supervisor's view (2:00 to 4:30)
+**Still Tab A. Cursor only, no clicks.** Point at, in this order:
 
-**Still Tab A. Cursor only, no clicks.**
+- **Penalties avoided** (green card, **$214.3K**).
+- **Straight-through** beside it (**64%**).
+- The line under the page title, **"Predictions live from Databricks"**.
+- **Ask across the book**, with the line **"Answers computed in Snowflake over all 50,000 trades"**.
 
-- The small **Snowflake mark** next to numbers across the page.
-- **Value at risk** at the top.
-- **Escalations awaiting action** (one case will be there).
-- **Cutoff runway, next 12 hours** (the chart).
-
-> "This is what the head of settlements sees in the morning. Every number with the Snowflake mark is computed in Snowflake and read live. Nothing was copied into Appian. There are 50,000 trades behind this page and they're sitting where they always sat.
+> "This is the page the head of the desk opens. Top left, about 214 thousand dollars in penalties avoided over the last 30 days. That's an estimate, and it's about half of what this book normally loses to fails in a month. Next to it, 64 percent of cases closed without an analyst touching them. Money kept and time given back is what most people hoped for when they bought a data platform.
 >
-> Overnight, Snowflake scored every pending trade. Appian took the risky ones and made them cases, each with an owner and a cutoff. A prediction on its own is a row in a table. The moment it becomes a case, somebody is accountable for it."
+> Now, where it comes from. The predictions are read live from Databricks. The trades, the counterparties and the settlement history are read live from Snowflake. That's 50,000 trades, and Appian didn't copy any of them. There's no pipeline to build and no second version of the data to reconcile. Two platforms, and the person using it sees one screen."
 
-**Optional:** click **"How do fail rates differ by asset class?"** under **Ask across the book**. 15 to 35 seconds. While it runs:
+**Optional:** click **"Whose fails run the longest?"** under **Ask across the book**. 20 to 40 seconds. While it runs:
 
-> "The supervisor can also ask questions in plain English. This goes to Snowflake, runs against the full history, and comes back as an answer. Nobody wrote a report."
+> "They can also ask the book a question in plain English. Snowflake works out the answer, and it shows up in the place where they're already working. Nobody had to request a report."
 
-When the answer lands, read one number from it. On an error, click once more; on a second error, move on. Nothing later depends on it.
+When the answer lands, read the first name and its number of days (Atlas Securities, about nine). On an error, click once more; on a second error, move on. Nothing later depends on it.
 
-### Beat 3: The analyst's morning (4:30 to 7:00)
+### Beat 3: From prediction to work (3:30 to 5:30)
 
 **Tab B, Watchlist page.**
 
 Point at the **Latest scoring batch** band near the top.
 
-> "This is the analyst's screen. Fifteen trades came in overnight. Most were cleared by Snowflake's scoring alone, so no case and no human. One was resolved by the AI agent on its own. One was escalated automatically. One is waiting for a person. Nobody walked in to fifteen trades. They walked in to one."
+> "This is the analyst's page. Fifteen trades in the latest batch, all scored in Databricks. Ten came back low risk, so no case and nobody's time. For the other five, Appian opened a case on its own. Its AI agent cleared three of them. One went to a supervisor. One is waiting for this analyst. So out of fifteen predictions, one needs her."
 
-Scroll to **Escalated, with supervisor**. Point at the row (BATS LN, Horizon Securities) and the red text in its **Escalation** column.
+*The other rows in the list are open cases carried over from earlier batches, if anyone asks.*
 
-> "This one escalated by policy, not by the AI's opinion. The broker confirmation is 26 hours late and there's less time than that to the cutoff. There's no fix inside the window, so the rules send it straight to a supervisor, every time. The AI advises. The rules decide what it's allowed to do on its own."
+Point at the line above **Needs your action**, with the two logos, then across the columns to **Agent**, **Cutoff** and **Next step**.
+
+> "This line tells you which platform is which. The fail risk is from Databricks. The trades and counterparties are from Snowflake. The columns on the right are what Appian adds: what the agent did, how long is left, and what to do next. That's the difference between a list of scores and a day's work."
+
+Scroll to **Escalated, with supervisor**. Point at trade **TRD9DEMO02** (BATS LN) and the text in its **Escalation** column.
+
+> "This is the one that went to the supervisor. The fix can't be confirmed before the cutoff, so the firm's rule sends it to a person, whatever the AI thinks of it. The platforms and the agent supply the intelligence. The firm decides how far it's allowed to go."
 
 Then Tab C.
 
-### Beat 4: The hero case (7:00 to 11:00)
+### Beat 4: One prediction, start to finish (5:30 to 11:30)
 
-**Tab C, the SAP GY / Diamond Trust case.**
+**Tab C, the main case (TRD9DEMO01).**
 
-> "This is the one that needed a person. 210,000 shares of SAP, 18.7 million euros, with a counterparty called Diamond Trust. Snowflake put the chance of this failing at 83 percent."
+**1. What happened.** Point at the **What happened** card on the right and go down it.
 
-Scroll down the page, pointing at each section:
+> "This is the one waiting for her. We're buying 18.7 million euros of Bayer shares, and we've already promised those shares to a client of ours. Read down the right side. Databricks scored the trade 83 percent likely to fail, and that opened the case. Appian wrote to the seller, Diamond Trust, and asked if they can deliver. They wrote back: 240,000 of the 340,000 shares. The agent read that reply and proposed a plan. All of that was done before she opened the page."
 
-- **Trade & counterparty** and the **Counterparty** card with **Recent settlement fails** (the line says *Live from Snowflake*).
-- **Timing** with the time remaining to cutoff.
-- **Agent assessment**: the agent's reasoning and the line **"auto-release score NN, releases at 80."** The score varies run to run. It has landed between 60 and 72.
+**2. What the agent used.** On the left, find **What the score and the plan are based on** and click **Show the detail**. Four cards open. Point at the **Snowflake** card, then **Databricks**, then the two **Appian** cards.
 
-> "Look at what's on this one page. The trade and the prediction, from Snowflake. The counterparty's recent fails, from Snowflake's settlement history. The time left to the cutoff. And the agent's assessment: it worked out a fix, but its score is around 60 and the rule is it only acts on its own above 80. So it held the case for a human and laid out its reasoning. That gate is set by the firm, not by the AI."
-
-Scroll to **Ask about this case**. Click **"How does Diamond Trust compare with the book?"** 15 to 35 seconds. While it runs:
-
-> "Before deciding, the analyst can ask about this specific case. Same thing: Snowflake, the full history, answered live."
-
-When the answer lands, read the two fail rates off the screen (Diamond Trust's and the rest of the book's).
-
-> "So Diamond Trust fails a lot more often than the book, and mostly for this same reason. The flag is credible. The analyst accepts the agent's proposal: take a partial delivery. Diamond Trust delivers the shares it has today, the rest follows, and most of the trade settles on time instead of all of it failing."
-
-**Scroll back to the top of the case.**
-
-1. In the case header, click **Record Disposition**.
-2. In the **Disposition** dropdown choose **Settled - Partial Release**.
-3. **Resolution note** is optional. A note you type appears in Activity under your name.
-4. Click **Record Disposition** to submit.
-
-Scroll down to **Activity**.
-
-> "Done. And here's the record: the prediction, what the agent recommended and why it held, and what the analyst decided, each with a time and a name. Nobody assembles this afterwards. It's the audit trail compliance asks for, written as the work happened."
-
-Point at the sequence of entries rather than reading them all out.
-
-### Beat 5: What this means for you (11:00 to 13:00)
-
-**Any tab.**
-
-> "Three things to take away.
+> "This is the part I'd like you to remember. Appian's agent went and asked the other two platforms' AI.
 >
-> First, the data never moved. Snowflake did the predicting and answered the questions. Appian did the work on top of it, live, with no copy and no sync.
+> It asked Snowflake's agent how this seller has behaved. 228 failed settlements, 87 of them for this same reason, and those ran about eight days late.
 >
-> Second, the AI was gated. It acted on its own only when it was confident enough, the threshold was the firm's, policy overrode it when the window was gone, and every decision is on the record. That's what model risk and compliance teams ask about first.
+> It asked Genie, in Databricks, why the model flagged this trade. The seller's risk came first and the size of the trade second.
 >
-> Third, this isn't about settlements. Any place you have predictions or scores sitting in a data platform and people acting on them by hand, this is the shape of the answer: the insight becomes a governed piece of work the moment it arrives.
+> Then Appian added what it holds itself: the seller's email, and how this desk closed cases like this before. Nine out of fourteen were covered by borrowing the shares, and those settled on time.
 >
-> Happy to take questions, and we can set up a working session on what this would look like on your data."
+> Put those side by side. The seller says one to two days. The history in Snowflake says eight. You only see that when the data, the prediction and the email are in the same place, and that's what Appian is doing here."
+
+**3. The plan.** Click **Hide the detail**, then scroll up to the top of the agent's card. Point at the score, **Appian's rule**, and the three money boxes.
+
+> "So here's the plan. Take the shares they have, and borrow the other 100,000 so our own client gets all of their shares on time. The borrow costs about 370 euros. It protects an 18.8 million euro delivery.
+>
+> The agent scored its own confidence, and below 80 it isn't allowed to act alone. On this one the score doesn't even matter. The firm's rule is that a person approves any borrow."
+
+**4. Ask both platforms.** In **Ask the Fail Prevention AI Agent**, on the right, paste the question and send it: **"Does Diamond Trust's record back up this prediction?"** 30 to 45 seconds. While it runs:
+
+> "Before she approves, she can question it. This is one question that needs two platforms, because the prediction is in Databricks and the seller's record is in Snowflake. She doesn't have to know that. Appian asks both of them, live, and brings back one answer. And it's running on the platforms you already pay for."
+
+When the answer lands, point at the **Snowflake** box and the **Databricks** box under it, both marked **Live**, and read one figure from each.
+
+> "One answer, and you can see exactly which platform said what."
+
+**Optional (20 seconds):** click **Draft a note to Relationship Management**, let the draft show, then click **Discard**.
+
+> "And the answer can turn into work as well. This goes to the team that owns the relationship with that seller, already filled in."
+
+**5. Approve.** Scroll to the top. In the red **Needs you** box, click **Approve Plan**. Point at the two messages, then click **Approve and send both**.
+
+> "One approval sends both messages: the acceptance to the seller, and the request to borrow the shares, which the agent drafted. She can change the agent's draft before it goes, and the change is recorded."
+
+The page comes back in about five seconds, and the box reads **"Waiting for Stock Loan Desk to confirm the borrow."** The case closes itself within about a minute, with no refresh. While you wait, point at **What happened** again:
+
+> "Everything is on the record as it happens: the prediction, what each platform's AI said, what our agent proposed, who approved it and when. Nobody has to piece that together later for model risk or compliance."
+
+When the box turns green:
+
+> "The desk confirmed the borrow and the case closed itself. A prediction came in, and it left as a finished piece of work."
+
+### Beat 5: What you get from the combination (11:30 to 13:00)
+
+**Tab A. Refresh the page.** Point at **Penalties avoided**, now **$230.7K**.
+
+> "Back where we started. Penalties avoided was about 214 thousand. It's now about 231. That's one prediction that somebody acted on in time.
+>
+> So who did what? Databricks predicted the problem. Snowflake had the history that told us how serious it was. Appian brought them together with an email and the firm's own rules, let the AI do what it's allowed to do, and got it finished before the deadline. And the data stayed where it was.
+>
+> If you have Snowflake or Databricks, or both, you've already paid for the predictions. This is how you get the return on them. It works anywhere you have a score sitting in a table and people acting on it by hand. That could be fraud alerts, client reviews, credit limits or claims.
+>
+> Happy to take questions, and we can set up a working session on what this would look like with your own data."
+
+---
+
+## If the client has only one platform
+
+Prepare with that platform's button. The screens then name only that platform, and the clicks are the same except where the table says so.
+
+| Where | Snowflake only | Databricks only |
+|---|---|---|
+| Setup | **Prepare the demo using Snowflake**; wait for "Ready to present on Snowflake." | **Prepare the demo using Databricks**; wait for "Ready to present on Databricks." |
+| Beat 1, first line | "This is Appian working together with Snowflake." | "This is Appian working together with Databricks." |
+| Beat 2, where it comes from | "The predictions, the trades and the history are all read live from Snowflake." | "The predictions, the trades and the history are all read live from Databricks." |
+| Beat 2, optional question | The same button | The box is a Genie chat with no buttons. Type "Whose fails run the longest?" only if it worked in your dry run |
+| Beat 4, step 2 | "Appian's agent went and asked Snowflake's own agent two things." Both platform cards say Snowflake | "Appian's agent went and asked Genie, in Databricks, two things." Both platform cards say Databricks |
+| Beat 4, step 4: the question | "How late has Diamond Trust delivered when it was short of shares?" | The same question |
+| Beat 4, step 4: while it runs | "Appian sends it to Snowflake's own agent, live, against the full history." One box shows | "Appian sends it to Genie, live, against the full history." One box shows |
+| Beat 5, who did what | "Snowflake predicted the problem and had the history that told us how serious it was." | "Databricks predicted the problem and had the history that told us how serious it was." |
+
+Do a dry run in the setup you will present. The chat answers in the two one-platform setups have not been watched in a browser since the case page was rebuilt.
 
 ---
 
 ## Likely questions
 
-**Is the data copied into Appian?** No. Appian reads it from Snowflake when the screen loads. The Snowflake mark shows exactly which numbers came from there.
+**What does Appian add if we already have Snowflake or Databricks?** The step after the prediction. It opens the case, gives it an owner and a deadline, brings in what isn't on the data platform (here, an email and the desk's own past cases), runs the AI inside your rules, gets the approval, sends the messages and keeps the record.
 
-**Is the AI deciding on its own?** Only when its score clears a threshold the firm sets. Below that it hands the case to a person with its reasoning. And policy rules can override it entirely, which is what the escalated case showed.
+**What do the platforms add if we already have Appian?** The prediction and the history. Appian knows what to do about a problem. The data platform tells it which trades are about to have one, early enough to act.
 
-**What is Snowflake doing and what is Appian doing?** Snowflake stores the data, scores the trades, and answers the plain-English questions. Appian makes cases, assigns owners, runs the agent and the rules, and keeps the audit trail.
+**Why not build all of this in Snowflake or Databricks?** You can build screens on either one. You would then have to build the rest yourself: cases, owners, deadlines, approvals, escalations and an audit trail. That's what Appian is, and it can sit across both platforms at once.
 
-**How is the prediction model built?** "The scoring runs inside Snowflake against the trade history. I'll have our team walk you through the model itself."
+**We have both. Do we have to pick one?** No. This setup keeps the predictions in Databricks and the trades and history in Snowflake, and Appian reads both on the same page.
 
-**Could this work on our data?** Yes. The pattern works with any data that already lives in Snowflake, or any data platform Appian can read live. The settlements example is one use case built on it.
+**Is the data copied into Appian?** No. Appian reads the trades, history and predictions from the platforms when the page needs them. Appian stores the work: the case, the messages, what the agent found, and who approved it.
 
-**Why not build all of this in Snowflake?** Snowflake can predict and answer questions. It has no cases, owners, deadlines, escalations or record of who decided what. Appian is that layer, running on the Snowflake data without moving it.
+**Will this run up our platform bill?** Reads and AI questions do run on your platform's compute. In this batch the agent asked about five trades out of fifteen, because it only looks at the ones that were flagged.
 
-**Is this a product or a demo?** It's a demo built on the standard Appian platform and a standard Snowflake account. Nothing custom was built to connect them.
+**Is the AI deciding on its own?** Only at or above a score the firm sets, which is 80 here. Below that it hands the case to a person with its reasoning. Some things always go to a person whatever the score, like the borrow you saw.
+
+**How is the prediction model built?** "The predictions sit in a table on the data platform and Appian reads them. It would read your own model's output the same way. I'll have our team walk you through how this one is set up."
+
+**Who can see what?** Appian applies the firm's access rules on top of the live data. An analyst sees their own desk's trades and a supervisor sees every desk.
+
+**Is this a product or a demo?** It's a demo built on the standard Appian platform, using Appian's standard connections to Snowflake and Databricks.
 
 ---
 
 ## If something goes wrong
 
-- **An Ask shows an amber error.** Click the question once more. If it fails twice, move on; nothing later depends on it.
-- **An Ask takes longer than 30 seconds.** Longest observed is about 36 seconds.
-- **The agent's score on the hero differs from the rehearsal.** Live agent; it has landed between 60 and 72 and has stayed below 80.
-- **The hero case isn't in Needs your action.** It was resolved, probably in a rehearsal. Demo Admin: press Prepare the demo, wait about two minutes, refresh, confirm "Ready to present", re-open the three tabs. About 3 minutes end to end.
-- **Record Disposition isn't in the case header.** The case is already resolved. Same fix as above, or skip the click and go to the Activity panel.
+- **The chat in Beat 4 is slow.** 30 to 45 seconds is normal. Keep talking.
+- **The chat doesn't answer, or one platform's box says "No answer".** Move on to the approval. The four cards you already opened make the same point.
+- **An Ask on the Supervisor page shows an amber error.** Click the question once more. If it fails twice, move on.
+- **The agent's score is different from the rehearsal.** It's a live agent. It has landed between 40 and 60, and this case waits for a person at any score.
+- **The box stays on "Waiting for Stock Loan Desk" for more than a minute and a half.** Refresh the page.
+- **Penalties avoided still says $214.3K in Beat 5.** Refresh again. The figure moves once the case has closed.
+- **The main case isn't in Needs your action, or has no Approve Plan button.** It was already approved, probably in a rehearsal. Demo Admin: prepare again, wait about two minutes, refresh, confirm the Ready line, re-open the three tabs. About 3 minutes end to end.
 - **A screen is empty or shows zeros.** Reload once. If it stays empty, move to the next beat.
 
 ---
 
 ## After the demo
 
-Demo Admin site, press **Prepare the demo** again.
+Demo Admin site, press **Prepare the demo using both** again.
