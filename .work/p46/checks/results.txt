@@ -1,0 +1,50 @@
+prompts/046 checks, 2026-12-30 evening ET (2026-12-31 UTC), run 133 (both), main case SO-660.
+Design account = scott.thorn@appian.com (member of SO Supervisors). sail outputs are beside this
+file; each names its account.
+
+1  calendar table         design account, validateExpression (.work/gen/p46_calendarTable.sailt):
+                          "right 12 of 12"; null date gives null. Control (2027-01-08 step 1 expected
+                          2027-01-09): "right 11 of 12", that row WRONG.                          PASS
+2  five load times        design account, validateExpression, no write (.work/gen/p46_fiveLoads.sailt),
+                          run on version 2 before the save and on version 3 after it. UTC dates.
+     load 15:00 UTC   row 01 trade > settle        row 01 matched    row 13 trade > settle
+     Wed 2027-01-06   old 01-05 > 01-06            01-05 18:12       01-06 > 01-07
+                      new 01-05 > 01-06            01-05 18:12       01-06 > 01-07   (the same)
+     Fri 2027-01-08   old 01-07 > 01-08            01-07 18:12       01-08 > 01-09 (a Saturday)
+                      new 01-07 > 01-08            01-07 18:12       01-08 > 01-11
+     Mon 2027-01-11   old 01-10 (a Sunday) > 01-11 01-10 18:12       01-11 > 01-12
+                      new 01-08 > 01-11            01-08 18:12       01-11 > 01-12
+     Thu 2026-12-31   old 12-30 > 12-31            12-30 18:12       12-31 > 2027-01-01 (closed)
+                      new 12-30 > 12-31            12-30 18:12       12-31 > 2027-01-04
+     Thu 2027-03-25   old 03-24 > 03-25            03-24 18:12       03-25 > 03-26 (Good Friday)
+                      new 03-24 > 03-25            03-24 18:12       03-25 > 03-30
+                          In every case, old and new, 14 rows carry row 01's two dates.           PASS
+3  onward window          design account (.work/gen/p46_windowCount.sailt), before the save, on
+                          Snowflake and on Databricks: 17 cases, old count = new count on all 17
+                          (SO-41 1, SO-45 1, SO-51 2, the rest 0), and = the deployed rule's.
+                          After the save the rule gives the same 17 counts on both platforms, and
+                          SO_remediationForCase returns the stored remediation on all 17.          PASS
+4  Prepare using both     process 536926235, run 133. 15 rows and 15 rows, trade and settlement dates
+                          the same on Snowflake and Databricks (.work/gen/p46_platformDates.sailt):
+                          14 rows 2026-12-30 > 2026-12-31; row 13 2026-12-31 > 2027-01-04, which is
+                          SO_settlementDay(2026-12-31, 1). So the Snowflake script was run.        PASS
+5  the five cases         SO-660 01 Pending Analyst 0.40; SO-661 02 Escalated 0.20; SO-662 03, SO-663 11
+                          and SO-664 15 Resolved - Straight Through 0.92, 0.90, 0.90. READY, "Ready to
+                          present on Snowflake and Databricks. Loaded today at 9:20 PM by Scott Thorn." PASS
+6  alex.analyst, plan     c6_main, c6_form: "we deliver all 340,000 onward on 4 Jan."; "Covers delivery to
+                          Vertex Holdings on 4 Jan."; "340,000 shares to Vertex Holdings, 4 Jan"; the
+                          dialog's "Needed by 4 Jan 2027.", its subject and its second line the same.
+                          Left with back, not submitted.                                          PASS
+7  alex.analyst, details  "Trade date Wed 30 Dec", "Settles Thu 31 Dec  T+1"; "1 in the next 2 cycles".  PASS
+8  alex.analyst, reply    c8_reply: "We've recalled it and expect it back in 1 to 2 days, but I can't
+                          give you a firm date."; no "yesterday" in it or anywhere on the page.    PASS
+9  alex.analyst, SO-36    c9_so36 against .work/p45/checks/c3_so36.txt: only the countdown, the run
+                          and event times, and Trade date and Settles, each a day on because the
+                          re-dated cutoff now falls after midnight (Wed 30 Dec / Thu 31 Dec). The
+                          day before its settlement date is a settlement day, so the new rule and
+                          the old one give the same trade date there.                              PASS
+10 sam.supervisor         c10_main: "onward on 4 Jan", "Covers delivery to Vertex Holdings on 4 Jan.",
+                          "340,000 shares to Vertex Holdings, 4 Jan".                               PASS
+
+Render, design account: SO_caseMore on case 660, error null (Trade date Wed 30 Dec, Settles Thu 31 Dec).
+Readback of all seven deployed sources = the files in .work/p46/.

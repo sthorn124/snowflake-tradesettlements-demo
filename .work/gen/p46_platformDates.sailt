@@ -1,0 +1,21 @@
+/* prompts/046 check 4: the DEMO run's 15 rows on both platforms, trade date, settlement date and
+   matched stamp (UTC), beside the settlement day after the load's UTC date. Run through
+   validateExpression; it creates nothing. */
+index({"ok"}, a!localVariables(
+  local!ids: rule!SO_demoRunIds(runName: "DEMO").ids,
+  local!read: a!forEach(items: {"SNOWFLAKE", "DATABRICKS"}, expression: a!localVariables(
+    local!fId: rule!SO_dataRef(dataMode: fv!item, key: "trade.tradeId"),
+    local!fTd: rule!SO_dataRef(dataMode: fv!item, key: "trade.tradeDate"),
+    local!fEd: rule!SO_dataRef(dataMode: fv!item, key: "trade.expectedSettlementDate"),
+    local!rows: a!queryRecordType(
+      recordType: rule!SO_dataRef(dataMode: fv!item, key: "rt.trade"),
+      fields: {local!fId, local!fTd, local!fEd},
+      filters: a!queryFilter(field: local!fId, operator: "in", value: local!ids),
+      pagingInfo: a!pagingInfo(1, 50, a!sortInfo(local!fId, true))
+    ).data,
+    joinarray(a!forEach(items: local!rows, expression: right(fv!item[local!fId], 2) & " " & text(fv!item[local!fTd], "yyyy-mm-dd") & " > " & text(fv!item[local!fEd], "yyyy-mm-dd")), ", ")
+  )),
+  "rows " & length(split(local!read[1], ", ")) & " and " & length(split(local!read[2], ", ")) & ", same on both: " & exact(local!read[1], local!read[2]) & " | UTC date " & text(today(), "yyyy-mm-dd")
+    & " | settlement day after it " & text(rule!SO_settlementDay(date: today(), step: 1), "yyyy-mm-dd")
+    & " | SNOWFLAKE " & local!read[1] & " | DATABRICKS " & local!read[2]
+))

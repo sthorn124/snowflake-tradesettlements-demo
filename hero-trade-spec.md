@@ -21,7 +21,7 @@ hero's stock is Bayer: `INS0057` (BAYN GY, Bayer AG), 340,000 shares, 18,700,000
 It was SAP (`INS0147`), 210,000 shares, 18,700,500 EUR. `INS0057`'s ISIN becomes
 Bayer's real one, `DE000BAY0017`, on both platforms; `INS0147` stays SAP and is no
 longer used by a demo case. Packet row `13` becomes our sale of the same 340,000
-shares, settling the day after, so the hero has one onward delivery and
+shares, settling on the next settlement day, so the hero has one onward delivery and
 `SO_remediationForReason` returns "Arrange cover borrow for onward deliveries / accept
 partial delivery". The two mockups keep their SAP figures: they are historical
 (`project.md`, Working style). Where the sections below still say SAP, 210,000 or

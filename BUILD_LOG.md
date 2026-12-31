@@ -9677,3 +9677,65 @@ Promotion candidates: none.
 TODO changes: look 1 of "Scott's looks after `prompts/045`" closed; looks 2 and 3 stay open.
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 42: `prompts/046`, the demo's dates follow a settlement calendar (Claude Code)
+
+### Summary
+**All five parts built, all ten checks passed.** The demo counted plain days from the load date, so a Friday load delivered to the client on a Saturday. A new rule, `SO_settlementDay`, skips weekends and T2's closing days; the Databricks demo rows, the onward-delivery window, the case screen's Trade date and the seller's reply follow it. Run 133, loaded on 31 December UTC, delivers to the client on Monday 4 January 2027 on both platforms, where run 132 the same UTC day had delivered on 1 January.
+
+### Scope
+- **Dev MCP:** `appian`, plugin and server 26.9.35, build `20261207-185142` (the App Market has 26.9.40; toolchain §1 pins 20260930-110421; both known). `listRecordTypes` returned the application's 20 types; the tool count was not taken. Executing identity `scott.thorn@appian.com`, member of `SO Supervisors`; readbacks full-scope.
+- **Groups read back:** `SO Users` directly holds `SO Administrators`, `SO Analysts` and `SO Supervisors`; `SO Supervisors` 12 users, `sam.supervisor` and the design account among them. `SO Analysts` and `SO Demo Admins` members not read.
+- **sail** as `alex.analyst` (`~/.sail-alex.analyst`) and `sam.supervisor` (`~/.sail-sam.supervisor`), each named beside its reading. The preflight script reported an error for both because it passes the whole Persona site stub cell, note included, as the site name; both sessions were read live by hand with `sail pages settlement-ops`.
+- **Skill copies:** the installed `~/.claude/skills/appian-supplemental` equals the repo's (version 2026-12-08) but for one backup file.
+- **Runtime server:** not called. **Deletes:** none. **No throwaway object.** No approval submitted. **Prepares:** one (process 536926235, run 133, both). **Renders:** one, `SO_caseMore`.
+- **Session ran in Claude Code:** `credits.py` not run.
+- **Read:** appian-supplemental `SKILL.md` and `references/expressions.md` (its opening part); the pack's `SKILL.md` and `references/date-time-patterns.md` (searched). Docs-search (26.12): `weekday()`.
+- **Live against repo, before any change:** the six objects equal their repo copies; three differ only in `a!forEach_26r10` for `a!forEach`, and the session went on from the live sources, as the prompt allows.
+
+### What changed, by object
+| Object | Version | Change |
+|---|---|---|
+| `SO_settlementDay` | new, 1 | `_a-0000f0e2-dcf6-8000-9c71-011c48011c48_651495`. Inputs `date`, `step`. Nine closing days, weekends skipped, seven days either way. An empty step looks forward. Security inherited from the rules folder, the same map as `SO_onwardDeliveries` |
+| `SO_demoFeedDatabricksRecords` | 2 → 3 | `tradeDay` and `settleDay` count settlement days from the run date |
+| `SO_demoFeedRows` | 3 → 4 | The comment and description only |
+| `SO_onwardDeliveries` | 2 → 3 | The window ends on the second settlement day after the settlement date |
+| `SO_firstOnwardDelivery` | 3 → 4 | The same window |
+| `SO_intakePlan` | 6 → 7 | Story 01's reply: "We've recalled it and expect it back in 1 to 2 days" |
+| `SO_caseMore` | 7 → 8 | Trade date is `SO_settlementDay` of Settles, step -1 |
+
+No query was added. The case screen's other seven generated outputs came out equal to the deployed copies and were not saved.
+
+### Verified (`.work/p46/checks/results.txt`)
+- **The calendar:** 12 of 12; the control with one date wrong gives 11 of 12.
+- **Five load times, before and after the save, no write:** Wed 6 Jan the same; Fri 8 Jan row 13 settles Mon 11 (was Sat 9); Mon 11 Jan row 01 traded Fri 8, matched Fri 8 18:12 UTC (was Sun 10); Thu 31 Dec row 13 settles Mon 4 Jan (was 1 Jan); Thu 25 Mar row 13 settles Tue 30 Mar (was Good Friday 26).
+- **The onward window:** the 17 standing cases' counts are the same with the old and the new window on both platforms (SO-41 1, SO-45 1, SO-51 2, the rest 0); after the save the rule gives those counts and `SO_remediationForCase` returns all 17 stored remediations.
+- **Run 133:** 15 rows on each platform with the same trade and settlement dates; row 13 2026-12-31 > 2027-01-04. So Scott had run the Snowflake script. SO-660 Pending Analyst 0.40, SO-661 Escalated 0.20, SO-662, SO-663 and SO-664 released at 0.92, 0.90, 0.90. READY.
+- **As `alex.analyst` via sail, SO-660:** the plan, "Covers delivery to Vertex Holdings on 4 Jan.", "IT PROTECTS … 4 Jan" and the dialog's "Needed by 4 Jan 2027."; dialog left with back. Trade date Wed 30 Dec, Settles Thu 31 Dec, "1 in the next 2 cycles". The reply reads the new sentence; no "yesterday" on the page. SO-36: only clock-driven lines moved.
+- **As `sam.supervisor` via sail:** the same delivery date in the plan, the borrow card and the tile.
+- **Readback:** the seven deployed sources equal `.work/p46/`'s.
+- **Last:** READY at 02:23 UTC, "Loaded today at 9:20 PM by Scott Thorn."; SO-660 Pending Analyst, no approved quantity.
+
+**Proven end to end by this run's load date:** a load on Thursday 31 December 2026, the day before a closing day and a weekend, both platforms. It also proves the new window: 4 January is four calendar days after the settlement date, outside the old one. **Proven only by check 2** (the Databricks rows, no load): an ordinary Wednesday, a Friday, a Monday and the Thursday before Easter.
+
+### Not verified, and why
+- **A Friday, Monday or Easter load on the screens, and Snowflake's rows for those dates:** they need a load on such a day. Scott's grid of `verification-summary.sql` was not seen by this session; check 4 shows the procedure uses the calendar.
+- **Snowflake-only and Databricks-only loads:** one Prepare was allowed.
+
+### Deviations
+- **Checks 1 to 4 ran through `validateExpression`, not `testRule`:** it evaluates the deployed rules, writes nothing and creates no object, and one call covers all five load times.
+
+### Findings
+- **The first run of check 4 came back "same on both: true" over no rows,** read between the reset and the load. The check now prints the row counts. An equality check over two reads states how many rows each held.
+
+### Promotion candidates (staging)
+- **[STAGED, gate 1: one observation] Two locals whose names differ only by case are one variable, and the error points elsewhere.** Trap: `local!T` holding a field reference and `local!t` holding a list of records gave "<record type> must be indexed by its corresponding record type fields or relationships". Working form: no two locals that differ only by case. Trigger: the next expression that fails with that message on a correct field reference. Home: appian-supplemental `references/expressions.md`.
+- **Carried, not exercised:** session 41's staged entry and its nine carried ones.
+
+Promotion candidates: 1 found, listed; 10 carried, not exercised; none promoted.
+
+TODO changes:
+- **Closed (✅ 2026-12-30):** "The main case's client delivery can fall on a weekend or a market holiday".
+- **Added:** "The settlement calendar's list of closing days ends in December 2028".
+
+**Promotion checkpoint: current through this entry.**

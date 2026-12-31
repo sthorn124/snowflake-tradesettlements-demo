@@ -1,0 +1,27 @@
+/* prompts/046 check 1: SO_settlementDay against the prompt's twelve dates. Run through
+   validateExpression: it creates nothing. The text comes out in the index error. The control
+   is the same table with one expected date made wrong (2027-01-08 step 1 -> 2027-01-09). */
+index({"ok"}, a!localVariables(
+  local!rows: {
+    a!map(d: date(2027,1,6), b: date(2027,1,5), a: date(2027,1,7)),
+    a!map(d: date(2027,1,7), b: date(2027,1,6), a: date(2027,1,8)),
+    a!map(d: date(2027,1,8), b: date(2027,1,7), a: date(2027,1,11)),
+    a!map(d: date(2027,1,9), b: date(2027,1,8), a: date(2027,1,11)),
+    a!map(d: date(2027,1,11), b: date(2027,1,8), a: date(2027,1,12)),
+    a!map(d: date(2026,12,24), b: date(2026,12,23), a: date(2026,12,28)),
+    a!map(d: date(2026,12,31), b: date(2026,12,30), a: date(2027,1,4)),
+    a!map(d: date(2027,1,1), b: date(2026,12,31), a: date(2027,1,4)),
+    a!map(d: date(2027,1,4), b: date(2026,12,31), a: date(2027,1,5)),
+    a!map(d: date(2027,3,25), b: date(2027,3,24), a: date(2027,3,30)),
+    a!map(d: date(2027,3,30), b: date(2027,3,25), a: date(2027,3,31)),
+    a!map(d: date(2028,12,22), b: date(2028,12,21), a: date(2028,12,27))
+  },
+  local!got: a!forEach(items: local!rows, expression: a!localVariables(
+    local!b: rule!SO_settlementDay(date: fv!item.d, step: -1),
+    local!a: rule!SO_settlementDay(date: fv!item.d, step: 1),
+    a!map(ok: and(local!b = fv!item.b, local!a = fv!item.a),
+      t: text(fv!item.d, "yyyy-mm-dd") & " " & text(local!b, "yyyy-mm-dd") & " " & text(local!a, "yyyy-mm-dd")))),
+  "right " & sum(a!forEach(items: local!got, expression: if(fv!item.ok, 1, 0))) & " of " & length(local!rows)
+    & " | " & joinarray(a!forEach(items: local!got, expression: fv!item.t & if(fv!item.ok, "", " WRONG")), "; ")
+    & " | null date: " & if(isnull(rule!SO_settlementDay(date: null, step: 1)), "null", "NOT NULL")
+))

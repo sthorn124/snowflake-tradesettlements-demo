@@ -1,0 +1,41 @@
+/* prompts/046 check 3: the 17 standing cases' onward deliveries with the old window (two calendar
+   days after the trade's settlement date) and the new one (the second settlement day after it),
+   beside what SO_onwardDeliveries returns as deployed at that moment, and the case's stored
+   remediation beside SO_remediationForCase's. Run through validateExpression; it creates nothing.
+   Replace "@MODE@" with SNOWFLAKE or DATABRICKS. */
+index({"ok"}, a!localVariables(
+  local!m: "@MODE@",
+  local!id: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{4712df58-1d47-4398-b6f8-16d0f00531b3}caseID',
+  local!rem: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case.fields.{e88be2f5-7e27-4912-b941-278f50414fc7}proposedRemediation',
+  local!ins: rule!SO_dataRef(dataMode: local!m, key: "case.trade.instrumentId"),
+  local!esd: rule!SO_dataRef(dataMode: local!m, key: "case.trade.expectedSettlementDate"),
+  local!tE: rule!SO_dataRef(dataMode: local!m, key: "trade.expectedSettlementDate"),
+  local!cases: a!queryRecordType(
+    recordType: 'recordType!{09405a10-06c7-4368-9d5e-41a148dffd15}SO Settlement Case',
+    fields: {local!id, local!rem, local!ins, local!esd},
+    filters: a!queryFilter(field: local!id, operator: "in", value: enumerate(17) + 36),
+    pagingInfo: a!pagingInfo(1, 50, a!sortInfo(local!id, true))
+  ).data,
+  length(local!cases) & " cases, " & local!m & " | " & joinarray(a!forEach(items: local!cases, expression: a!localVariables(
+    local!d: todate(fv!item[local!esd]),
+    local!end: rule!SO_settlementDay(date: rule!SO_settlementDay(date: local!d, step: 1), step: 1),
+    local!sells: a!queryRecordType(
+      recordType: rule!SO_dataRef(dataMode: local!m, key: "rt.trade"),
+      fields: {local!tE},
+      filters: a!queryLogicalExpression(operator: "AND", filters: {
+        a!queryFilter(field: rule!SO_dataRef(dataMode: local!m, key: "trade.instrumentId"), operator: "=", value: fv!item[local!ins]),
+        a!queryFilter(field: rule!SO_dataRef(dataMode: local!m, key: "trade.direction"), operator: "=", value: "SELL"),
+        a!queryFilter(field: local!tE, operator: ">", value: local!d),
+        a!queryFilter(field: local!tE, operator: "<=", value: local!d + 14)
+      }),
+      pagingInfo: a!pagingInfo(1, 500)
+    ).data,
+    local!old: sum(a!forEach(items: local!sells, expression: if(todate(fv!item[local!tE]) <= todate(local!d + 2), 1, 0))),
+    local!new: sum(a!forEach(items: local!sells, expression: if(todate(fv!item[local!tE]) <= local!end, 1, 0))),
+    local!rule: rule!SO_onwardDeliveries(instrumentId: fv!item[local!ins], settlementDate: local!d, dataMode: local!m),
+    local!r: rule!SO_remediationForCase(caseId: fv!item[local!id]).remediation,
+    fv!item[local!id] & " " & text(local!d, "yyyy-mm-dd") & " to " & text(local!end, "yyyy-mm-dd")
+      & " old " & a!defaultValue(local!old, 0) & " new " & a!defaultValue(local!new, 0) & " rule " & local!rule
+      & if(a!isNullOrEmpty(fv!item[local!rem]), " rem -", if(fv!item[local!rem] = local!r, " rem same", " REM DIFFERS: " & fv!item[local!rem] & " / " & local!r))
+  )), "; ")
+))

@@ -1,0 +1,20 @@
+/* prompts/046 check 2: what SO_demoFeedDatabricksRecords gives for five load times (15:00 UTC),
+   with no write: row 01's trade and settlement dates and matched stamp (UTC), row 13's dates, and
+   how many of the 15 rows (row 01 among them) carry row 01's two dates. Run through validateExpression before
+   and after the save; the text comes back in the index error. */
+index({"ok"}, a!localVariables(
+  local!fTd: 'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{36366fdc-c62b-485f-b469-e507ad737964}tradeDate',
+  local!fEd: 'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{ad4a29d9-5aeb-4717-a011-474c6c0cc0f3}expectedSettlementDate',
+  local!fMa: 'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{0d4878e1-098b-4000-a4c8-38ebc25f2afb}matchedAt',
+  joinarray(a!forEach(
+    items: {datetime(2027,1,6,15,0,0), datetime(2027,1,8,15,0,0), datetime(2027,1,11,15,0,0), datetime(2026,12,31,15,0,0), datetime(2027,3,25,15,0,0)},
+    expression: a!localVariables(
+      local!rows: rule!SO_demoFeedDatabricksRecords(runCode: "CHECK", loadedAt: fv!item).trades,
+      local!one: local!rows[1],
+      local!thirteen: local!rows[13],
+      "load " & text(gmt(fv!item), "yyyy-mm-dd hh:mm") & ": 01 " & text(local!one[local!fTd], "yyyy-mm-dd") & " > " & text(local!one[local!fEd], "yyyy-mm-dd")
+        & " matched " & text(gmt(local!one[local!fMa]), "yyyy-mm-dd hh:mm")
+        & "; 13 " & text(local!thirteen[local!fTd], "yyyy-mm-dd") & " > " & text(local!thirteen[local!fEd], "yyyy-mm-dd")
+        & "; same as 01: " & sum(a!forEach(items: local!rows, expression: if(and(todate(fv!item[local!fTd]) = todate(local!one[local!fTd]), todate(fv!item[local!fEd]) = todate(local!one[local!fEd])), 1, 0)))
+    )), " | ")
+))

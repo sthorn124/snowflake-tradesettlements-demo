@@ -21,7 +21,7 @@ both platforms after Prepares using Snowflake, Databricks and both (BUILD_LOG, 2
   fail reason do not change.
 - **Row `13` is our onward sale of those shares:** SELL 340,000 `INS0057` to
   CP0041 Vertex Holdings, 18,768,000 EUR (340,000 × 55.20), traded on the run date
-  and settling the day after. It is the one onward delivery `SO_onwardDeliveries`
+  and settling on the next settlement day. It is the one onward delivery `SO_onwardDeliveries`
   counts for the main case. It opens no case (0.45, Medium). It was a Volkswagen
   sale dated like the other rows.
 - **One baseline value changes, by Scott's ruling ("yes."):** `INS0057`'s ISIN
@@ -132,7 +132,7 @@ independent of whichever session calls the procedure, and it is the clock Appian
 reads NTZ stamps on. Reverting to `CURRENT_DATE` is one line in `SIMULATE_FEED`.
 
 **Display consequence of the `MATCHED_AT` ruling, for the talk track only.** A
-trade-date 18:mm NTZ stamp renders as **14:mm the day before for a New York viewer**
+trade-date 18:mm NTZ stamp renders as **14:mm on the settlement day before for a New York viewer**
 and 19:mm for London. The baseline behaves identically, since it was generated the
 same way. It is still an honest stamp on this clock, which is the display condition.
 

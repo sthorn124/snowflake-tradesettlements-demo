@@ -1,0 +1,116 @@
+== SO_demoFeedDatabricksRecords
+5,8c5,11
+<      trade date     the run date plus the row's tradeDay, settling on the run date plus its
+<                     settleDay: fourteen rows trade the day before and settle on the run date,
+<                     row 13 trades on the run date and settles the day after (from 2026-12-16,
+<                     prompts/016; SIMULATE_FEED's trade_day and settle_day);
+---
+>      trade date     the row's tradeDay and settleDay count SETTLEMENT days from the run date
+>      and settlement (prompts/046, 2026-12-30; SO_settlementDay, SIMULATE_FEED's SETTLEMENT_DAY):
+>      date           -1 is the last settlement day before it, 0 the run date itself, 1 the first
+>                     settlement day after it. Fourteen rows trade on the settlement day before and
+>                     settle on the run date; row 13 trades on the run date and settles on the
+>                     settlement day after it. Until that day they were plain days added to the run
+>                     date. A load on a weekend or a closing day still settles that same day;
+23a27,28
+>   local!prevDay: rule!SO_settlementDay(date: local!runDate, step: -1),
+>   local!nextDay: rule!SO_settlementDay(date: local!runDate, step: 1),
+42c47
+<         local!tradeDate: local!runDate + fv!item.tradeDay,
+---
+>         local!tradeDate: if(fv!item.tradeDay = 0, local!runDate, if(fv!item.tradeDay < 0, local!prevDay, local!nextDay)),
+47c52
+<         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{ad4a29d9-5aeb-4717-a011-474c6c0cc0f3}expectedSettlementDate': local!runDate + fv!item.settleDay,
+---
+>         'recordType!{48d7ffe3-2dc6-4eef-927e-b6ba4483eb6a}SO Databricks Trade.fields.{ad4a29d9-5aeb-4717-a011-474c6c0cc0f3}expectedSettlementDate': if(fv!item.settleDay = 0, local!runDate, if(fv!item.settleDay < 0, local!prevDay, local!nextDay)),
+== SO_demoFeedRows
+8,9c8,12
+<    tradeDay and settleDay: days from the run date (the UTC date of the load), as SIMULATE_FEED's
+<    trade_day and settle_day. Fourteen rows trade the day before and settle on the run date (-1, 0).
+---
+>    tradeDay and settleDay: SETTLEMENT days from the run date (the UTC date of the load), as
+>    SIMULATE_FEED's trade_day and settle_day (prompts/046, 2026-12-30: SO_settlementDay skips
+>    weekends and closing days; plain days until then). -1 is the settlement day before the run date,
+>    0 the run date, 1 the settlement day after it. Fourteen rows trade on the settlement day before
+>    and settle on the run date (-1, 0).
+14c17
+<    the run date and settling the day after (0, 1), matched matchedMinute minutes before the load and
+---
+>    the run date and settling on the next settlement day (0, 1), matched matchedMinute minutes before the load and
+== SO_onwardDeliveries
+10,14c10,16
+<  * "Two cycles" is modelled as the two calendar days following settlementDate —
+<  * exclusive of the date itself (same-day sells are not onward) and inclusive of
+<  * the second day. Calendar rather than business days is a deliberate demo
+<  * simplification: the dataset carries no settlement calendar, and over a two-day
+<  * window the difference only appears across a weekend.
+---
+>  * "Two cycles" is the two SETTLEMENT days following settlementDate (prompts/046,
+>  * 2026-12-30): exclusive of the date itself (same-day sells are not onward) and
+>  * inclusive of the second one, which is SO_settlementDay applied twice. So a
+>  * trade settling on a Friday finds the sells of Monday and Tuesday, and weekends
+>  * and closing days do not use the window up. Until that day it was two calendar
+>  * days. The generated history carries weekend dates; those inside the window
+>  * still count. SO_firstOnwardDelivery uses the same window.
+41a44,48
+>   /* the second settlement day after settlementDate; null when it is empty */
+>   local!windowEnd: rule!SO_settlementDay(
+>     date: rule!SO_settlementDay(date: ri!settlementDate, step: 1),
+>     step: 1
+>   ),
+54c61
+<           a!queryFilter(field: local!fEsd,   operator: "<=", value: ri!settlementDate + 2)
+---
+>           a!queryFilter(field: local!fEsd,   operator: "<=", value: local!windowEnd)
+== SO_firstOnwardDelivery
+6,9c6,11
+<  * Same inputs and the same filters as SO_onwardDeliveries, which is not changed
+<  * and still gives the count: same instrument, direction SELL, settling after
+<  * settlementDate and within the two calendar days that follow it. Where more than
+<  * one of those sells settles on the earliest date, their quantities are added.
+---
+>  * Same inputs and the same filters as SO_onwardDeliveries, which gives the
+>  * count: same instrument, direction SELL, settling after settlementDate and no
+>  * later than the second SETTLEMENT day after it (SO_settlementDay applied twice;
+>  * prompts/046, 2026-12-30: two calendar days until then, which missed a Monday
+>  * delivery from a Friday). Where more than one of those sells settles on the
+>  * earliest date, their quantities are added.
+36a39,43
+>   /* the second settlement day after settlementDate; null when it is empty */
+>   local!windowEnd: rule!SO_settlementDay(
+>     date: rule!SO_settlementDay(date: ri!settlementDate, step: 1),
+>     step: 1
+>   ),
+49c56
+<           a!queryFilter(field: local!fEsd,   operator: "<=", value: ri!settlementDate + 2)
+---
+>           a!queryFilter(field: local!fEsd,   operator: "<=", value: local!windowEnd)
+== SO_intakePlan
+46c46,47
+<  * change to this text.
+---
+>  * change to this text. It names no day (prompts/046, 2026-12-30: "We've recalled
+>  * it", where it said "We recalled it yesterday", a Sunday on a Monday load).
+80c81
+<       sellerReply: "Hi, on your BAYN GY purchase settling today: we can deliver 240k of the 340k. The other 100k is out on loan. We recalled it yesterday and expect it back in 1 to 2 days, but I can't give you a firm date. Your instruction is NPAR, so as it stands nothing settles today. Can you switch it to PART so the 240k goes? We'll deliver the balance as soon as the recall lands. Thanks, Wei Ling, Diamond Trust Settlements"),
+---
+>       sellerReply: "Hi, on your BAYN GY purchase settling today: we can deliver 240k of the 340k. The other 100k is out on loan. We've recalled it and expect it back in 1 to 2 days, but I can't give you a firm date. Your instruction is NPAR, so as it stands nothing settles today. Can you switch it to PART so the 240k goes? We'll deliver the balance as soon as the recall lands. Thanks, Wei Ling, Diamond Trust Settlements"),
+== SO_caseMore
+29c29,31
+<  * GENERATED by .work/gen/p45_build.py from .work/p45/tpl/SO_caseMore.sailt.
+---
+>  * prompts/046: the Trade date is the last settlement day before Settles
+>  * (SO_settlementDay), so a Monday settlement traded on Friday.
+>  * GENERATED by .work/gen/p46_build.py from .work/p46/tpl/SO_caseMore.sailt.
+84,85c86,89
+<      this screen asserts T+1 on the Settles line, so trade date IS settles
+<      minus one and the two cannot disagree. Appian-computed, unmarked. */
+---
+>      this screen asserts T+1 on the Settles line, so trade date IS the last
+>      settlement day before settles (SO_settlementDay, prompts/046: weekends and
+>      closing days are skipped; it was settles minus one day until then) and the
+>      two cannot disagree. Appian-computed, unmarked. */
+91c95
+<   local!tradeDate: if(a!isNullOrEmpty(local!settles), null, local!settles - 1),
+---
+>   local!tradeDate: if(a!isNullOrEmpty(local!settles), null, rule!SO_settlementDay(date: local!settles, step: -1)),
