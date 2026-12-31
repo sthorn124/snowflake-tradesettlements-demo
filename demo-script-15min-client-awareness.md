@@ -292,9 +292,10 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 - Yes, as steps in the process. That's how this demo uses Snowflake's and Databricks' AI, under the same rules, approvals and record
 - Listing and tracing outside agents in Appian's registry is on the roadmap
 
-**Which banks are doing this?**
+**Which banks use AI this way in Appian?**
 - Raiffeisen Bank International is testing it on payment inquiries
 - Mixing agents with fixed rules cut AI usage and processing time by 80% in its tests
+- *For you: Appian's announcement doesn't mention Snowflake or Databricks, so don't present it as an example of either*
 
 **Who can see what?**
 - Appian connects to the platform with an account you control
