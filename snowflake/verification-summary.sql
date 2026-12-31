@@ -14,6 +14,12 @@
    Check 09 expects five High or Critical rows (01, 02, 03, 11 and 15) and
    check 24 expects high_or_critical=5.
 
+   CHANGED 2026-12-30 (prompts/046): the dates follow a settlement
+   calendar.  Checks 13 and 25 expect the settlement day before and after
+   the run date.  Check 27 is new: the calendar functions on twelve fixed
+   dates (ordinary days, a Friday, a weekend, a Monday, New Year, Christmas
+   and Easter).  28 rows in all, every one PASS.
+
    ONE STATEMENT, ONE GRID (CLAUDE.md, Snowsight deliverables).
    Returns one row per check: check_name | result | detail, result PASS/FAIL.
 
@@ -277,17 +283,19 @@ BEGIN
 
     -- 13 dates ---------------------------------------------------------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
-    SELECT 13, '13 dates - 14 rows traded the day before the UTC run date and settle on it; row 13 trades on it and settles the day after (all T+1)',
+    SELECT 13, '13 dates - 14 rows traded one settlement day before the UTC run date and settle on it; row 13 trades on it and settles one settlement day after (all T+1)',
            CASE WHEN n = 15 AND ty = 14 AND st = 14 AND r13 = 1 THEN 'PASS' ELSE 'FAIL' END,
            'utc run date=' || TO_VARCHAR(SYSDATE()::DATE) || ' | session date=' || TO_VARCHAR(CURRENT_DATE)
-             || ' | traded day before=' || ty || ' | settling on run date=' || st
+             || ' | settlement day before=' || COALESCE(TO_VARCHAR(FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(SYSDATE()::DATE, -1)), 'null')
+             || ' | settlement day after=' || COALESCE(TO_VARCHAR(FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(SYSDATE()::DATE, 1)), 'null')
+             || ' | traded on the day before=' || ty || ' | settling on run date=' || st
              || ' | row 13 traded on run date and settling the day after=' || r13
       FROM (SELECT COUNT(*) AS n,
-                   COUNT_IF(TRADE_DATE = DATEADD(day, -1, SYSDATE()::DATE)) AS ty,
+                   COUNT_IF(TRADE_DATE = FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(SYSDATE()::DATE, -1)) AS ty,
                    COUNT_IF(EXPECTED_SETTLEMENT_DATE = SYSDATE()::DATE)     AS st,
                    COUNT_IF(RIGHT(TRADE_ID, 2) = '13'
                             AND TRADE_DATE = SYSDATE()::DATE
-                            AND EXPECTED_SETTLEMENT_DATE = DATEADD(day, 1, SYSDATE()::DATE)) AS r13
+                            AND EXPECTED_SETTLEMENT_DATE = FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(SYSDATE()::DATE, 1)) AS r13
               FROM FINSERV.TRADE_SETTLEMENT.TRADES
              WHERE TRADE_ID LIKE 'TRD9SMOKE%' AND LENGTH(TRADE_ID) = 11);
 
@@ -323,11 +331,11 @@ BEGIN
 
     -- 25 row 13 is the main case's onward sale (added 2026-12-16) -------------
     INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
-    SELECT 25, '25 onward sale - row 13 sells the main case''s shares: BAYN GY, Vertex Holdings, SELL 340000, 18768000 EUR, 0.45 Medium, settling the day after row 01',
+    SELECT 25, '25 onward sale - row 13 sells the main case''s shares: BAYN GY, Vertex Holdings, SELL 340000, 18768000 EUR, 0.45 Medium, settling one settlement day after row 01',
            CASE WHEN i.TICKER = 'BAYN GY' AND c.NAME = 'Vertex Holdings' AND s.DESK = 'EQ_FLOW'
                  AND s.DIRECTION = 'SELL' AND s.QUANTITY = 340000 AND s.NOTIONAL = 18768000 AND s.CURRENCY = 'EUR'
                  AND s.INSTRUMENT_ID = h.INSTRUMENT_ID AND s.QUANTITY = h.QUANTITY AND h.DIRECTION = 'BUY'
-                 AND s.EXPECTED_SETTLEMENT_DATE = DATEADD(day, 1, h.EXPECTED_SETTLEMENT_DATE)
+                 AND s.EXPECTED_SETTLEMENT_DATE = FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(h.EXPECTED_SETTLEMENT_DATE, 1)
                  AND p.FAIL_PROBABILITY = 0.45 AND p.RISK_TIER = 'Medium'
                  AND p.TOP_RISK_FACTORS[1]['factor']::VARCHAR = 'Large Notional'
                  AND p.TOP_RISK_FACTORS[2]['factor']::VARCHAR = 'Large Notional'
@@ -355,6 +363,35 @@ BEGIN
              || ' | ' || i.ASSET_CLASS || ' | ' || i.CURRENCY || ' | ' || COALESCE(i.CSD, 'null'), 'row missing')
       FROM (SELECT 'INS0057' AS id) d
       LEFT JOIN FINSERV.TRADE_SETTLEMENT.INSTRUMENTS i ON i.INSTRUMENT_ID = d.id;
+
+    -- 27 the settlement calendar (added 2026-12-30) ----------------------------
+    INSERT INTO FINSERV.TRADE_SETTLEMENT.SO_VERIFY_SUMMARY
+    SELECT 27, '27 settlement calendar - the settlement day before and after twelve fixed dates (weekends, New Year, Christmas, Easter)',
+           CASE WHEN COUNT(*) = 12 AND COUNT_IF(got_before = want_before AND got_after = want_after) = 12
+                THEN 'PASS' ELSE 'FAIL' END,
+           'right=' || COUNT_IF(got_before = want_before AND got_after = want_after) || ' of ' || COUNT(*)
+             || ' | wrong=' || COALESCE(NULLIF(LISTAGG(CASE WHEN got_before = want_before AND got_after = want_after THEN NULL
+                                                    ELSE day_text || ' gave ' || COALESCE(TO_VARCHAR(got_before), 'null')
+                                                         || ' and ' || COALESCE(TO_VARCHAR(got_after), 'null') END, '; '), ''), 'none')
+      FROM (SELECT day_text,
+                   TO_DATE(before_text) AS want_before,
+                   TO_DATE(after_text)  AS want_after,
+                   FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(TO_DATE(day_text), -1) AS got_before,
+                   FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(TO_DATE(day_text), 1)  AS got_after
+              FROM VALUES
+                   ('2027-01-06', '2027-01-05', '2027-01-07'),
+                   ('2027-01-07', '2027-01-06', '2027-01-08'),
+                   ('2027-01-08', '2027-01-07', '2027-01-11'),
+                   ('2027-01-09', '2027-01-08', '2027-01-11'),
+                   ('2027-01-11', '2027-01-08', '2027-01-12'),
+                   ('2026-12-24', '2026-12-23', '2026-12-28'),
+                   ('2026-12-31', '2026-12-30', '2027-01-04'),
+                   ('2027-01-01', '2026-12-31', '2027-01-04'),
+                   ('2027-01-04', '2026-12-31', '2027-01-05'),
+                   ('2027-03-25', '2027-03-24', '2027-03-30'),
+                   ('2027-03-30', '2027-03-25', '2027-03-31'),
+                   ('2028-12-22', '2028-12-21', '2028-12-27')
+                   AS cal(day_text, before_text, after_text));
 
     -- RELOAD -----------------------------------------------------------------
     CALL FINSERV.TRADE_SETTLEMENT.SIMULATE_FEED('SMOKE');

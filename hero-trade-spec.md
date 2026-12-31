@@ -45,7 +45,7 @@ returns "Accept partial delivery / chase counterparty" for it.)
 | Column | Value | Why |
 |---|---|---|
 | `TRADE_ID` | *(reserved scheme — see §2)* | Session-safe, never collides with baseline |
-| `TRADE_DATE` | `DATEADD(day, -1, SYSDATE()::DATE)` | The day before the UTC run date; makes settlement T+1 (`packet-spec.md` §2) |
+| `TRADE_DATE` | `SETTLEMENT_DAY(SYSDATE()::DATE, -1)` *(2026-12-30; the calendar day before until then)* | The last settlement day before the UTC run date; makes settlement T+1 (`packet-spec.md` §2) |
 | `EXPECTED_SETTLEMENT_DATE` | `SYSDATE()::DATE` | Settles on the UTC run date — the reason there is a cutoff at all |
 | `INSTRUMENT_ID` | **`INS0057`** *(from 2026-12-16; was `INS0147`, SAP GY)* | BAYN GY / Bayer AG / DE000BAY0017 / Clearstream (CBF). An `equity` in `EUR` by the rename script's rule, asserted by verification check 26 — so "shares", a German ISIN and a German CSD all cohere |
 | `COUNTERPARTY_ID` | **`CP0023`** | Diamond Trust — broker, APAC, `high` tier, 19.89% historical fail rate. The mockup's named counterparty, used with its real profile |

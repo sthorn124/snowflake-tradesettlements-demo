@@ -3,6 +3,21 @@
    Settlement Operations demo — SIMULATE_FEED / RESET_SESSION, Phase 5
    Run in Snowsight as FINSERVADMIN. Regenerated 2026-09-10.
 
+   CHANGED 2026-12-30 (Scott's yes that evening; prompts/046): the demo's
+   dates follow a settlement calendar.  Until then they were plain day
+   arithmetic, so a Friday load delivered to the client on a Saturday, a
+   Monday load had been traded on a Sunday, and a load on 31 December 2026
+   delivered on New Year's Day.
+     Two new functions, IS_SETTLEMENT_DAY and SETTLEMENT_DAY: weekends and
+       the euro payment system's closing days (T2, ECB calendar) are skipped.
+     SIMULATE_FEED: "the day before" is the last settlement day before the
+       run date, and "the day after" the first one after it.
+     Nothing else changed: the rows, amounts, predictions and messages are
+     as they were.  A load on a weekend or a closing day still settles that
+     same day, because the case's cutoff is a few hours after the load.
+   Appian holds the same calendar in SO_settlementDay: a change to one is a
+   change to the other.
+
    CHANGED 2026-12-16 (ruled by Scott that day; BUILD_PLAN.md, Phase 12,
    the short-delivery story). NOT RUN YET: run it with the first build
    prompt of that story, not before, because it changes what the main
@@ -29,7 +44,7 @@
      GRANTS     none required  -> see the GRANTS section for the P9 rows
      Run date   the UTC date   -> SYSDATE()::DATE (see SIMULATE_FEED)
    Run the whole file as FINSERVADMIN.  It sets one ISIN and creates the
-   two procedures, and nothing else.  Its evidence is
+   two date functions and the two procedures, and nothing else.  Its evidence is
    snowflake/verification-summary.sql: one statement, one grid
    (CLAUDE.md, Snowsight deliverables).
 
@@ -62,6 +77,53 @@ UPDATE INSTRUMENTS
 
 
 /* =====================================================================
+   THE SETTLEMENT CALENDAR (2026-12-30)
+   IS_SETTLEMENT_DAY(day): TRUE on a weekday that is not a closing day.
+     The list is T2's closing days that fall on a weekday, from the ECB's
+     calendar, December 2026 to December 2028: New Year's Day, Good Friday,
+     Easter Monday, 1 May, 25 and 26 December.  After 2028 only weekends
+     are skipped until the list is extended (here and in Appian).
+   SETTLEMENT_DAY(day, step): the first settlement day after the day given
+     (step 1) or the last one before it (step -1).  The longest closure is
+     four days (Easter), so seven candidates are enough.
+   Both are plain expressions with no subquery, so they work on a column.
+   ===================================================================== */
+CREATE OR REPLACE FUNCTION FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(D DATE)
+RETURNS BOOLEAN
+LANGUAGE SQL
+AS
+$$
+    DAYOFWEEKISO(D) <= 5
+    AND TO_VARCHAR(D, 'YYYY-MM-DD') NOT IN
+              ('2026-12-25',
+               '2027-01-01',
+               '2027-03-26',
+               '2027-03-29',
+               '2028-04-14',
+               '2028-04-17',
+               '2028-05-01',
+               '2028-12-25',
+               '2028-12-26')
+$$;
+
+CREATE OR REPLACE FUNCTION FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(D DATE, STEP NUMBER)
+RETURNS DATE
+LANGUAGE SQL
+AS
+$$
+    CASE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 1 * STEP, D)::DATE) THEN DATEADD(day, 1 * STEP, D)::DATE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 2 * STEP, D)::DATE) THEN DATEADD(day, 2 * STEP, D)::DATE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 3 * STEP, D)::DATE) THEN DATEADD(day, 3 * STEP, D)::DATE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 4 * STEP, D)::DATE) THEN DATEADD(day, 4 * STEP, D)::DATE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 5 * STEP, D)::DATE) THEN DATEADD(day, 5 * STEP, D)::DATE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 6 * STEP, D)::DATE) THEN DATEADD(day, 6 * STEP, D)::DATE
+        WHEN FINSERV.TRADE_SETTLEMENT.IS_SETTLEMENT_DAY(DATEADD(day, 7 * STEP, D)::DATE) THEN DATEADD(day, 7 * STEP, D)::DATE
+    END
+$$;
+
+
+/* =====================================================================
    SIMULATE_FEED(RUN_NAME)
    ===================================================================== */
 CREATE OR REPLACE PROCEDURE SIMULATE_FEED(RUN_NAME VARCHAR)
@@ -73,6 +135,8 @@ $$
 DECLARE
     code          VARCHAR;
     run_date      DATE;
+    prev_day      DATE;
+    next_day      DATE;
     trades_in     NUMBER;
     preds_in      NUMBER;
     case_eligible NUMBER;
@@ -96,6 +160,11 @@ BEGIN
        CURRENT_DATE; reverting is this one line.) */
     run_date := SYSDATE()::DATE;
 
+    /* ---- the settlement days either side of it (2026-12-30) ---- */
+    SELECT FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(:run_date, -1),
+           FINSERV.TRADE_SETTLEMENT.SETTLEMENT_DAY(:run_date, 1)
+      INTO :prev_day, :next_day;
+
     /* ---- idempotence: remove this run's fifteen exact ids (child first) ---- */
     DELETE FROM TRADE_PREDICTIONS
      WHERE TRADE_ID IN (SELECT 'TRD9' || :code || LPAD(TO_VARCHAR(ROW_NUMBER() OVER (ORDER BY SEQ4())), 2, '0')
@@ -105,10 +174,11 @@ BEGIN
                           FROM TABLE(GENERATOR(ROWCOUNT => 15)));
 
     /* ---- TRADES — hero-insert forms ----------------------------------
-       Every row is T+1.  Fourteen rows trade the day before run_date and
-       settle on run_date (trade_day -1, settle_day 0).  Row 13, our onward
-       sale, trades on run_date and settles the day after (0, 1), so that it
-       settles the day after the main case (2026-12-16).
+       Every row is T+1.  trade_day and settle_day count SETTLEMENT days from
+       run_date (2026-12-30): -1 is prev_day, 0 run_date, 1 next_day.
+       Fourteen rows trade on prev_day and settle on run_date (-1, 0).
+       Row 13, our onward sale, trades on run_date and settles on next_day
+       (0, 1), so it settles one settlement day after the main case.
        MATCHED_AT: trade-date evening, 18:mm with minutes varied per trade
        (ruled 2026-09-10).  Row 13 trades today, so its stamp is matched_min
        minutes before this call, never earlier than the start of run_date
@@ -120,8 +190,8 @@ BEGIN
          QUANTITY, IS_MATCHED, MATCHED_AT)
     SELECT
         'TRD9' || :code || seq,
-        DATEADD(day, trade_day, :run_date),
-        DATEADD(day, settle_day, :run_date),
+        IFF(trade_day = 0, :run_date, :prev_day),
+        IFF(settle_day = 0, :run_date, :next_day),
         instrument_id, counterparty_id, direction, notional, currency,
         lag_hrs, trader_id, desk, quantity,
         TRUE,
@@ -129,7 +199,7 @@ BEGIN
             GREATEST(DATEADD(minute, -matched_min, SYSDATE()::TIMESTAMP_NTZ),
                      TO_TIMESTAMP_NTZ(:run_date)),
             DATEADD(minute, matched_min,
-                    DATEADD(hour, 18, TO_TIMESTAMP_NTZ(DATEADD(day, trade_day, :run_date)))))
+                    DATEADD(hour, 18, TO_TIMESTAMP_NTZ(:prev_day))))
     FROM VALUES
         /* ---- stories 01 to 03 — High/Critical, open cases ---- */
         -- 01 HERO — held for review: timing fits; a 19.89% counterparty and a
@@ -152,7 +222,8 @@ BEGIN
         ('11','INS0167','CP0028','BUY' ,  4067000.00,'USD', 1.05,'TR010','EQ_FLOW'   ,      9800.00, 2,-1, 0),
         ('12','INS0170','CP0019','BUY' ,918000000.00,'JPY', 2.60,'TR012','CREDIT'    , 900000000.00,29,-1, 0),
         -- 13 OUR ONWARD SALE of the main case's shares (2026-12-16): the same
-        --    340,000 Bayer, x 55.20 EUR, traded today, settling tomorrow.
+        --    340,000 Bayer, x 55.20 EUR, traded today, settling on the
+        --    next settlement day.
         ('13','INS0057','CP0041','SELL', 18768000.00,'EUR', 1.90,'TR010','EQ_FLOW'   ,    340000.00,51, 0, 1),
         ('14','INS0152','CP0026','BUY' ,  4271400.00,'GBP', 0.60,'TR005','FI_TRADING',   4200000.00,14,-1, 0),
         ('15','INS0159','CP0046','BUY' ,434000000.00,'JPY', 1.30,'TR010','EQ_FLOW'   ,     31000.00,40,-1, 0)
@@ -304,6 +375,5 @@ $$;
    prefix safety, resets, and returns ONE grid of check_name | result | detail
    rows.  The V0-V10 block that lived here produced eleven separate grids and
    could not be read as evidence in Snowsight, which shows one grid at a
-   time, so it is retired.  Procedure definitions above are unchanged from
-   the version run in Snowsight on 2026-09-11.
+   time, so it is retired.
    ===================================================================== */

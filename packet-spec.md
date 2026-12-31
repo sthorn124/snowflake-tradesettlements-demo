@@ -103,9 +103,9 @@ both procedures, which refuse anything else with a plain reason.
 
 | Field | Derivation | Rule |
 |---|---|---|
-| `TRADE_DATE` | `DATEADD(day, -1, run_date)`, `run_date = SYSDATE()::DATE` | The UTC run date — judgment call below |
+| `TRADE_DATE` | the last settlement day before `run_date` *(2026-12-30; the calendar day before until then)*, `run_date = SYSDATE()::DATE` | The UTC run date — judgment call below. Settlement days skip weekends and T2's closing days: `SETTLEMENT_DAY` in Snowflake, `SO_settlementDay` in Appian |
 | `EXPECTED_SETTLEMENT_DATE` | `run_date` | Settles on the run date, T+1 |
-| row `13` only *(2026-12-16)* | `TRADE_DATE` = `run_date`, `EXPECTED_SETTLEMENT_DATE` = `run_date + 1`, `MATCHED_AT` = `matched_min` minutes before the call, never before the start of `run_date` | Our onward sale trades today and settles the day after the main case. Still T+1. A trade-date-evening stamp would lie in the future for a trade made today |
+| row `13` only *(2026-12-16)* | `TRADE_DATE` = `run_date`, `EXPECTED_SETTLEMENT_DATE` = the first settlement day after `run_date` *(2026-12-30; `run_date + 1` until then)*, `MATCHED_AT` = `matched_min` minutes before the call, never before the start of `run_date` | Our onward sale trades today and settles one settlement day after the main case. Still T+1. A trade-date-evening stamp would lie in the future for a trade made today |
 | `MATCHED_AT` | `DATEADD(minute, m, DATEADD(hour, 18, TO_TIMESTAMP_NTZ(<trade date>)))`, `m` varied per trade | **Ruled 2026-09-10: trade-date evening**, the hero-insert precedent. Cast matches the column's DDL type. The `cutoff − 4h` formula is retired. |
 | `SCORED_AT` | `SYSDATE()::TIMESTAMP_NTZ` | **Ruled 2026-09-10: call time, scoring on arrival**, retiring the hero's 05:00 overnight stamp. The column is `TIMESTAMP_NTZ` (P9) |
 | case `cutoffTs` *(Appian)* | `now() + <story offset>` | Passed into `SO_createTriageCase`'s `cutoffTs` parameter, which is written as given (measured) |
