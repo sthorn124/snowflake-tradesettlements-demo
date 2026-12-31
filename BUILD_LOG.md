@@ -9667,3 +9667,13 @@ TODO changes:
 - **Added:** "Scott's looks after `prompts/045`".
 
 **Promotion checkpoint: current through this entry.**
+
+## 2026-12-30 — Phase 12 session 41, addendum: Scott's ruling on the trade strip
+
+Asked how the taller strip looks, Scott answered "Looks fine". The instrument's name stays at MEDIUM_PLUS and the strip's 13.4 px below the action pane stands. Nothing was changed on NY. Recorded in `project.md` (the trade strip), `TODO.md` and `BUILD_PLAN.md`.
+
+Promotion candidates: none.
+
+TODO changes: look 1 of "Scott's looks after `prompts/045`" closed; looks 2 and 3 stay open.
+
+**Promotion checkpoint: current through this entry.**
