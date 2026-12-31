@@ -58,103 +58,150 @@ Firms have already paid for Snowflake or Databricks and for the models that run 
 
 ## The demo (about 13 minutes plus questions)
 
+**DO** is what to click or point at. **SAY** is the talking points, in order. Bold is what has to land.
+
 ### Beat 1: Predictions don't pay for themselves (0:00 to 2:00)
 
-*The point: the data investment is made. The return comes from acting on it.*
+**DO:** Tab A, Supervisor page. No clicks.
 
-**Tab A, Supervisor page. No clicks in this beat.**
+**SAY:**
 
-> "Most large financial firms have already made the big data investment. They're on Snowflake, or Databricks, or both, and they have models that are good at telling them what's about to go wrong.
->
-> Where a lot of them get stuck is turning that into money. A prediction doesn't save you anything until the right person does the right thing about it, in time. That part often still runs on email and spreadsheets, so plenty of good predictions expire before anybody gets to them.
->
-> That's why Appian belongs next to those platforms. Snowflake and Databricks tell you what's going to happen. Appian makes sure something gets done about it, by AI where you allow it and by a person where you don't.
->
-> There's a risk side as well. Once your own model has flagged a problem, you knew about it. If nobody acted, that's a hard conversation with a client or a regulator. So the better your models get, the more this matters.
->
-> I'll use one example, a bank's settlements desk. When a trade doesn't settle on time, the bank pays a penalty and lets a client down. That's all the settlements you need for today."
+- Most large financial firms already run on **Snowflake, Databricks, or both**
+- Their models are good at spotting **what's about to go wrong**
+- Where they get stuck: **turning that into money**
+- A prediction saves nothing until **someone acts on it in time**
+- That part often still runs on **email and spreadsheets**
+- Snowflake and Databricks tell you **what's going to happen**
+- Appian makes sure **something gets done about it**, by AI where you allow it and by a person where you don't
+- The risk side: once your model flags a problem, **you knew about it**
+- Today's example: a bank's settlements desk. A late trade means **a penalty and an unhappy client**
 
 ### Beat 2: What the combination is worth (2:00 to 4:00)
 
-*The point: neither side produces this number alone.*
+**DO:** Still Tab A. Point at **Penalties avoided** ($214.3K).
 
-**Still Tab A.** Point at **Penalties avoided** (**$214.3K**) and the line under it, then at **Straight-through** (**64%**).
+**SAY:**
 
-> "Here's what it's worth on one desk. This book loses about 400 thousand dollars a month to failed trades, so close to five million a year. In the last 30 days the desk avoided an estimated 214 thousand of that. That's a little over half.
->
-> Take either side away and you lose that number. With only the data platform, you'd have a very good list of trades that are going to fail, and somebody still has to work the list. With only Appian, you'd have a well-run process that starts after the trade has already failed. The savings come from knowing early and starting the work straight away, and you need both for that.
->
-> The other number is 64 percent. That's the share of cases closed without an analyst. So this desk can take on more volume without hiring at the same rate, and the people it has spend their time on the cases that need judgment."
+- This desk loses about **$400K a month** to failed trades, close to **$5M a year**
+- Last 30 days: an estimated **$214K avoided**, a little over half
+- Data platform alone: a great list of trades that will fail, and **nobody working it**
+- Appian alone: a great process that starts **after the trade has failed**
+- The savings need both: **know early, act right away**
+
+**DO:** Point at **Straight-through** (64%).
+
+**SAY:**
+
+- **64%** of cases closed without an analyst
+- More volume **without hiring at the same rate**
+- People spend their time on the cases that **need judgment**
 
 ### Beat 3: How the platforms work together (4:00 to 6:00)
 
-*The point: working from live data gets you there sooner and keeps paying off.*
+**DO:** Tab B, Watchlist. Point at the line with the two logos, above **Needs your action**.
 
-**Tab B, Watchlist page.** Point at the line above **Needs your action** with the two logos.
+**SAY:**
 
-> "This is how they split the work. Databricks does the predicting. Snowflake holds the trades and the history. Appian reads both of them live and runs the work on top. Nothing gets copied.
->
-> That matters to the business for two reasons. You get to value sooner, because there's no pipeline to build between your data and the people who use it, and nobody arguing over which copy is right. And it keeps improving. When your data science team puts a better model in, this desk is working from the better predictions right away. Nobody has to rebuild the application."
+- **Databricks** predicts
+- **Snowflake** holds the trades and the history
+- **Appian** reads both live and runs the work on top
+- Nothing copied, no pipeline to build: **value sooner**
+- Better model goes in, the desk gets **better predictions right away**, with no rebuild
 
-Point at the **Latest scoring batch** band.
+**DO:** Point at the **Latest scoring batch** band.
 
-> "Look at what that does to a day's work. Fifteen trades came through in the latest batch. Databricks scored ten of them low risk, so nobody spent any time on those. Appian opened a case on the other five. Its AI agent cleared three, one went to a supervisor, and one is waiting for this analyst. On a dashboard that's fifteen rows for someone to look through. Here it's one decision."
+**SAY:**
 
-*The other rows in the list are open cases carried over from earlier batches, if anyone asks.*
+- **15 trades** scored in the latest batch
+- **10** low risk: nobody spends time on them
+- **5** became cases: AI cleared **3**, a supervisor has **1**, this analyst has **1**
+- On a dashboard that's 15 rows to look through. Here it's **one decision**
+
+*If asked: the other rows are open cases carried over from earlier batches.*
 
 ### Beat 4: How the AI works together (6:00 to 11:00)
 
-*The point: three AIs, each good at one thing, reach a decision none of them could reach alone. The firm stays in charge of it.*
+**DO:** Tab C, the main case. Under **What the score and the plan are based on**, click **Show the detail**. Point at each card as you name it.
 
-**Tab C, the main case (TRD9DEMO01).** Find **What the score and the plan are based on** and click **Show the detail**. Four cards open. Point at each source as you name it.
+**SAY: three AIs, three jobs**
 
-> "This is that one decision. The bank is buying 18.7 million euros of shares that it has already promised to a client, and the prediction says the purchase will probably fail.
->
-> Three AIs worked on this, and each has its own job. Snowflake's agent knows the history. Genie, in Databricks, knows the prediction and what's behind it. Appian's agent runs the case. It asked the other two what they know, read an email from the seller, checked how this desk solved the same problem before, and came back with a plan.
->
-> Here's why that's worth money. The seller's email says the missing shares will be one or two days late. If that's all you had, you'd probably wait. Snowflake's agent says that when this seller comes up short, it runs about eight days late. So waiting means letting the client down and paying about 15 thousand euros in penalties.
->
-> Databricks knew the trade was risky. Snowflake knew the seller's record. The email wasn't in either one. Appian's agent put them together and proposed borrowing the missing shares, for about 370 euros. That took about a minute, and it was done before anyone opened the case."
+- The situation: we're buying **€18.7M of shares** already promised to a client, and the trade will probably fail
+- **Snowflake's agent** knows the history
+- **Databricks' Genie** knows the prediction and what's behind it
+- **Appian's agent** runs the case: asks the other two, reads the seller's email, checks how the desk solved this before
 
-In **Ask the Fail Prevention AI Agent**, on the right, paste the question and send it: **"Does Diamond Trust's record back up this prediction?"** 30 to 45 seconds. While it runs:
+**SAY: why that's worth money**
 
-> "I'll ask it something live. This question needs both platforms, and the person asking doesn't have to know that.
->
-> It also means you're reusing AI you've already paid for. Your data teams build those agents once, right next to the data. Appian calls on them from inside the work, so that knowledge reaches the people making decisions, and you don't rebuild it in every application."
+- The seller's email: shares will be **1 to 2 days** late
+- Snowflake's agent: this seller usually runs about **8 days** late
+- Waiting would mean a let-down client and about **€15,000** in penalties
+- Appian's agent proposes borrowing the shares for about **€370**
+- That protects an **€18.8M** client delivery
+- Done in **about a minute**, before anyone opened the case
+- **No single AI could have got there alone**
 
-When the answer lands, point at the **Snowflake** box and the **Databricks** box under it.
+**DO:** In the chat on the right, paste **"Does Diamond Trust's record back up this prediction?"** and send. It takes 30 to 45 seconds.
 
-> "One answer, and it shows you which platform said what."
+**SAY, while it runs:**
 
-Scroll to the top. Point at the score and **Appian's rule**.
+- One question that needs **both platforms**, and the user doesn't have to know that
+- You're **reusing AI you've already paid for**
+- Your data teams build it once, next to the data. Appian brings it **to the people making decisions**
 
-> "Your risk team will ask who's in charge of all this AI. You are, and this is where you set it. At a confidence of 80 or more, the agent can act on its own. A borrow always goes to a person, whatever the score. Those limits hold no matter whose AI did the thinking, and that's what lets you use AI in a regulated process."
+**DO:** When it answers, point at the **Snowflake** and **Databricks** boxes under it.
 
-In the red **Needs you** box, click **Approve Plan**, then **Approve and send both**.
+**SAY:**
 
-> "She approves once. The seller gets its answer, and the desk that borrows the shares gets a request the agent already wrote. So a score in Databricks has just become two actions in the business."
+- One answer, and you can see **which platform said what**
 
-The page comes back in about five seconds. The case closes itself within about a minute, with no refresh. While you wait, point at **What happened**:
+**DO:** Scroll to the top. Point at the score and **Appian's rule**.
 
-> "This is where the value gets collected. Somebody had to be accountable, the messages had to go out, and another team had to respond. And it's all on the record: the prediction, what each platform's AI said, what was proposed, and who approved it. If a regulator asks next year, the evidence is already there."
+**SAY:**
 
-When the box turns green, go to Tab A.
+- Who's in charge of all this AI? **You are**
+- At a confidence of **80 or more**, the agent can act alone
+- A borrow **always goes to a person**
+- The limits hold **no matter whose AI did the thinking**
+- That's what lets you use AI in a **regulated process**
 
-### Beat 5: The business case for putting them together (11:00 to 13:00)
+**DO:** In the red **Needs you** box, click **Approve Plan**, then **Approve and send both**. The page is back in about five seconds.
 
-*The point: this is a way to get paid back on data and AI, and it repeats.*
+**SAY:**
 
-**Tab A. Refresh the page.** Point at **Penalties avoided**, now **$230.7K**.
+- **One approval**, two messages out: one to the seller, one to the desk that lends the shares
+- A score in Databricks just became **two actions in the business**
 
-> "That one case moved the number, from about 214 thousand to about 231.
->
-> So here's the case for putting these together. You've already paid for the data and the models. Appian is how you collect on them, because the predictions turn into finished work.
->
-> You also get more out of the AI you have. Snowflake's and Databricks' AI understand your data. Appian's AI gets the job done with what they know, inside limits your risk team can sign off.
->
-> And the next one costs you less. The connections, the controls and the record are already in place. Change settlement fails to fraud alerts, client reviews, credit limits or claims, and the pattern is the same. The outcome of every case is data too, so you can send it back to your platform and train the next model on what actually worked.
->
-> I'll leave you with a question. Where do you have a score or a prediction today that somebody still has to act on by hand? Pick one, and we'll set up a working session on what this would be worth with your data."
+**DO:** Point at **What happened** while the case closes itself (about a minute, no refresh).
+
+**SAY:**
+
+- **This is where the value gets collected:** someone accountable, messages sent, another team responding
+- It's all on the record: the prediction, what each AI said, who approved
+- If a regulator asks next year, **the evidence is already there**
+
+**DO:** When the box turns green, go to Tab A.
+
+### Beat 5: The business case (11:00 to 13:00)
+
+**DO:** Tab A. **Refresh the page.** Point at **Penalties avoided**, now $230.7K.
+
+**SAY:**
+
+- One case moved it from **$214K to $231K**
+
+**SAY: why put these together**
+
+- **Get paid back on your data.** Predictions turn into finished work
+- **Get more from the AI you have.** Theirs understands your data, and Appian's gets the job done with it
+- **Keep control.** AI works inside limits your risk team can sign off
+- **Get smarter over time.** Every decision and outcome goes back to your data platform to train the next model
+- **Spend less on the next one.** The connections, controls and record are already in place
+- Same pattern for **fraud alerts, client reviews, credit limits, claims**
+
+**SAY: close with the question**
+
+- **Where do you have a score today that someone still acts on by hand?**
+- Pick one, and we'll work out what it's worth with your data
 
 ---
 
@@ -165,11 +212,10 @@ Prepare with that platform's button. The screens then name only that platform, a
 | Where | Snowflake only | Databricks only |
 |---|---|---|
 | Setup | **Prepare the demo using Snowflake**; wait for "Ready to present on Snowflake." | **Prepare the demo using Databricks**; wait for "Ready to present on Databricks." |
-| Every beat | Say "Snowflake" wherever the script says "Snowflake and Databricks" or "Databricks" | Say "Databricks" wherever the script says "Snowflake and Databricks" or "Snowflake" |
-| Beat 3, the split | "Snowflake does the predicting and holds the trades and the history. Appian reads it live and runs the work on top." | "Databricks does the predicting and holds the trades and the history. Appian reads it live and runs the work on top." |
-| Beat 4, the AIs | "Two AIs worked on this. Snowflake's agent knows the history and what's behind the prediction. Appian's agent runs the case." | "Two AIs worked on this. Genie, in Databricks, knows the history and what's behind the prediction. Appian's agent runs the case." |
-| Beat 4, why it's worth money | "Snowflake knew the trade was risky and knew the seller's record. The email wasn't there. Appian's agent put them together." | "Databricks knew the trade was risky and knew the seller's record. The email wasn't there. Appian's agent put them together." |
-| Beat 4, the live question | "How late has Diamond Trust delivered when it was short of shares?" One box shows. Leave out "This question needs both platforms" | The same question. One box shows. Leave out "This question needs both platforms" |
+| Every beat | Say only "Snowflake" | Say only "Databricks" |
+| Beat 3, first bullets | Snowflake predicts, and holds the trades and the history | Databricks predicts, and holds the trades and the history |
+| Beat 4, the AIs | **Two AIs, two jobs.** Snowflake's agent knows the history and what's behind the prediction | **Two AIs, two jobs.** Databricks' Genie knows the history and what's behind the prediction |
+| Beat 4, the chat question | "How late has Diamond Trust delivered when it was short of shares?" One box shows. Skip the "both platforms" bullet | The same question. One box shows. Skip the "both platforms" bullet |
 
 Do a dry run in the setup you will present. The chat answers in the two one-platform setups have not been watched in a browser since the case page was rebuilt.
 
@@ -177,27 +223,52 @@ Do a dry run in the setup you will present. The chat answers in the two one-plat
 
 ## Likely questions
 
-**We already have dashboards and alerts on this data. What's different?** An alert tells someone there's a problem. Here the problem already has an owner, a deadline, a proposed fix and an approval step, and most cases close without anyone needing to look.
+**We already have dashboards and alerts. What's different?**
+- An alert says there's a problem
+- Here it already has an owner, a deadline, a proposed fix and an approval step
 
-**Snowflake and Databricks have their own AI agents. Why do we need Appian's?** Theirs are experts on the data they hold. Appian's agent works the case: it asks them, reads what isn't on the platform, follows your rules, gets the approval and sends the messages. Each one makes the others more useful.
+**Snowflake and Databricks have their own agents. Why Appian's?**
+- Theirs are the experts on your data
+- Appian's works the case: asks them, reads the email, follows your rules, gets the approval, sends the messages
 
-**Why not build all of this in Snowflake or Databricks?** You can build screens on either one. You would then have to build and maintain the rest yourself: cases, owners, deadlines, approvals, escalations and an audit trail. Appian already has them, and it works across both platforms at once.
+**Why not build it all in Snowflake or Databricks?**
+- You can build screens there
+- You'd still have to build cases, owners, deadlines, approvals, escalations and an audit trail
+- Appian has those already, across both platforms
 
-**We have both. Do we have to pick one?** No. Here the predictions are in Databricks and the trades and history are in Snowflake, and the person doing the work sees one page.
+**We have both. Do we have to pick?**
+- No. This demo runs on both, and the user sees one page
 
-**What would the return be for us?** It comes from three numbers you already have: what the problem costs you today, how much of it your model can see coming, and how much of that gets acted on in time. A working session can put a first estimate on it.
+**What would our return be?**
+- What the problem costs you today
+- How much of it your model can see coming
+- How much of that gets acted on in time
+- A working session can put a first estimate on it
 
-**How long would it take?** The connections to Snowflake and Databricks are standard. Most of the work is agreeing the rules: what AI may do alone, what needs a person, and who that is. We would scope that with you.
+**How long would it take?**
+- The connections are standard
+- Most of the work is agreeing the rules: what AI may do alone, and what needs a person
+- We'd scope it with you
 
-**Is the data copied into Appian?** No. Appian reads the trades, history and predictions live. Appian stores the work: the case, the messages, what each AI found, and who approved it.
+**Is the data copied into Appian?**
+- No. Appian reads the trades, history and predictions live
+- Appian stores the work: the case, the messages, what each AI found, who approved
 
-**Will this run up our platform bill?** Reads and AI questions do use your platform's compute. In this batch the agent asked about five trades out of fifteen, because it only looks at the ones that were flagged.
+**Will this run up our platform bill?**
+- Reads and AI questions do use your platform's compute
+- The agent only looks at flagged trades: 5 of 15 in this batch
 
-**Is the AI deciding on its own?** Only at or above a score the firm sets, which is 80 here. Below that it goes to a person. Some things always go to a person whatever the score, like the borrow you saw.
+**Is the AI deciding on its own?**
+- Only at or above a score you set (80 here)
+- Some things always go to a person, like the borrow
 
-**How is the prediction model built?** "The predictions sit in a table on the data platform and Appian reads them. It would read your own model's output the same way. I'll have our team walk you through how this one is set up."
+**How is the prediction model built?**
+- The predictions sit in a table on the data platform, and Appian reads them
+- It would read your own model's output the same way
+- Our team can walk you through how this one is set up
 
-**Is this a product or a demo?** It's a demo built on the standard Appian platform, using Appian's standard connections to Snowflake and Databricks.
+**Is this a product or a demo?**
+- A demo, built on standard Appian with its standard Snowflake and Databricks connections
 
 ---
 
